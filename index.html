@@ -822,6 +822,15 @@ svg.avt{border-radius:50%;overflow:hidden}
 .tlust .tlakis{color:#fff} .tlust .tadug>i{width:26px;height:26px} .tlust .tadug>i svg.avt{width:26px;height:26px} .tlust .taok{padding:0 1px} .tlust .taok i{width:4px;height:4px}
 .telsiz .soruB{width:32px;height:32px} .tlkip button{font-size:.84rem;padding:0 9px}
 .tlkime b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.88rem;line-height:1.15} .tlkime{padding-right:6px;gap:6px}
+
+/* İzleme kumandası: konuşma türü seçici düğmeye benzemesin; konuş düğmesi renkle durumunu söylesin */
+.konusmod{position:relative;isolation:isolate;padding:3px!important;border-radius:999px!important;background:rgb(0 0 0 / .18)!important;max-width:340px;justify-self:center;width:100%} .konusmod::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#1f9d55;transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s} .konusmod[data-k=surekli]::before{transform:translateX(100%);background:#1e6fd9}
+.konusmod button,.konusmod button[aria-pressed=true]{min-height:36px!important;border-radius:999px!important;background:none!important;font-size:.84rem!important;font-weight:600;color:inherit;opacity:.75} .konusmod button[aria-pressed=true]{color:#fff!important;opacity:1}
+.konus[data-d]{position:relative;background:#d61f2c!important;color:#fff!important;transition:background .3s,transform .2s} .konus[data-d=bas]{background:#1f9d55!important} .konus[data-d=dur]{background:#1e6fd9!important}
+.konus[data-d=kapali]::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid #d61f2c;opacity:0;animation:tlDavet 2.6s ease-out infinite;pointer-events:none}
+.konus.acik[data-d]::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid;opacity:0;animation:tlHalka 1.6s ease-out infinite;pointer-events:none} .konus[data-d=bas]::after{color:#1f9d55} .konus[data-d=dur]::after{color:#1e6fd9}
+.konus.acik[data-d]{animation:tlZipla .35s cubic-bezier(.3,1.6,.5,1)}
+.konus.acik[data-d]::after{animation-name:tlHalkaG} @keyframes tlHalkaG{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.05,1.4)}} .yatay .konus.acik[data-d]::after{animation-name:tlHalka}
 </style>
 </head>
 <body>
@@ -2800,7 +2809,10 @@ const SOZLUK = {
   "Kırmızı": "Red",
   "Dokun": "Tap",
   "Durdur": "Stop",
-  "Kime": "To"
+  "Kime": "To",
+  "AÇIK · Durdurmak için dokun": "ON \u00b7 Tap to stop",
+  "Dokun, konuşmaya başla": "Tap to start talking",
+  "AÇIK · Seni duyuyor": "ON \u00b7 They can hear you"
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -4434,10 +4446,10 @@ sayfalar.izle = () => {
     const klipSec = h('optgroup', { label: 'Senin sesin' }), sec = h('select', { 'aria-label': 'Çalınacak şey' }, klipSec, h('optgroup', { label: 'Ninni' }, EZGILER.filter((e) => e.tur === 'ninni').map((e) => h('option', { value: 'ezgi/' + e.id }, e.ad))), h('optgroup', { label: 'Hikâye' }, HIKAYELER.map((e) => h('option', { value: 'hikaye/' + e.id }, e.ad))), h('optgroup', { label: 'Şarkı' }, EZGILER.filter((e) => e.tur === 'sarki').map((e) => h('option', { value: 'ezgi/' + e.id }, e.ad))), h('optgroup', { label: 'Ses' }, SESLER.map((e) => h('option', { value: 'ses/' + e.id }, e.ad)))); sec.value = 'ezgi/besik';
 
     /* Konuşma: basılı tutarak ya da sürekli */
-    const konusY = h('span'), konusB = h('button', { class: 'dugme tam buyuk konus', svg: IKON.mik }, konusY), konusN = h('p', { class: 'soluk kucuk', style: 'text-align:center;min-height:2.8em' }), modlar = h('div', { class: 'ikimod', role: 'group', 'aria-label': 'Konuşma biçimi' }); let konusuyorum = false;
+    const konusY = h('span'), konusB = h('button', { class: 'dugme tam buyuk konus', svg: IKON.mik }, konusY), konusN = h('p', { class: 'soluk kucuk', style: 'text-align:center;min-height:2.8em' }), modlar = h('div', { class: 'ikimod konusmod', role: 'group', 'aria-label': 'Konuşma biçimi' }); let konusuyorum = false;
     const konusCiz = () => {
-      const su = ayar.konusMod === 'surekli'; for (const d of [konusB, mikB]) { d.classList.toggle('acik', konusuyorum); d.setAttribute('aria-pressed', String(konusuyorum)); }
-      konusY.textContent = T(su ? (konusuyorum ? 'Mikrofon açık, kapat' : 'Konuşmayı başlat') : konusuyorum ? 'Seni duyuyor, konuş' : 'Bas ve konuş');
+      const su = ayar.konusMod === 'surekli'; for (const d of [konusB, mikB]) { d.classList.toggle('acik', konusuyorum); d.setAttribute('aria-pressed', String(konusuyorum)); d.dataset.d = konusuyorum ? (su ? 'dur' : 'bas') : 'kapali'; } modlar.dataset.k = su ? 'surekli' : 'bas';
+      konusY.textContent = T(su ? (konusuyorum ? 'AÇIK · Durdurmak için dokun' : 'Dokun, konuşmaya başla') : konusuyorum ? 'AÇIK · Seni duyuyor' : 'Basılı tut, konuş');
       konusN.textContent = T(su ? (konusuyorum ? 'Sen kapatana kadar odada duyulursun. Yankı olursa kulaklık tak.' : 'Bir kez dokun, ellerin boş kalsın.') : 'Bıraktığında mikrofon kapanır.');
       modlar.replaceChildren(...[['bas', 'Bas konuş'], ['surekli', 'Sürekli konuş']].map(([k, a]) => h('button', { type: 'button', 'aria-pressed': String(ayar.konusMod === k), onclick: () => { if (ayar.konusMod === k) return; konusAc(false); ayar.konusMod = k; ayarKaydet(); konusCiz(); } }, a)));
     };
