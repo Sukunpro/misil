@@ -686,6 +686,14 @@ body[data-sayfa=yakin]:not(.yhvde) #yhcev{bottom:auto;top:calc(env(safe-area-ins
 .oda[data-mod=ust] .altyazi{top:calc(env(safe-area-inset-top) + 104px);bottom:auto}
 /* Alt düzende görüntü kısa ve üstte çipler var: CC sol kenarın alt yarısında */
 .oda[data-mod=alt] .ekran .ccb{top:auto;bottom:62px} .oda[data-mod=alt] .altyazi{max-width:min(78%,620px)}
+/* Yan kulakçıklar ve CC: küçük ve saydam, görüntüyü kapatmasın; dokunma alanı görünenden büyük */
+.oda .ekran .kulak.sol,.oda .ekran .kulak.sag{width:26px;height:60px;background:rgb(0 0 0/.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)} .oda .ekran .kulak.sol{border-radius:0 14px 14px 0} .oda .ekran .kulak.sag{border-radius:14px 0 0 14px}
+.oda .ekran .kulak.sol svg,.oda .ekran .kulak.sag svg{width:17px;height:17px} .oda .ekran .kulak.sol::before,.oda .ekran .kulak.sag::before{content:'';position:absolute;inset:-10px -14px}
+.ccb,.ccb[aria-pressed=true]{width:24px;height:44px;top:calc(50% - 22px);border-radius:0 13px 13px 0;background:rgb(0 0 0/.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff}
+.ccb svg{width:16px;height:16px} .ccb[aria-pressed=true]{opacity:.95} .ccb[aria-pressed=false]{opacity:.55} .ccb[aria-pressed=false]::after{width:19px}
+.ccb[aria-pressed=true]::after{content:'';position:absolute;right:4px;top:7px;width:5px;height:5px;border-radius:50%;background:#7fe0b8;box-shadow:0 0 3px rgba(0,0,0,.6)}
+.ccb::before{inset:-10px -16px -10px 0}
+.oda .ekran .ccb{top:calc(44% - 54px)} .oda[data-mod=ust] .ekran .ccb{top:calc(24% + 72px)} .oda[data-mod=alt] .ekran .ccb{top:auto;bottom:66px}
 /* ===== iPad sürümü: geniş ekranda yan yana düzen ===== */
 html{font-size:18px}
 body{--yan:28px;max-width:860px}
