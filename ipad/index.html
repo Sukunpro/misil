@@ -2888,7 +2888,10 @@ const SOZLUK = {
   "Evdeki telefon yazıya döküyor.": "The phone at home is transcribing.",
   "Evdeki telefondan durum bilgisi gelmedi (eski sürüm olabilir).": "No status from the phone at home (it may be an old version).",
   "Alt yazı menüsünde neden çıkmadığı adım adım yazar: kameradan ses geliyor mu, konuşma tanıma açıldı mı, sorun ne": "The captions menu shows step by step why nothing appears: is sound coming from the camera, did speech recognition start, what went wrong",
-  "Konuşma tanıma bir yolla açılamazsa öteki yolu (telefonun içinde ya da internetle) kendisi dener": "If speech recognition cannot start one way, it tries the other (on the phone or over the internet) by itself"
+  "Konuşma tanıma bir yolla açılamazsa öteki yolu (telefonun içinde ya da internetle) kendisi dener": "If speech recognition cannot start one way, it tries the other (on the phone or over the internet) by itself",
+  "(Google ML Kit ile)": "(with Google ML Kit)",
+  "ML Kit açılmadı (kod {n}).": "ML Kit did not start (code {n}).",
+  "Canlı alt yazı artık Google'ın telefon içi konuşma tanımasıyla (ML Kit) çalışır; Samsung'da Tapo'nun sesi de yazıya dökülür": "Live captions now use Google's on-device speech recognition (ML Kit), so the Tapo's sound is transcribed on Samsung phones too"
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -2927,7 +2930,7 @@ function calanAdi(c) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.7'; // her sürümde build.gradle ile birlikte artar
+const SURUM_NO = '2.9.8'; // her sürümde build.gradle ile birlikte artar
 const SURUM = 'ipad'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -5911,6 +5914,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.8', ['Canlı alt yazı artık Google\'ın telefon içi konuşma tanımasıyla (ML Kit) çalışır; Samsung\'da Tapo\'nun sesi de yazıya dökülür']],
   ['2.9.7', ['Alt yazı menüsünde neden çıkmadığı adım adım yazar: kameradan ses geliyor mu, konuşma tanıma açıldı mı, sorun ne', 'Konuşma tanıma bir yolla açılamazsa öteki yolu (telefonun içinde ya da internetle) kendisi dener']],
   ['2.9.6', ['Yazış\'ta telsiz: "Kime konuşacaksın"dan Tapo kamerayı, odadaki telefonu, bir kişiyi ya da herkesi seç; Bas konuş ya da Sürekli. Aynı yere iki kişi aynı anda konuşamaz, sıra beklenir', 'Her konuşma sohbete yazılır: "Umut (Baba) Tapo kameraya 12 sn konuştu"', '+ düğmesiyle fotoğraf çek, galeriden fotoğraf ya da dosya gönder, konumunu ya da 15 dakika, 1 saat, 8 saat canlı konumunu paylaş', 'Sürekli konuşma ve canlı konum ekran kilitliyken de sürer (uygulamada)']],
   ['2.9.5', ['Renkli avatarlar: tavşan, ayı, kedi, kurbağa, kral, kraliçe ve daha fazlası. İstersen hareketli seç, göz kırpsın, kulak sallasın. Ayarlar > Adın ve unvanın', 'Yakın hat bildirimi artık durumu söyler: uzaktayken "Salome aranıyor", yakınlaşıp bağlanınca "Yakın hat bağlı: Salome"', 'Bağlanır bağlanmaz gönderilen mesajda ad bazen "Öteki telefon" görünüyordu, düzeldi']],
@@ -8486,7 +8490,7 @@ tekrarla(altBak, 2000);
 /* ---------- Gelen yazı ---------- */
 let altParcaT = 0;
 window.misilAltyazi = (v) => {
-  if (!v || typeof v !== 'object') return; const dinle = altDinle.get(v.k); if (dinle) return dinle(v); if (v.k === 'oda' && v.motor) altD.motor = v.motor === 'ag' ? 'ag' : 'cihaz'; if (v.k === 'oda' && !v.hata && !v.m) { altD.hazir = Date.now(); return; } if (v.hata) { const o = altOturum.get(v.k), s = Date.now(); if (v.k === 'oda') { altD.hata = String(v.hata).slice(0, 12); altD.hataT = s; altD.kod = +v.kod || 0; } if (v.hata !== 'model') { altHata.set(v.k, s); if (o) { altOturum.delete(v.k); if (o.kes) o.kes(); } } if (s - (altUyari.get(v.hata) || 0) < 6e5) return; altUyari.set(v.hata, s); if (v.k === 'ben' || altBakiyor()) bildir({ model: 'Konuşma tanıma için dil paketi iniyor, biraz sürebilir.', dil: 'Alt yazı için telefonda Türkçe ya da İngilizce konuşma paketi yok. Telefon ayarlarından çevrimdışı konuşma paketini indir.', izin: 'Alt yazı için mikrofon izni gerekiyor.', ag: 'Alt yazı için konuşma tanıma internet istiyor.' }[v.hata] || 'Alt yazı bu cihazda çalışmadı.'); return; }
+  if (!v || typeof v !== 'object') return; const dinle = altDinle.get(v.k); if (dinle) return dinle(v); if (v.k === 'oda' && v.mlyok) { altD.mlKod = +v.kod || -1; return; } if (v.mlyok) return; if (v.k === 'oda' && v.motor) altD.motor = ['ag', 'ml'].includes(v.motor) ? v.motor : 'cihaz'; if (v.k === 'oda' && !v.hata && !v.m) { altD.hazir = Date.now(); return; } if (v.hata) { const o = altOturum.get(v.k), s = Date.now(); if (v.k === 'oda') { altD.hata = String(v.hata).slice(0, 12); altD.hataT = s; altD.kod = +v.kod || 0; } if (v.hata !== 'model') { altHata.set(v.k, s); if (o) { altOturum.delete(v.k); if (o.kes) o.kes(); } } if (s - (altUyari.get(v.hata) || 0) < 6e5) return; altUyari.set(v.hata, s); if (v.k === 'ben' || altBakiyor()) bildir({ model: 'Konuşma tanıma için dil paketi iniyor, biraz sürebilir.', dil: 'Alt yazı için telefonda Türkçe ya da İngilizce konuşma paketi yok. Telefon ayarlarından çevrimdışı konuşma paketini indir.', izin: 'Alt yazı için mikrofon izni gerekiyor.', ag: 'Alt yazı için konuşma tanıma internet istiyor.' }[v.hata] || 'Alt yazı bu cihazda çalışmadı.'); return; }
   if (typeof v.m !== 'string' || !v.m) return; if (v.k === 'oda') { altD.sonYazi = Date.now(); altD.hata = ''; } const x = { m: v.m.slice(0, 300), son: !!v.son, d: dilTahmin(v.m, v.d === 'en' ? 'en' : 'tr') };
   if (v.k === 'oda') { if (odadaKonusan()) return; const y = { ...x, kim: '', kk: 'oda' }; altGeldi(y); altYay(y, null); }
   if (v.k === 'ben') { const y = { ...x, kim: T('Sen'), kk: 'ben' }; altGeldi(y); if (izleyici && (y.son || Date.now() - altParcaT > 350)) { altParcaT = Date.now(); izleyici.gonder('altyazi', x); } }
@@ -8536,7 +8540,7 @@ function altYaziMenu() {
 // Alt yazı neden çıkmıyor: kim yazıya döküyor, ses geliyor mu, sesli mi, tanıyıcı açıldı mı, yazı geliyor mu
 function altOzet() {
   const s = Date.now(), sn = (t) => (t ? Math.min(9999, Math.round((s - t) / 1000)) : -1);
-  return { v: ALT_VAR ? 1 : 0, o: altOturum.has('oda') ? 1 : 0, k: altD.kaynak, h: altD.hata && s - altD.hataT < 3e5 ? altD.hata : '', kod: altD.kod, s: sn(altD.ses), t: sn(altD.tepe), r: sn(altD.hazir), y: sn(altD.sonYazi), m: altD.motor };
+  return { v: ALT_VAR ? 1 : 0, o: altOturum.has('oda') ? 1 : 0, k: altD.kaynak, h: altD.hata && s - altD.hataT < 3e5 ? altD.hata : '', kod: altD.kod, s: sn(altD.ses), t: sn(altD.tepe), r: sn(altD.hazir), y: sn(altD.sonYazi), m: altD.motor, ml: altD.mlKod || 0 };
 }
 function altDurumMetin(o) {
   const hataYazi = { dil: 'telefonda Türkçe/İngilizce konuşma paketi yok', izin: 'mikrofon izni yok', ag: 'konuşma tanıma internete ulaşamadı', yok: 'konuşma tanıma açılamadı', model: 'dil paketi iniyor' }, ic = (n, a) => n >= 0 && n < a;
@@ -8545,7 +8549,7 @@ function altDurumMetin(o) {
   if (!o.k) return T('Kameradan ses alınamıyor, yazıya dökülecek ses yok.');
   if (!o.o) return o.h ? hata() : T('Konuşma tanıma başlatılamadı.');
   const m = o.h && o.h !== 'model' ? hata() : !ic(o.s, 6) ? T('Kameradan ses gelmiyor.') : !ic(o.t, 30) ? T('Ses geliyor ama hiç ses yok gibi (sessiz).') : ic(o.y, 120) ? T('Son yazı {n} sn önce.', { n: o.y }) : o.h === 'model' ? T('Dil paketi iniyor, biraz sürebilir.') : o.r < 0 ? T('Ses geliyor ama konuşma tanıma başlamadı.') : T('Ses geliyor, konuşma bekleniyor.');
-  return m + (o.m ? ' ' + T(o.m === 'ag' ? '(internetle tanıma)' : '(telefonun içinde tanıma)') : '');
+  return m + (o.m ? ' ' + T(o.m === 'ml' ? '(Google ML Kit ile)' : o.m === 'ag' ? '(internetle tanıma)' : '(telefonun içinde tanıma)') : '') + (o.ml && o.m !== 'ml' ? ' ' + T('ML Kit açılmadı (kod {n}).', { n: o.ml }) : '');
 }
 function altDurumYazi() {
   const p = h('p', { class: 'altdurum', role: 'status' }); p.textContent = altDurumSatir(); const z = setInterval(() => { if (!p.isConnected) return clearInterval(z); const m = altDurumSatir(); if (m !== p.textContent) p.textContent = m; }, 1000); return p;
@@ -8593,8 +8597,8 @@ function sesiYaziyaDok(id, kaynak, dil, yenile) {
         if (typeof v.m === 'string' && v.m) { if (v.d) s.d = v.d === 'en' ? 'en' : 'tr'; if (v.son) { s.l.push(v.m); s.parca = ''; } else s.parca = v.m; syYaz(id); }
       }); const z = setInterval(() => { if (bitti || Date.now() - son > 2500) { clearInterval(z); t(); } }, 250); });
       if (!YERLI.altyazi(k, dil, true)) throw new Error('yok');
-      // İki kat hızla verir; sonuna kısa bir sessizlik ekler ki son cümle de bitsin
-      const P = 3200, sessiz = new Int16Array(16000 * 1.6), hepsi = new Int16Array(x.length + sessiz.length); hepsi.set(x);
+      // Gerçek hızda verir (ML Kit daha hızlısını kaldırmaz); sonuna kısa bir sessizlik ekler ki son cümle de bitsin
+      const P = 1600, sessiz = new Int16Array(16000 * 1.6), hepsi = new Int16Array(x.length + sessiz.length); hepsi.set(x);
       for (let i = 0; i < hepsi.length && !bitti; i += P) { altYolla(k, hepsi.slice(i, i + P)); son = Date.now(); await new Promise((t) => setTimeout(t, 100)); }
       await Promise.race([beklet, new Promise((t) => setTimeout(t, 9000))]); bitti = true; altDinle.delete(k); try { YERLI.altyazi(k, '', false); } catch {}
     } catch (e) { hata = hata || 'yok'; }
