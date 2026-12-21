@@ -8413,7 +8413,8 @@ const altBakiyor = () => !!ayar.altyazi && document.visibilityState === 'visible
 function altBak() {
   for (const k of [...altKutular]) if (!k.isConnected) altKutular.delete(k);
   if (izleyici && izleyici.bagli && izleyici.k) { const v = altBakiyor(); if (izleyici.altK !== izleyici.k || izleyici.altV !== v) { izleyici.altK = izleyici.k; izleyici.altV = v; izleyici.gonder('altyaziIste', v); } }
-  const iz = evde() && hat && akis && akis.getAudioTracks()[0], gerek = !!iz && (altBakiyor() || [...esler.values()].some((e) => e.altIste && e.k && e.k.readyState === 'open'));
+  // Odanın sesi: izleme açıksa kendi akışı; Tapo'yu doğrudan izleyen ya da odayı Tapo'yla taşıyan telefonda kameranın sesi
+  const tz = tapo.akis && tapo.hal === 'canli' && tapo.akis.getAudioTracks()[0], iz = (evde() && hat && akis && akis.getAudioTracks()[0]) || ((evde() || gorunum === 'tapo') && tz), gerek = !!iz && (altBakiyor() || [...esler.values()].some((e) => e.altIste && e.k && e.k.readyState === 'open'));
   if (gerek) altAc('oda', iz, 'tr'); else altKapat('oda');
   const mik = izleyici && !izleyici.aktarIz && izleyici.mik; if (ayar.altyazi && mik && mik.enabled && izleyici.bagli) altAc('ben', mik, 'tr'); else altKapat('ben');
   if (altSat.size) altCiz();
