@@ -2642,7 +2642,9 @@ const SOZLUK = {
   "Kurbağa": "Frog",
   "Kral": "King",
   "Kraliçe": "Queen",
-  "Renkli avatarlar: tavşan, ayı, kedi, kurbağa, kral, kraliçe ve daha fazlası. İstersen hareketli seç, göz kırpsın, kulak sallasın. Ayarlar > Adın ve unvanın": "Colourful avatars: bunny, bear, cat, frog, king, queen and more. Pick Moving if you like, so it blinks and wiggles its ears. Settings > Your name and title"
+  "Renkli avatarlar: tavşan, ayı, kedi, kurbağa, kral, kraliçe ve daha fazlası. İstersen hareketli seç, göz kırpsın, kulak sallasın. Ayarlar > Adın ve unvanın": "Colourful avatars: bunny, bear, cat, frog, king, queen and more. Pick Moving if you like, so it blinks and wiggles its ears. Settings > Your name and title",
+  "Yakın hat bildirimi artık durumu söyler: uzaktayken \"Salome aranıyor\", yakınlaşıp bağlanınca \"Yakın hat bağlı: Salome\"": "The nearby line notification now shows the state: \"looking for Salome\" when apart, \"Nearby line connected: Salome\" once close",
+  "Bağlanır bağlanmaz gönderilen mesajda ad bazen \"Öteki telefon\" görünüyordu, düzeldi": "Fixed: a message sent right after connecting sometimes showed the name as \"The other phone\""
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -2681,7 +2683,7 @@ function calanAdi(c) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.4'; // her sürümde build.gradle ile birlikte artar
+const SURUM_NO = '2.9.5'; // her sürümde build.gradle ile birlikte artar
 const SURUM = 'ipad'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -5368,7 +5370,8 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
-  ['2.9.4', ['Renkli avatarlar: tavşan, ayı, kedi, kurbağa, kral, kraliçe ve daha fazlası. İstersen hareketli seç, göz kırpsın, kulak sallasın. Ayarlar > Adın ve unvanın', 'Oyun olayları sohbette: oyuna başladığın, kaç puan aldığın, kaç balon patlattığın ve maç sonuçları odanın sohbetinde görünür. Ayarlar > Oyunlar\'dan kapatabilirsin', 'Sesli mesajları yazıya dökme: sesli mesajın altındaki "Yazıya dök"e dokun, sonra istersen "Çevir" ile Türkçe ⇄ İngilizce çevir', 'Canlı alt yazı: odada konuşulanlar ve konuşma düğmesiyle söylediklerin izleme ekranında yazı olarak çıkar (Türkçe ve İngilizce, Android 13 ve sonrası)', 'Alt yazıyı görüntünün sol kenarındaki CC kulakçığından ya da Ayarlar > Alt yazı bölümünden açıp kapatabilirsin', 'Oto çeviri açıksa İngilizce konuşmanın altına Türkçesi de gelir']],
+  ['2.9.5', ['Renkli avatarlar: tavşan, ayı, kedi, kurbağa, kral, kraliçe ve daha fazlası. İstersen hareketli seç, göz kırpsın, kulak sallasın. Ayarlar > Adın ve unvanın', 'Yakın hat bildirimi artık durumu söyler: uzaktayken "Salome aranıyor", yakınlaşıp bağlanınca "Yakın hat bağlı: Salome"', 'Bağlanır bağlanmaz gönderilen mesajda ad bazen "Öteki telefon" görünüyordu, düzeldi']],
+  ['2.9.4', ['Oyun olayları sohbette: oyuna başladığın, kaç puan aldığın, kaç balon patlattığın ve maç sonuçları odanın sohbetinde görünür. Ayarlar > Oyunlar\'dan kapatabilirsin', 'Sesli mesajları yazıya dökme: sesli mesajın altındaki "Yazıya dök"e dokun, sonra istersen "Çevir" ile Türkçe ⇄ İngilizce çevir', 'Canlı alt yazı: odada konuşulanlar ve konuşma düğmesiyle söylediklerin izleme ekranında yazı olarak çıkar (Türkçe ve İngilizce, Android 13 ve sonrası)', 'Alt yazıyı görüntünün sol kenarındaki CC kulakçığından ya da Ayarlar > Alt yazı bölümünden açıp kapatabilirsin', 'Oto çeviri açıksa İngilizce konuşmanın altına Türkçesi de gelir']],
   ['2.9.3', ['İzleyenler listesinde bu cihazın kendi bağlantısı artık "Bu cihaz" olarak görünüyor, yabancı sanılmıyor']],
   ['2.9.2', ['Kimler bağlı, hangi telefon, tarayıcı ve IP ile, hangi kodla girdi; ne kadardır izliyor', 'Tanımadığını at ya da engelle; giriş çıkış geçmişi kayıtlı kalır', 'Aile sayfasında ve İzleme sayfasında "Kimler izliyor?"']],
   ['2.9.1', ['Yazma yerinin üstünde küçük Oto çeviri anahtarı', 'Karşındaki yazarken "yazıyor…" görünür (yakın hat ve oda sohbeti)', 'Yazış başlığındaki yakın hat düğmesi artık başka yazının üstüne binmiyor', 'İki telefona da yeni uygulama dosyasını kurmanız gerekir']],
