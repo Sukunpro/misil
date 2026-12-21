@@ -927,7 +927,7 @@ const SOHBET_EN = {
 /* ===== AYAR VE KAYIT ===== */
 const oku = (k, v) => { try { const x = JSON.parse(localStorage.getItem(k)); return x ?? v; } catch { return v; } };
 const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const ayar = Object.assign({ ad: '', dogum: '', ses: 45, sure: 30, tini: 'kutu', sozlu: true, oto: true, karart: true, yankiOnle: true, hassas: 'orta', yon: 'environment', konusmaSesi: '', tema: 'oto', renk: 'mishil', desen: '', desenGuc: 60, desenBoy: 100, ozelRenk: null, mevsim: false, kopma: 5, kamSure: 0, denetHaber: true, kumBoy: 'k', konBoy: 'k', hareket: true, saglikHaber: true, uykuHaber: true, logo: 'bebek', logoRenk: 'mishil', rol: '', kod: '', esKod: '', dil: '', konusMod: 'bas', sesliMesaj: false, gosterSes: true, cihaz: '', benim: '', kaynak: '', tapoSes: true, tapoKalite: 'oto', sesKamera: false, unvan: '', parca: '', odaMod: 'alt', odaDar: false, odaSigdir: false, odaSaydam: 70, odaYer: 18, miniEn: 0, miniX: 1, miniY: .8, kucukPencere: true, arkada: true, calSn: 20, kalem: 'pastel', kalemRenk: '#E4637F', kalemBoy: 1, oyunSes: true, ekranAcik: true, izleDuzey: 100, sesAkis: 'oto', otoGuncel: true, sonSurum: '', apkGec: '', oyunKon: 50, oyunSigdir: false, oyunIpucu: false, oyunDuzey: 1, satrancSure: 10, yedekKulak: false, sesTemiz: true, tapoDuzey: 100, mikDuzey: 100, gorulenSurum: '', odaYazi: 100, odaKod: '', efektSes: true, sonHediye: 0, bilSus: { bit: 0, agla: false }, bebekAd: '', otoCeviri: false, altyazi: true }, oku('misil.ayar', {}));
+const ayar = Object.assign({ ad: '', dogum: '', ses: 45, sure: 30, tini: 'kutu', sozlu: true, oto: true, karart: true, yankiOnle: true, hassas: 'orta', yon: 'environment', konusmaSesi: '', tema: 'oto', renk: 'mishil', desen: '', desenGuc: 60, desenBoy: 100, ozelRenk: null, mevsim: false, kopma: 5, kamSure: 0, denetHaber: true, kumBoy: 'k', konBoy: 'k', hareket: true, saglikHaber: true, uykuHaber: true, logo: 'bebek', logoRenk: 'mishil', rol: '', kod: '', esKod: '', dil: '', konusMod: 'bas', sesliMesaj: false, gosterSes: true, cihaz: '', benim: '', kaynak: '', tapoSes: true, tapoKalite: 'oto', sesKamera: false, unvan: '', parca: '', odaMod: 'alt', odaDar: false, odaSigdir: false, odaSaydam: 70, odaYer: 18, miniEn: 0, miniX: 1, miniY: .8, kucukPencere: true, arkada: true, calSn: 20, kalem: 'pastel', kalemRenk: '#E4637F', kalemBoy: 1, oyunSes: true, ekranAcik: true, izleDuzey: 100, sesAkis: 'oto', otoGuncel: true, sonSurum: '', apkGec: '', oyunKon: 50, oyunSigdir: false, oyunIpucu: false, oyunDuzey: 1, satrancSure: 10, yedekKulak: false, sesTemiz: true, tapoDuzey: 100, mikDuzey: 100, gorulenSurum: '', odaYazi: 100, odaKod: '', efektSes: true, sonHediye: 0, bilSus: { bit: 0, agla: false }, bebekAd: '', otoCeviri: false, altyazi: true, oyunPaylas: true }, oku('misil.ayar', {}));
 delete ayar.apiAnahtar;
 // İlk açılışta telefonun dili; önceden kurulmuş uygulamalar Türkçe kalır
 if (!['tr', 'en'].includes(ayar.dil)) ayar.dil = ayar.kuruldu || ayar.rol || /^tr/i.test(navigator.language) ? 'tr' : 'en';
@@ -2538,7 +2538,23 @@ const SOZLUK = {
   "Yazıya dökmek için mikrofon izni gerekiyor.": "Transcription needs microphone permission.",
   "Konuşma tanıma internet istiyor.": "Speech recognition needs the internet.",
   "Sesli mesaj yazıya dökülemedi.": "The voice message could not be transcribed.",
-  "Sesli mesajda anlaşılır bir konuşma bulunamadı.": "No clear speech was found in the voice message."
+  "Sesli mesajda anlaşılır bir konuşma bulunamadı.": "No clear speech was found in the voice message.",
+  "Oyunda ve görüntüdeki efektlerde yaptıklarımı odanın sohbetinde paylaş": "Share what I do in games and video effects in the room chat",
+  "Örneğin: \"Umut oyuna başladı: Balon patlat\", \"23 balon patlattı · 46 puan\". Kapatırsan bu telefondaki oyunlar sohbette görünmez.": "For example: \"Umut started a game: Pop the balloons\", \"popped 23 balloons · 46 points\". Turn it off and games on this phone will not show in the chat.",
+  "Oyun olayları sohbette: oyuna başladığın, kaç puan aldığın, kaç balon patlattığın ve maç sonuçları odanın sohbetinde görünür. Ayarlar > Oyunlar'dan kapatabilirsin": "Game events in chat: when you start a game, your points, balloons popped and match results show in the room chat. Turn it off in Settings > Games",
+  "{kim} oyuna başladı: {oyun}": "{kim} started a game: {oyun}",
+  "{kim} ile {ok} oyuna başladı: {oyun}": "{kim} and {ok} started a game: {oyun}",
+  "{kim} oyunu yarıda bıraktı: {oyun}": "{kim} left a game unfinished: {oyun}",
+  "{kim} oyunu bitirdi: {oyun}": "{kim} finished a game: {oyun}",
+  "{n} puan": "{n} points",
+  "yeni rekor!": "new record!",
+  "{n} balon patlattı": "popped {n} balloons",
+  "{oyun}: {kim} ile {ok} berabere kaldı": "{oyun}: {kim} and {ok} drew",
+  "{oyun}: {kaz} kazandı": "{oyun}: {kaz} won",
+  "{kim} görüntüde {n} balon patlattı": "{kim} popped {n} balloons on the video",
+  "{kim} görüntüde {n} köpük patlattı": "{kim} popped {n} bubbles on the video",
+  "{kim} görüntüdeki kelebeklere {n} kez dokundu": "{kim} touched the butterflies on the video {n} times",
+  "{kim} görüntüdeki balıklara {n} kez dokundu": "{kim} touched the fish on the video {n} times"
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -3250,7 +3266,7 @@ function esKanal(es, kim) {
   es.k.onopen = () => { izBasla(es, kim); if (es.tam) gunlukYaz('Bir telefon izlemeye başladı'); sayGuncelle(); if (es.tam) esYolla(es, 'gunluk', gunluk.slice(0, 30)); esYolla(es, 'oda', odaBilgi()); esYolla(es, 'mesajlar', mesajlar.slice(es.araci ? -30 : -60)); if (es.h.oto) esYolla(es, 'idler', odaIdler()); durumYolla(true);
     if (!es.h.oto && !es.h.misafir) es.kimZ = zamanla(() => { if (esler.get(kim) === es && !es.kisi && !es.atildi) { es.kisi = { id: 'eski' + kim.slice(0, 12), ad: '', un: '', pr: 'top', eski: true }; odayaGir(es.kisi); } }, 4000); };
   es.k.onclose = () => { if (esler.get(kim) === es) esSil(kim); };
-  es.k.onmessage = (e) => { try { const m = JSON.parse(e.data); if (es.atildi || (m.tip === 'kimim' && izOnce(es, kim, m.veri))) return; if (misKis(es.h)) { misIs(m, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); return; } if (['izliste', 'izat', 'izkaldir', 'izsil'].includes(m.tip)) return izUzakIs(m, es); if (m.tip === 'haber' && es.h.misafir && m.veri && ['esit', 'dosya', 'plan'].includes(m.veri.is)) return; if (m.tip === 'komut') komut(m.veri.ad, m.veri.deger); if (['kimim', 'ciktim', 'mesaj', 'aldim', 'gordum', 'hediye', 'dinledim', 'sesmesaj', 'duzenle', 'sil', 'arama', 'yaziyor'].includes(m.tip)) odaIsle(m.tip, m.veri, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); if (m.tip === 'kimim' && es.h.misafir) misGirdi(es); if (m.tip === 'birlestir' && es.h.oto) birlestirGeldi(m.veri); if (m.tip === 'kamera') es.kam = !!m.veri; if (m.tip === 'kamerau') es.kamU = !!m.veri; if (m.tip === 'gorus') gorusTasi(m.veri, es); if (m.tip === 'haber') haberTasi(m.veri, es); if (m.tip === 'ses') es.sesZ = sesGeldi(m.veri, es); if (m.tip === 'sesiste') sesYolla(es, m.veri); if (m.tip === 'yagmur') yagmurGeldi(m.veri, es); if (m.tip === 'konusTur') es.surekli = m.veri === 'surekli'; if (m.tip === 'altyaziIste') { es.altIste = !!m.veri; altBak(); } if (m.tip === 'altyazi') altEsten(es, m.veri); if (m.tip === 'konus' && es.ses) { es.konusan = m.veri; esKonus(es, kim, m.veri); kisSes(); } } catch (x) { console.error(x); } };
+  es.k.onmessage = (e) => { try { const m = JSON.parse(e.data); if (es.atildi || (m.tip === 'kimim' && izOnce(es, kim, m.veri))) return; if (misKis(es.h)) { misIs(m, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); return; } if (['izliste', 'izat', 'izkaldir', 'izsil'].includes(m.tip)) return izUzakIs(m, es); if (m.tip === 'haber' && es.h.misafir && m.veri && ['esit', 'dosya', 'plan'].includes(m.veri.is)) return; if (m.tip === 'komut') komut(m.veri.ad, m.veri.deger); if (['kimim', 'ciktim', 'mesaj', 'aldim', 'gordum', 'hediye', 'dinledim', 'sesmesaj', 'duzenle', 'sil', 'arama', 'yaziyor', 'oyunolay'].includes(m.tip)) odaIsle(m.tip, m.veri, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); if (m.tip === 'kimim' && es.h.misafir) misGirdi(es); if (m.tip === 'birlestir' && es.h.oto) birlestirGeldi(m.veri); if (m.tip === 'kamera') es.kam = !!m.veri; if (m.tip === 'kamerau') es.kamU = !!m.veri; if (m.tip === 'gorus') gorusTasi(m.veri, es); if (m.tip === 'haber') haberTasi(m.veri, es); if (m.tip === 'ses') es.sesZ = sesGeldi(m.veri, es); if (m.tip === 'sesiste') sesYolla(es, m.veri); if (m.tip === 'yagmur') yagmurGeldi(m.veri, es); if (m.tip === 'konusTur') es.surekli = m.veri === 'surekli'; if (m.tip === 'altyaziIste') { es.altIste = !!m.veri; altBak(); } if (m.tip === 'altyazi') altEsten(es, m.veri); if (m.tip === 'konus' && es.ses) { es.konusan = m.veri; esKonus(es, kim, m.veri); kisSes(); } } catch (x) { console.error(x); } };
 }
 async function esKur(h, kim, deneme, tam) {
   const eski = esler.get(kim); if (eski) eski.pc.close();
@@ -3493,13 +3509,13 @@ function beklet(tip, v) {
 }
 
 /* ---------- Geçmişi birleştirme ---------- */
-const MTUR = ['hediye', 'sesli', 'bebek', 'girdi', 'cikti', 'arama'];
+const MTUR = ['hediye', 'sesli', 'bebek', 'girdi', 'cikti', 'arama', 'oyun'];
 function mesajSuz(v) {
   if (!v || typeof v !== 'object' || typeof v.id !== 'string' || !v.id || !(v.t > 1.7e12 && v.t < Date.now() + 864e5) || (v.tur && !MTUR.includes(v.tur)) || (v.tur === 'hediye' && !Object.hasOwn(HEDIYE, v.k))) return null;
   const k = kisiTemizle({ ...v, id: v.kim }), s = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).slice(0, 8).map(([a, b]) => [String(a).slice(0, 40), { ad: String((b && b.ad) || '').slice(0, 20), t: +(b && b.t) || 0 }])), m = { id: v.id.slice(0, 40), kim: k.id, ad: k.ad, un: k.un, pr: k.pr, t: +v.t, m: String(v.m || '').slice(0, 300) };
   if (v.oda) m.oda = true; if (v.sil) return { ...m, sil: 1, m: T('Bu mesaj silindi') }; if (v.tur) m.tur = v.tur; if (v.duz) m.duz = +v.duz || 1; if (v.tur === 'hediye') { m.k = v.k; m.n = Math.max(1, Math.min(99, +v.n || 1)); if (v.kime) m.kime = { id: String(v.kime.id).slice(0, 40), ad: String(v.kime.ad || '').slice(0, 20), un: Object.hasOwn(UNVAN, v.kime.un) ? v.kime.un : '' }; }
   if (v.tur === 'arama') { const a = kisiTemizle(v.kime); m.kime = { id: a.id, ad: a.ad, un: a.un }; m.sn = Math.max(0, Math.min(864e2, Math.round(+v.sn) || 0)); }
-  if (v.tur === 'bebek') m.k = String(v.k).slice(0, 10); if (v.tur === 'sesli') { m.sn = Math.max(.5, Math.min(90, +v.sn || 1)); m.pk = String(v.pk || '').replace(/\D/g, '').slice(0, 40); }
+  if (v.tur === 'oyun') { m.o = oyunOlaySuz(v.o); if (!m.o) return null; } if (v.tur === 'bebek') m.k = String(v.k).slice(0, 10); if (v.tur === 'sesli') { m.sn = Math.max(.5, Math.min(90, +v.sn || 1)); m.pk = String(v.pk || '').replace(/\D/g, '').slice(0, 40); }
   if (v.y && typeof v.y === 'object') { const y = v.y, a = kisiTemizle({ ...y, id: y.kim }); m.y = { id: String(y.id).slice(0, 40), kim: a.id, ad: a.ad, un: a.un, pr: a.pr, ...(y.sil ? { sil: 1 } : { ...(MTUR.includes(y.tur) ? { tur: y.tur } : {}), sn: +y.sn || undefined, k: y.k && String(y.k).slice(0, 12), m: String(y.m || '').slice(0, 120) }) }; }
   for (const a of ['al', 'go', 'di']) if (v[a]) m[a] = s(v[a]); return m;
 }
@@ -4071,6 +4087,7 @@ sayfalar.ayarlar = () => {
     h('h3', { class: 'genis' }, 'Görünüm'), secenekler([['oto', 'Saate göre'], ['gunduz', 'Gündüz'], ['gece', 'Gece']], ayar.tema, (v) => { ayar.tema = v; ayarKaydet(); tema(); }), renkSec(), h('h3', { class: 'genis' }, 'Logo'), logoSec(), aracEkle() && h('h3', { class: 'genis' }, 'Telefonun ana ekranı'), aracEkle(), KOPRU && h('h3', { class: 'genis' }, 'Kamera bağlantısı'), KOPRU && kopmaSec(),
     h('h3', { class: 'genis' }, 'Ekran'), secenekler([['1', 'Hep açık'], ['', 'Kararsın']], ayar.ekranAcik ? '1' : '', (v) => { ayar.ekranAcik = !!v; ayarKaydet(); kilitAyarla(); }), h('p', { class: 'soluk kucuk' }, 'Hep açık: Mishil öndeyken telefon kilitlenmez ve kararmaz. Gece nöbetinde ekran yine kapanabilir.'), onay('Bu telefon bebeğin kamerasıysa dokunmayınca kararsın', 'karart'),
     h('h3', { class: 'genis' }, 'Alt yazı'), onay('İzlerken konuşulanlar görüntünün altında yazı olarak çıksın', 'altyazi', () => { if (!ayar.altyazi) altSat.clear(); altCiz(); altBak(); }), h('p', { class: 'soluk kucuk' }, ALT_VAR ? 'Odada konuşulanı odadaki telefon, konuşma düğmesiyle söylediğini senin telefonun yazıya döker. Türkçe ve İngilizce tanınır, Oto çeviri açıksa altına çevirisi de gelir. Yazılar hiçbir yere kaydedilmez.' : 'Sesi yazıya Android 13 ve sonrasındaki Mishil uygulaması döker. Bu cihaz yalnızca gelen yazıyı gösterir.'),
+    h('h3', { class: 'genis' }, 'Oyunlar'), onay('Oyunda ve görüntüdeki efektlerde yaptıklarımı odanın sohbetinde paylaş', 'oyunPaylas'), h('p', { class: 'soluk kucuk' }, 'Örneğin: "Umut oyuna başladı: Balon patlat", "23 balon patlattı · 46 puan". Kapatırsan bu telefondaki oyunlar sohbette görünmez.'),
     h('h3', { class: 'genis' }, 'Dinleme'), h('button', { class: 'dugme ikinci', onclick: async (e) => { const b = e.currentTarget; if (akis && hat) return bildir('İzleme açıkken dinleme de açıktır.'); if (akis) { akisKapat(); b.textContent = T('Kamerasız dinlemeyi aç'); } else { try { await akisAl(false); b.textContent = T('Dinlemeyi kapat'); } catch (x) { bildir(izinMesaji(x, 'mikrofon')); } } } }, akis ? 'Dinlemeyi kapat' : 'Kamerasız dinlemeyi aç'),
     h('p', {}, 'Ağlama duyarlılığı'), secenekler([['az', 'Az'], ['orta', 'Orta'], ['cok', 'Çok']], ayar.hassas, (v) => { ayar.hassas = v; ayarKaydet(); }), onay('Telefonun kendi sesini mikrofondan ayıkla. Ninni boğuk geliyorsa kapat, sonra izlemeyi yeniden aç.', 'yankiOnle'),
     h('h3', { class: 'genis' }, 'Bu telefon'), bilSatir(), h('button', { class: 'dugme ikinci', svg: parcaResim(kimligim().pr), onclick: () => git('ben') }, ham(ayar.benim || ayar.unvan ? kisiTam(kimligim()) : T('Adın ve unvanın'))), onay('Kalp ve hediye sesleri bu telefonda çalsın', 'efektSes'), GECE && onay('Uygulama arkadayken de mesaj, hediye ve arama gelsin', 'arkada', () => { if (!ayar.arkada) ortakBirak(); }), PENCERE && onay('Başka uygulamaya geçince görüntü küçük pencerede sürsün', 'kucukPencere'), h('button', { class: 'dugme ikinci', onclick: () => git('izle') }, 'İzleme telefonu yap'),
@@ -4757,7 +4774,7 @@ function olayYazi(m) {
   if (m.sil) return T(m.kim === ayar.cihaz ? 'Bu mesajı sildin' : 'Bu mesaj silindi'); if (m.tur === 'sesli') return T('Sesli mesaj ({s})', { s: sureKisa(m.sn) });
   if (m.tur === 'girdi') return T('{kim} izleme odasına giriş yaptı', { kim: kisiTam(m) }); if (m.tur === 'cikti') return T('{kim} izleme odasından çıktı', { kim: kisiTam(m) });
   if (m.tur === 'arama') return m.sn ? T('{kim} {kime} {s} konuştu', { kim: kisiTam(m), kime: halde(m.kime, 'le', m.kime.id === ayar.cihaz), s: m.sn < 60 ? T('{n} saniye', { n: m.sn }) : T('{n} dakika', { n: Math.round(m.sn / 60) }) }) : T('{kim} {kime} aradı, cevap yok', { kim: kisiTam(m), kime: halde(m.kime, 'i', m.kime.id === ayar.cihaz) });
-  if (m.tur === 'hediye') return hediyeYazi(m); if (m.tur === 'bebek') return T({ agladi: 'Ağlamaya başladı', sustu: 'Sustu, oda sakin', ses: 'Mırıldanıyor' }[m.k] || 'Ses çıkarıyor'); return m.m;
+  if (m.tur === 'oyun') return oyunOlayYazi(m); if (m.tur === 'hediye') return hediyeYazi(m); if (m.tur === 'bebek') return T({ agladi: 'Ağlamaya başladı', sustu: 'Sustu, oda sakin', ses: 'Mırıldanıyor' }[m.k] || 'Ses çıkarıyor'); return m.m;
 }
 
 /* ---------- Ortak durum ---------- */
@@ -4768,7 +4785,7 @@ function tikIsle(l) { for (const [no, kim, ad, ne, t] of l) { const m = odaMesaj
 const sohbetAcik = () => (oy.el && !oy.el.classList.contains('kucuk') ? !!oy.soh : odaV.gorunur()), odaGorunur = () => sohbetAcik() && ekrandaMi() && !karanlikAcik;
 // Ulaştı ve görüldü bilgisini evdeki telefona bildirir
 function tikBak() {
-  if (izleyici && (odaV.eski || !izleyici.bagli)) return; const ben = ayar.cihaz, l = odaMesajlar().filter((m) => !m.sil && !m.bek && !['girdi', 'cikti', 'bebek', 'arama'].includes(m.tur) && m.kim !== ben && m.kim !== 'oda'), yeni = (a) => l.filter((m) => !(m[a] && m[a][ben])).map((m) => m.id).slice(-60);
+  if (izleyici && (odaV.eski || !izleyici.bagli)) return; const ben = ayar.cihaz, l = odaMesajlar().filter((m) => !m.sil && !m.bek && !['girdi', 'cikti', 'bebek', 'arama', 'oyun'].includes(m.tur) && m.kim !== ben && m.kim !== 'oda'), yeni = (a) => l.filter((m) => !(m[a] && m[a][ben])).map((m) => m.id).slice(-60);
   // Beşiği çeken telefon tek başına duruyor; ona ulaşan mesaj birine ulaşmış sayılmaz
   if (izleyici || (!odaBen().oda && !(akis && !akis.tapo))) { const a = yeni('al'); if (a.length) odaGonder('aldim', a); } if (odaGorunur() && (izleyici || !odaBen().oda)) { const g = yeni('go'); if (g.length) odaGonder('gordum', g); }
 }
@@ -4795,6 +4812,7 @@ function odaIsle(tip, v, es) {
   const kisi = es ? es.kisi : odaBen(); if (tip === 'kimim' && es) { const k = kisiTemizle(v); if (misKis(es.h) && k.id) { k.id = 'm-' + k.id.slice(0, 36); k.mis = 1; } if (!k.id || k.id === ayar.cihaz) return; if (es.kisi && es.kisi.id !== k.id) odadanCik(es.kisi.id, 0); es.kisi = k; es.bek = !!v.bek && !es.h.misafir; if (es.h.misafir) k.pc = 1; if (es.h.oto) for (const [no, x] of esler) if (x !== es && x.kisi && x.kisi.id === k.id) esSil(no); if (es.h.oto) planYolla(); if (es.bek) { if (odada.has(k.id)) odadanCik(k.id, 0); return odaYay(); } return odayaGir(k); }
   if (tip === 'ciktim' && es && es.kisi) { const k = es.kisi.id; es.kisi = null; return odadanCik(k, 0); }
   if (tip === 'mesaj') return mesajGeldi(v, kisi); if (!kisi) return;
+  if (tip === 'oyunolay') { const o = oyunOlaySuz(v); if (o && kisi.id && !(es && es.bek)) mesajEkle({ id: yeniNo(), tur: 'oyun', kim: kisi.id, ...kisiEk(kisi), o, t: Date.now() }); return; }
   if (tip === 'yaziyor') { if (!kisi.id || (es && es.bek)) return; const d = { id: kisi.id, ad: kisiAdi(kisi), v: !!(v && v.v) }; esler.forEach((e) => { if (e !== es && e.kisi && !e.bek) esYolla(e, 'yaziyor', d); }); if (es) yaziyorGeldi(d); return; } if (tip === 'duzenle' || tip === 'sil') return mesajDegis(tip, v, kisi);
   if (tip === 'sesmesaj') { // ses parçaları mesajdan önce gelir ve saklanır
     if (!v || mesajlar.some((x) => x.id === v.id)) return; return void Promise.resolve(es && es.sesZ).then(async () => { const s = await sesAl(String(v.id)); if (!s) return; mesajEkle({ id: String(v.id).slice(0, 40), tur: 'sesli', kim: kisi.id, ...kisiEk(kisi), sn: Math.max(.5, Math.min(90, +v.sn || 1)), pk: String(v.pk || '').replace(/\D/g, '').slice(0, 40), sesli: !!v.sesli, t: Date.now(), ...alinti(v.y) }); okunmadi(kisi.id); if (v.sesli && es && hat) { const o = new Audio(sesUrl(s)); o.play().catch(() => {}); } sesTemizle(); });
@@ -4837,7 +4855,7 @@ function hediyeSonraki() {
 // Yeni satır: canli, geçmiş listesinden değil şu an gelen
 function odaGeldi(m) {
   if (m.kim === ayar.cihaz) return; const bana = m.tur === 'hediye' && (!m.kime || m.kime.id === ayar.cihaz), y = olayYazi(m); tikBak();
-  if (m.tur === 'bebek' || (m.tur === 'arama' && m.sn)) return;
+  if (m.tur === 'bebek' || m.tur === 'oyun' || (m.tur === 'arama' && m.sn)) return;
   // Karartılmış ekran aydınlanmaz; birinin elindeki telefonsa titrer, hediye ekran açılınca görünür
   if (!izleyici && karanlikAcik) { if (bana && odaTapo()) { ayar.sonHediye = m.t; ayarKaydet(); hediyeSira.push(m); if (!bilKapali()) titret(m.k === 'durt' ? DURT : [60]); } return; }
   if (bana) { ayar.sonHediye = m.t; ayarKaydet(); if (ekrandaMi()) hediyeAc(m); else { hediyeSira.push(m); if (!bilKapali()) titret(m.k === 'durt' ? DURT : [60]); } return yerliUyar('Mishil', hediyeYazi(m, true)); }
@@ -4868,7 +4886,7 @@ let acikTik = '';
 const tikla = (s, m) => { s.addEventListener('click', (e) => { if (e.target.closest('button')) return; silSor = ''; acikTik = acikTik === m.id ? '' : m.id; odaDegis('tik'); requestAnimationFrame(() => { const b = document.querySelector('.mdug'); if (b) b.scrollIntoView({ block: 'nearest' }); }); }); s.addEventListener('contextmenu', (e) => { e.preventDefault(); if (acikTik !== m.id) { silSor = ''; acikTik = m.id; odaDegis('tik'); } }); };
 function sohbetSatiri(m, ust_) {
   const benim = m.kim === ayar.cihaz || (!izleyici && m.kim === 'oda');
-  if (['girdi', 'cikti', 'arama'].includes(m.tur) && !m.sil) return h('div', { class: 'olay' + (m.tur === 'arama' ? ' aramas' : ''), svg: m.tur === 'arama' ? IKON.tel : parcaResim(m.pr) }, h('span', {}, ham(olayYazi(m)), h('small', { class: 'damga' }, ham(`${gunTam(m.t)}, ${tarih(m.t)}`))));
+  if (['girdi', 'cikti', 'arama', 'oyun'].includes(m.tur) && !m.sil) return h('div', { class: 'olay' + (m.tur === 'arama' ? ' aramas' : m.tur === 'oyun' ? ' oyunolay' : ''), svg: m.tur === 'arama' ? IKON.tel : parcaResim(m.pr) }, h('span', {}, ham(olayYazi(m)), h('small', { class: 'damga' }, ham(`${gunTam(m.t)}, ${tarih(m.t)}`))));
   if (m.tur === 'hediye' && !m.sil) { const s = h('div', { class: 'olay hediyeli', 'data-no': m.id, svg: hediyeResim(m.k) }, h('span', {}, ham(olayYazi(m)), !ust_ && h('small', {}, ham(`${gunTam(m.t)}, ${tarih(m.t)} `), benim && m.kime && m.kime.id !== 'bebek' && tik(m)), !ust_ && acikTik === m.id && mesajDugme(m))); if (!ust_) { tikla(s, m); kaydirYanit(s, m); } return s; }
   const bebek = m.tur === 'bebek', ad = bebek ? bebekAdi() : m.ad || m.un ? kisiAdi(m) : benim ? kisiAdi(izleyici ? kimligim() : odaBen()) : T(m.kim === 'oda' || m.oda ? 'Oda telefonu' : 'Öteki telefon'), un = bebek ? T('Bebek') : m.un && m.ad ? T(UNVAN[m.un]) : '';
   const pr = bebek ? 'yuz' : m.pr || 'top', kisi = bebek ? 'bebek' : m.kim, s = h('div', { class: 'soz' + (benim ? ' benim' : ''), 'data-no': m.id }, h(ust_ ? 'span' : 'button', { class: 'kafa', ...(ust_ ? {} : { type: 'button', 'aria-label': 'Hediye gönder', onclick: () => odaV.hediyeAc && !benim && odaV.hediyeAc(kisi) }), svg: parcaResim(pr) }),
@@ -4960,7 +4978,7 @@ function odaKur({ video, orta, cipler, kumanda, uyari, geriF, mik, ekler = [], k
   const tamBoy = {}, boy = () => { const g = window.visualViewport ? visualViewport.height : innerHeight, yon = innerWidth; tamBoy[yon] = Math.max(tamBoy[yon] || Math.min(screen.height, yon > 500 ? Math.min(screen.width, screen.height) : screen.height) * .86, g); document.documentElement.style.setProperty('--gy', g + 'px'); el.classList.toggle('klavye', !!document.activeElement && document.activeElement.closest && !!document.activeElement.closest('.yazcubuk') && g < tamBoy[yon] * .8); yerVer(); if (liste.isConnected) liste.scrollTop = liste.scrollHeight; akan.scrollTop = akan.scrollHeight; }; if (window.visualViewport) visualViewport.addEventListener('resize', boy); boy();
   odaV.gorunur = () => acik && !hp && (ayar.odaMod === 'ust' || (ayar.odaMod === 'alt' && sekme === 'sohbet')); odaV.hediyeAc = (k) => { odaV.hKime = k; git(adres + '/hediye'); };
   const rota = (ad) => { if (hp) { hp.remove(); hp = null; } if (ad === 'hediye') { hp = hediyePaneli(() => git(adres), odaV.hKime); odaV.hKime = null; el.append(hp); } else if (ad === 'ben') { hp = h('div', { class: 'hediyep' }, kimsin(() => { if (izleyici) izleyici.kimimYolla(); else if (evde()) odayaGir(odaBen()); git(adres); }, true)); el.append(hp); } else tikBak(); };
-  const dinle = (tur, m) => { if (tur === 'calan') return calanCiz(calanK); if (tur === 'mesaj' && m && !['girdi', 'cikti', 'bebek', 'arama'].includes(m.tur) && m.kim !== ayar.cihaz && !odaV.gorunur()) yeni++; ciz_(); }; odaDinle.add(dinle); calanCiz(calanK); document.body.classList.add('odali'); yerles(); requestAnimationFrame(() => { liste.scrollTop = liste.scrollHeight; }); sesTemizle();
+  const dinle = (tur, m) => { if (tur === 'calan') return calanCiz(calanK); if (tur === 'mesaj' && m && !['girdi', 'cikti', 'bebek', 'arama', 'oyun'].includes(m.tur) && m.kim !== ayar.cihaz && !odaV.gorunur()) yeni++; ciz_(); }; odaDinle.add(dinle); calanCiz(calanK); document.body.classList.add('odali'); yerles(); requestAnimationFrame(() => { liste.scrollTop = liste.scrollHeight; }); sesTemizle();
   return { el, ekran, rota, sekmeSec: (s) => mod('alt', s), kapat: () => { acik = false; bk.birak(); fk.birak(); kutu.kapat(); notCal.oge.pause(); odaV.duzenle = null; odaDinle.delete(dinle); odaV.gorunur = () => false; odaV.hediyeAc = null; document.body.classList.remove('odali'); if (window.visualViewport) visualViewport.removeEventListener('resize', boy); document.documentElement.style.removeProperty('--gy'); } };
 }
 
@@ -5058,7 +5076,7 @@ function alinti(id) { const m = id && mesajlar.find((x) => x.id === id); return 
 const alintiYazi = (y) => y.sil ? T('Bu mesaj silindi') : y.tur === 'sesli' ? T('Sesli mesaj ({s})', { s: sureKisa(y.sn) }) : y.tur === 'hediye' && HEDIYE[y.k] ? T(HEDIYE[y.k][1]) : y.tur === 'bebek' ? olayYazi(y) : y.m;
 const alintiAd = (y) => y.tur === 'bebek' ? bebekAdi() : y.kim === ayar.cihaz ? T('Sen') : y.ad || y.un ? kisiAdi(y) : T(y.oda || y.kim === 'oda' ? 'Oda telefonu' : 'Öteki telefon');
 const alintiKutu = (y, ust_) => h(ust_ ? 'span' : 'button', { class: 'alinti', ...(ust_ ? {} : { type: 'button', onclick: (e) => { e.stopPropagation(); const s = document.querySelector(`.sohbetl [data-no="${CSS.escape(y.id)}"]`); if (!s) return; s.scrollIntoView({ block: 'center', behavior: 'smooth' }); s.classList.remove('parla'); void s.offsetWidth; s.classList.add('parla'); } }) }, h('b', {}, ham(alintiAd(y))), h('span', {}, ham(alintiYazi(y))));
-const yanitlanir = (m) => !m.sil && !['girdi', 'cikti'].includes(m.tur);
+const yanitlanir = (m) => !m.sil && !['girdi', 'cikti', 'oyun'].includes(m.tur);
 // Mesajı sağa kaydırmak yanıtlar
 function kaydirYanit(s, m, f) {
   let x0 = 0, y0 = 0, dx = 0, acik = false; s.addEventListener('touchstart', (e) => { acik = e.touches.length === 1 && !e.target.closest('.cubuk'); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; }, { passive: true });
@@ -5234,7 +5252,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
-  ['2.9.4', ['Sesli mesajları yazıya dökme: sesli mesajın altındaki "Yazıya dök"e dokun, sonra istersen "Çevir" ile Türkçe ⇄ İngilizce çevir', 'Canlı alt yazı: odada konuşulanlar ve konuşma düğmesiyle söylediklerin izleme ekranında yazı olarak çıkar (Türkçe ve İngilizce, Android 13 ve sonrası)', 'Alt yazıyı görüntünün sol kenarındaki CC kulakçığından ya da Ayarlar > Alt yazı bölümünden açıp kapatabilirsin', 'Oto çeviri açıksa İngilizce konuşmanın altına Türkçesi de gelir']],
+  ['2.9.4', ['Oyun olayları sohbette: oyuna başladığın, kaç puan aldığın, kaç balon patlattığın ve maç sonuçları odanın sohbetinde görünür. Ayarlar > Oyunlar\'dan kapatabilirsin', 'Sesli mesajları yazıya dökme: sesli mesajın altındaki "Yazıya dök"e dokun, sonra istersen "Çevir" ile Türkçe ⇄ İngilizce çevir', 'Canlı alt yazı: odada konuşulanlar ve konuşma düğmesiyle söylediklerin izleme ekranında yazı olarak çıkar (Türkçe ve İngilizce, Android 13 ve sonrası)', 'Alt yazıyı görüntünün sol kenarındaki CC kulakçığından ya da Ayarlar > Alt yazı bölümünden açıp kapatabilirsin', 'Oto çeviri açıksa İngilizce konuşmanın altına Türkçesi de gelir']],
   ['2.9.3', ['İzleyenler listesinde bu telefonun kendi bağlantısı artık "Bu telefon" olarak görünüyor, yabancı sanılmıyor']],
   ['2.9.2', ['Kimler bağlı, hangi telefon, tarayıcı ve IP ile, hangi kodla girdi; ne kadardır izliyor', 'Tanımadığını at ya da engelle; giriş çıkış geçmişi kayıtlı kalır', 'Aile sayfasında ve İzleme sayfasında "Kimler izliyor?"']],
   ['2.9.1', ['Yazma yerinin üstünde küçük Oto çeviri anahtarı', 'Karşındaki yazarken "yazıyor…" görünür (yakın hat ve oda sohbeti)', 'Yazış başlığındaki yakın hat düğmesi artık başka yazının üstüne binmiyor', 'İki telefona da yeni uygulama dosyasını kurmanız gerekir']],
@@ -6006,7 +6024,7 @@ function oKapat(gecmis = true) {
   if (gecmis && history.state && history.state.oyun) history.back();
 }
 // Süren oyunu bırakır, çerçeve kalır. sakla: teklife bakarken tek kişilik oyun durur
-function oBirak(sakla) { zamanSil(oy.z); zamanSil(oy.nbZ); if (oy.o && !sakla) oOyunBitir(oy.o); Object.assign(oy, { o: null, hal: '', no: '', kisi: null, dur: '', tek: false, gitti: false, geldi: false }); if (oy.el) { const p = oy.el.querySelector('.oydur'); if (p) p.remove(); } }
+function oBirak(sakla) { if (!sakla && oy.hal === 'oyun' && oy.o) oOlayBirakti(); zamanSil(oy.z); zamanSil(oy.nbZ); if (oy.o && !sakla) oOyunBitir(oy.o); Object.assign(oy, { o: null, hal: '', no: '', kisi: null, dur: '', tek: false, gitti: false, geldi: false }); if (oy.el) { const p = oy.el.querySelector('.oydur'); if (p) p.remove(); } }
 function oOyunBitir(o) { o.bitti = true; if (o.raf) cancelAnimationFrame(o.raf); if (o.kapat) o.kapat(); }
 addEventListener('popstate', () => { if (!oy.el) return; if (oy.soh) { history.pushState({ oyun: 1 }, '', location.href); return oSohbet(false); } if (oy.hal === 'oyun' || oy.hal === 'son' || oy.hal === 'bekle') { if (oy.hal === 'oyun' && !oy.tek && !oy.dur && !confirm(T('Oyundan çıkılsın mı? Öteki telefonda da biter.'))) return history.pushState({ oyun: 1 }, '', location.href); const t = oy.tek; if (!t && oy.hal !== 'bekle') oYolla('cik'); else if (oy.hal === 'bekle') oYolla('iptal'); oBirak(); history.pushState({ oyun: 1 }, '', location.href); oSecCiz(); } else oKapat(false); });
 addEventListener('hashchange', () => { if (oy.el) oKapat(false); });
@@ -6075,8 +6093,8 @@ function oBasla(ben, tek) {
   zamanSil(oy.z); if (tek) { oBirak(); Object.assign(oy, { id: tek.id, sec: tek.sec, no: 'tek', kisi: null }); } const id = oy.id, o_ = OYUN[id], bk = kimligim(), ok = tek ? { id: 'telefon', ad: T('Telefon'), un: '', pr: bk.pr === 'ay' ? 'kus' : 'ay' } : { ...oy.kisi };
   // Aynı parçayı seçmişlerse ikisinde de çağrılanın rengi değişir
   if (bk.pr === ok.pr) (ben ? bk : ok).renk = ORENK[{ kus: 'ay', ay: 'kus', kitap: 'top', top: 'kitap' }[bk.pr] || 'ay'];
-  Object.assign(oy, { hal: 'oyun', tek: !!tek, dur: '', duyulan: Date.now(), yeniM: 0, ben }); oy.el.dataset.hal = 'oyun'; oy.ust.hidden = false; oy.ust.className = 'oyust o-' + id; oy.lafB.hidden = !!tek; oy.sohB.hidden = !!tek && !aranabilir().length;
-  const saha = h('div', { class: 'oysaha o-' + id }), yz = h('div', { class: 'oyyazi', role: 'status' }), b = { ben, tek: !!tek, duzey: ayar.oyunDuzey, kis: [bk, ok], sec: oy.sec || {}, saha, yolla: tek ? () => {} : (d) => oYolla('d', { d }), ses: oSes, bitir: (k, m) => oBitti(k, m), skor: (a, c, alt) => oSkorCiz(bk, ok, a, c, alt), ust: oy.ust,
+  Object.assign(oy, { hal: 'oyun', tek: !!tek, dur: '', duyulan: Date.now(), yeniM: 0, ben }); oOlayBasla(ben, tek, id, ok); oy.el.dataset.hal = 'oyun'; oy.ust.hidden = false; oy.ust.className = 'oyust o-' + id; oy.lafB.hidden = !!tek; oy.sohB.hidden = !!tek && !aranabilir().length;
+  const saha = h('div', { class: 'oysaha o-' + id }), yz = h('div', { class: 'oyyazi', role: 'status' }), b = { ben, tek: !!tek, duzey: ayar.oyunDuzey, kis: [bk, ok], sec: oy.sec || {}, saha, yolla: tek ? () => {} : (d) => oYolla('d', { d }), ses: (t, g) => { if (oy.eylem) oy.eylem[t] = (oy.eylem[t] || 0) + 1; oSes(t, g); }, bitir: (k, m) => oBitti(k, m), skor: (a, c, alt) => oSkorCiz(bk, ok, a, c, alt), ust: oy.ust,
     yazi: (m, sn = 1.1) => { yz.textContent = m; yz.classList.remove('gel'); void yz.offsetWidth; yz.classList.add('gel'); yz.style.animationDuration = sn + 's'; } };
   const o = oy.o = o_.kur(b); o.b = b; o.saha = saha; if (o.W) { o.c = h('canvas', { role: 'img', 'aria-label': o_.ad }); saha.append(o.c); oDokun(o); } saha.append(yz); oy.ic.replaceChildren(saha, ...(o.alt ? [o.alt] : [])); oYerles(); requestAnimationFrame(oYerles); if (o.W) oDongu(o); oLafBar(false); if (!o.bekletme) oGeriSay(o, yz);
   if (oy.saydam && !ayar.oyunIpucu) { ayar.oyunIpucu = true; ayarKaydet(); zamanla(() => bildir('Bebeğin kenarda kaldıysa görüntüyü boş bir yerden yana kaydır.'), 3200); }
@@ -6110,7 +6128,7 @@ function oSurdur(uzak = false) { if (!oy.dur) return; oy.dur = ''; if (!oy.tek &
 // k: 1 ben kazandım, 0 öteki, -1 berabere; tek kişilikte { n: puan }
 function oBitti(k, m = '', uzak = false) {
   if (oy.hal !== 'oyun') return; oy.hal = 'son'; oy.el.dataset.hal = 'son'; if (!oy.tek && !uzak) oYolla('son', { k: k < 0 ? -1 : 1 - k, m }); const o = oy.o, id = oy.id, ok = o.b.kis[1], puan = k && typeof k === 'object'; let yeni = false; if (oy.dur) { oy.dur = ''; const p = oy.el.querySelector('.oydur'); if (p) p.remove(); }
-  if (puan) { if (k.n > ((oRekor[id] || {}).n || 0)) { yeni = true; oRekor[id] = { n: k.n, kim: ayar.cihaz, ad: kisiAdi(kimligim()).slice(0, 20) }; yaz('misil.rekor', oRekor); rekorYolla(); } }
+  oOlayBitti(k, uzak, o, puan && k.n > ((oRekor[id] || {}).n || 0)); if (puan) { if (k.n > ((oRekor[id] || {}).n || 0)) { yeni = true; oRekor[id] = { n: k.n, kim: ayar.cihaz, ad: kisiAdi(kimligim()).slice(0, 20) }; yaz('misil.rekor', oRekor); rekorYolla(); } }
   else if (!oy.tek && k >= 0) { const s = (oSkorlar[id] = oSkorlar[id] || {}), t = (s[ok.id] = s[ok.id] || [0, 0]); t[1 - k]++; yaz('misil.skor', oSkorlar); } if (k === 1 || yeni) { oSes('kazan'); ['kalp', 'gulucuk', 'gul', 'kalp'].forEach((t, i) => zamanla(() => oy.el && fiskirt(t, innerWidth * (.2 + i * .2), innerHeight * .6, 4), i * 160)); } else oSes(puan ? 'topla' : 'kaybet');
   zamanla(() => {
     if (oy.hal !== 'son' || oy.o !== o) return; const s = !oy.tek && (oSkorlar[id] || {})[ok.id], p = h('div', { class: 'oydur son', role: 'dialog' }, h('div', { class: 'oysahne', svg: oBuyuk(k === 0 ? ok : o.b.kis[0]) }), h('h2', {}, ham(puan ? (yeni ? T('Yeni rekor: {n}', { n: k.n }) : String(k.n)) : k < 0 ? T('Berabere') : k ? T('Kazandın!') : T('{kim} kazandı', { kim: kisiAdi(ok) }))), h('p', {}, ham([m && T(m), puan && !yeni && rekorYaz(id), s && T('Toplam: sen {a}, {kim} {b}', { a: s[0], b: s[1], kim: kisiAdi(ok) })].filter(Boolean).join('. '))),
@@ -6131,6 +6149,46 @@ function oSohbet(ac = !oy.soh) {
 odaDinle.add((tur, m) => { if (tur === 'mesaj' && m && oy.el && !oy.soh && m.kim !== ayar.cihaz && (!m.tur || m.tur === 'sesli')) oy.yeniM = (oy.yeniM || 0) + 1; });
 // Odadaki oyun düğmesi
 const oyunAc = () => { oAc(); if (!['oyun', 'teklif', 'bekle', 'son'].includes(oy.hal)) oSecCiz(); else oBuyut(); };
+
+/* ===== OYUN OLAYLARI ODANIN SOHBETİNDE =====
+   Oynayan telefon başladığını ve sonucunu odaya bildirir ("Umut oyuna başladı: Balon patlat", "23 balon patlattı, 46 puan").
+   Ayarlardan kapatılabilir (ayar.oyunPaylas). İki kişilik oyunu yalnızca çağıran telefon yazar, çift olmasın. */
+const oyunSonBas = new Map();
+function oyunOlaySuz(v) {
+  if (v && v.h === 'efekt') return Object.hasOwn(EF_EYLEM, v.k) && v.a > 0 ? { h: 'efekt', k: v.k, a: Math.min(9999, Math.round(+v.a)) } : null;
+  if (!v || typeof v !== 'object' || !Object.hasOwn(OYUN, v.k) || !['basla', 'bitti', 'birakti'].includes(v.h)) return null; const o = { h: v.h, k: v.k }, sayi = (x, en) => Math.max(0, Math.min(en, Math.round(+x) || 0));
+  if (v.tek) o.tek = 1; if (v.n != null) o.n = sayi(v.n, 1e6); if (v.a) o.a = sayi(v.a, 1e5); if (v.r) o.r = 1; if (v.sn) o.sn = sayi(v.sn, 864e2); if ([1, 0, -1].includes(v.kz)) o.kz = v.kz;
+  if (typeof v.s === 'string' && /^[\d :]{1,12}$/.test(v.s)) o.s = v.s.trim(); if (v.ok && typeof v.ok === 'object') { const k = kisiTemizle({ ...v.ok, id: 'x' }); o.ok = { ad: k.ad, un: k.un }; } return o;
+}
+const OYUN_EYLEM = { balon: ['pat', '{n} balon patlattı'] }, EF_EYLEM = { balon: '{kim} görüntüde {n} balon patlattı', kopuk: '{kim} görüntüde {n} köpük patlattı', kelebek: '{kim} görüntüdeki kelebeklere {n} kez dokundu', balik: '{kim} görüntüdeki balıklara {n} kez dokundu' };
+// Görüntünün üstündeki efektlerde dokunuşlar toplanır, 20 saniye ara verince tek satır olarak gider
+const efSay = { k: '', n: 0, z: null };
+function efEylem(k) { if (!Object.hasOwn(EF_EYLEM, k)) return; if (efSay.k && efSay.k !== k) efGonder(); efSay.k = k; efSay.n++; zamanSil(efSay.z); efSay.z = zamanla(efGonder, 20e3); }
+function efGonder() { zamanSil(efSay.z); efSay.z = null; if (efSay.n >= 3) oyunOlayYolla({ h: 'efekt', k: efSay.k, a: efSay.n }); efSay.k = ''; efSay.n = 0; }
+function oyunOlayYazi(m) {
+  const o = m.o || {}, kim = kisiTam(m), ad = T((OYUN[o.k] || {}).ad || 'Oyun'), ok = o.ok && (o.ok.ad || o.ok.un) ? kisiTam(o.ok) : T('Öteki telefon');
+  const sure = o.sn >= 60 ? T('{n} dk', { n: Math.round(o.sn / 60) }) : o.sn ? T('{n} sn', { n: o.sn }) : '';
+  if (o.h === 'efekt') return T(EF_EYLEM[o.k] || '', { kim, n: o.a });
+  if (o.h === 'basla') return o.tek ? T('{kim} oyuna başladı: {oyun}', { kim, oyun: ad }) : T('{kim} ile {ok} oyuna başladı: {oyun}', { kim, ok, oyun: ad });
+  if (o.h === 'birakti') return [T('{kim} oyunu yarıda bıraktı: {oyun}', { kim, oyun: ad }), o.n != null && o.tek && T('{n} puan', { n: o.n }), sure].filter(Boolean).join(' · ');
+  if (o.tek) { const e = OYUN_EYLEM[o.k]; return [T('{kim} oyunu bitirdi: {oyun}', { kim, oyun: ad }), e && o.a && T(e[1], { n: o.a }), o.n != null && T('{n} puan', { n: o.n }), o.r && T('yeni rekor!'), sure].filter(Boolean).join(' · '); }
+  const s = o.s ? ` (${o.s})` : ''; return [o.kz === -1 ? T('{oyun}: {kim} ile {ok} berabere kaldı', { oyun: ad, kim, ok }) + s : T('{oyun}: {kaz} kazandı', { oyun: ad, kaz: o.kz === 1 ? kim : ok }) + s, sure].filter(Boolean).join(' · ');
+}
+function oyunOlayYolla(v) { if (ayar.oyunPaylas === false) return; const o = oyunOlaySuz(v); if (o) try { odaGonder('oyunolay', o); } catch {} }
+// oyun.js çağırır
+function oOlayBasla(ben, tek, id, ok) {
+  oy.olayBas = Date.now(); oy.eylem = {}; if (ben) return; const s = Date.now(); if (s - (oyunSonBas.get(id) || 0) < 10 * 60e3) { oyunSonBas.set(id, s); return; } oyunSonBas.set(id, s);
+  oyunOlayYolla({ h: 'basla', k: id, tek: !!tek, ok: !tek && ok });
+}
+function oOlayBitti(k, uzak, o, rekor) {
+  if (uzak) return; const id = oy.id, e = OYUN_EYLEM[id], sn = (Date.now() - (oy.olayBas || Date.now())) / 1000, sk = oy.ust && oy.ust.querySelector('.oyskor b');
+  if (oy.tek) oyunOlayYolla({ h: 'bitti', k: id, tek: 1, n: k && typeof k === 'object' ? k.n : undefined, a: e && (oy.eylem || {})[e[0]], r: rekor, sn });
+  else oyunOlayYolla({ h: 'bitti', k: id, kz: k < 0 ? -1 : k ? 1 : 0, s: sk ? sk.textContent : '', ok: o.b.kis[1], sn });
+}
+function oOlayBirakti() {
+  const sn = (Date.now() - (oy.olayBas || Date.now())) / 1000; if (sn < 15 || (!oy.tek && oy.gitti)) return; const e = OYUN_EYLEM[oy.id];
+  oyunOlayYolla({ h: 'birakti', k: oy.id, tek: oy.tek ? 1 : 0, a: oy.tek && e && (oy.eylem || {})[e[0]], ok: !oy.tek && oy.o && oy.o.b.kis[1], sn });
+}
 
 /* ===== SAHA OYUNLARI: kafa topu, buz hokeyi, futbol =====
    Konumlar çağıran telefonun sahasına göredir; çağrılan telefon sahayı ters çevirip çizer, herkes kendini solda ya da altta görür. */
@@ -6714,7 +6772,7 @@ const efPar = []; function efPatla(x, y, c) { if (!Number.isFinite(x) || !Number
 // Efekt sesi yalnız ekrana bakan telefonda çalar, bebeğin odasında çalmaz
 function efSes(o) { if (!ayar.efektSes) return; const eski = ayar.oyunSes; ayar.oyunSes = true; oSes({ balon: 'pat', kopuk: 'tik', kelebek: 'topla', kar: 'tik', balik: 'su' }[o] || 'tik', .7); ayar.oyunSes = eski; }
 function efDokun(x, y) {
-  if (!ef.oda) return false; const l = efParcalar(Date.now() - efS.bas).reverse(), p = l.find((q) => Math.hypot(q.x - x, (q.y - y) * .9) < Math.max(q.r * 1.15, .035)); if (!p || ef.oda === 'kar') return false; efS.dokun = Date.now();
+  if (!ef.oda) return false; const l = efParcalar(Date.now() - efS.bas).reverse(), p = l.find((q) => Math.hypot(q.x - x, (q.y - y) * .9) < Math.max(q.r * 1.15, .035)); if (!p || ef.oda === 'kar') return false; efS.dokun = Date.now(); efEylem(ef.oda);
   if (ef.oda === 'balon' || ef.oda === 'kopuk') { const c = ef.oda === 'balon' ? BALR[p.k][0] : '#CFE6E9'; efS.pat.add(p.no); efPatla(p.x, p.y, c); haberYolla({ is: 'efPat', i: p.no, x: Math.round(p.x * 1e3) / 1e3, y: Math.round(p.y * 1e3) / 1e3, c }); titret([15]); } else { const a = Math.atan2(p.y - y, p.x - x); efS.itme.set(p.no, { x: 0, y: 0, vx: Math.cos(a) * 1.1, vy: Math.sin(a) * 1.1, ...(efS.itme.get(p.no) || {}) }); const q = efS.itme.get(p.no); q.vx = Math.cos(a) * 1.1; q.vy = Math.sin(a) * 1.1; efSes(ef.oda); titret([15]); } return true;
 }
 function efItme(d, l) {
