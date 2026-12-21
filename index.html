@@ -4572,6 +4572,8 @@ function ciz() {
   sahneId = null; const ez = ad === 'metin' && p[0] === 'ezgi' && EZGILER.find((e) => e.id === p[1]); sahneGece = ['izle', 'tapo', 'tapokayit', 'aile'].includes(ad) || !!(ez && ez.tur === 'ninni'); document.body.dataset.sayfa = ad; tema();
   gorunum = ad; kok.replaceChildren(sayfalar[ad](...p)); scrollTo(0, 0); bilCiz(); degisti(); durumCiz(); miniSayfa(ad); altMenu();
 }
+// Bildirimden doğrudan bir sayfaya (ör. Yakın hat) açıldıysa altına ana sayfayı koyar: telefonun geri tuşu uygulamayı kapatmak yerine ana sayfaya döner
+if (location.hash.length > 1 && history.length <= 1) { const h_ = location.hash; try { history.replaceState(null, '', location.pathname + location.search); history.pushState(null, '', h_); } catch {} }
 addEventListener('hashchange', () => { esBaglantisi(); const [y, alt] = location.hash.slice(1).split('/'); if (odaRota && odaRota.ad === y && alt !== 'yatay') return odaRota.f(alt || ''); ciz(); });
 $('#calan button').onclick = () => elleDurdur(); $('#calan input').oninput = (e) => sesAyarla(+e.target.value);
 $('#calan button').innerHTML = IKON.dur;
