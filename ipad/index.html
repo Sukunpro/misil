@@ -2848,7 +2848,15 @@ const SOZLUK = {
   "Kime": "To",
   "AÇIK · Durdurmak için dokun": "ON \u00b7 Tap to stop",
   "Dokun, konuşmaya başla": "Tap to start talking",
-  "AÇIK · Seni duyuyor": "ON \u00b7 They can hear you"
+  "AÇIK · Seni duyuyor": "ON \u00b7 They can hear you",
+  "Odada hangi dil konuşuluyor?": "Which language is spoken in the room?",
+  "Türkçe": "Turkish",
+  "İngilizce": "English",
+  "Odadaki konuşma: {d}": "Speech in the room: {d}",
+  "Otomatik her telefonda çalışmayabilir. Odada İngilizce konuşuluyorsa İngilizce'yi seç: yazı İngilizce çıkar, altında Türkçesi görünür.": "Automatic may not work on every phone. If English is spoken in the room, choose English: the text appears in English with the translation below.",
+  "Alt yazıyı {d} çevir": "Translate subtitles {d}",
+  "Türkçeye": "into Turkish",
+  "İngilizceye": "into English"
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -3560,7 +3568,7 @@ function esKanal(es, kim) {
   es.k.onopen = () => { izBasla(es, kim); if (es.tam) gunlukYaz('Bir telefon izlemeye başladı'); sayGuncelle(); if (es.tam) esYolla(es, 'gunluk', gunluk.slice(0, 30)); esYolla(es, 'oda', odaBilgi()); esYolla(es, 'mesajlar', mesajlar.slice(es.araci ? -30 : -60)); if (es.h.oto) esYolla(es, 'idler', odaIdler()); durumYolla(true);
     if (!es.h.oto && !es.h.misafir) es.kimZ = zamanla(() => { if (esler.get(kim) === es && !es.kisi && !es.atildi) { es.kisi = { id: 'eski' + kim.slice(0, 12), ad: '', un: '', pr: 'top', eski: true }; odayaGir(es.kisi); } }, 4000); };
   es.k.onclose = () => { if (esler.get(kim) === es) esSil(kim); };
-  es.k.onmessage = (e) => { try { const m = JSON.parse(e.data); if (es.atildi || (m.tip === 'kimim' && izOnce(es, kim, m.veri))) return; if (misKis(es.h)) { misIs(m, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); return; } if (['izliste', 'izat', 'izkaldir', 'izsil'].includes(m.tip)) return izUzakIs(m, es); if (m.tip === 'haber' && es.h.misafir && m.veri && ['esit', 'dosya', 'plan'].includes(m.veri.is)) return; if (m.tip === 'komut') komut(m.veri.ad, m.veri.deger); if (['kimim', 'ciktim', 'mesaj', 'aldim', 'gordum', 'hediye', 'dinledim', 'sesmesaj', 'duzenle', 'sil', 'arama', 'yaziyor', 'oyunolay', 'ekmesaj', 'konum', 'konumGuncel'].includes(m.tip)) odaIsle(m.tip, m.veri, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); if (m.tip === 'kimim' && es.h.misafir) misGirdi(es); if (m.tip === 'birlestir' && es.h.oto) birlestirGeldi(m.veri); if (m.tip === 'kamera') es.kam = !!m.veri; if (m.tip === 'kamerau') es.kamU = !!m.veri; if (m.tip === 'gorus') gorusTasi(m.veri, es); if (m.tip === 'haber') haberTasi(m.veri, es); if (m.tip === 'ses') es.sesZ = sesGeldi(m.veri, es); if (m.tip === 'sesiste') sesYolla(es, m.veri); if (m.tip === 'yagmur') yagmurGeldi(m.veri, es); if (m.tip === 'konusTur') es.surekli = m.veri === 'surekli'; if (m.tip === 'konusHedef') { es.hedef = tHedefSuz(m.veri && typeof m.veri === 'object' ? m.veri.h : m.veri); es.aktarim = !!(m.veri && m.veri.aktar); } if (m.tip === 'altyaziIste') { es.altIste = !!m.veri; altBak(); } if (m.tip === 'altyazi') altEsten(es, m.veri); if (m.tip === 'konus' && es.ses) tEsKonus(es, kim, !!m.veri).catch(console.error); } catch (x) { console.error(x); } };
+  es.k.onmessage = (e) => { try { const m = JSON.parse(e.data); if (es.atildi || (m.tip === 'kimim' && izOnce(es, kim, m.veri))) return; if (misKis(es.h)) { misIs(m, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); return; } if (['izliste', 'izat', 'izkaldir', 'izsil'].includes(m.tip)) return izUzakIs(m, es); if (m.tip === 'haber' && es.h.misafir && m.veri && ['esit', 'dosya', 'plan'].includes(m.veri.is)) return; if (m.tip === 'komut') komut(m.veri.ad, m.veri.deger); if (['kimim', 'ciktim', 'mesaj', 'aldim', 'gordum', 'hediye', 'dinledim', 'sesmesaj', 'duzenle', 'sil', 'arama', 'yaziyor', 'oyunolay', 'ekmesaj', 'konum', 'konumGuncel'].includes(m.tip)) odaIsle(m.tip, m.veri, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); if (m.tip === 'kimim' && es.h.misafir) misGirdi(es); if (m.tip === 'birlestir' && es.h.oto) birlestirGeldi(m.veri); if (m.tip === 'kamera') es.kam = !!m.veri; if (m.tip === 'kamerau') es.kamU = !!m.veri; if (m.tip === 'gorus') gorusTasi(m.veri, es); if (m.tip === 'haber') haberTasi(m.veri, es); if (m.tip === 'ses') es.sesZ = sesGeldi(m.veri, es); if (m.tip === 'sesiste') sesYolla(es, m.veri); if (m.tip === 'yagmur') yagmurGeldi(m.veri, es); if (m.tip === 'konusTur') es.surekli = m.veri === 'surekli'; if (m.tip === 'konusHedef') { es.hedef = tHedefSuz(m.veri && typeof m.veri === 'object' ? m.veri.h : m.veri); es.aktarim = !!(m.veri && m.veri.aktar); } if (m.tip === 'altyaziIste') { const v = m.veri; es.altIste = !!(v && typeof v === 'object' ? v.v : v); es.altDil = v && typeof v === 'object' && ['tr', 'en'].includes(v.d) ? v.d : ''; altBak(); } if (m.tip === 'altyazi') altEsten(es, m.veri); if (m.tip === 'konus' && es.ses) tEsKonus(es, kim, !!m.veri).catch(console.error); } catch (x) { console.error(x); } };
 }
 async function esKur(h, kim, deneme, tam) {
   const eski = esler.get(kim); if (eski) eski.pc.close();
@@ -8414,8 +8422,8 @@ async function altSesBagla(kanal, iz) {
 }
 const altOturum = new Map(), altHata = new Map(), altUyari = new Map(); // kanal → { iz, kes }
 async function altAc(kanal, iz, dil) {
-  const o = altOturum.get(kanal); if (o && o.iz === iz) return; altKapat(kanal); if (!ALT_VAR || !iz || iz.readyState !== 'live' || Date.now() - (altHata.get(kanal) || 0) < 6e4) return;
-  const y = { iz, kes: null }; altOturum.set(kanal, y); if (!YERLI.altyazi(kanal, dil, true)) { altOturum.delete(kanal); return; }
+  const o = altOturum.get(kanal); if (o && o.iz === iz && o.dil === dil) return; altKapat(kanal); if (!ALT_VAR || !iz || iz.readyState !== 'live' || Date.now() - (altHata.get(kanal) || 0) < 6e4) return;
+  const y = { iz, dil, kes: null }; altOturum.set(kanal, y); if (!YERLI.altyazi(kanal, dil, true)) { altOturum.delete(kanal); return; }
   try { const kes = await altSesBagla(kanal, iz); if (altOturum.get(kanal) === y) y.kes = kes; else kes(); } catch { altKapat(kanal); }
 }
 function altKapat(kanal) { const o = altOturum.get(kanal); if (!o) return; altOturum.delete(kanal); if (o.kes) o.kes(); try { YERLI.altyazi(kanal, '', false); } catch {} }
@@ -8424,20 +8432,23 @@ function altKapat(kanal) { const o = altOturum.get(kanal); if (!o) return; altOt
 const altBakiyor = () => !!ayar.altyazi && document.visibilityState === 'visible' && [...altKutular].some((k) => k.isConnected);
 function altBak() {
   for (const k of [...altKutular]) if (!k.isConnected) altKutular.delete(k);
-  if (izleyici && izleyici.bagli && izleyici.k) { const v = altBakiyor(); if (izleyici.altK !== izleyici.k || izleyici.altV !== v) { izleyici.altK = izleyici.k; izleyici.altV = v; izleyici.gonder('altyaziIste', v); } }
+  if (izleyici && izleyici.bagli && izleyici.k) { const v = altBakiyor(); if (izleyici.altK !== izleyici.k || izleyici.altV !== v || izleyici.altD !== altOdaDil()) { izleyici.altK = izleyici.k; izleyici.altV = v; izleyici.altD = altOdaDil(); izleyici.gonder('altyaziIste', v && odaV.surum >= 4 ? { v: 1, d: altOdaDil() } : v); } }
   // Odanın sesi: izleme açıksa kendi akışı; Tapo'yu doğrudan izleyen ya da odayı Tapo'yla taşıyan telefonda kameranın sesi
   const tz = tapo.akis && tapo.hal === 'canli' && tapo.akis.getAudioTracks()[0], iz = (evde() && hat && akis && akis.getAudioTracks()[0]) || ((evde() || gorunum === 'tapo') && tz), gerek = !!iz && (altBakiyor() || [...esler.values()].some((e) => e.altIste && e.k && e.k.readyState === 'open'));
-  if (gerek) altAc('oda', iz, 'tr'); else altKapat('oda');
+  // Odada konuşulan dil: bu cihazda bakılıyorsa buradaki seçim, yoksa isteyen telefonun seçimi
+  const ist = [...esler.values()].find((e) => e.altIste && e.altDil), od = altBakiyor() ? altOdaDil() : ist ? ist.altDil : altOdaDil();
+  if (gerek) altAc('oda', iz, od === 'en' ? 'en' : 'tr'); else altKapat('oda');
   const mik = izleyici && !izleyici.aktarIz && izleyici.mik; if (ayar.altyazi && mik && mik.enabled && izleyici.bagli) altAc('ben', mik, 'tr'); else altKapat('ben');
   if (altSat.size) altCiz();
 }
+const altOdaDil = () => (['tr', 'en'].includes(ayar.altDil) ? ayar.altDil : 'oto');
 tekrarla(altBak, 2000);
 
 /* ---------- Gelen yazı ---------- */
 let altParcaT = 0;
 window.misilAltyazi = (v) => {
   if (!v || typeof v !== 'object') return; const dinle = altDinle.get(v.k); if (dinle) return dinle(v); if (v.hata) { const o = altOturum.get(v.k), s = Date.now(); if (v.hata !== 'model') { altHata.set(v.k, s); if (o) { altOturum.delete(v.k); if (o.kes) o.kes(); } } if (s - (altUyari.get(v.hata) || 0) < 6e5) return; altUyari.set(v.hata, s); if (v.k === 'ben' || altBakiyor()) bildir({ model: 'Konuşma tanıma için dil paketi iniyor, biraz sürebilir.', dil: 'Alt yazı için telefonda Türkçe ya da İngilizce konuşma paketi yok. Telefon ayarlarından çevrimdışı konuşma paketini indir.', izin: 'Alt yazı için mikrofon izni gerekiyor.', ag: 'Alt yazı için konuşma tanıma internet istiyor.' }[v.hata] || 'Alt yazı bu cihazda çalışmadı.'); return; }
-  if (typeof v.m !== 'string' || !v.m) return; const x = { m: v.m.slice(0, 300), son: !!v.son, d: v.d === 'en' ? 'en' : 'tr' };
+  if (typeof v.m !== 'string' || !v.m) return; const x = { m: v.m.slice(0, 300), son: !!v.son, d: dilTahmin(v.m, v.d === 'en' ? 'en' : 'tr') };
   if (v.k === 'oda') { if (odadaKonusan()) return; const y = { ...x, kim: '', kk: 'oda' }; altGeldi(y); altYay(y, null); }
   if (v.k === 'ben') { const y = { ...x, kim: T('Sen'), kk: 'ben' }; altGeldi(y); if (izleyici && (y.son || Date.now() - altParcaT > 350)) { altParcaT = Date.now(); izleyici.gonder('altyazi', x); } }
 };
@@ -8447,14 +8458,14 @@ function altEsten(es, v) { if (!v || typeof v.m !== 'string' || !v.m || !es.kisi
 function altGeldi(y) {
   if (!y || typeof y.m !== 'string') return; const kk = String(y.kk || 'oda').slice(0, 20), s = Date.now(), r = altSat.get(kk) || { no: 0 };
   if (r.son && !y.son && s - r.t < 400) return; // bitmiş cümlenin hemen ardından gelen eski parça
-  Object.assign(r, { kim: String(y.kim || '').slice(0, 30), m: y.m.slice(0, 300), d: y.d, son: !!y.son, t: s }); if (y.son) { r.no++; r.c = ''; const no = r.no; if (ayar.otoCeviri && y.d !== benDil()) cevir(r.m, benDil(), y.d).then((c) => { if (r.no === no) { r.c = c; altCiz(); } }).catch(() => {}); }
+  const d = dilTahmin(y.m, y.d === 'en' ? 'en' : 'tr'); Object.assign(r, { kim: String(y.kim || '').slice(0, 30), m: y.m.slice(0, 300), d, son: !!y.son, t: s }); if (y.son) { r.no++; r.c = ''; const no = r.no; if (ayar.altCevir !== false && d !== benDil()) cevir(r.m, benDil(), d).then((c) => { if (r.no === no) { r.c = c; altCiz(); } }).catch(() => {}); }
   altSat.delete(kk); altSat.set(kk, r); altCiz();
 }
 
 /* ---------- Görüntünün altında ---------- */
 IKON.cc = S('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.500 10.200a2.300 2.300 0 1 0 0 3.600M17 10.200a2.300 2.300 0 1 0 0 3.600"/>');
 function altKutu(ekran) {
-  const yazi = h('div', { class: 'altyazi', 'aria-live': 'polite' }), b = h('button', { type: 'button', class: 'ccb', svg: IKON.cc, onclick: (e) => { e.stopPropagation(); altSec(!ayar.altyazi); } });
+  const yazi = h('div', { class: 'altyazi', 'aria-live': 'polite' }), b = h('button', { type: 'button', class: 'ccb', svg: IKON.cc, onclick: (e) => { e.stopPropagation(); altYaziMenu(); } });
   b.addEventListener('pointerup', (e) => e.stopPropagation()); yazi.dug = b; ekran.append(yazi, b); altKutular.add(yazi); altCiz(); return yazi;
 }
 function altSec(v) {
@@ -8470,6 +8481,17 @@ function altCiz() {
   }
 }
 tekrarla(() => { if (altSat.size) altCiz(); }, 1000);
+
+// Tanıyıcı dili bildirmezse yazının kendisine bakılır (ceviri.js dilBul)
+const dilTahmin = (m, d) => dilBul(m, d);
+// CC düğmesi: aç/kapat, odada hangi dil konuşuluyor, Türkçeye çevrilsin mi
+function altYaziMenu() {
+  const p = altPanel(T('Alt yazı'), h('div', { class: 'ikimod' }, [[true, 'Açık'], [false, 'Kapalı']].map(([v, a]) => h('button', { type: 'button', 'aria-pressed': String(!!ayar.altyazi === v), onclick: () => { altSec(v); p.kapat(); } }, a))),
+    h('p', { style: 'font-weight:700;margin:6px 0 0' }, 'Odada hangi dil konuşuluyor?'),
+    h('div', { class: 'ikimod uc' }, [['oto', 'Otomatik'], ['tr', 'Türkçe'], ['en', 'İngilizce']].map(([k, a]) => h('button', { type: 'button', 'aria-pressed': String(altOdaDil() === k), onclick: () => { ayar.altDil = k; if (!ayar.altyazi) ayar.altyazi = true; ayarKaydet(); altSat.clear(); altBak(); p.kapat(); bildir(ham(T('Odadaki konuşma: {d}', { d: T(a) }))); } }, a))),
+    h('p', { class: 'soluk kucuk' }, "Otomatik her telefonda çalışmayabilir. Odada İngilizce konuşuluyorsa İngilizce'yi seç: yazı İngilizce çıkar, altında Türkçesi görünür."),
+    onayKutu(T('Alt yazıyı {d} çevir', { d: T(benDil() === 'en' ? 'İngilizceye' : 'Türkçeye') }), ayar.altCevir !== false, (v) => { ayar.altCevir = v; ayarKaydet(); }));
+}
 
 /* ===== SESLİ MESAJI YAZIYA DÖKME =====
    Sesli mesaj telefonun kendi konuşma tanımasına (canlı alt yazıdaki tanıyıcı) verilir; yazı yalnızca bu cihazda saklanır.
