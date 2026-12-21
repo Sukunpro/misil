@@ -748,7 +748,7 @@ svg.avt{border-radius:50%;overflow:hidden}
 .yazcubuk.telsizli>.notb{display:none} .yazcubuk.telsizli>.girisk>.hdb{display:none} .yazcubuk.telsizli>.girisk>.notb{right:3px;background:none;color:inherit;opacity:.8} .yazcubuk.telsizli.yazili>.girisk>.notb{display:none}
 .yazcubuk.telsizli:has(.tldug:not([hidden])):not(.yazili)>.yolla{display:none}
 .yazcubuk>.ekb{width:48px;height:48px} .yazcubuk>.girisk>.ekb{left:3px;right:auto!important} .yazcubuk>.girisk:has(>.ekb) input{padding-left:50px}
-.tlust{margin:0 12px 6px;padding:10px 12px 10px 14px;border-radius:20px;display:flex;align-items:center;gap:12px} .tlust[hidden]{display:none} .tlust>span:not(.tldalga){flex:1;min-width:0;display:flex;flex-direction:column} .tlust small{opacity:.9}
+.tlust{margin:0 12px 6px;padding:10px 12px 10px 14px;border-radius:20px;display:flex;align-items:center;gap:12px} .tlust[hidden]{display:none} .tlust>span:not(.tldalga):not(.tlakis){flex:1;min-width:0;display:flex;flex-direction:column} .tlust small{opacity:.9}
 .tlust.ben{background:#c8202f;color:#fff} .tlust.gelen{background:#1f7a55;color:#fff} .tlust.mesgul{background:var(--kutu)} .tlust>i{flex:none;width:34px;height:34px} .tlust>i svg{width:34px;height:34px}
 .tldur{flex:none;min-height:40px;padding:0 14px;border-radius:20px;background:#fff;color:#8e0f1e;font-weight:700}
 .tldalga{flex:none;display:flex;gap:3px;align-items:center;height:22px} .tldalga i{width:4px;height:8px;border-radius:2px;background:#fff;animation:tlDalga 1s ease-in-out infinite} .tldalga i:nth-child(2){animation-delay:.15s} .tldalga i:nth-child(3){animation-delay:.3s} .tldalga i:nth-child(4){animation-delay:.45s} @keyframes tlDalga{50%{height:20px}}
@@ -776,6 +776,52 @@ svg.avt{border-radius:50%;overflow:hidden}
 .yazcubuk>.tldug.acik{background:#1f9d55;border-color:#fff;animation-name:tlNabizY} .yazcubuk>.tldug.acik[data-d=dur]{background:#1e6fd9;animation-name:tlNabizM}
 @keyframes tlNabizY{0%{box-shadow:0 0 0 0 rgb(31 157 85 / .6)}100%{box-shadow:0 0 0 14px rgb(31 157 85 / 0)}} @keyframes tlNabizM{0%{box-shadow:0 0 0 0 rgb(30 111 217 / .6)}100%{box-shadow:0 0 0 14px rgb(30 111 217 / 0)}}
 .tlust.ben{background:#1f9d55} .tlust.ben.sur{background:#1e6fd9} .tlust.ben .tldur{color:#123a3c} .tlust.gelen{background:#6b4fd8}
+
+/* ===== Telsiz animasyonları ===== */
+.tlkip{position:relative;display:grid;grid-template-columns:1fr 1fr;isolation:isolate} .tlkip::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:20px;background:var(--ana);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s} .tlkip[data-k=surekli]::before{transform:translateX(100%);background:#1e6fd9}
+.tlkip button,.tlkip button[aria-pressed=true]{background:none;transition:color .3s} .tlkip button[aria-pressed=true]{color:#fff}
+.yazcubuk>.tldug{position:relative;overflow:visible;transition:background .3s,transform .2s cubic-bezier(.3,1.6,.5,1),border-color .3s}
+.yazcubuk>.tldug[data-d=kapali]:not(:disabled)::before{content:"";position:absolute;inset:-6px;border-radius:26px;border:2px solid #d61f2c;opacity:0;animation:tlDavet 2.6s ease-out infinite}
+@keyframes tlDavet{0%,55%{opacity:0;transform:scale(.9)}70%{opacity:.7}100%{opacity:0;transform:scale(1.12)}}
+.yazcubuk>.tldug:active:not(.acik){transform:scale(.92)}
+.tleq{display:flex;align-items:flex-end;gap:3px;height:24px} .tleq i{width:4px;border-radius:2px;background:#fff;height:30%;animation:tlEq .9s ease-in-out infinite} .tleq i:nth-child(2){animation-delay:.15s} .tleq i:nth-child(3){animation-delay:.3s} .tleq i:nth-child(4){animation-delay:.1s} .tleq i:nth-child(5){animation-delay:.25s}
+@keyframes tlEq{0%,100%{height:25%}50%{height:100%}}
+.tldalgaH{position:absolute;inset:0;border-radius:22px;pointer-events:none} .tldug.acik .tldalgaH::before,.tldug.acik .tldalgaH::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid currentColor;opacity:0;animation:tlHalka 1.6s ease-out infinite} .tldug.acik .tldalgaH::after{animation-delay:.8s}
+.tldug.acik{color:#fff} .tldug.acik[data-d=bas] .tldalgaH{color:#1f9d55} .tldug.acik[data-d=dur] .tldalgaH{color:#1e6fd9}
+@keyframes tlHalka{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.yazcubuk>.tldug.acik{animation:tlZipla .35s cubic-bezier(.3,1.6,.5,1)} @keyframes tlZipla{0%{transform:scale(.85)}100%{transform:scale(1.06)}}
+.tldug.salla{animation:tlSalla .45s} @keyframes tlSalla{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tldug.donus{animation:tlDon .45s ease} @keyframes tlDon{50%{transform:rotateY(90deg) scale(.9)}}
+.tlust:not([hidden]){animation:tlInis .35s cubic-bezier(.3,1.4,.5,1)} @keyframes tlInis{from{transform:translateY(-14px);opacity:0}}
+/* sesin yolu: sen -> ev -> hedef */
+.tlakis{flex:none;display:flex;align-items:center;gap:2px} .tadug{display:flex;flex-direction:column;align-items:center;gap:2px} .tadug>i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255 / .25);overflow:hidden} .tadug>i svg{width:18px;height:18px} .tadug>i svg.avt{width:28px;height:28px}
+.taok{display:flex;gap:3px;padding:0 2px} .taok i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.25;animation:taAk 1.2s linear infinite} .taok i:nth-child(2){animation-delay:.2s} .taok i:nth-child(3){animation-delay:.4s} .tlakis .taok:nth-of-type(4) i{animation-delay:.6s} .tlakis .taok:nth-of-type(4) i:nth-child(2){animation-delay:.8s} .tlakis .taok:nth-of-type(4) i:nth-child(3){animation-delay:1s}
+@keyframes taAk{0%,100%{opacity:.25;transform:scale(.8)}30%{opacity:1;transform:scale(1.25)}}
+/* ? düğmesi ve anlatım */
+.soruB{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--kutu);color:var(--soluk)} .soruB svg{width:22px;height:22px} .soruB.yeni{color:#fff;background:#6b4fd8;animation:soruNabiz 1.6s ease-in-out infinite} @keyframes soruNabiz{50%{box-shadow:0 0 0 7px rgb(107 79 216 / .25)}}
+.yardimlink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:700;color:#6b4fd8} .yardimlink svg{width:22px;height:22px} :root[data-gece] .yardimlink{color:#c9b8ff}
+.tbuyukakis{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border-radius:20px;background:var(--kutu);text-align:center} .tbuyukakis .tlakis{color:#1f9d55} .tbuyukakis .tadug>i{width:48px;height:48px;background:var(--zemin)} .tbuyukakis .tadug>i svg{width:26px;height:26px} .tbuyukakis .tadug>i svg.avt{width:48px;height:48px} .tbuyukakis .taok i{width:7px;height:7px}
+.yadim{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;padding:10px;border-radius:18px;background:var(--kutu)} .yadim b{display:flex;align-items:center;gap:8px} .yadim b em{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ana);color:var(--ana-yazi);font-size:.8rem} .yadim p{margin:4px 0 0;font-size:.92rem}
+.ydemo{display:grid;place-items:center;height:76px}
+.tdemo{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:20px;color:#fff;background:#d61f2c} .tdemo>i:first-child svg{width:26px;height:26px}
+.tdemo.bas{animation:dBas 3s ease-in-out infinite} @keyframes dBas{0%,20%{background:#d61f2c;transform:scale(1)}28%,70%{background:#1f9d55;transform:scale(.94)}78%,100%{background:#d61f2c;transform:scale(1)}}
+.tdemo.sur{animation:dSur 4s ease-in-out infinite} @keyframes dSur{0%,15%{background:#d61f2c}22%,80%{background:#1e6fd9}87%,100%{background:#d61f2c}}
+.tparmak{position:absolute;right:-10px;bottom:-12px;width:26px;height:26px;border-radius:50%;background:rgb(255 255 255 / .9);box-shadow:0 2px 6px rgb(0 0 0 / .3)} .bas .tparmak{animation:dParmakB 3s ease-in-out infinite} .sur .tparmak{animation:dParmakS 4s ease-in-out infinite}
+@keyframes dParmakB{0%,15%{transform:translate(14px,14px);opacity:0}22%,72%{transform:translate(0,0) scale(.85);opacity:1}82%,100%{transform:translate(14px,14px);opacity:0}}
+@keyframes dParmakS{0%,10%{transform:translate(14px,14px);opacity:0}16%{transform:scale(.8);opacity:1}24%{transform:translate(14px,14px);opacity:0}76%{transform:translate(14px,14px);opacity:0}82%{transform:scale(.8);opacity:1}90%,100%{transform:translate(14px,14px);opacity:0}}
+.tdemo.kime,.tdemo.mesgul{background:none;width:76px;display:flex;gap:2px} .tdemo.kime i,.tdemo.mesgul i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--altin);color:#2a1517;overflow:hidden} .tdemo.kime i svg,.tdemo.mesgul i svg{width:15px;height:15px} .tdemo.kime i svg.avt,.tdemo.mesgul i svg.avt{width:24px;height:24px}
+.tdemo.kime i{animation:dSec 3.6s infinite} .tdemo.kime i:nth-child(2){animation-delay:1.2s} .tdemo.kime i:nth-child(3){animation-delay:2.4s} @keyframes dSec{0%,30%{outline:3px solid #6b4fd8;transform:scale(1.2)}34%,100%{outline:0 solid transparent;transform:scale(1)}}
+.tdemo.mesgul i:nth-child(1){animation:dKonusan 2.4s infinite} .tdemo.mesgul i:nth-child(3){animation:dBekle 2.4s infinite} @keyframes dKonusan{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}} @keyframes dBekle{0%,40%{transform:translateX(0)}50%,60%{transform:translateX(-4px);background:#d61f2c}70%,100%{transform:translateX(0)}}
+.trenkler{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;background:var(--kutu)} .trenk{display:flex;align-items:center;gap:10px} .trenk>i{flex:none;width:26px;height:26px;border-radius:9px} .trenk>span{display:flex;flex-direction:column} .trenk small{opacity:.8}
+.ekdemo{background:#8fb8de;color:#2a1517} .ekdemo.flas{background:#f4d58d;animation:dFlas 2.4s infinite} @keyframes dFlas{0%,80%,100%{box-shadow:none}84%{box-shadow:0 0 0 30px rgb(255 255 255 / .9) inset}}
+.ekdemo.ucan i{animation:dUc 2.4s ease-in infinite} @keyframes dUc{0%,20%{transform:none;opacity:1}70%{transform:translate(26px,-26px) scale(.5);opacity:0}71%{transform:none;opacity:0}100%{opacity:1}}
+.ekdemo.igne{background:#9fd4b0} .ekdemo.igne i{animation:dIgne 1.8s ease-in-out infinite} @keyframes dIgne{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}55%{transform:translateY(0)}}
+.ekdemo.canlid{background:#f4b6c2} .ekdemo.canlid i{animation:dCanli 1.4s ease-out infinite} @keyframes dCanli{50%{transform:scale(1.25)}}
+.ekakis{color:#6b4fd8}
+.yazcubuk>.tldug.acik[data-d]{animation:tlZipla .35s cubic-bezier(.3,1.6,.5,1) forwards;box-shadow:none}
+.tlust .tlakis{color:#fff} .tlust .tadug>i{width:26px;height:26px} .tlust .tadug>i svg.avt{width:26px;height:26px} .tlust .taok{padding:0 1px} .tlust .taok i{width:4px;height:4px}
+.telsiz .soruB{width:32px;height:32px} .tlkip button{font-size:.84rem;padding:0 9px}
+.tlkime b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.88rem;line-height:1.15} .tlkime{padding-right:6px;gap:6px}
 </style>
 </head>
 <body>
@@ -2724,7 +2770,37 @@ const SOZLUK = {
   "Sürekli konuşma ve canlı konum ekran kilitliyken de sürer (uygulamada)": "Always-on talk and live location keep going with the screen locked (in the app)",
   "AÇIK": "ON",
   "Başlat": "Start",
-  "Basılı tut": "Hold"
+  "Basılı tut": "Hold",
+  "Konuşmak için düğmeyi basılı tut. Bir kez dokunup konuşmak için Sürekli'yi seç.": "Hold the button to talk. To talk with one tap, choose Always on.",
+  "\"Kime konuşacaksın\" düğmesine dokun. Tapo kamera bebeğin odasındaki hoparlörden, odadaki telefon bebeğin yanındaki telefondan, bir kişi kendi telefonundan duyar. Herkes hepsine birden gider.": "Tap \"Talk to\". The Tapo camera plays it from the speaker in the baby's room, the phone in the room from the phone next to the baby, and a person hears it on their own phone. Everyone sends it to all of them.",
+  "15 dakika, 1 saat ya da 8 saat seç. Sen yürüdükçe ya da araçla gittikçe yerin yarım dakikada bir güncellenir. Süre bitince kendiliğinden durur. Erken bitirmek için \"Paylaşımı bitir\"e dokun.": "Choose 15 minutes, 1 hour or 8 hours. As you walk or drive, your position updates every half minute. It stops by itself when the time is up. To stop early, tap \"Stop sharing\".",
+  "Bas konuş açık, duyuyorlar": "Push to talk on, they can hear you",
+  "Biri sana konuşuyor": "Someone is talking to you",
+  "Biri aynı yere konuşurken sen de konuşursan sesler karışmasın diye bekletilirsin: \"Hat meşgul, bitince sıra sende\". O bitirince yeniden dene.": "If someone is already talking to the same place, you wait so the voices don't mix: \"Line busy, your turn when they finish\". Try again when they're done.",
+  "Bunlar nasıl çalışır?": "How do these work?",
+  "Fotoğraf ve dosya": "Photo and file",
+  "Galeriden bir fotoğraf ya da 1,5 MB'a kadar bir dosya (ör. aşı kartı PDF'i) seç. Fotoğraf küçültülür ki hızlı gitsin. Fotoğrafa dokununca büyür, \"Galeriye kaydet\" ile telefonuna alırsın.": "Pick a photo from the gallery or a file up to 1.5 MB (e.g. a vaccination card PDF). Photos are shrunk so they go fast. Tap a photo to enlarge it and \"Save to gallery\" to keep it.",
+  "Gönder menüsü nasıl çalışır?": "How does the Send menu work?",
+  "Gönderdiklerin evdeki telefonda durur ve odadakilere oradan ulaşır. İnternete, bir sunucuya yüklenmez.": "What you send stays on the home phone and reaches the others from there. It isn't uploaded to the internet or a server.",
+  "Hat meşgulse sıra beklenir": "If the line is busy, you take turns",
+  "Her konuşma sohbete kısa bir satır olarak yazılır: kim, kime, kaç saniye. Sesin kaydedilmez.": "Each talk is noted in the chat as a short line: who, to whom, how many seconds. Your voice isn't recorded.",
+  "Kapalı, kimse seni duymuyor": "Off, nobody hears you",
+  "Kime konuşacağını seç": "Choose who to talk to",
+  "Kırmızı düğmeyi basılı tut, konuş. Düğme yeşil olur ve \"AÇIK\" yazar. Parmağını kaldırınca konuşma biter, düğme yine kırmızı olur. Kısa şeyler için: \"Geliyorum\", \"Uyu bebeğim\".": "Hold the red button and talk. It turns green and says \"ON\". Lift your finger and the talk ends, the button turns red again. For short things: \"I'm coming\", \"Sleep, baby\".",
+  "Mor şerit": "Purple bar",
+  "Renkler ne demek?": "What do the colours mean?",
+  "Sesin yalnızca seçtiğin yerden çıkar. Diğerleri duymaz.": "Your voice only comes out where you choose. Others don't hear it.",
+  "Sesin önce evdeki telefona gider, oradan seçtiğin yere ulaşır. Telsiz gibi: biri konuşur, öteki dinler.": "Your voice goes to the home phone first, then on to where you chose. Like a walkie-talkie: one talks, the other listens.",
+  "Sürekli açık, durdurana kadar": "Always on, until you stop",
+  "Telefonunun kamerası açılır. Beyaz yuvarlağa dokununca fotoğraf çekilir ve hemen gider. Ok düğmesi ön ve arka kamerayı değiştirir.": "Your phone's camera opens. Tap the white circle to take the photo and it's sent right away. The arrow button switches front and back camera.",
+  "Telsiz nasıl çalışır?": "How does the walkie-talkie work?",
+  "Önce Sürekli'yi seç, sonra kırmızı düğmeye bir kez dokun. Düğme mavi olur, sen durdurana kadar sesin gider. Ekran kilitlense de sürer (uygulamada). Bitirmek için düğmeye ya da üstteki \"Durdur\"a dokun.": "First choose Always on, then tap the red button once. It turns blue and your voice goes until you stop. It keeps going with the screen locked (in the app). To finish, tap the button or \"Stop\" at the top.",
+  "İlk konum gönderişinde telefon konum izni ister. İzin vermezsen konum gitmez, diğerleri çalışır.": "The first time you send your location, the phone asks for location permission. Without it location won't go, everything else works.",
+  "Şu an nerede olduğunu bir kez gönderir. Evdekiler \"Haritada aç\"a dokunup yerini görür.": "Sends where you are right now, once. The family taps \"Open in maps\" to see it.",
+  "Kırmızı": "Red",
+  "Dokun": "Tap",
+  "Durdur": "Stop",
+  "Kime": "To"
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -5394,28 +5470,70 @@ const telsizMesgulMu = (id) => !!telsizD.gelen && (id === telsizD.gelen.kim || i
 function telsizSerit() {
   const el = h('div', { class: 'telsiz' }), ust = h('div', { class: 'tlust', role: 'status' }); let sec = ayar.telsizHedef || 'oda', saat = null;
   const yerler = () => telsizYerler(), secili = () => yerler().find((x) => x.id === sec) || yerler()[0];
-  const kimeAc = () => { const p = altPanel(T('Kime konuşacaksın?'), ...yerler().map((y) => h('button', { type: 'button', class: 'tlyer', 'aria-pressed': String(y.id === (secili() || {}).id), onclick: () => { sec = y.id; ayar.telsizHedef = y.id; ayarKaydet(); p.kapat(); ciz(); } }, h('i', { svg: y.pr ? parcaResim(y.pr) : y.svg }), h('span', {}, h('b', {}, ham(y.ad)), h('small', {}, ham(y.alt)))))); };
+  const kimeAc = () => { const p = altPanel(T('Kime konuşacaksın?'), h('p', { class: 'soluk kucuk' }, 'Sesin yalnızca seçtiğin yerden çıkar. Diğerleri duymaz.'), ...yerler().map((y) => h('button', { type: 'button', class: 'tlyer', 'aria-pressed': String(y.id === (secili() || {}).id), onclick: () => { sec = y.id; ayar.telsizHedef = y.id; ayarKaydet(); p.kapat(); ciz(); } }, h('i', { svg: y.pr ? parcaResim(y.pr) : y.svg }), h('span', {}, h('b', {}, ham(y.ad)), h('small', {}, ham(y.alt)))))); };
   const kip = () => ayar.telsizMod === 'surekli';
   const dg = h('button', { type: 'button', class: 'tldug', svg: IKON.hopar, hidden: true });
-  dg.addEventListener('pointerdown', (e) => { if (kip() || e.button) return; e.preventDefault(); const y = secili(); if (y) telsizAc(true, y.id, false); });
-  for (const o of ['pointerup', 'pointercancel', 'pointerleave']) dg.addEventListener(o, () => { if (!kip() && telsizD.ben) telsizAc(false); });
+  let basT = 0; dg.addEventListener('pointerdown', (e) => { if (kip() || e.button) return; e.preventDefault(); basT = Date.now(); const y = secili(); if (y) telsizAc(true, y.id, false); });
+  for (const o of ['pointerup', 'pointercancel', 'pointerleave']) dg.addEventListener(o, () => { if (kip() || !basT) return; const kisa = o === 'pointerup' && Date.now() - basT < 450; basT = 0; if (telsizD.ben) telsizAc(false); if (kisa) { dg.classList.remove('salla'); void dg.offsetWidth; dg.classList.add('salla'); bildir('Konuşmak için düğmeyi basılı tut. Bir kez dokunup konuşmak için Sürekli\'yi seç.'); } });
   dg.addEventListener('click', () => { if (!kip()) return; const y = secili(); if (telsizD.ben) telsizAc(false); else if (y) telsizAc(true, y.id, true); });
   dg.addEventListener('keydown', (e) => { if (kip() || (e.key !== ' ' && e.key !== 'Enter') || e.repeat) return; e.preventDefault(); const y = secili(); if (y) telsizAc(true, y.id, false); });
   dg.addEventListener('keyup', (e) => { if (!kip() && (e.key === ' ' || e.key === 'Enter')) telsizAc(false); }); dg.addEventListener('contextmenu', (e) => e.preventDefault());
   const ciz = () => {
     const y = secili(), b = telsizD.ben, g = telsizD.gelen; zamanSil(saat);
     if (!y) { el.hidden = dg.hidden = true; ust.hidden = true; return; } el.hidden = dg.hidden = false;
-    el.replaceChildren(h('button', { type: 'button', class: 'tlkime', 'aria-haspopup': 'dialog', onclick: kimeAc }, h('i', { svg: y.pr ? parcaResim(y.pr) : y.svg }), h('span', {}, h('small', {}, 'Kime konuşacaksın'), h('b', {}, ham(y.ad))), h('em', { svg: IKON.asagi })),
-      h('div', { class: 'tlkip', role: 'group', 'aria-label': 'Konuşma türü' }, [['bas', 'Bas konuş'], ['surekli', 'Sürekli']].map(([k, a]) => h('button', { type: 'button', 'aria-pressed': String((ayar.telsizMod || 'bas') === k), onclick: () => { if (telsizD.ben) telsizAc(false); ayar.telsizMod = k; ayarKaydet(); ciz(); } }, a))));
-    const mes = !b && g && telsizMesgulMu(y.id); dg.disabled = !!mes; dg.classList.toggle('acik', !!b); const dd = b ? (b.surekli ? 'dur' : 'bas') : kip() ? 'sur' : 'kapali'; if (dg.dataset.d !== dd) { if (dg.dataset.d && (dd === 'kapali' || dg.dataset.d === 'kapali' || dd === 'sur')) titret([b ? 35 : 20]); dg.dataset.d = dd; dg.innerHTML = b && b.surekli ? IKON.dur : IKON.hopar; dg.append(h('small', {}, b ? 'AÇIK' : kip() ? 'Başlat' : 'Basılı tut')); } dg.setAttribute('aria-pressed', String(!!b)); dg.setAttribute('aria-label', T(kip() ? (b ? 'Konuşmayı durdur' : 'Konuşmaya başla') : 'Basılı tut, konuş'));
+    const mod = ayar.telsizMod || 'bas', ak = `${y.id}|${y.ad}|${mod}`;
+    if (el.dataset.ak !== ak) { // yalnızca seçim değişince yeniden kurulur, kayan şerit canlı kalsın
+      const once = el.querySelector('.tlkip'); el.dataset.ak = ak;
+      const kipEl = once || h('div', { class: 'tlkip', role: 'group', 'aria-label': 'Konuşma türü' }, [['bas', 'Bas konuş'], ['surekli', 'Sürekli']].map(([k, a]) => h('button', { type: 'button', 'data-k': k, onclick: () => { if ((ayar.telsizMod || 'bas') === k) return; if (telsizD.ben) telsizAc(false); ayar.telsizMod = k; ayarKaydet(); dg.classList.remove('donus'); void dg.offsetWidth; dg.classList.add('donus'); ciz(); } }, a)));
+      kipEl.dataset.k = mod; for (const x of kipEl.children) x.setAttribute('aria-pressed', String(x.dataset.k === mod));
+      el.replaceChildren(h('button', { type: 'button', class: 'tlkime', 'aria-haspopup': 'dialog', onclick: kimeAc }, h('i', { svg: y.pr ? parcaResim(y.pr) : y.svg }), h('span', {}, h('small', {}, 'Kime'), h('b', {}, ham(y.ad))), h('em', { svg: IKON.asagi })), kipEl, soruDugmesi('Telsiz nasıl çalışır?', telsizYardim, 'telsiz'));
+    }
+    const mes = !b && g && telsizMesgulMu(y.id); dg.disabled = !!mes; dg.classList.toggle('acik', !!b); const dd = b ? (b.surekli ? 'dur' : 'bas') : kip() ? 'sur' : 'kapali';
+    if (dg.dataset.d !== dd) { if (dg.dataset.d && (dd === 'kapali' || dg.dataset.d === 'kapali' || dd === 'sur')) titret([b ? 35 : 20]); dg.dataset.d = dd;
+      // Açıkken simgenin yerine ses dalgası oynar; kapalıyken hoparlör ve ne yapılacağı yazar
+      dg.replaceChildren(b ? h('span', { class: 'tleq', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'), h('i')) : h('i', { class: 'tlik', svg: IKON.hopar }), h('small', {}, b ? 'AÇIK' : kip() ? 'Dokun' : 'Basılı tut'), h('span', { class: 'tldalgaH', 'aria-hidden': 'true' })); }
+    dg.setAttribute('aria-pressed', String(!!b)); dg.setAttribute('aria-label', T(kip() ? (b ? 'Konuşmayı durdur' : 'Konuşmaya başla') : 'Basılı tut, konuş'));
     const sure = (z) => { const s = Math.floor((Date.now() - z) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-    if (b) { const y2 = yerler().find((x) => x.id === b.h) || y; ust.className = 'tlust ben' + (b.surekli ? ' sur' : ''); ust.replaceChildren(h('span', { class: 'tldalga', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i')), h('span', {}, h('b', {}, ham(T('{kim} seni duyuyor', { kim: y2.ad }))), h('small', {}, ham(`${sure(b.bas)} · ${T(b.surekli ? 'Bitirmek için Durdur' : 'Bırakınca biter')}`))), b.surekli ? h('button', { type: 'button', class: 'tldur', onclick: () => telsizAc(false) }, 'Durdur') : ''); ust.hidden = false; saat = zamanla(ciz, 1000); }
-    else if (g) { ust.className = 'tlust gelen'; ust.replaceChildren(h('i', { svg: parcaResim(g.pr) }), h('span', {}, h('b', {}, ham(T('{kim} sana konuşuyor', { kim: kisiTam(g) }))), h('small', {}, ham(mes ? T('Hat meşgul: {kim} bitirince sıra sende', { kim: kisiAdi(g) }) : T('Sesini duyuyorsun'))))); ust.hidden = false; }
-    else if (telsizD.mesgul) { ust.className = 'tlust mesgul'; ust.replaceChildren(h('span', {}, h('b', {}, ham(telsizD.mesgul)))); ust.hidden = false; }
-    else ust.hidden = true;
+    if (b) {
+      const y2 = yerler().find((x) => x.id === b.h) || y, an = `${b.h}|${b.surekli}|${b.bas}`, alt = `${sure(b.bas)} · ${T(b.surekli ? 'Bitirmek için Durdur' : 'Bırakınca biter')}`;
+      // Her saniye yalnızca süre yazısı değişir; akış animasyonu baştan başlamasın
+      if (ust.dataset.an !== an) { ust.dataset.an = an; ust.className = 'tlust ben' + (b.surekli ? ' sur' : ''); ust.replaceChildren(tAkis(odaBen().pr && !izleyici ? odaBen().pr : kimligim().pr, y2), h('span', {}, h('b', {}, ham(T('{kim} seni duyuyor', { kim: y2.ad }))), h('small', {}, ham(alt))), b.surekli ? h('button', { type: 'button', class: 'tldur', onclick: () => telsizAc(false) }, 'Durdur') : ''); }
+      else ust.querySelector('small').textContent = alt; ust.hidden = false; saat = zamanla(ciz, 1000);
+    }
+    else if (g) { ust.dataset.an = ''; ust.className = 'tlust gelen'; ust.replaceChildren(h('i', { svg: parcaResim(g.pr) }), h('span', {}, h('b', {}, ham(T('{kim} sana konuşuyor', { kim: kisiTam(g) }))), h('small', {}, ham(mes ? T('Hat meşgul: {kim} bitirince sıra sende', { kim: kisiAdi(g) }) : T('Sesini duyuyorsun'))))); ust.hidden = false; }
+    else if (telsizD.mesgul) { ust.dataset.an = ''; ust.className = 'tlust mesgul'; ust.replaceChildren(h('span', {}, h('b', {}, ham(telsizD.mesgul)))); ust.hidden = false; }
+    else { ust.dataset.an = ''; ust.hidden = true; }
   };
   const dinle = (tur) => { if (['telsiz', 'oda', 'liste'].includes(tur)) ciz(); }; odaDinle.add(dinle); ciz();
   el.kapat = () => { odaDinle.delete(dinle); zamanSil(saat); if (telsizD.ben) telsizAc(false); }; el.ust = ust; el.dug = dg; return el;
+}
+
+/* ---------- Animasyonlu anlatım ---------- */
+IKON.soru = S('<circle cx="12" cy="12" r="9"/><path d="M9.600 9.300a2.500 2.500 0 0 1 4.800.9c0 1.700-2.400 2.200-2.400 3.800"/><circle cx="12" cy="17.200" r=".6" fill="currentColor"/>');
+IKON.ev = IKON.ev || S('<path d="M4 11 12 4.500 20 11M6 9.500V19.500h12V9.500"/><path d="M10 19.500v-5h4v5"/>');
+// Küçük "?" düğmesi; ilk kez görene kadar hafifçe nabız atar
+function soruDugmesi(ad, f, anahtar) {
+  const gordu = () => (ayar.yardimGordu || []).includes(anahtar);
+  const d = h('button', { type: 'button', class: 'soruB' + (gordu() ? '' : ' yeni'), 'aria-label': ad, svg: IKON.soru, onclick: (e) => { e.stopPropagation(); if (!gordu()) { ayar.yardimGordu = [...(ayar.yardimGordu || []), anahtar]; ayarKaydet(); d.classList.remove('yeni'); } f(); } }); return d;
+}
+// Sen -> evdeki telefon -> hedef: sesin nereden geçtiğini noktalar akarak gösterir
+function tAkis(pr, hedef, ara = true) {
+  const dugum = (svg, ad, sinif = '') => h('span', { class: 'tadug ' + sinif }, h('i', { svg }), ad && h('small', {}, ham(ad)));
+  const ok = () => h('span', { class: 'taok', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
+  return h('span', { class: 'tlakis', 'aria-hidden': 'true' }, dugum(parcaResim(pr || 'top'), ''), ok(), ...(ara ? [dugum(IKON.ev, '', 'tev'), ok()] : []), dugum(hedef && hedef.pr ? parcaResim(hedef.pr) : (hedef && hedef.svg) || IKON.hopar, ''));
+}
+function yardimAdim(no, baslik, metin, demo) { return h('section', { class: 'yadim' }, h('div', { class: 'ydemo' }, demo), h('div', {}, h('b', {}, h('em', {}, String(no)), baslik), h('p', {}, metin))); }
+const tDemoDug = (tur) => h('span', { class: 'tdemo ' + tur, 'aria-hidden': 'true' }, h('i', { svg: IKON.hopar }), h('i', { class: 'tparmak' }));
+function telsizYardim() {
+  const ben = kimligim().pr, renk = (c, a, b) => h('span', { class: 'trenk' }, h('i', { style: 'background:' + c }), h('span', {}, h('b', {}, a), h('small', {}, b)));
+  altPanel(T('Telsiz nasıl çalışır?'),
+    h('div', { class: 'tbuyukakis' }, tAkis(ben, { svg: IKON.video }, true), h('p', { class: 'soluk kucuk' }, 'Sesin önce evdeki telefona gider, oradan seçtiğin yere ulaşır. Telsiz gibi: biri konuşur, öteki dinler.')),
+    yardimAdim(1, 'Kime konuşacağını seç', '"Kime konuşacaksın" düğmesine dokun. Tapo kamera bebeğin odasındaki hoparlörden, odadaki telefon bebeğin yanındaki telefondan, bir kişi kendi telefonundan duyar. Herkes hepsine birden gider.', h('span', { class: 'tdemo kime', 'aria-hidden': 'true' }, h('i', { svg: IKON.video }), h('i', { svg: parcaResim('tavsan') }), h('i', { svg: IKON.kalp }))),
+    yardimAdim(2, 'Bas konuş', 'Kırmızı düğmeyi basılı tut, konuş. Düğme yeşil olur ve "AÇIK" yazar. Parmağını kaldırınca konuşma biter, düğme yine kırmızı olur. Kısa şeyler için: "Geliyorum", "Uyu bebeğim".', tDemoDug('bas')),
+    yardimAdim(3, 'Sürekli', 'Önce Sürekli\'yi seç, sonra kırmızı düğmeye bir kez dokun. Düğme mavi olur, sen durdurana kadar sesin gider. Ekran kilitlense de sürer (uygulamada). Bitirmek için düğmeye ya da üstteki "Durdur"a dokun.', tDemoDug('sur')),
+    yardimAdim(4, 'Hat meşgulse sıra beklenir', 'Biri aynı yere konuşurken sen de konuşursan sesler karışmasın diye bekletilirsin: "Hat meşgul, bitince sıra sende". O bitirince yeniden dene.', h('span', { class: 'tdemo mesgul', 'aria-hidden': 'true' }, h('i', { svg: parcaResim('ayi') }), h('i', { svg: IKON.hopar }), h('i', { svg: parcaResim('kedi') }))),
+    h('div', { class: 'trenkler' }, h('b', {}, 'Renkler ne demek?'), renk('#d61f2c', 'Kırmızı', 'Kapalı, kimse seni duymuyor'), renk('#1f9d55', 'Yeşil', 'Bas konuş açık, duyuyorlar'), renk('#1e6fd9', 'Mavi', 'Sürekli açık, durdurana kadar'), renk('#6b4fd8', 'Mor şerit', 'Biri sana konuşuyor')),
+    h('p', { class: 'soluk kucuk' }, 'Her konuşma sohbete kısa bir satır olarak yazılır: kim, kime, kaç saniye. Sesin kaydedilmez.'));
 }
 
 /* ===== YAZIŞ'TA FOTOĞRAF, DOSYA VE KONUM =====
@@ -5532,10 +5650,21 @@ function ekDugmesi() {
     const cs = h('div', { class: 'eksure', hidden: !!konumPay }, h('small', {}, 'Canlı konum ne kadar paylaşılsın?'), h('div', {}, KONUM_SURE.map(([dk, a]) => h('button', { type: 'button', onclick: () => { p.kapat(); konumYolla(dk); } }, a))));
     const p = altPanel(T('Gönder'), h('div', { class: 'ekgrid' }, s('foto', 'Kamera', 'Şimdi çek', kameraCek), s('galeri', 'Fotoğraf', 'Galeriden seç', () => ekSec(true)), s('dosya', 'Dosya', 'En çok 1,5 MB', () => ekSec(false)), s('konum', 'Konum', 'Şu an neredesin', () => konumYolla(0)), odaV.hediyeAc && s('hediye', 'Hediye', 'Öpücük, sarılma…', () => odaV.hediyeAc())),
       konumPay ? h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.canli, onclick: () => { p.kapat(); konumBitir(); } }, 'Canlı konumu bitir') : h('div', { class: 'ekcanli' }, h('p', {}, h('i', { svg: IKON.canli }), h('b', {}, 'Canlı konum'), h('small', {}, 'Yolda olduğunda evdekiler nerede olduğunu görür. Süre bitince kendiliğinden durur.')), cs.lastChild),
-      h('p', { class: 'soluk kucuk' }, 'Gönderdiklerin evdeki telefonda durur, internete yüklenmez.'));
+      h('button', { type: 'button', class: 'yardimlink', svg: IKON.soru, onclick: () => { p.kapat(); ekYardim(); } }, 'Bunlar nasıl çalışır?'));
   } });
 }
 IKON.galeri = S('<rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="9.500" r="1.700"/><path d="m4 17.500 5-5 3.500 3.500 2.500-2.500 5 5"/>');
+
+function ekYardim() {
+  altPanel(T('Gönder menüsü nasıl çalışır?'),
+    h('div', { class: 'tbuyukakis' }, h('span', { class: 'tlakis ekakis', 'aria-hidden': 'true' }, h('span', { class: 'tadug' }, h('i', { svg: parcaResim(kimligim().pr) })), h('span', { class: 'taok' }, h('i'), h('i'), h('i')), h('span', { class: 'tadug tev' }, h('i', { svg: IKON.ev })), h('span', { class: 'taok' }, h('i'), h('i'), h('i')), h('span', { class: 'tadug' }, h('i', { svg: parcaResim('tavsan') }))),
+      h('p', { class: 'soluk kucuk' }, 'Gönderdiklerin evdeki telefonda durur ve odadakilere oradan ulaşır. İnternete, bir sunucuya yüklenmez.')),
+    yardimAdim(1, 'Kamera', 'Telefonunun kamerası açılır. Beyaz yuvarlağa dokununca fotoğraf çekilir ve hemen gider. Ok düğmesi ön ve arka kamerayı değiştirir.', h('span', { class: 'tdemo ekdemo flas', 'aria-hidden': 'true' }, h('i', { svg: IKON.foto }))),
+    yardimAdim(2, 'Fotoğraf ve dosya', 'Galeriden bir fotoğraf ya da 1,5 MB\'a kadar bir dosya (ör. aşı kartı PDF\'i) seç. Fotoğraf küçültülür ki hızlı gitsin. Fotoğrafa dokununca büyür, "Galeriye kaydet" ile telefonuna alırsın.', h('span', { class: 'tdemo ekdemo ucan', 'aria-hidden': 'true' }, h('i', { svg: IKON.galeri }))),
+    yardimAdim(3, 'Konum', 'Şu an nerede olduğunu bir kez gönderir. Evdekiler "Haritada aç"a dokunup yerini görür.', h('span', { class: 'tdemo ekdemo igne', 'aria-hidden': 'true' }, h('i', { svg: IKON.konum }))),
+    yardimAdim(4, 'Canlı konum', '15 dakika, 1 saat ya da 8 saat seç. Sen yürüdükçe ya da araçla gittikçe yerin yarım dakikada bir güncellenir. Süre bitince kendiliğinden durur. Erken bitirmek için "Paylaşımı bitir"e dokun.', h('span', { class: 'tdemo ekdemo canlid', 'aria-hidden': 'true' }, h('i', { svg: IKON.canli }))),
+    h('p', { class: 'soluk kucuk' }, 'İlk konum gönderişinde telefon konum izni ister. İzin vermezsen konum gitmez, diğerleri çalışır.'));
+}
 
 /* ===== ÇEVİRİ: Türkçe ⇄ İngilizce, bütün sohbetlerde =====
    Uygulamada telefonun içinde yapılır (dil modeli bir kez iner, sonra internetsiz çalışır, yazılanlar telefondan çıkmaz).
