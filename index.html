@@ -2867,7 +2867,8 @@ const SOZLUK = {
   "Kameranın sesi konuştuktan sonra durursa Mishil hattı kendisi yeniden açar": "If the camera's sound stops after talking, Mishil reopens the connection by itself",
   "Telefonda görüşme var: Mishil sessize geçti, uyarılar titreşimle gelir.": "A call is in progress: Mishil went quiet, alerts will vibrate.",
   "Telefonda görüşme var. Bitince konuşabilirsin.": "A call is in progress. You can talk when it ends.",
-  "Telefonda görüşme varken (WhatsApp ya da normal arama) Mishil ses çıkarmaz, mikrofon açmaz; uyarılar titreşimle gelir. Görüşme artık bölünmez": "During a phone call (WhatsApp or a regular call) Mishil plays no sound and does not open the microphone; alerts vibrate. Calls are no longer interrupted"
+  "Telefonda görüşme varken (WhatsApp ya da normal arama) Mishil ses çıkarmaz, mikrofon açmaz; uyarılar titreşimle gelir. Görüşme artık bölünmez": "During a phone call (WhatsApp or a regular call) Mishil plays no sound and does not open the microphone; alerts vibrate. Calls are no longer interrupted",
+  "Mishil son açılışlarda kapandı, bu sefer kamera kendiliğinden açılmadı. Kamerayı aşağıdan açabilirsin.": "Mishil closed during the last launches, so the camera did not open by itself this time. You can open it below."
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -2920,7 +2921,7 @@ let servisSon = '';
 // Telefonda başka bir görüşme varken (WhatsApp, normal arama) Mishil ses çıkarmaz, mikrofon açmaz, uyarılar titreşimle gelir; yoksa görüşme bölünüyordu
 let cagrida = false;
 const benimSesim = () => /^(konus|bebek)/.test(servisSon) || !!(typeof yhD !== 'undefined' && yhD.arama) || (typeof gorus !== 'undefined' && gorus.hal !== 'yok');
-window.misilCagri = (m) => { const v = [1, 2, 3, 4].includes(+m) && !benimSesim(); if (v === cagrida) return; cagrida = v; document.documentElement.dataset.cagri = v ? '1' : ''; odaHatlari.forEach((o) => o.kur()); if (ctx && !benimSesim()) (v ? ctx.suspend() : ctx.resume()).catch(() => {}); if (v) { alarmDur(); bildir('Telefonda görüşme var: Mishil sessize geçti, uyarılar titreşimle gelir.'); } };
+window.misilCagri = (m) => { const v = [1, 2, 3, 4].includes(+m) && !benimSesim(); if (v === cagrida) return; cagrida = v; document.documentElement.dataset.cagri = v ? '1' : ''; odaHatlari.forEach((o) => o.kur()); if (v) { alarmDur(); bildir('Telefonda görüşme var: Mishil sessize geçti, uyarılar titreşimle gelir.'); } };
 const cagriEngel = (sessiz) => { if (!cagrida) return false; if (!sessiz) bildir('Telefonda görüşme var. Bitince konuşabilirsin.'); return true; };
 function servisAyarla() { if (!YERLI) return; const t = hat ? 'bebek' : gorus.hal !== 'yok' && gorus.mik ? 'konus' : izleyici || odaHat ? ((izleyici && izleyici.surekli) || telsizD.ben || hoparlor.kaynak.has('mik') || hoparlor.kaynak.has('telsiz') ? 'konus' : 'izle') : akis ? 'dinle' : tapo.kim.size ? (hoparlor.kaynak.has('mik') || hoparlor.kaynak.has('telsiz') ? 'konus' : 'izle') : aktif ? 'cal' : ''; if (GECE && t === 'izle' && !hat && gorunum !== 'izle' && !odaSayfasi() && [...tapo.kim].every((x) => x === 'nobet')) { const t2 = nobetAcik() ? (ayar.yedekKulak && plan.kendi.kulak ? 'dinle' : 'izle') : 'bekle'; return servisYolla(t2); } servisYolla(t); }
 function servisYolla(t) { if (konumPay && YERLI.konumVar) t = (t === 'bekle' ? 'izle' : t) + '+konum'; if (t !== servisSon) { servisSon = t; YERLI.servis(t, T('Mishil çalışıyor')); } }
@@ -4562,9 +4563,12 @@ function alarmCal(tur, birKez) { alarmDur(); if (bilKapali(tur === 'mesaj' ? 'di
 function alarmDur() { zamanSil(alarmZ); alarmZ = null; }
 
 /* ===== YÖNLENDİRME ===== */
+// Sayfa açılır açılmaz üst üste çöktüyse (kara ekran) kamerayı kendiliğinden açmaz, ana sayfada başlar
+const GUVENLI = (() => { const n = (+localStorage.getItem('misil.acilis') || 0) + 1; try { localStorage.setItem('misil.acilis', String(n)); } catch {} setTimeout(() => { try { localStorage.removeItem('misil.acilis'); } catch {} }, 20e3); return n >= 3; })();
+if (GUVENLI) setTimeout(() => bildir('Mishil son açılışlarda kapandı, bu sefer kamera kendiliğinden açılmadı. Kamerayı aşağıdan açabilirsin.'), 1500);
 function ciz() {
   const [y, ...p] = decodeURIComponent(location.hash.slice(1)).split('/'); if (ayril) { const a = ayril; ayril = null; a(); } odaRota = null;
-  let ad = Object.hasOwn(sayfalar, y) ? y : 'ev'; if (!ayar.kuruldu && !['izle', 'yedek'].includes(ad)) ad = 'kur'; if (!y && ayar.rol === 'ebeveyn') ad = otoOda() && ayar.kuruldu ? 'tapo' : 'izle';
+  let ad = Object.hasOwn(sayfalar, y) ? y : 'ev'; if (!ayar.kuruldu && !['izle', 'yedek'].includes(ad)) ad = 'kur'; if (!y && ayar.rol === 'ebeveyn' && !GUVENLI) ad = otoOda() && ayar.kuruldu ? 'tapo' : 'izle';
   sahneId = null; const ez = ad === 'metin' && p[0] === 'ezgi' && EZGILER.find((e) => e.id === p[1]); sahneGece = ['izle', 'tapo', 'tapokayit', 'aile'].includes(ad) || !!(ez && ez.tur === 'ninni'); document.body.dataset.sayfa = ad; tema();
   gorunum = ad; kok.replaceChildren(sayfalar[ad](...p)); scrollTo(0, 0); bilCiz(); degisti(); durumCiz(); miniSayfa(ad); altMenu();
 }
@@ -8461,14 +8465,14 @@ async function altAc(kanal, iz, dil) {
 function altKapat(kanal) { const o = altOturum.get(kanal); if (!o) return; altOturum.delete(kanal); if (o.kes) o.kes(); try { YERLI.altyazi(kanal, '', false); } catch {} }
 
 /* ---------- Kim istiyor: odayı taşıyan telefon ancak biri alt yazıya bakarken dinler ---------- */
-const altBakiyor = () => !!ayar.altyazi && document.visibilityState === 'visible' && [...altKutular].some((k) => k.isConnected);
+const altBakiyor = () => !cagrida && !!ayar.altyazi && document.visibilityState === 'visible' && [...altKutular].some((k) => k.isConnected);
 function altBak() {
   for (const k of [...altKutular]) if (!k.isConnected) altKutular.delete(k);
   // Görüntüyü izleyen telefon Android uygulamasıysa odanın sesini kendisi yazıya döker; evdeki telefona (eski, bilgisayar ya da arka planda) bağlı kalmaz
   const gt = izleyici && !izleyici.sade && izleyici.bagli && izleyici.pc && (izleyici.pc.getTransceivers().find((t) => t.receiver.track.kind === 'audio') || {}).receiver, uzIz = ALT_VAR && gt && gt.track && gt.track.readyState === 'live' ? gt.track : null; altD.yerel = !!uzIz;
   if (izleyici && izleyici.bagli && izleyici.k) { const v = altBakiyor() && !uzIz; if (izleyici.altK !== izleyici.k || izleyici.altV !== v || izleyici.altD !== altOdaDil()) { izleyici.altK = izleyici.k; izleyici.altV = v; izleyici.altD = altOdaDil(); izleyici.gonder('altyaziIste', v && odaV.surum >= 4 ? { v: 1, d: altOdaDil() } : v); } }
   // Odanın sesi: izleme açıksa kendi akışı; Tapo'yu doğrudan izleyen ya da odayı Tapo'yla taşıyan telefonda kameranın sesi
-  const tz = tapo.akis && tapo.hal === 'canli' && tapo.akis.getAudioTracks()[0], iz = uzIz || (evde() && hat && akis && akis.getAudioTracks()[0]) || ((evde() || gorunum === 'tapo') && tz), gerek = !!iz && (altBakiyor() || [...esler.values()].some((e) => e.altIste && e.k && e.k.readyState === 'open'));
+  const tz = tapo.akis && tapo.hal === 'canli' && tapo.akis.getAudioTracks()[0], iz = uzIz || (evde() && hat && akis && akis.getAudioTracks()[0]) || ((evde() || gorunum === 'tapo') && tz), gerek = !!iz && !cagrida && (altBakiyor() || [...esler.values()].some((e) => e.altIste && e.k && e.k.readyState === 'open'));
   // Odada konuşulan dil: bu telefonda bakılıyorsa buradaki seçim, yoksa isteyen telefonun seçimi
   const ist = [...esler.values()].find((e) => e.altIste && e.altDil), od = altBakiyor() ? altOdaDil() : ist ? ist.altDil : altOdaDil();
   altD.kaynak = !iz ? '' : uzIz ? 'uz' : iz === tz ? 'tapo' : 'akis'; if (iz !== altD.iz) { altD.iz = iz; altD.ses = altD.tepe = altD.hazir = 0; }
