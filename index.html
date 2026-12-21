@@ -694,6 +694,14 @@ body[data-sayfa=yakin]:not(.yhvde) #yhcev{bottom:auto;top:calc(env(safe-area-ins
 .ccb[aria-pressed=true]::after{content:'';position:absolute;right:4px;top:7px;width:5px;height:5px;border-radius:50%;background:#7fe0b8;box-shadow:0 0 3px rgba(0,0,0,.6)}
 .ccb::before{inset:-10px -16px -10px 0}
 .oda .ekran .ccb{top:calc(44% - 54px)} .oda[data-mod=ust] .ekran .ccb{top:calc(24% + 72px)} .oda[data-mod=alt] .ekran .ccb{top:auto;bottom:66px}
+/* Sesli mesajın yazıya dökülmüşü */
+.sesyazi{max-width:min(100%,420px);margin-top:6px} .sesyazi:not(.dolu):not(.suruyor){margin-top:4px}
+.sesyazi>p{margin:0;padding:8px 12px;border-radius:14px;background:var(--kutu);font-size:.95rem;line-height:1.4;white-space:pre-wrap} .sesyazi.suruyor>p{opacity:.75}
+.sesyazi>small{display:flex;align-items:center;gap:7px;color:var(--soluk,inherit);font-size:.8rem;padding:2px 4px} .sesyazi .doner{width:12px;height:12px}
+.sesyazi .ceviri{margin-top:6px}
+.syb{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px 0 8px;border-radius:15px;border:1px solid var(--kenar);background:transparent;color:var(--soluk,inherit);font-size:.8rem;font-weight:600}
+.syb svg{width:15px;height:15px} .sydug{display:flex;gap:6px;margin-top:6px}
+.ekran .sesyazi>p{background:rgb(var(--gr) / .45)} .ekran .syb{color:var(--gy1);border-color:rgba(248,233,229,.45)}
 </style>
 </head>
 <body>
@@ -2519,7 +2527,18 @@ const SOZLUK = {
   "Sesi yazıya Android 13 ve sonrasındaki Mishil uygulaması döker. Bu cihaz yalnızca gelen yazıyı gösterir.": "The Mishil app on Android 13 or later turns speech into text. This device only shows the captions it receives.",
   "Canlı alt yazı: odada konuşulanlar ve konuşma düğmesiyle söylediklerin izleme ekranında yazı olarak çıkar (Türkçe ve İngilizce, Android 13 ve sonrası)": "Live captions: what is said in the room and what you say through the talk button appear as text on the watch screen (Turkish and English, Android 13 or later)",
   "Alt yazıyı görüntünün sol kenarındaki CC kulakçığından ya da Ayarlar > Alt yazı bölümünden açıp kapatabilirsin": "Turn captions on or off with the CC tab on the left edge of the video or in Settings > Captions",
-  "Oto çeviri açıksa İngilizce konuşmanın altına Türkçesi de gelir": "With Auto translate on, a translation appears under speech in the other language"
+  "Oto çeviri açıksa İngilizce konuşmanın altına Türkçesi de gelir": "With Auto translate on, a translation appears under speech in the other language",
+  "Sesli mesajları yazıya dökme: sesli mesajın altındaki \"Yazıya dök\"e dokun, sonra istersen \"Çevir\" ile Türkçe ⇄ İngilizce çevir": "Voice message transcripts: tap \"Transcribe\" under a voice message, then \"Translate\" for Turkish ⇄ English if you like",
+  "Yazıya dök": "Transcribe",
+  "Yazıya dökülüyor…": "Transcribing…",
+  "Türkçeye çevir": "Translate to Turkish",
+  "İngilizceye çevir": "Translate to English",
+  "Sesli mesajı yazıya dökmek için Android 13 ya da sonrası gerekiyor.": "Transcribing voice messages needs Android 13 or later.",
+  "Sesli mesajı yazıya dökme Android uygulamasında çalışır.": "Voice message transcription works in the Android app.",
+  "Yazıya dökmek için mikrofon izni gerekiyor.": "Transcription needs microphone permission.",
+  "Konuşma tanıma internet istiyor.": "Speech recognition needs the internet.",
+  "Sesli mesaj yazıya dökülemedi.": "The voice message could not be transcribed.",
+  "Sesli mesajda anlaşılır bir konuşma bulunamadı.": "No clear speech was found in the voice message."
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -4853,7 +4872,7 @@ function sohbetSatiri(m, ust_) {
   if (m.tur === 'hediye' && !m.sil) { const s = h('div', { class: 'olay hediyeli', 'data-no': m.id, svg: hediyeResim(m.k) }, h('span', {}, ham(olayYazi(m)), !ust_ && h('small', {}, ham(`${gunTam(m.t)}, ${tarih(m.t)} `), benim && m.kime && m.kime.id !== 'bebek' && tik(m)), !ust_ && acikTik === m.id && mesajDugme(m))); if (!ust_) { tikla(s, m); kaydirYanit(s, m); } return s; }
   const bebek = m.tur === 'bebek', ad = bebek ? bebekAdi() : m.ad || m.un ? kisiAdi(m) : benim ? kisiAdi(izleyici ? kimligim() : odaBen()) : T(m.kim === 'oda' || m.oda ? 'Oda telefonu' : 'Öteki telefon'), un = bebek ? T('Bebek') : m.un && m.ad ? T(UNVAN[m.un]) : '';
   const pr = bebek ? 'yuz' : m.pr || 'top', kisi = bebek ? 'bebek' : m.kim, s = h('div', { class: 'soz' + (benim ? ' benim' : ''), 'data-no': m.id }, h(ust_ ? 'span' : 'button', { class: 'kafa', ...(ust_ ? {} : { type: 'button', 'aria-label': 'Hediye gönder', onclick: () => odaV.hediyeAc && !benim && odaV.hediyeAc(kisi) }), svg: parcaResim(pr) }),
-    h('div', {}, h('p', { class: 'kimlik' }, h('b', {}, ham(ad)), un && un !== ad && h('span', {}, ham(un)), !ust_ && h('time', {}, ham(tarih(m.t)), benim && !bebek && !m.sil && tik(m)), ust_ && benim && !bebek && !m.sil && tik(m)), m.y && !m.sil && alintiKutu(m.y, ust_), m.tur === 'sesli' && !m.sil ? sesNotu(m) : h('p', { class: m.sil ? 'silinmis' : '' }, ham(olayYazi(m)), m.duz && h('small', { class: 'duz' }, 'düzenlendi')), !m.tur && !m.sil && ceviriKutu(m.id), !ust_ && m.sesli && m.tur !== 'sesli' && !m.sil && h('small', {}, 'Odada sesli okundu'), !ust_ && benim && !m.sil && acikTik === m.id && h('small', { class: 'tikd' }, ham(tikDetay(m))), !ust_ && !bebek && acikTik === m.id && mesajDugme(m)));
+    h('div', {}, h('p', { class: 'kimlik' }, h('b', {}, ham(ad)), un && un !== ad && h('span', {}, ham(un)), !ust_ && h('time', {}, ham(tarih(m.t)), benim && !bebek && !m.sil && tik(m)), ust_ && benim && !bebek && !m.sil && tik(m)), m.y && !m.sil && alintiKutu(m.y, ust_), m.tur === 'sesli' && !m.sil ? h('div', { class: 'sesli' }, sesNotu(m), !ust_ && sesYaziAlan(m.id, async () => { const x = await sesBul(m.id); return x && b64Blob(x); }, benim, () => odaDegis('tik'))) : h('p', { class: m.sil ? 'silinmis' : '' }, ham(olayYazi(m)), m.duz && h('small', { class: 'duz' }, 'düzenlendi')), !m.tur && !m.sil && ceviriKutu(m.id), !ust_ && m.sesli && m.tur !== 'sesli' && !m.sil && h('small', {}, 'Odada sesli okundu'), !ust_ && benim && !m.sil && acikTik === m.id && h('small', { class: 'tikd' }, ham(tikDetay(m))), !ust_ && !bebek && acikTik === m.id && mesajDugme(m)));
   if (!ust_ && !bebek) tikla(s, m); if (!ust_ && yanitlanir(m)) kaydirYanit(s, m); if (!m.tur && !m.sil) otoCevir(m.id, m.m, benim, () => odaDegis('tik')); return s;
 }
 function sohbetCiz(kap, l) {
@@ -5215,7 +5234,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
-  ['2.9.4', ['Canlı alt yazı: odada konuşulanlar ve konuşma düğmesiyle söylediklerin izleme ekranında yazı olarak çıkar (Türkçe ve İngilizce, Android 13 ve sonrası)', 'Alt yazıyı görüntünün sol kenarındaki CC kulakçığından ya da Ayarlar > Alt yazı bölümünden açıp kapatabilirsin', 'Oto çeviri açıksa İngilizce konuşmanın altına Türkçesi de gelir']],
+  ['2.9.4', ['Sesli mesajları yazıya dökme: sesli mesajın altındaki "Yazıya dök"e dokun, sonra istersen "Çevir" ile Türkçe ⇄ İngilizce çevir', 'Canlı alt yazı: odada konuşulanlar ve konuşma düğmesiyle söylediklerin izleme ekranında yazı olarak çıkar (Türkçe ve İngilizce, Android 13 ve sonrası)', 'Alt yazıyı görüntünün sol kenarındaki CC kulakçığından ya da Ayarlar > Alt yazı bölümünden açıp kapatabilirsin', 'Oto çeviri açıksa İngilizce konuşmanın altına Türkçesi de gelir']],
   ['2.9.3', ['İzleyenler listesinde bu telefonun kendi bağlantısı artık "Bu telefon" olarak görünüyor, yabancı sanılmıyor']],
   ['2.9.2', ['Kimler bağlı, hangi telefon, tarayıcı ve IP ile, hangi kodla girdi; ne kadardır izliyor', 'Tanımadığını at ya da engelle; giriş çıkış geçmişi kayıtlı kalır', 'Aile sayfasında ve İzleme sayfasında "Kimler izliyor?"']],
   ['2.9.1', ['Yazma yerinin üstünde küçük Oto çeviri anahtarı', 'Karşındaki yazarken "yazıyor…" görünür (yakın hat ve oda sohbeti)', 'Yazış başlığındaki yakın hat düğmesi artık başka yazının üstüne binmiyor', 'İki telefona da yeni uygulama dosyasını kurmanız gerekir']],
@@ -5487,7 +5506,7 @@ function yhIlerleme(m) {
 }
 function yhIcerikCiz(m) {
   const il = yhIlerleme(m), alt = il && h('small', { class: 'yhil' }, ham(il));
-  if (m.tur === 'ses') { const s = sesNotu({ id: m.id, sn: m.f.sn, pk: m.f.pk }, () => yhSesCal(m)); if (!m.ben && !m.fv) s.classList.add('bekliyor'); return h('div', {}, s, alt); }
+  if (m.tur === 'ses') { const s = sesNotu({ id: m.id, sn: m.f.sn, pk: m.f.pk }, () => yhSesCal(m)); if (!m.ben && !m.fv) s.classList.add('bekliyor'); return h('div', {}, s, alt, sesYaziAlan(m.id, async () => { if (!yhVarMi(m)) return null; const u = await yhIcerik(m); return u && (await fetch(u)).blob(); }, !!m.ben, () => yhCiz())); }
   if (m.tur === 'resim') { const img = h('img', { class: 'yhresim', alt: T('Fotoğraf'), hidden: true }), k = h('button', { type: 'button', class: 'yhresimk', 'aria-label': 'Fotoğrafı aç', onclick: (e) => { e.stopPropagation(); yhAc_(m); } }, img, !yhVarMi(m) && h('span', { class: 'yhbekle', svg: IKON.foto })), u0 = yhUrl.get(m.id); if (u0) { img.src = u0; img.hidden = false; } else if (yhVarMi(m)) yhIcerik(m).then((u) => { if (u) { img.src = u; img.hidden = false; } }); return h('div', {}, k, alt); }
   return h('div', {}, h('button', { type: 'button', class: 'yhdosya', onclick: (e) => { e.stopPropagation(); yhAc_(m); } }, h('i', { svg: IKON.dosya }), h('span', {}, h('b', {}, ham(m.f.ad)), h('small', {}, ham(boyYaz(m.f.boy))))), alt);
 }
@@ -7737,7 +7756,7 @@ tekrarla(altBak, 2000);
 /* ---------- Gelen yazı ---------- */
 let altParcaT = 0;
 window.misilAltyazi = (v) => {
-  if (!v || typeof v !== 'object') return; if (v.hata) { const o = altOturum.get(v.k), s = Date.now(); if (v.hata !== 'model') { altHata.set(v.k, s); if (o) { altOturum.delete(v.k); if (o.kes) o.kes(); } } if (s - (altUyari.get(v.hata) || 0) < 6e5) return; altUyari.set(v.hata, s); if (v.k === 'ben' || altBakiyor()) bildir({ model: 'Konuşma tanıma için dil paketi iniyor, biraz sürebilir.', dil: 'Alt yazı için telefonda Türkçe ya da İngilizce konuşma paketi yok. Telefon ayarlarından çevrimdışı konuşma paketini indir.', izin: 'Alt yazı için mikrofon izni gerekiyor.', ag: 'Alt yazı için konuşma tanıma internet istiyor.' }[v.hata] || 'Alt yazı bu telefonda çalışmadı.'); return; }
+  if (!v || typeof v !== 'object') return; const dinle = altDinle.get(v.k); if (dinle) return dinle(v); if (v.hata) { const o = altOturum.get(v.k), s = Date.now(); if (v.hata !== 'model') { altHata.set(v.k, s); if (o) { altOturum.delete(v.k); if (o.kes) o.kes(); } } if (s - (altUyari.get(v.hata) || 0) < 6e5) return; altUyari.set(v.hata, s); if (v.k === 'ben' || altBakiyor()) bildir({ model: 'Konuşma tanıma için dil paketi iniyor, biraz sürebilir.', dil: 'Alt yazı için telefonda Türkçe ya da İngilizce konuşma paketi yok. Telefon ayarlarından çevrimdışı konuşma paketini indir.', izin: 'Alt yazı için mikrofon izni gerekiyor.', ag: 'Alt yazı için konuşma tanıma internet istiyor.' }[v.hata] || 'Alt yazı bu telefonda çalışmadı.'); return; }
   if (typeof v.m !== 'string' || !v.m) return; const x = { m: v.m.slice(0, 300), son: !!v.son, d: v.d === 'en' ? 'en' : 'tr' };
   if (v.k === 'oda') { if (odadaKonusan()) return; const y = { ...x, kim: '', kk: 'oda' }; altGeldi(y); altYay(y, null); }
   if (v.k === 'ben') { const y = { ...x, kim: T('Sen'), kk: 'ben' }; altGeldi(y); if (izleyici && (y.son || Date.now() - altParcaT > 350)) { altParcaT = Date.now(); izleyici.gonder('altyazi', x); } }
@@ -7771,6 +7790,61 @@ function altCiz() {
   }
 }
 tekrarla(() => { if (altSat.size) altCiz(); }, 1000);
+
+/* ===== SESLİ MESAJI YAZIYA DÖKME =====
+   Sesli mesaj telefonun kendi konuşma tanımasına (canlı alt yazıdaki tanıyıcı) verilir; yazı yalnızca bu telefonda saklanır.
+   Dökülen yazının altında "Çevir" ile Türkçe ⇄ İngilizce çeviri yapılır. */
+const sesYazilar = new Map(oku('misil.sesyazi', [])), sySurer = new Map(), altDinle = new Map(); // id → { m, d }; sürenler: id → { parca, l }
+const sySakla = () => { while (sesYazilar.size > 200) sesYazilar.delete(sesYazilar.keys().next().value); yaz('misil.sesyazi', [...sesYazilar]); };
+let syNo = 0, syZincir = Promise.resolve();
+const b64Blob = (s) => new Blob([Uint8Array.from(atob(s.b), (c) => c.charCodeAt(0))], { type: s.tur });
+
+// Sesi 16 kHz tek kanala indirir
+async function sy16k(blob) {
+  sesiAc(); const a = await ctx.decodeAudioData(await blob.arrayBuffer()), n = Math.max(1, Math.ceil(a.duration * 16000)), o = new OfflineAudioContext(1, n, 16000), k = o.createBufferSource();
+  k.buffer = a; k.connect(o.destination); k.start(); const r = (await o.startRendering()).getChannelData(0), x = new Int16Array(r.length); for (let i = 0; i < r.length; i++) x[i] = Math.max(-1, Math.min(1, r[i])) * 32767; return x;
+}
+function syYaz(id) {
+  const s = sySurer.get(id), v = sesYazilar.get(id);
+  for (const e of document.querySelectorAll(`.sesyazi[data-id="${CSS.escape(id)}"]`)) {
+    if (s) { e.className = 'sesyazi suruyor'; const t = (s.l.join(' ') + ' ' + s.parca).trim(); e.replaceChildren(...[h('small', {}, h('i', { class: 'doner' }), 'Yazıya dökülüyor…'), t && h('p', {}, ham(t))].filter(Boolean)); continue; }
+    if (e.yenile) e.yenile();
+  }
+}
+function sesiYaziyaDok(id, kaynak, dil, yenile) {
+  if (sySurer.has(id)) return; if (!ALT_VAR) return bildir(YERLI ? 'Sesli mesajı yazıya dökmek için Android 13 ya da sonrası gerekiyor.' : 'Sesli mesajı yazıya dökme Android uygulamasında çalışır.');
+  const s = { parca: '', l: [], d: dil }; sySurer.set(id, s); syYaz(id);
+  syZincir = syZincir.then(async () => {
+    let hata = '';
+    try {
+      const b = await kaynak(); if (!b) throw new Error('yok'); const x = await sy16k(b), k = 'sy' + (++syNo % 1e6);
+      let son = Date.now(), bitti = false; const beklet = new Promise((t) => { altDinle.set(k, (v) => {
+        son = Date.now(); if (v.hata && v.hata !== 'model') { hata = v.hata; bitti = true; t(); return; } if (v.hata === 'model') bildir('Konuşma tanıma için dil paketi iniyor, biraz sürebilir.');
+        if (typeof v.m === 'string' && v.m) { if (v.d) s.d = v.d === 'en' ? 'en' : 'tr'; if (v.son) { s.l.push(v.m); s.parca = ''; } else s.parca = v.m; syYaz(id); }
+      }); const z = setInterval(() => { if (bitti || Date.now() - son > 2500) { clearInterval(z); t(); } }, 250); });
+      if (!YERLI.altyazi(k, dil, true)) throw new Error('yok');
+      // İki kat hızla verir; sonuna kısa bir sessizlik ekler ki son cümle de bitsin
+      const P = 3200, sessiz = new Int16Array(16000 * 1.6), hepsi = new Int16Array(x.length + sessiz.length); hepsi.set(x);
+      for (let i = 0; i < hepsi.length && !bitti; i += P) { altYolla(k, hepsi.slice(i, i + P)); son = Date.now(); await new Promise((t) => setTimeout(t, 100)); }
+      await Promise.race([beklet, new Promise((t) => setTimeout(t, 9000))]); bitti = true; altDinle.delete(k); try { YERLI.altyazi(k, '', false); } catch {}
+    } catch (e) { hata = hata || 'yok'; }
+    const m = (s.l.join(' ') + ' ' + s.parca).replace(/\s+/g, ' ').trim(); sySurer.delete(id);
+    if (m) { sesYazilar.set(id, { m: m.slice(0, 2000), d: s.d }); sySakla(); } else bildir(hata === 'izin' ? 'Yazıya dökmek için mikrofon izni gerekiyor.' : hata === 'ag' ? 'Konuşma tanıma internet istiyor.' : hata === 'yok' ? 'Sesli mesaj yazıya dökülemedi.' : 'Sesli mesajda anlaşılır bir konuşma bulunamadı.');
+    syYaz(id); if (yenile) yenile();
+  });
+}
+// Sesli mesajın altı: "Yazıya dök" düğmesi ya da dökülen yazı ve "Çevir"
+function sesYaziAlan(id, kaynak, benim, yenile) {
+  const dil = benim ? benDil() : oteDil(benDil()), e = h('div', { class: 'sesyazi', 'data-id': id });
+  e.yenile = () => {
+    const v = sesYazilar.get(id); e.className = 'sesyazi' + (v ? ' dolu' : '');
+    if (!v) return e.replaceChildren(h('button', { type: 'button', class: 'syb', svg: IKON.yaz, onclick: (x) => { x.stopPropagation(); sesiYaziyaDok(id, kaynak, dil, yenile); } }, 'Yazıya dök'));
+    const cid = 'sy:' + id, c = ceviriler.get(cid);
+    e.replaceChildren(...[h('p', {}, ham(v.m)), ceviriKutu(cid), h('span', { class: 'sydug' }, h('button', { type: 'button', class: 'syb', svg: IKON.ceviri, onclick: (x) => { x.stopPropagation(); mesajCevir(cid, v.m, () => { e.yenile(); }); } }, c && !c.bek ? 'Çeviriyi gizle' : v.d === 'en' ? 'Türkçeye çevir' : 'İngilizceye çevir'))].filter(Boolean));
+  };
+  e.yenile(); if (sySurer.has(id)) queueMicrotask(() => syYaz(id)); else { const v = sesYazilar.get(id); if (v && !benim) otoCevir('sy:' + id, v.m, false, () => e.yenile()); }
+  return e;
+}
 
 /* ===== KAMERADAN ÇAL =====
    Ninni, Ayetel Kürsi, kendi kayıtların, odaya atılan sesli mesajlar ve eklediğin ses dosyaları kameranın hoparlöründen çalar.
