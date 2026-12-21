@@ -763,6 +763,13 @@ svg.avt{border-radius:50%;overflow:hidden}
 .konumk>div:last-child{display:flex;flex-direction:column;gap:2px;min-width:0} .konumk small{opacity:.85} .kdug{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px} .kdug a,.kdug button{font-weight:700;font-size:.88rem;color:var(--vurgu);text-decoration:none;padding:4px 0} :root[data-gece] .kdug a,:root[data-gece] .kdug button{color:#f4c9c2}
 .ekkam{position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column} .ekkam video{flex:1;min-height:0;width:100%;object-fit:contain} .ekkam>div{display:flex;justify-content:space-around;align-items:center;padding:18px 18px calc(22px + env(safe-area-inset-bottom));color:#fff} .ekkam .ikon{color:#fff} .deklan{width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(255 255 255 / .35)}
 @media (prefers-reduced-motion:reduce){.tldalga i,.konumk.canli .kharita{animation:none}}
+
+/* Konuş düğmesi: kapalıyken sade, açıkken kırmızı ve nabız atar */
+.yazcubuk>.tldug{width:66px;height:66px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--kutu);color:var(--murekkep);border:2px solid var(--kenar);box-shadow:none;transform:none}
+.yazcubuk>.tldug small{font-size:.66rem;font-weight:700;line-height:1;letter-spacing:.01em} .yazcubuk>.tldug svg{width:26px;height:26px}
+.yazcubuk>.tldug.acik{background:#d61f2c;color:#fff;border-color:#fff;transform:scale(1.06);animation:tlNabiz 1.2s ease-out infinite} .yazcubuk>.tldug.acik small{font-size:.72rem;letter-spacing:.06em}
+@keyframes tlNabiz{0%{box-shadow:0 0 0 0 rgb(214 31 44 / .55)}100%{box-shadow:0 0 0 14px rgb(214 31 44 / 0)}}
+:root[data-gece] .yazcubuk>.tldug:not(.acik){color:var(--gy1)}
 </style>
 </head>
 <body>
@@ -2708,7 +2715,10 @@ const SOZLUK = {
   "Yazış'ta telsiz: \"Kime konuşacaksın\"dan Tapo kamerayı, odadaki telefonu, bir kişiyi ya da herkesi seç; Bas konuş ya da Sürekli. Aynı yere iki kişi aynı anda konuşamaz, sıra beklenir": "Walkie-talkie in Messages: under \"Talk to\" pick the Tapo camera, the phone in the room, one person or everyone; push to talk or always on. Two people can't talk to the same place at once, they take turns",
   "Her konuşma sohbete yazılır: \"Umut (Baba) Tapo kameraya 12 sn konuştu\"": "Every talk is noted in the chat: \"Umut (Daddy) talked to the Tapo camera for 12 s\"",
   "+ düğmesiyle fotoğraf çek, galeriden fotoğraf ya da dosya gönder, konumunu ya da 15 dakika, 1 saat, 8 saat canlı konumunu paylaş": "With the + button take a photo, send a photo or file from the gallery, share your location or your live location for 15 minutes, 1 hour or 8 hours",
-  "Sürekli konuşma ve canlı konum ekran kilitliyken de sürer (uygulamada)": "Always-on talk and live location keep going with the screen locked (in the app)"
+  "Sürekli konuşma ve canlı konum ekran kilitliyken de sürer (uygulamada)": "Always-on talk and live location keep going with the screen locked (in the app)",
+  "AÇIK": "ON",
+  "Başlat": "Start",
+  "Basılı tut": "Hold"
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -5391,9 +5401,9 @@ function telsizSerit() {
     if (!y) { el.hidden = dg.hidden = true; ust.hidden = true; return; } el.hidden = dg.hidden = false;
     el.replaceChildren(h('button', { type: 'button', class: 'tlkime', 'aria-haspopup': 'dialog', onclick: kimeAc }, h('i', { svg: y.pr ? parcaResim(y.pr) : y.svg }), h('span', {}, h('small', {}, 'Kime konuşacaksın'), h('b', {}, ham(y.ad))), h('em', { svg: IKON.asagi })),
       h('div', { class: 'tlkip', role: 'group', 'aria-label': 'Konuşma türü' }, [['bas', 'Bas konuş'], ['surekli', 'Sürekli']].map(([k, a]) => h('button', { type: 'button', 'aria-pressed': String((ayar.telsizMod || 'bas') === k), onclick: () => { if (telsizD.ben) telsizAc(false); ayar.telsizMod = k; ayarKaydet(); ciz(); } }, a))));
-    const mes = !b && g && telsizMesgulMu(y.id); dg.disabled = !!mes; dg.classList.toggle('acik', !!b); dg.setAttribute('aria-pressed', String(!!b)); dg.setAttribute('aria-label', T(kip() ? (b ? 'Konuşmayı durdur' : 'Konuşmaya başla') : 'Basılı tut, konuş'));
+    const mes = !b && g && telsizMesgulMu(y.id); dg.disabled = !!mes; dg.classList.toggle('acik', !!b); const dd = b ? (b.surekli ? 'dur' : 'bas') : kip() ? 'sur' : 'kapali'; if (dg.dataset.d !== dd) { if (dg.dataset.d && (dd === 'kapali' || dg.dataset.d === 'kapali' || dd === 'sur')) titret([b ? 35 : 20]); dg.dataset.d = dd; dg.innerHTML = b && b.surekli ? IKON.dur : IKON.hopar; dg.append(h('small', {}, b ? 'AÇIK' : kip() ? 'Başlat' : 'Basılı tut')); } dg.setAttribute('aria-pressed', String(!!b)); dg.setAttribute('aria-label', T(kip() ? (b ? 'Konuşmayı durdur' : 'Konuşmaya başla') : 'Basılı tut, konuş'));
     const sure = (z) => { const s = Math.floor((Date.now() - z) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-    if (b) { const y2 = yerler().find((x) => x.id === b.h) || y; ust.className = 'tlust ben'; ust.replaceChildren(h('span', { class: 'tldalga', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i')), h('span', {}, h('b', {}, ham(T('{kim} seni duyuyor', { kim: y2.ad }))), h('small', {}, ham(`${sure(b.bas)} · ${T(b.surekli ? 'Bitirmek için Durdur' : 'Bırakınca biter')}`))), b.surekli && h('button', { type: 'button', class: 'tldur', onclick: () => telsizAc(false) }, 'Durdur')); ust.hidden = false; saat = zamanla(ciz, 1000); }
+    if (b) { const y2 = yerler().find((x) => x.id === b.h) || y; ust.className = 'tlust ben'; ust.replaceChildren(h('span', { class: 'tldalga', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i')), h('span', {}, h('b', {}, ham(T('{kim} seni duyuyor', { kim: y2.ad }))), h('small', {}, ham(`${sure(b.bas)} · ${T(b.surekli ? 'Bitirmek için Durdur' : 'Bırakınca biter')}`))), b.surekli ? h('button', { type: 'button', class: 'tldur', onclick: () => telsizAc(false) }, 'Durdur') : ''); ust.hidden = false; saat = zamanla(ciz, 1000); }
     else if (g) { ust.className = 'tlust gelen'; ust.replaceChildren(h('i', { svg: parcaResim(g.pr) }), h('span', {}, h('b', {}, ham(T('{kim} sana konuşuyor', { kim: kisiTam(g) }))), h('small', {}, ham(mes ? T('Hat meşgul: {kim} bitirince sıra sende', { kim: kisiAdi(g) }) : T('Sesini duyuyorsun'))))); ust.hidden = false; }
     else if (telsizD.mesgul) { ust.className = 'tlust mesgul'; ust.replaceChildren(h('span', {}, h('b', {}, ham(telsizD.mesgul)))); ust.hidden = false; }
     else ust.hidden = true;
