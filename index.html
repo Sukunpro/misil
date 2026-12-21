@@ -651,6 +651,19 @@ body[data-sayfa=yakin]:not(.yhvde) #yhcev{bottom:auto;top:calc(env(safe-area-ins
 .yznok{display:flex;gap:3px;flex:none} .yznok b{width:5px;height:5px;border-radius:50%;background:currentColor;animation:yzz 1.2s infinite ease-in-out} .yznok b:nth-child(2){animation-delay:.15s} .yznok b:nth-child(3){animation-delay:.3s}
 @keyframes yzz{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}} @keyframes yzgel{from{opacity:0;transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.yznok b{animation:none}}
+/* İzleyenler: her bağlı telefon bir kart; tanımadık ya da ilk kez gelen turuncu kenarlı */
+.izl h3{margin:14px 0 2px;font-size:.95rem} .izl h3:first-child{margin-top:0}
+.izkart{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:18px;background:var(--zemin);border:1.5px solid var(--kenar)} .izkart.canli{border-color:#2a9d6b} .izkart.dikkat{border-color:#e0892b}
+.izkart>header{display:flex;align-items:center;gap:10px} .izkart>header>div{flex:1;min-width:0;display:flex;flex-direction:column} .izkart>header small{color:var(--soluk,inherit);font-size:.8rem}
+.izkafa{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--yuz)} .izkafa svg{width:30px;height:30px}
+.izrozet{flex:none;padding:3px 9px;border-radius:10px;font-size:.72rem;font-weight:700;white-space:nowrap} .izrozet.aile{background:#d7f2e5;color:#17633f} .izrozet.davet{background:#e6e0ff;color:#4b3aa8} .izrozet.kod{background:#dbe9fb;color:#24508f} .izrozet.uyar{background:#ffe3c7;color:#8a4a0b}
+.izuyari{margin:0;padding:6px 10px;border-radius:10px;background:#fff0de;color:#7a4208;font-size:.82rem}
+.izs{margin:0;display:grid;grid-template-columns:52px 1fr;gap:8px;font-size:.86rem;line-height:1.35} .izs>b{color:var(--soluk,inherit);font-weight:600} .izs>span{min-width:0;overflow-wrap:anywhere}
+.izyer{display:block;color:var(--soluk,inherit)} .izyerb{margin-left:8px;padding:1px 9px;border:1px solid var(--kenar);border-radius:10px;background:none;color:inherit;font-size:.78rem}
+.izol summary{cursor:pointer;font-size:.82rem;color:var(--soluk,inherit)} .izol ul{margin:6px 0 0;padding-left:18px;font-size:.8rem;line-height:1.5}
+.izdug{gap:8px;flex-wrap:wrap} .izdug .dugme{flex:1;min-height:40px;padding:6px 14px}
+.izengel>i svg{width:26px;height:26px;color:#c4472f} .kucukd{min-height:38px;padding:4px 12px;font-size:.85rem}
+.izengel>span{flex:1;min-width:0;display:flex;flex-direction:column} .izengel small{color:var(--soluk,inherit);font-size:.8rem} .izdug .dugme.dur{background:#c4472f;color:#fff}
 </style>
 </head>
 <body>
@@ -2458,6 +2471,7 @@ const SOZLUK = {
   // 2.9: yakın hatta dosya, ekran, çeviri
   'Yakın hatta mesajı yanıtlama, alıntılama, düzenleme (15 dakika) ve herkesten silme (2 gün)': 'Reply, quote, edit (15 minutes) and delete for everyone (2 days) on the nearby line', 'Yakın hattan sesli mesaj, fotoğraf ve dosya gönderme (en çok 25 MB, internetsiz)': 'Send voice messages, photos and files on the nearby line (up to 25 MB, no internet)', 'Yakın hat görüşmesinde ekran paylaşımı: bütün ekran ya da tek bir uygulama': 'Screen sharing in nearby line calls: the whole screen or a single app', 'Bütün sohbetlerde Türkçe ⇄ İngilizce çeviri: mesaja dokun, Çevir\'e bas; yazarken de çevirebilirsin': 'Turkish ⇄ English translation in every chat: tap a message and choose Translate; you can translate while typing too', 'Yakın hat görüşmesinde anlık sesli çeviri: söylediğin çevrilir, karşıda yazılır ve okunur': 'Live voice translation in nearby line calls: what you say is translated, shown and read aloud on the other phone', 'Uygulamada çeviri telefonun içinde yapılır, dil modeli bir kez iner': 'In the app, translation happens on the phone; the language model downloads once', 'İki telefona da yeni uygulama dosyasını kurmanız gerekir': 'Install the new app file on both phones', 'Çeviri için dil modeli bir kez internetle iner (yaklaşık 30 MB). İnternete bağlanınca yeniden dene.': 'The translation model downloads once over the internet (about 30 MB). Try again when you are online.', 'Ücretsiz çeviri sınırı doldu. Bir dakika sonra yeniden dene.': 'The free translation limit is used up. Try again in a minute.', 'Çeviri şu an yapılamadı. İnternet var mı?': 'Could not translate right now. Are you online?', 'Çevriliyor…': 'Translating…', 'Çeviri': 'Translation', 'Çevir': 'Translate', 'Çeviriyi gizle': 'Hide translation', 'Yazdığını çevir': 'Translate what you typed', 'Önce yaz, sonra çevir. Türkçe yazarsan İngilizceye, İngilizce yazarsan Türkçeye çevrilir.': 'Type first, then translate. Turkish becomes English, English becomes Turkish.', 'İngilizceye çevrildi. Geri almak için yeniden dokun.': 'Translated into English. Tap again to undo.', 'Türkçeye çevrildi. Geri almak için yeniden dokun.': 'Translated into Turkish. Tap again to undo.', '{kim} yakın hattan sesli mesaj gönderdi.': '{kim} sent a voice message on the nearby line.', '{kim} yakın hattan dosya gönderdi.': '{kim} sent a file on the nearby line.', 'Telefonda yer kalmamış olabilir.': 'The phone may be out of space.', 'Dosya hazırlanamadı.': 'Could not prepare the file.', 'Yakın hattan en çok 25 MB gönderilebilir.': 'The nearby line can send up to 25 MB.', 'Sesli mesaj': 'Voice message', 'Dosya': 'File', 'Görüşme': 'Call', 'Önce iki telefonu eşleştir.': 'Pair the two phones first.', 'Sesli mesaj daha gelmedi. Telefonlar yakın olunca kendiliğinden iner.': 'The voice message has not arrived yet. It downloads by itself when the phones are close.', 'Sesli mesaj açılamadı.': 'Could not open the voice message.', 'Dosya daha gelmedi. Telefonlar yakın olunca kendiliğinden iner.': 'The file has not arrived yet. It downloads by itself when the phones are close.', 'Dosya açılamadı.': 'Could not open the file.', 'Telefonda yer kalmadı, dosya inemedi.': 'The phone is out of space, the file could not download.', 'İndirilenler > Mishil klasörüne kaydedildi.': 'Saved to Downloads > Mishil.', 'Bu dosyayı açacak uygulama yok. İndirilenler > Mishil klasörüne kaydedildi.': 'No app can open this file. Saved to Downloads > Mishil.', 'Kaydetmek için depolama izni gerekiyor.': 'Saving needs storage permission.', 'Dosya kaydedilemedi.': 'Could not save the file.', 'İndirilenlere kaydet': 'Save to Downloads', 'Gidiyor %{n}': 'Sending {n}%', 'Gidiyor…': 'Sending…', 'Gönderen telefonda bu dosya artık yok.': 'The sending phone no longer has this file.', 'Dosya bozuk geldi.': 'The file arrived damaged.', 'İniyor %{n}': 'Downloading {n}%', 'İniyor…': 'Downloading…', 'Telefonlar yakın olunca iner.': 'Downloads when the phones are close.', 'Fotoğrafı aç': 'Open photo', 'Dosya ya da fotoğraf gönder': 'Send a file or photo', 'En çok 25 MB. Bluetooth yavaştır: büyük bir dosya birkaç dakika sürebilir. Telefonlar uzaklaşırsa kaldığı yerden sürer.': 'Up to 25 MB. Bluetooth is slow: a large file can take a few minutes. If the phones move apart, it resumes where it stopped.', 'Çeviri bu telefonun içinde yapılır, yazdıkların hiçbir yere gitmez. Dil modeli ilk çeviride bir kez internetle iner (yaklaşık 30 MB).': 'Translation happens on this phone, your messages go nowhere. The language model downloads once with the first translation (about 30 MB).', 'Çeviri için internet gerekir.': 'Translation needs the internet.', 'Paylaşılan ekran': 'Shared screen', '{kim} ekranını paylaşıyor. Görüntü geliyor…': '{kim} is sharing their screen. The picture is coming…', 'Bunun için uygulamanın yeni sürümü gerekiyor.': 'This needs the new version of the app.', 'Ekran paylaşımı başlatılamadı.': 'Could not start screen sharing.', 'Ekran paylaşılamadı.': 'Could not share the screen.', 'Ekranın paylaşılıyor. Durdurmak için Mishil\'e dön.': 'Your screen is being shared. Come back to Mishil to stop.', 'Ekran paylaşımı bitti.': 'Screen sharing ended.', 'Bu telefonda konuşma tanıma yok.': 'This phone has no speech recognition.', 'Dil modeli iniyor (yaklaşık 30 MB). İlk çeviri biraz sürebilir.': 'The language model is downloading (about 30 MB). The first translation may take a while.', 'Çeviri için dil modeli bir kez internetle iner. İnternete bağlanınca yeniden dene.': 'The translation model downloads once over the internet. Try again when you are online.', 'Konuşma tanıma için mikrofon izni gerekiyor.': 'Speech recognition needs microphone permission.', 'Konuşma tanıma internet istiyor. İnternetsiz çalışması için telefonun ayarlarından Türkçe ve İngilizce çevrimdışı konuşma paketini indir.': 'Speech recognition needs the internet. To make it work offline, download the Turkish and English offline speech packs in the phone settings.', 'Bu dil için konuşma paketi yok. Telefonun ayarlarından çevrimdışı konuşma paketini indir.': 'There is no speech pack for this language. Download the offline speech pack in the phone settings.', 'Konuşma tanıma bu telefonda çalışmadı.': 'Speech recognition did not work on this phone.', 'Ekranın paylaşılıyor': 'Your screen is shared', 'Konuştuğun dili değiştir': 'Change the language you speak', 'Dinliyor, konuş': 'Listening, speak', 'Anlık çeviri': 'Live translation', 'Çeviriyi sesli okumayı kapat': 'Stop reading translations aloud', 'Çeviriyi sesli oku': 'Read translations aloud', 'Çeviriyi kapat': 'Close translation', 'Cümleni söyle, biraz bekle. Çevirisi öteki telefonda yazılır ve okunur. Çeviri açıkken sesin doğrudan gitmez.': 'Say your sentence and pause. Its translation is shown and read aloud on the other phone. While translation is on, your raw voice is not sent.', 'Öteki telefonda çeviri açık. Söyledikleri burada çevrilmiş olarak çıkar.': 'Translation is on at the other phone. What they say appears here translated.', 'Ekran paylaşımını durdur': 'Stop screen sharing', 'Ekranını paylaş': 'Share your screen', 'Android sorar: bütün ekran mı, tek bir uygulama mı (Android 14 ve sonrası). Görüntü Bluetooth ile gider, saniyede birkaç kare.': 'Android asks: the whole screen or a single app (Android 14 and later). The picture goes over Bluetooth, a few frames a second.', 'Anlık çeviriyi kapat': 'Turn off live translation', 'Anlık sesli çeviri': 'Live voice translation', 'Ben Türkçe konuşuyorum': 'I speak Turkish', 'I speak English': 'I speak English', 'Söylediğin cümle telefonda yazıya dökülür, çevrilir; öteki telefonda yazı olarak çıkar ve sesli okunur. Çeviri açıkken ham sesin gitmez, karşının sesini duymaya devam edersin. Hoparlör kapalıyken daha iyi anlar.': 'Your sentence is written down on the phone and translated; it appears as text on the other phone and is read aloud. While translation is on, your raw voice is not sent, and you still hear the other person. It understands better with the speaker off.', 'Ekran paylaşımı ve çeviri': 'Screen sharing and translation',
  'Oto çeviri': 'Auto translate', 'Otomatik çeviri açık: İngilizce gelen mesajlar Türkçeye çevrilir.': 'Auto translate is on: English messages are translated into Turkish.', 'Otomatik çeviri açık: Türkçe gelen mesajlar İngilizceye çevrilir.': 'Auto translate is on: Turkish messages are translated into English.', 'Otomatik çeviri kapalı.': 'Auto translate is off.', '{kim} yazıyor': '{kim} is typing', '{a} ve {b} yazıyor': '{a} and {b} are typing', '{n} kişi yazıyor': '{n} people are typing', 'Yazma yerinin üstünde küçük Oto çeviri anahtarı': 'A small Auto translate switch on top of the message box', 'Karşındaki yazarken "yazıyor…" görünür (yakın hat ve oda sohbeti)': 'See "typing…" while the other person writes (nearby line and room chat)', 'Yazış başlığındaki yakın hat düğmesi artık başka yazının üstüne binmiyor': 'The nearby line button in the Chat header no longer overlaps other text',
+ 'Bilinmiyor (eski Mishil sürümü)': 'Unknown (older Mishil version)', 'Mishil uygulaması {s}': 'Mishil app {s}', 'Tarayıcı': 'Browser', 'Bilinmiyor': 'Unknown', 'Davet kodu: {ad}': 'Invite code: {ad}', 'Aile odası kodu': 'Family room code', 'İzleme kodu': 'Monitor code', 'Kendini tanıtmayan telefon': 'Phone that did not identify itself', 'Adsız telefon': 'Unnamed phone', 'Tanıtıyor…': 'Identifying…', 'Aracı sunucudan geçiyor, IP görünmüyor': 'Goes through a relay server, IP not visible', 'Okunuyor…': 'Reading…', 'Görünmüyor': 'Not visible', 'aynı wifi ağında': 'on the same wifi', 'bu evin internetinden': 'from this home\'s internet', 'internetten': 'over the internet', 'Konum bulunamadı (internet gerekir).': 'Location not found (needs internet).', 'Nereden?': 'Where from?', 'Gizli yerel adres': 'Hidden local address', 'girdi': 'joined', 'çıktı': 'left', 'atıldı': 'kicked', 'engellendi': 'blocked', 'engelli olduğu için geri çevrildi': 'turned away because blocked', 'Kendini tanıtmadı': 'Did not identify', 'Kodla girdi': 'Joined with code', 'Giriş çıkış geçmişi ({n})': 'Join and leave history ({n})', '{s} süredir bağlı': 'connected for {s}', 'görüntü izliyor': 'watching video', 'yalnız sohbet': 'chat only', 'Bu telefon adını ve cihazını söylemedi. Tanımıyorsan engelle.': 'This phone did not share its name or device. Block it if you do not know it.', 'İlk kez görülüyor. Tanımıyorsan engelle ve kodu değiştir.': 'Seen for the first time. If you do not know it, block it and change the code.', 'Cihaz': 'Device', 'Kod': 'Code', 'Giriş': 'Visits', '{n}. giriş': 'visit {n}', 'ilk {s}': 'first {s}', 'toplam {s}': 'total {s}', '{n} kez geri çevrildi': 'turned away {n} times', 'At': 'Kick', 'Engelle': 'Block', 'Kaydı sil': 'Delete record', 'Bu liste odayı taşıyan telefonda ya da aile odasındaki telefonlarda görünür.': 'This list is shown on the phone that holds the room, or on phones in the family room.', 'İzleyenler': 'Viewers', '{ad} engellensin mi? Bu telefon bir daha bu odaya giremez. Engeli sonra kaldırabilirsin.': 'Block {ad}? This phone will not be able to join this room again. You can unblock it later.', '{ad} odadan atılsın mı? On beş dakika giremez.': 'Kick {ad} out of the room? They cannot join for fifteen minutes.', 'Gitmedi. Odayı taşıyan telefon bağlı değil.': 'Not sent. The phone holding the room is not connected.', 'Engellendi. Kodu bildiğinden şüpheleniyorsan kodu da değiştir.': 'Blocked. If you think they know the code, change the code too.', 'Odadan atıldı, on beş dakika giremez.': 'Kicked out, they cannot join for fifteen minutes.', 'Engel kaldırıldı.': 'Unblocked.', 'Kayıt silindi.': 'Record deleted.', 'Odayı taşıyan telefondan liste isteniyor…': 'Asking the phone that holds the room for the list…', 'Şu an bağlı ({n})': 'Connected now ({n})', 'Şu an bağlı telefon yok.': 'No phone is connected right now.', 'Engellenenler ({n})': 'Blocked ({n})', '{s} saatine kadar atıldı': 'kicked until {s}', '{s} tarihinden beri engelli': 'blocked since {s}', 'Engeli kaldır': 'Unblock', 'Daha önce girenler ({n})': 'Joined before ({n})', 'Tanımadığın biri girdiyse engelle. İzleme koduyla girdiyse İzleme sayfasında Kodu değiştir\'e dokun, davetle girdiyse daveti Aile sayfasından kaldır. Cihaz bilgisini telefon kendisi söyler; IP bağlantının kendisinden okunur. "Nereden?" konumu yaklaşık gösterir ve IP\'yi bir konum servisine sorar.': 'If someone you do not know joined, block them. If they used the monitor code, tap Change code on the Monitor page; if they used an invite, remove it on the Family page. The phone reports its own device details; the IP is read from the connection itself. "Where from?" shows an approximate location by asking a location service about the IP.', 'Kim bağlı, hangi cihaz ve kodla; at ya da engelle': 'Who is connected, with which device and code; kick or block', 'Kimler izliyor?': 'Who is watching?', 'Bu odaya girmen engellendi.': 'You are blocked from this room.', 'Odadan çıkarıldın. On beş dakika sonra yeniden deneyebilirsin.': 'You were removed from the room. You can try again in fifteen minutes.', 'Kimler bağlı, hangi telefon, tarayıcı ve IP ile, hangi kodla girdi; ne kadardır izliyor': 'See who is connected: phone, browser, IP, the code they used and how long they have watched', 'Tanımadığını at ya da engelle; giriş çıkış geçmişi kayıtlı kalır': 'Kick or block anyone you do not know; the join and leave history is kept', 'Aile sayfasında ve İzleme sayfasında "Kimler izliyor?"': '"Who is watching?" on the Family and Monitor pages',
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -2496,7 +2510,7 @@ function calanAdi(c) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.1'; // her sürümde build.gradle ile birlikte artar
+const SURUM_NO = '2.9.2'; // her sürümde build.gradle ile birlikte artar
 const SURUM = 'telefon'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -3124,7 +3138,7 @@ function izlemeyiKapat() {
   for (const k of [...esler.keys()]) esSil(k, 300); odaBosalt(); akisKapat(); degisti(); if (odaSayfasi()) ortakBaglan();
 }
 function kodYenile() { ebeveynlere('kapandi'); for (const k of [...esler.keys()]) esSil(k, 300); ayar.kod = kodUret(); ayarKaydet(); if (hat) hatKur(); }
-function esSil(k, gec = 0) { const e = esler.get(k); if (!e) return; esler.delete(k); zamanSil(e.kimZ); if (e.kisi && ![...esler.values()].some((x) => x.kisi && x.kisi.id === e.kisi.id)) odadanCik(e.kisi.id); hoparlorAl('es' + k); zamanla(() => { if (e.k) e.k.close(); e.pc.close(); }, gec); sayGuncelle(); kisSes(); }
+function esSil(k, gec = 0) { const e = esler.get(k); if (!e) return; izBitti(e); esler.delete(k); zamanSil(e.kimZ); if (e.kisi && ![...esler.values()].some((x) => x.kisi && x.kisi.id === e.kisi.id)) odadanCik(e.kisi.id); hoparlorAl('es' + k); zamanla(() => { if (e.k) e.k.close(); e.pc.close(); }, gec); sayGuncelle(); kisSes(); }
 function sayGuncelle() { const n = [...esler.values()].filter((e) => e.k && e.k.readyState === 'open').length; if (n !== izleyenSayisi) { izleyenSayisi = n; degisti(); } }
 // Bir şey çalarken, izlenirken ya da karın üstü sürerken ekran kilitlenmesin (kilitlenirse tarayıcı sesi ve kamerayı keser)
 let kilitMesgul = false;
@@ -3166,10 +3180,10 @@ function esAraci(h, kim, deneme, tam) {
   const eski = esler.get(kim), es = { pc: bosPc(), deneme, h, tam, araci: true, sonGelen: Date.now(), kisi: eski && eski.kisi, k: new AraciKanal(h, kim, deneme) }; if (eski) eski.pc.close(); esler.set(kim, es); h.yolla('aracihazir', deneme, kim); esKanal(es, kim);
 }
 function esKanal(es, kim) {
-  es.k.onopen = () => { if (es.tam) gunlukYaz('Bir telefon izlemeye başladı'); sayGuncelle(); if (es.tam) esYolla(es, 'gunluk', gunluk.slice(0, 30)); esYolla(es, 'oda', odaBilgi()); esYolla(es, 'mesajlar', mesajlar.slice(es.araci ? -30 : -60)); if (es.h.oto) esYolla(es, 'idler', odaIdler()); durumYolla(true);
-    if (!es.h.oto && !es.h.misafir) es.kimZ = zamanla(() => { if (esler.get(kim) === es && !es.kisi) { es.kisi = { id: 'eski' + kim.slice(0, 12), ad: '', un: '', pr: 'top', eski: true }; odayaGir(es.kisi); } }, 4000); };
+  es.k.onopen = () => { izBasla(es, kim); if (es.tam) gunlukYaz('Bir telefon izlemeye başladı'); sayGuncelle(); if (es.tam) esYolla(es, 'gunluk', gunluk.slice(0, 30)); esYolla(es, 'oda', odaBilgi()); esYolla(es, 'mesajlar', mesajlar.slice(es.araci ? -30 : -60)); if (es.h.oto) esYolla(es, 'idler', odaIdler()); durumYolla(true);
+    if (!es.h.oto && !es.h.misafir) es.kimZ = zamanla(() => { if (esler.get(kim) === es && !es.kisi && !es.atildi) { es.kisi = { id: 'eski' + kim.slice(0, 12), ad: '', un: '', pr: 'top', eski: true }; odayaGir(es.kisi); } }, 4000); };
   es.k.onclose = () => { if (esler.get(kim) === es) esSil(kim); };
-  es.k.onmessage = (e) => { try { const m = JSON.parse(e.data); if (misKis(es.h)) return misIs(m, es); if (m.tip === 'haber' && es.h.misafir && m.veri && ['esit', 'dosya', 'plan'].includes(m.veri.is)) return; if (m.tip === 'komut') komut(m.veri.ad, m.veri.deger); if (['kimim', 'ciktim', 'mesaj', 'aldim', 'gordum', 'hediye', 'dinledim', 'sesmesaj', 'duzenle', 'sil', 'arama', 'yaziyor'].includes(m.tip)) odaIsle(m.tip, m.veri, es); if (m.tip === 'kimim' && es.h.misafir) misGirdi(es); if (m.tip === 'birlestir' && es.h.oto) birlestirGeldi(m.veri); if (m.tip === 'kamera') es.kam = !!m.veri; if (m.tip === 'kamerau') es.kamU = !!m.veri; if (m.tip === 'gorus') gorusTasi(m.veri, es); if (m.tip === 'haber') haberTasi(m.veri, es); if (m.tip === 'ses') es.sesZ = sesGeldi(m.veri, es); if (m.tip === 'sesiste') sesYolla(es, m.veri); if (m.tip === 'yagmur') yagmurGeldi(m.veri, es); if (m.tip === 'konusTur') es.surekli = m.veri === 'surekli'; if (m.tip === 'konus' && es.ses) { es.konusan = m.veri; esKonus(es, kim, m.veri); kisSes(); } } catch (x) { console.error(x); } };
+  es.k.onmessage = (e) => { try { const m = JSON.parse(e.data); if (es.atildi || (m.tip === 'kimim' && izOnce(es, kim, m.veri))) return; if (misKis(es.h)) { misIs(m, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); return; } if (['izliste', 'izat', 'izkaldir', 'izsil'].includes(m.tip)) return izUzakIs(m, es); if (m.tip === 'haber' && es.h.misafir && m.veri && ['esit', 'dosya', 'plan'].includes(m.veri.is)) return; if (m.tip === 'komut') komut(m.veri.ad, m.veri.deger); if (['kimim', 'ciktim', 'mesaj', 'aldim', 'gordum', 'hediye', 'dinledim', 'sesmesaj', 'duzenle', 'sil', 'arama', 'yaziyor'].includes(m.tip)) odaIsle(m.tip, m.veri, es); if (m.tip === 'kimim') izKimlik(es, kim, m.veri); if (m.tip === 'kimim' && es.h.misafir) misGirdi(es); if (m.tip === 'birlestir' && es.h.oto) birlestirGeldi(m.veri); if (m.tip === 'kamera') es.kam = !!m.veri; if (m.tip === 'kamerau') es.kamU = !!m.veri; if (m.tip === 'gorus') gorusTasi(m.veri, es); if (m.tip === 'haber') haberTasi(m.veri, es); if (m.tip === 'ses') es.sesZ = sesGeldi(m.veri, es); if (m.tip === 'sesiste') sesYolla(es, m.veri); if (m.tip === 'yagmur') yagmurGeldi(m.veri, es); if (m.tip === 'konusTur') es.surekli = m.veri === 'surekli'; if (m.tip === 'konus' && es.ses) { es.konusan = m.veri; esKonus(es, kim, m.veri); kisSes(); } } catch (x) { console.error(x); } };
 }
 async function esKur(h, kim, deneme, tam) {
   const eski = esler.get(kim); if (eski) eski.pc.close();
@@ -3253,6 +3267,8 @@ class Izleyici {
     }
     if (tip === 'ninnial' && ninniBek) ninniBek(v); if (tip === 'misbitti') { ayar.esKod = ''; ayar.rol = ayar.kuruldu ? 'bebek' : 'ebeveyn'; ayarKaydet(); odaV.misafir = null; bildir('Davetin süresi doldu ya da kaldırıldı.'); return zamanla(() => { if (gorunum === 'izle') ciz(); else git('izle'); }); }
     if (tip === 'kapandi') { this.ui.bekle('Bebek telefonunda izleme kapatıldı.'); this.kopar(); this.yeniDeneme(); }
+    if (tip === 'izliste') izUzakGeldi(v);
+    if (tip === 'atildin') { const e = v && v.neden === 'engel'; this.atildi = true; this.kapat(true); if (e && !this.oto) { ayar.esKod = ''; ayarKaydet(); } this.ui.bekle(e ? 'Bu odaya girmen engellendi.' : 'Odadan çıkarıldın. On beş dakika sonra yeniden deneyebilirsin.'); }
   }
   kopar() { if (this.hicBaglandi && !this.kopuk) { this.kopuk = true; this.ui.kopuk(true); } }
   // Ortak odada taşıyan yoksa bu telefon taşır
@@ -3280,7 +3296,7 @@ class Izleyici {
   async kareBak() { const pc = this.pc; try { const v = [...(await pc.getStats()).values()].find((x) => x.type === 'inbound-rtp' && x.kind === 'video'); if (!v || pc !== this.pc) return; const n = v.framesReceived || 0; if (n === this.sonKare) this.takili++; else { this.takili = 0; this.yenilendi = false; } this.sonKare = n; } catch {} }
   dogrudanDene() { this.araci = false; this.basarisiz = 0; this.yeniDeneme(); this.katil(); }
   gonder(tip, veri) { if (this.k && this.k.readyState === 'open' && this.bagli) { this.k.send(JSON.stringify({ tip, veri })); return true; } return false; }
-  kimimYolla() { this.bek = this.sade && !odaSayfasi(); this.gonder('kimim', { ...kimligim(), ...(this.bek ? { bek: 1 } : {}) }); }
+  kimimYolla() { this.bek = this.sade && !odaSayfasi(); this.gonder('kimim', { ...kimligim(), cihaz: cihazBilgi(), ...(this.bek ? { bek: 1 } : {}) }); }
   komut(ad, deger) { if (!this.gonder('komut', { ad, deger })) bildir('Komut gitmedi. Bebek telefonu bağlı değil.'); }
   // Telefonda ya da bilgisayarda çalan ses, konuşma hattından odaya gider (aktar.js)
   async aktar(iz) {
@@ -3354,7 +3370,7 @@ function ortakBirak() {
 }
 
 /* ---------- Odayı taşıma ---------- */
-const hatAc = (kod) => { const h = new Hat('bebek', kod, (t, v, k) => bebekMesaj(h, t, v, k).catch(console.error)); h.oto = !!ayar.odaKod && kod === ayar.odaKod; h.bas = Date.now(); return h; };
+const hatAc = (kod) => { const h = new Hat('bebek', kod, (t, v, k) => bebekMesaj(h, t, v, k).catch(console.error)); h.oto = !!ayar.odaKod && kod === ayar.odaKod; h.kodu = kod; h.bas = Date.now(); return h; };
 // Taşıyan yoksa ya da ayrıldıysa bu telefon taşır. onceki: odadakilerin listesi, giden: ayrılan telefon, haber: kendi çıkışını yazdı mı
 function odaEvOl({ giden = '', haber = true } = {}) {
   const i = izleyici, l = i && i.hicBaglandi ? odaV.kisiler : []; if (i) { i.kapat(true); izleyici = null; }
@@ -3968,7 +3984,7 @@ sayfalar.kamera = () => {
     const kopyala = () => panoYaz(kodYaz(ayar.kod)).then(() => bildir('Kod kopyalandı. Öteki telefonda Yapıştır\'a dokun.'), () => bildir('Kopyalanamadı. Kodu elle yaz.'));
     const paylas = async () => { try { await paylasMetin(T('Mishil izleme'), T('Mishil odamızın kodu: {k}. Uygulamada Yapıştır\'a dokun ya da bağlantıyı aç:', { k: kodYaz(ayar.kod) }), baglanti()); } catch (e) { if (e.name !== 'AbortError') bildir('Paylaşılamadı. Kodu elle yaz.'); } };
     const ek = h('div', { class: 'ekran' }, v); yagmurKur(ek); sonAkis = akis; vid = v;
-    kap.replaceChildren(ek, durum, h('div', { class: 'sira' }, akis.tapo ? h('button', { class: 'dugme ikinci', onclick: () => git('tapo') }, 'Kamerayı yönet') : h('button', { class: 'dugme ikinci', onclick: () => kameraCevir().catch((e) => bildir(izinMesaji(e, 'kamera'))) }, 'Kamerayı çevir'), h('button', { class: 'dugme ikinci', onclick: () => karart(true, false) }, 'Ekranı karart'), h('button', { class: 'dugme ikinci', onclick: () => git('yazis') }, 'Yazış')),
+    kap.replaceChildren(ek, durum, h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.goz, onclick: izPanel }, 'Kimler izliyor?'), h('div', { class: 'sira' }, akis.tapo ? h('button', { class: 'dugme ikinci', onclick: () => git('tapo') }, 'Kamerayı yönet') : h('button', { class: 'dugme ikinci', onclick: () => kameraCevir().catch((e) => bildir(izinMesaji(e, 'kamera'))) }, 'Kamerayı çevir'), h('button', { class: 'dugme ikinci', onclick: () => karart(true, false) }, 'Ekranı karart'), h('button', { class: 'dugme ikinci', onclick: () => git('yazis') }, 'Yazış')),
       h('section', { class: 'yigin genis', style: 'text-align:center' }, h('h2', {}, 'Diğer telefonu eşle'), h('p', {}, 'Diğer telefonun kamerasıyla okut:'), karekod(baglanti()), h('p', { class: 'soluk' }, 'ya da orada Mishil\'ı açıp kodu yaz'), h('button', { type: 'button', class: 'pin', 'aria-label': 'Kodu kopyala', onclick: kopyala }, ham(kodYaz(ayar.kod))), h('div', { class: 'sira' }, h('button', { class: 'dugme ikinci', svg: IKON.kopya, onclick: kopyala }, 'Kodu kopyala'), h('button', { class: 'dugme', svg: IKON.gonder, onclick: paylas }, 'Kodu gönder'))),
       h('p', { class: 'not genis' }, 'Bu kodu bilen odayı izleyebilir. Yalnızca güvendiğin kişilere ver.'), arka,
       h('button', { class: 'dugme ikinci tam', onclick: () => { if (confirm(T('Yeni kod üretilsin mi? Eşlenmiş bütün telefonların bağlantısı kesilir.'))) { kodYenile(); ciz(); } } }, 'Kodu değiştir'), h('button', { class: 'dugme tam dur', onclick: () => { izlemeyiKapat(); ciz(); } }, 'İzlemeyi kapat'));
@@ -5144,6 +5160,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.2', ['Kimler bağlı, hangi telefon, tarayıcı ve IP ile, hangi kodla girdi; ne kadardır izliyor', 'Tanımadığını at ya da engelle; giriş çıkış geçmişi kayıtlı kalır', 'Aile sayfasında ve İzleme sayfasında "Kimler izliyor?"']],
   ['2.9.1', ['Yazma yerinin üstünde küçük Oto çeviri anahtarı', 'Karşındaki yazarken "yazıyor…" görünür (yakın hat ve oda sohbeti)', 'Yazış başlığındaki yakın hat düğmesi artık başka yazının üstüne binmiyor', 'İki telefona da yeni uygulama dosyasını kurmanız gerekir']],
   ['2.9', ['Yakın hatta mesajı yanıtlama, alıntılama, düzenleme (15 dakika) ve herkesten silme (2 gün)', 'Yakın hattan sesli mesaj, fotoğraf ve dosya gönderme (en çok 25 MB, internetsiz)', 'Yakın hat görüşmesinde ekran paylaşımı: bütün ekran ya da tek bir uygulama', 'Bütün sohbetlerde Türkçe ⇄ İngilizce çeviri: mesaja dokun, Çevir\'e bas; yazarken de çevirebilirsin', 'Yakın hat görüşmesinde anlık sesli çeviri: söylediğin çevrilir, karşıda yazılır ve okunur', 'Uygulamada çeviri telefonun içinde yapılır, dil modeli bir kez iner', 'İki telefona da yeni uygulama dosyasını kurmanız gerekir']],
   ['2.8', ['Yakın hatta görüntülü arama: internet olmadan birbirinizi görerek konuşun', 'Görüşme sırasında kamerayı açıp kapatabilir, ön ve arka kamera arasında geçebilirsiniz', 'Yazış\'taki yakın hat bildirimi başlığa küçük, mor bir düğme olarak taşındı', 'İlk eşleşmeden sonra yakın hat sayfasının kayması düzeldi', 'İki telefona da yeni uygulama dosyasını kurmanız gerekir']],
@@ -7393,7 +7410,7 @@ function misSuz(es, tip, veri) {
   const pc = misPc(es.h); // anne babanın kendi bilgisayarı: kamerayı da çevirir
   if (tip === 'durum') return { seviye: veri.seviye, hal: veri.hal, uyari: false, hareket: veri.hareket, dil: veri.dil, calan: veri.calan, pil: null, sarj: null, ses: 0, oto: false, lamba: false, gizli: veri.gizli, mikDurdu: veri.mikDurdu, tapo: veri.tapo ? { canli: veri.tapo.canli, yon: pc && veri.tapo.yon, yerler: pc ? veri.tapo.yerler : [], bulut: false, gizli: veri.tapo.gizli } : null, surum: veri.surum, klipler: [] };
   if (tip === 'oda') { const r = misafirler.al(es.h.misafir) || {}; return { kisiler: veri.kisiler.map((k) => ({ id: k.mis ? k.id : 'e-' + k.id.slice(0, 4), ad: k.ad, un: k.un, pr: k.pr })), tanidik: [], bekleyen: [], kam: [], ev: '', bebek: veri.bebek, misafir: { bit: r.bit || 0, pc: r.pc ? 1 : 0 } }; }
-  return ['yagmur', 'kapandi', 'misbitti', 'ninnial'].includes(tip) ? veri ?? null : undefined;
+  return ['yagmur', 'kapandi', 'misbitti', 'ninnial', 'atildin'].includes(tip) ? veri ?? null : undefined;
 }
 function misIs(m, es) {
   if (m.tip === 'kimim') { odaIsle('kimim', m.veri, es); const r = misafirler.al(es.h.misafir); if (r && es.kisi) misafirler.yaz({ ...r, kisi: es.kisi, son: Date.now() }); } else if (m.tip === 'ciktim') odaIsle('ciktim', null, es);
@@ -7438,7 +7455,7 @@ sayfalar.aile = () => {
     dav.replaceChildren(...(m.length ? [h('h2', {}, 'Açık davetler'), ...m.map((r) => h('div', { class: 'davet' }, h('i', { svg: parcaResim((r.kisi && r.kisi.pr) || 'kitap') }), h('span', {}, h('b', {}, ham((r.kisi && kisiAdi(r.kisi)) || r.ad || T('Davetli'))), h('small', {}, ham([izliyor(r) ? T('Şu an izliyor') : r.son ? T('En son {s}', { s: onceYaz(r.son) }) : T('Henüz girmedi'), r.bit ? T('{s} kaldı', { s: r.bit - Date.now() > 36 * 3600e3 ? T('{n} gün', { n: Math.round((r.bit - Date.now()) / GUN_MS) }) : kisaSure(r.bit - Date.now()) }) : T('süresiz')].join(', ')))), h('button', { type: 'button', class: 'ikon', 'aria-label': 'Daveti yeniden gönder', svg: IKON.gonder, onclick: () => gonder(r) }), h('button', { type: 'button', class: 'ikon', 'aria-label': 'Daveti kaldır', svg: IKON.cop, onclick: () => { if (confirm(T('Bu davet kaldırılsın mı? Kodu artık çalışmaz.'))) misafirler.sil(r.id); } })))] : []));
     nin.replaceChildren(h('h2', {}, 'Ninniler'), ...n.map((r) => h('div', { class: 'davet' }, h('i', { svg: parcaResim((r.kim && r.kim.pr) || 'kitap') }), h('span', {}, h('b', {}, ham(r.kim && r.kim.id !== ayar.cihaz ? T('{kim} ninni gönderdi', { kim: kisiAdi(r.kim) }) : r.ad)), h('small', {}, ham(`${r.kim && r.kim.id !== ayar.cihaz ? r.ad + ', ' : ''}${sureYaz(r.sn)}`))), h('button', { type: 'button', class: 'ikon', 'aria-label': 'Ninniyi sil', svg: IKON.cop, onclick: () => { if (!confirm(T('Bu ninni iki telefondan da silinsin mi?'))) return; ninniler.sil(r.id); ninniler.yeni({ id: r.id, sil: 1 }); } }), calDugme(r.id))), h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.mik, onclick: () => ninniKaydet() }, 'Sen de ninni kaydet'));
   };
-  ic.append(...[YERLI && h('button', { type: 'button', class: 'sabahk', svg: IKON.yhkilit, onclick: () => git('yakin') }, h('span', {}, h('b', {}, 'Yakın hat'), h('small', {}, 'İnternet olmadan yazışın ve konuşun'))), dav, cagir, nin].filter(Boolean)); ciz_(); const z = tekrarla(ciz_, 2000); for (const d of [misafirler, ninniler]) d.dinle.add(ciz_); ayril = () => { zamanSil(z); for (const d of [misafirler, ninniler]) d.dinle.delete(ciz_); dCal.oge.pause(); }; return h('div', { class: 'ev ailesayfa' }, ustAlt('Aile', 'Odaya girebilenler'), mob, h('div', { class: 'tepsi' }, ic));
+  ic.append(...[(evde() || (izleyici && izleyici.oto)) && h('button', { type: 'button', class: 'sabahk izgir', svg: IKON.goz, onclick: izPanel }, h('span', {}, h('b', {}, 'İzleyenler'), h('small', {}, 'Kim bağlı, hangi cihaz ve kodla; at ya da engelle'))), YERLI && h('button', { type: 'button', class: 'sabahk', svg: IKON.yhkilit, onclick: () => git('yakin') }, h('span', {}, h('b', {}, 'Yakın hat'), h('small', {}, 'İnternet olmadan yazışın ve konuşun'))), dav, cagir, nin].filter(Boolean)); ciz_(); const z = tekrarla(ciz_, 2000); for (const d of [misafirler, ninniler]) d.dinle.add(ciz_); ayril = () => { zamanSil(z); for (const d of [misafirler, ninniler]) d.dinle.delete(ciz_); dCal.oge.pause(); }; return h('div', { class: 'ev ailesayfa' }, ustAlt('Aile', 'Odaya girebilenler'), mob, h('div', { class: 'tepsi' }, ic));
 };
 
 /* ---------- Bilgisayarda izle ----------
@@ -7469,6 +7486,151 @@ async function canlan(k, gonder, don) {
   try { for (const [x, y] of CANLAN[k][2]) { await gonder({ is: 'yon', x, y }); await new Promise((r) => zamanla(r, 420)); await gonder({ is: 'yonDur' }); await new Promise((r) => zamanla(r, 120)); } if (don) await don(); } catch (e) { if (e instanceof KopruHata) bildir(ham(tapoHata(e))); } finally { canli = false; document.querySelectorAll('.canlanl button').forEach((b) => { b.disabled = false; }); }
 }
 const canlanKur = (gonder, don) => h('div', { class: 'canlan' }, h('h3', {}, 'Kamera canlansın'), h('div', { class: 'dortlu canlanl' }, Object.entries(CANLAN).map(([k, [ad, yol]]) => h('button', { type: 'button', svg: S(yol), onclick: () => canlan(k, gonder, don) }, h('span', {}, ad)))));
+
+/* ===== İZLEYENLER: odaya bağlanan her telefonun kaydı; tanımadığını at ya da engelle =====
+   Kayıtlar yalnızca odayı taşıyan telefonda durur. IP doğrudan bağlantıdan okunur, aracıdan geçen bağlantıda görünmez.
+   Cihaz bilgisini telefon kendisi söyler; IP ise bağlantının kendisinden gelir. */
+
+/* ---------- İzleyen tarafı: kendini tanıtırken cihazını da söyler ---------- */
+let cihazUA = null;
+(async () => { try { const d = navigator.userAgentData; if (d && d.getHighEntropyValues) cihazUA = await d.getHighEntropyValues(['model', 'platformVersion', 'fullVersionList']); } catch {} })();
+function cihazBilgi() {
+  const d = navigator.userAgentData, u = cihazUA || {}; let y = ''; try { y = YERLI && YERLI.cihazAdi ? String(YERLI.cihazAdi() || '') : ''; } catch {}
+  const mk = ((u.fullVersionList || (d && d.brands) || []).filter((b) => !/Not.?A.?Brand|Chromium/i.test(b.brand)).map((b) => `${b.brand} ${String(b.version).split('.')[0]}`)[0]) || '';
+  return { ua: navigator.userAgent.slice(0, 300), y: y.slice(0, 80), m: String(u.model || '').slice(0, 40), p: d ? `${d.platform || ''} ${u.platformVersion || ''}`.trim().slice(0, 40) : '', t: mk.slice(0, 40), u: YERLI ? 1 : 0, s: SURUM_NO, e: `${screen.width}x${screen.height}`, dl: String(navigator.language || '').slice(0, 12) };
+}
+const cihazSuz = (c) => (c && typeof c === 'object' ? Object.fromEntries(['ua', 'y', 'm', 'p', 't', 's', 'e', 'dl'].map((k) => [k, String(c[k] || '').slice(0, k === 'ua' ? 300 : 80)]).concat([['u', c.u ? 1 : 0]])) : null);
+// "SM-S918B · Android 14 · Chrome 131" gibi okunur bir satır
+function cihazYaz(c) {
+  if (!c) return T('Bilinmiyor (eski Mishil sürümü)'); const ua = c.ua || '', l = [];
+  const an = ua.match(/Android ([\d.]+)(?:; ([^;)]+))?/), ios = ua.match(/(iPhone|iPad|iPod).*? OS (\d+(?:_\d+)*)/);
+  let model = c.m || (an && an[2] && !/^(K|wv|Linux|Mobile)$/i.test(an[2].trim()) ? an[2].replace(/\s*Build\/.*/, '').trim() : '');
+  const os = an ? `Android ${an[1]}` : ios ? `${ios[1] === 'iPad' ? 'iPadOS' : 'iOS'} ${ios[2].replace(/_/g, '.')}` : /Windows NT/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? (navigator.maxTouchPoints > 1 && /Safari/.test(ua) && !/Chrome/.test(ua) ? 'macOS ya da iPad' : 'macOS') : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : c.p || '';
+  if (ios && !model) model = ios[1];
+  const b = c.u ? T('Mishil uygulaması {s}', { s: c.s || '?' }) : (([r, ad]) => { const m = ua.match(r); return m ? `${ad} ${m[1] || ''}`.trim() : ''; })(
+    [[/SamsungBrowser\/(\d+)/, 'Samsung İnternet'], [/EdgA?\/(\d+)/, 'Edge'], [/OPR\/(\d+)/, 'Opera'], [/YaBrowser\/(\d+)/, 'Yandex'], [/(?:Firefox|FxiOS)\/(\d+)/, 'Firefox'], [/CriOS\/(\d+)/, 'Chrome'], [/; wv\).*Chrome\/(\d+)/, 'WebView'], [/Chrome\/(\d+)/, 'Chrome'], [/Version\/(\d+)[\d.]* .*Safari/, 'Safari']].find(([r]) => r.test(ua)) || [/$^/, c.t || T('Tarayıcı')]);
+  if (c.y) l.push(c.y); else { if (model) l.push(model); if (os) l.push(os); } if (b) l.push(b); if (!c.u && c.s) l.push(`Mishil ${c.s}`); return l.join(' · ') || T('Bilinmiyor');
+}
+
+/* ---------- Odayı taşıyan telefon: kayıt ve engel ---------- */
+const IZ_KAYIT = 'misil.izkayit', IZ_ENGEL = 'misil.engel', AT_SURE = 15 * 60e3;
+let izKayit = oku(IZ_KAYIT, []), engeller = oku(IZ_ENGEL, []), izBizIp = '';
+if (!Array.isArray(izKayit)) izKayit = []; if (!Array.isArray(engeller)) engeller = [];
+const izSakla = () => { izKayit = izKayit.sort((a, b) => b.son - a.son).slice(0, 60); yaz(IZ_KAYIT, izKayit); }, engelSakla = () => { engeller = engeller.filter((x) => !x.bit || x.bit > Date.now()).slice(-80); yaz(IZ_ENGEL, engeller); };
+const izBul = (k) => izKayit.find((r) => r.k === k);
+const ozelIp = (ip) => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|169\.254\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|fe80|f[cd]|::1)/i.test(ip) || /\.local$/i.test(ip);
+function izKodu(hh) {
+  if (!hh) return { ad: T('Bilinmiyor'), son: '' }; const kod = hh.misafir ? hh.kod : hh.oto ? ayar.odaKod : hh.kodu || ayar.kod, son = kod ? String(kod).slice(-4) : '';
+  if (hh.misafir) { const r = misafirler.al(hh.misafir) || {}; return { ad: T('Davet kodu: {ad}', { ad: r.ad || T('Davetli') }), son, tur: 'davet' }; }
+  return hh.oto ? { ad: T('Aile odası kodu'), son, tur: 'aile' } : { ad: T('İzleme kodu'), son, tur: 'kod' };
+}
+const izAnahtar = (es, kim) => (es.kisi && es.kisi.id && !es.kisi.eski ? es.kisi.id : 'p:' + kim);
+function engelli(k, ip) { const s = Date.now(); return engeller.find((x) => (!x.bit || x.bit > s) && ((k && x.k === k) || (ip && x.ip && x.ip === ip))); }
+function izOlay(r, ne, es) { r.ol = [...(r.ol || []), [Date.now(), ne, es ? izKodu(es.h).ad : '', (es && es.ip) || '']].slice(-30); }
+
+// Kanal açıldı: kim olduğunu söylemezse beş saniye sonra "kendini tanıtmadı" diye yazılır
+function izBasla(es, kim) { es.izT = Date.now(); es.kim = kim; es.izZ = zamanla(() => { if (esler.get(kim) === es && !es.izK) izKimlik(es, kim, null); }, 5000); izYol(es, kim); }
+// Kimim geldiğinde, odaya girmeden önce: engelliyse geri çevrilir
+function izOnce(es, kim, v) { const k = v && v.id ? String(v.id).slice(0, 40) : ''; const e = engelli(k, es.ip); if (!e) return false; const r = izBul(k); if (r) { r.red = (r.red || 0) + 1; izOlay(r, 'r', es); izSakla(); } izKes(es, kim, e.bit ? 'at' : 'engel'); return true; }
+function izKimlik(es, kim, v) {
+  if (es.atildi) return; if (es.izK && v && es.izK.startsWith('p:') && es.kisi && !es.kisi.eski) { const g = izBul(es.izK); if (g && g.n <= 1) izKayit = izKayit.filter((r) => r !== g); es.izK = ''; } if (es.izK) return; zamanSil(es.izZ); if (v && v.cihaz) es.cihaz = cihazSuz(v.cihaz); const k = izAnahtar(es, kim), s = Date.now(); es.izK = k;
+  let r = izBul(k); const kisi = es.kisi && !es.kisi.eski ? es.kisi : null;
+  if (!r) { r = { k, ilk: s, son: s, n: 0, top: 0, ol: [] }; izKayit.push(r); }
+  const sonC = (r.ol || []).filter((o) => o[1] === 'c').pop(); if (!(sonC && s - sonC[0] < 60e3 && r.sonKod === izKodu(es.h).ad)) { r.n++; izOlay(r, 'g', es); } // bir dakikadan kısa kopma aynı giriş sayılır
+  Object.assign(r, { ad: kisi ? kisi.ad : '', un: kisi ? kisi.un : '', pr: kisi ? kisi.pr : 'top', tanitmadi: !kisi ? 1 : 0, mis: es.h && es.h.misafir ? 1 : 0, son: s, sonKod: izKodu(es.h).ad, kodSon: izKodu(es.h).son, cihaz: es.cihaz || r.cihaz || null, ...(es.ip ? { ip: es.ip, ipT: es.ipT } : {}) });
+  izSakla(); izUzakYay();
+}
+function izBitti(es) { zamanSil(es.izZ); if (!es.izK) return; const r = izBul(es.izK); if (!r) return; const s = Date.now(); r.top += Math.max(0, s - es.izT); r.son = s; izOlay(r, es.atildi ? (es.atildi === 'engel' ? 'e' : 'a') : 'c', es); es.izK = ''; izSakla(); izUzakYay(); }
+// Doğrudan bağlantıda karşının adresi
+async function izYol(es, kim) {
+  if (es.araci) { es.ipT = 'araci'; return; } for (let i = 0; i < 8 && esler.get(kim) === es; i++) {
+    try {
+      const st = await es.pc.getStats(), l = [...st.values()], t = l.find((x) => x.type === 'transport' && x.selectedCandidatePairId), c = (t && st.get(t.selectedCandidatePairId)) || l.find((x) => x.type === 'candidate-pair' && x.nominated && x.state === 'succeeded'), r = c && st.get(c.remoteCandidateId);
+      const biz = l.find((x) => x.type === 'local-candidate' && x.candidateType === 'srflx'); if (biz) izBizIp = biz.address || biz.ip || izBizIp;
+      if (r) { const ip = String(r.address || r.ip || ''); es.ip = ip; es.ipT = !ip ? '' : ozelIp(ip) ? 'yerel' : ip === izBizIp ? 'ev' : 'internet'; const e = engelli('', ip); if (e && !es.atildi) return izKes(es, kim, e.bit ? 'at' : 'engel'); if (es.izK) { const x = izBul(es.izK); if (x) { x.ip = ip; x.ipT = es.ipT; izSakla(); } } return; }
+    } catch {} await new Promise((c) => zamanla(c, 1000));
+  }
+}
+function izKes(es, kim, neden) { if (es.atildi) return; es.atildi = neden; esYolla(es, 'atildin', { neden }); if (es.izK) izBitti(es); zamanla(() => { if (esler.get(kim) !== es) return; const id = es.kisi && es.kisi.id; if (id && ![...esler.values()].some((x) => x !== es && x.kisi && x.kisi.id === id)) odadanCik(id, 0); esSil(kim); }, 400); }
+// Atmak on beş dakikalık engeldir, yoksa telefon hemen yeniden bağlanırdı
+function izAt(k, kalici) {
+  const canli = [...esler.entries()].filter(([kim, e]) => e.izK === k || izAnahtar(e, kim) === k), r = izBul(k), e0 = canli[0] && canli[0][1];
+  const ip = (e0 && e0.ipT === 'internet' && e0.ip) || (r && r.ipT === 'internet' && r.ip) || '';
+  engeller = engeller.filter((x) => x.k !== k); engeller.push({ k, ip: kalici ? ip : '', ad: (r && izAd(r)) || '', cihaz: r && r.cihaz ? cihazYaz(r.cihaz) : '', t: Date.now(), bit: kalici ? 0 : Date.now() + AT_SURE }); engelSakla();
+  for (const [kim, e] of canli) izKes(e, kim, kalici ? 'engel' : 'at'); if (!canli.length && r) { izOlay(r, kalici ? 'e' : 'a', null); izSakla(); } izUzakYay();
+}
+function engelKaldir(k) { engeller = engeller.filter((x) => x.k !== k); engelSakla(); izUzakYay(); }
+function izSil(k) { if ([...esler.values()].some((e) => e.izK === k)) return; izKayit = izKayit.filter((r) => r.k !== k); izSakla(); izUzakYay(); }
+const izAd = (r) => (r.tanitmadi ? T('Kendini tanıtmayan telefon') : r.ad || (r.un ? T(UNVAN[r.un]) : T('Adsız telefon')));
+
+/* ---------- Liste: bu telefonda ya da ailedeki telefona gönderilen hali ---------- */
+function izOzet() {
+  const s = Date.now(), canli = [...esler.entries()].filter(([, e]) => e.k && e.k.readyState === 'open' && !e.atildi).map(([kim, e]) => { const r = (e.izK && izBul(e.izK)) || {}, kd = izKodu(e.h); return { k: e.izK || 'p:' + kim, ad: e.izK ? izAd(r) : T('Tanıtıyor…'), pr: r.pr || 'top', bas: e.izT || s, kod: kd.ad, kodSon: kd.son, kodTur: kd.tur, tam: !!e.tam, araci: !!e.araci, bek: !!e.bek, ip: e.ip || '', ipT: e.ipT || '', cihaz: e.cihaz ? cihazYaz(e.cihaz) : e.izK ? cihazYaz(null) : '', n: r.n || 1, ilk: r.ilk || s, top: (r.top || 0) + (s - (e.izT || s)), tanitmadi: !!r.tanitmadi, ol: (r.ol || []).slice(-8) }; });
+  const ck = new Set(canli.map((x) => x.k));
+  return { s, canli, gecmis: izKayit.filter((r) => !ck.has(r.k)).slice(0, 40).map((r) => ({ k: r.k, ad: izAd(r), pr: r.pr || 'top', son: r.son, ilk: r.ilk, n: r.n, top: r.top, red: r.red || 0, kod: r.sonKod || '', kodSon: r.kodSon || '', ip: r.ip || '', ipT: r.ipT || '', cihaz: cihazYaz(r.cihaz), tanitmadi: !!r.tanitmadi, ol: (r.ol || []).slice(-8), engel: !!engelli(r.k, '') })), engel: engeller.filter((x) => !x.bit || x.bit > s), biz: izBizIp };
+}
+// Aile odasındaki ebeveyn telefonu da listeyi görür, atar ve engeller; davetliler ve kodla girenler göremez
+const izYetkili = (es) => !!(es && es.h && es.h.oto && !es.h.misafir && es.kisi && !es.kisi.eski);
+function izUzakIs(m, es) {
+  if (!izYetkili(es)) return; const v = m.veri || {}; es.izIster = Date.now();
+  if (m.tip === 'izat' && typeof v.k === 'string') { if (v.k === es.izK) return; izAt(v.k, !!v.kalici); } if (m.tip === 'izkaldir' && typeof v.k === 'string') engelKaldir(v.k); if (m.tip === 'izsil' && typeof v.k === 'string') izSil(v.k);
+  esYolla(es, 'izliste', izOzet());
+}
+function izUzakYay() { const s = Date.now(); let o = null; esler.forEach((e) => { if (izYetkili(e) && s - (e.izIster || 0) < 20e3) esYolla(e, 'izliste', o || (o = izOzet())); }); }
+let izUzakV = null, izUzakCiz = null; const izUzakGeldi = (v) => { izUzakV = v; if (izUzakCiz) izUzakCiz(); };
+
+/* ---------- Görünüm ---------- */
+const IP_YER = new Map();
+async function ipYeri(ip) {
+  if (IP_YER.has(ip)) return IP_YER.get(ip); const al = async (u, f) => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return f(await r.json()); };
+  let y = ''; try { y = await al(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,city,region,country,connection`, (j) => { if (!j.success) throw new Error('yok'); return [[j.city, j.region, j.country].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(', '), j.connection && (j.connection.isp || j.connection.org)].filter(Boolean).join(' · '); }); }
+  catch { try { y = await al(`https://ipapi.co/${encodeURIComponent(ip)}/json/`, (j) => { if (j.error) throw new Error('yok'); return [[j.city, j.region, j.country_name].filter(Boolean).join(', '), j.org].filter(Boolean).join(' · '); }); } catch { y = ''; } }
+  if (y) IP_YER.set(ip, y); return y;
+}
+function izIpSatir(x) {
+  if (x.ipT === 'araci') return h('p', { class: 'izs' }, h('b', {}, 'IP'), h('span', {}, 'Aracı sunucudan geçiyor, IP görünmüyor'));
+  if (!x.ip) return x.ipT === '' && x.bas && Date.now() - x.bas < 10e3 ? h('p', { class: 'izs' }, h('b', {}, 'IP'), h('span', {}, 'Okunuyor…')) : h('p', { class: 'izs' }, h('b', {}, 'IP'), h('span', {}, 'Görünmüyor'));
+  const yer = h('small', { class: 'izyer' }, IP_YER.has(x.ip) ? ham(IP_YER.get(x.ip)) : ''), tur = { yerel: T('aynı wifi ağında'), ev: T('bu evin internetinden'), internet: T('internetten') }[x.ipT] || '';
+  const b = x.ipT === 'internet' && !IP_YER.has(x.ip) && h('button', { type: 'button', class: 'izyerb', onclick: async () => { b.disabled = true; b.textContent = T('Bakılıyor…'); const y = await ipYeri(x.ip); b.remove(); yer.textContent = y || T('Konum bulunamadı (internet gerekir).'); } }, 'Nereden?');
+  return h('p', { class: 'izs' }, h('b', {}, 'IP'), h('span', {}, ham(/\.local$/i.test(x.ip) ? T('Gizli yerel adres') : x.ip), tur && h('small', {}, ham(' · ' + tur)), b, yer));
+}
+const izOlayYaz = (o) => `${gunAy(o[0])} ${saatKisa(o[0])} · ${T({ g: 'girdi', c: 'çıktı', a: 'atıldı', e: 'engellendi', r: 'engelli olduğu için geri çevrildi' }[o[1]] || '')}${o[2] ? ' · ' + o[2] : ''}${o[3] && !/\.local$/i.test(o[3]) ? ' · ' + o[3] : ''}`;
+function izKart(x, canli, is) {
+  const rozet = x.tanitmadi ? ['uyar', T('Kendini tanıtmadı')] : x.kodTur === 'aile' || /Aile/.test(x.kod) ? ['aile', T('Aile')] : x.kodTur === 'davet' || /Davet/.test(x.kod) ? ['davet', T('Davetli')] : ['kod', T('Kodla girdi')];
+  const yeni = x.n <= 1 && Date.now() - x.ilk < GUN_MS && !(x.kodTur === 'aile'), sat = (b, ...v) => h('p', { class: 'izs' }, h('b', {}, b), h('span', {}, ...v));
+  const d = h('details', { class: 'izol' }, h('summary', {}, T('Giriş çıkış geçmişi ({n})', { n: x.ol.length })), h('ul', {}, ...x.ol.slice().reverse().map((o) => h('li', {}, ham(izOlayYaz(o))))));
+  return h('article', { class: 'izkart' + (canli ? ' canli' : '') + (x.tanitmadi || yeni ? ' dikkat' : '') },
+    h('header', {}, h('i', { class: 'izkafa', svg: parcaResim(x.pr || 'top') }), h('div', {}, h('b', {}, ham(x.ad)), h('small', {}, ham(canli ? `${T('{s} süredir bağlı', { s: kisaSure(Date.now() - x.bas) })} · ${T(x.tam ? 'görüntü izliyor' : 'yalnız sohbet')}` : T('En son {s}', { s: onceYaz(x.son) })))), h('span', { class: 'izrozet ' + rozet[0] }, ham(rozet[1]))),
+    (x.tanitmadi || yeni) && h('p', { class: 'izuyari' }, x.tanitmadi ? 'Bu telefon adını ve cihazını söylemedi. Tanımıyorsan engelle.' : 'İlk kez görülüyor. Tanımıyorsan engelle ve kodu değiştir.'),
+    x.cihaz && sat(T('Cihaz'), ham(x.cihaz)), izIpSatir(x), sat(T('Kod'), ham(x.kod + (x.kodSon ? ` (…${x.kodSon})` : ''))),
+    sat(T('Giriş'), ham([T('{n}. giriş', { n: x.n }), T('ilk {s}', { s: onceYaz(x.ilk) }), T('toplam {s}', { s: uzunSure(x.top) }), x.red ? T('{n} kez geri çevrildi', { n: x.red }) : ''].filter(Boolean).join(' · '))),
+    x.ol.length ? d : null,
+    h('div', { class: 'sira izdug' }, canli && h('button', { type: 'button', class: 'dugme ikinci', onclick: () => is('at', x) }, 'At'), !x.engel && h('button', { type: 'button', class: 'dugme dur', onclick: () => is('engel', x) }, 'Engelle'), !canli && h('button', { type: 'button', class: 'dugme ikinci', onclick: () => is('sil', x) }, 'Kaydı sil')));
+}
+function izPanel() {
+  const uzak = !evde() && izleyici && izleyici.oto; if (!evde() && !uzak) return bildir('Bu liste odayı taşıyan telefonda ya da aile odasındaki telefonlarda görünür.');
+  const kut = h('div', { class: 'yigin izl' }), p = altPanel(T('İzleyenler'), kut); let son = '', acik = new Set();
+  const is = (ne, x) => {
+    if (ne === 'engel' && !confirm(T('{ad} engellensin mi? Bu telefon bir daha bu odaya giremez. Engeli sonra kaldırabilirsin.', { ad: x.ad }))) return;
+    if (ne === 'at' && !confirm(T('{ad} odadan atılsın mı? On beş dakika giremez.', { ad: x.ad }))) return;
+    if (uzak) { const t = { at: 'izat', engel: 'izat', sil: 'izsil', kaldir: 'izkaldir' }[ne]; if (!izleyici.gonder(t, { k: x.k, kalici: ne === 'engel' })) bildir('Gitmedi. Odayı taşıyan telefon bağlı değil.'); }
+    else if (ne === 'at' || ne === 'engel') izAt(x.k, ne === 'engel'); else if (ne === 'sil') izSil(x.k); else if (ne === 'kaldir') engelKaldir(x.k);
+    bildir(ne === 'engel' ? 'Engellendi. Kodu bildiğinden şüpheleniyorsan kodu da değiştir.' : ne === 'at' ? 'Odadan atıldı, on beş dakika giremez.' : ne === 'kaldir' ? 'Engel kaldırıldı.' : 'Kayıt silindi.'); son = ''; zamanla(ciz, 300);
+  };
+  const ciz = () => {
+    if (!p.el.isConnected) return; const v = uzak ? izUzakV : izOzet(); for (const d of kut.querySelectorAll('details[open]')) acik.add(d.dataset.k);
+    if (!v) return kut.replaceChildren(h('p', { class: 'soluk' }, 'Odayı taşıyan telefondan liste isteniyor…')); const y = JSON.stringify([v.canli.map((x) => [x.k, x.ad, x.ip, x.ipT, x.cihaz, x.n, Math.floor((v.s - x.bas) / 60e3)]), v.gecmis.map((x) => [x.k, x.son, x.engel, x.ip]), v.engel.map((x) => x.k + x.bit), [...IP_YER.keys()].length]); if (y === son) return; son = y;
+    const kart = (x, c) => { const a = izKart(x, c, is), d = a.querySelector('details'); if (d) { d.dataset.k = x.k; d.open = acik.has(x.k); d.ontoggle = () => { if (d.open) acik.add(x.k); else acik.delete(x.k); }; } return a; };
+    kut.replaceChildren(
+      h('h3', {}, ham(T('Şu an bağlı ({n})', { n: v.canli.length }))), ...(v.canli.length ? v.canli.map((x) => kart(x, true)) : [h('p', { class: 'soluk' }, 'Şu an bağlı telefon yok.')]),
+      v.engel.length ? h('h3', {}, ham(T('Engellenenler ({n})', { n: v.engel.length }))) : null, ...v.engel.map((x) => h('div', { class: 'davet izengel' }, h('i', { svg: IKON.engel }), h('span', {}, h('b', {}, ham(x.ad || T('Adsız telefon'))), h('small', {}, ham([x.bit ? T('{s} saatine kadar atıldı', { s: saatKisa(x.bit) }) : T('{s} tarihinden beri engelli', { s: gunAy(x.t) }), x.cihaz, x.ip].filter(Boolean).join(' · ')))), h('button', { type: 'button', class: 'dugme ikinci kucukd', onclick: () => is('kaldir', x) }, 'Engeli kaldır'))),
+      v.gecmis.length ? h('h3', {}, ham(T('Daha önce girenler ({n})', { n: v.gecmis.length }))) : null, ...v.gecmis.map((x) => kart(x, false)),
+      h('p', { class: 'soluk kucuk' }, 'Tanımadığın biri girdiyse engelle. İzleme koduyla girdiyse İzleme sayfasında Kodu değiştir\'e dokun, davetle girdiyse daveti Aile sayfasından kaldır. Cihaz bilgisini telefon kendisi söyler; IP bağlantının kendisinden okunur. "Nereden?" konumu yaklaşık gösterir ve IP\'yi bir konum servisine sorar.'));
+  };
+  if (uzak) { izUzakV = null; izUzakCiz = ciz; izleyici.gonder('izliste', {}); } const z = tekrarla(() => { if (uzak && izleyici) izleyici.gonder('izliste', {}); ciz(); }, uzak ? 4000 : 2000);
+  p.el.bitince = () => { zamanSil(z); if (izUzakCiz === ciz) izUzakCiz = null; }; ciz();
+}
+IKON.engel = S('<circle cx="12" cy="12" r="9"/><path d="m5.600 5.600 12.800 12.800"/>');
 
 /* ===== KAMERADAN ÇAL =====
    Ninni, Ayetel Kürsi, kendi kayıtların, odaya atılan sesli mesajlar ve eklediğin ses dosyaları kameranın hoparlöründen çalar.
