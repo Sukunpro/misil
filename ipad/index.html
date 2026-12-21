@@ -4791,7 +4791,7 @@ function tapoBagla() {
     const kalite = tapo.kalite === 'oto' ? tapo.secilen : tapo.kalite, sesli = GECE && !goruntuGerek(), a = new MediaStream(), eski = tapo.pc;
     let pc; try { pc = await yerelPc((p) => { if (!sesli) p.addTransceiver('video', { direction: 'recvonly' }); p.addTransceiver('audio', { direction: 'recvonly' }); p.ontrack = (e) => a.addTrack(e.track); sesTamponu(p, () => (tapo.yol === 'bulut' ? 1300 : 300), () => (tapo.yol === 'bulut' ? tapo.olcu : null)); }, (sdp) => kopru('izle', { sdp, kalite: sesli ? 'dusuk' : kalite, sesli, uzak: !sesli }, 50e3).then((c) => { tapo.yol = c.yol || ''; return c; })); }
     catch (e) { if (['codec', 'medya', 'mesgul', 'goruntu'].includes(e.kod) && kalite !== 'dusuk' && !sesli) { tapo.secilen = 'dusuk'; tapo.yuksekYok = true; if (tapo.kalite === 'yuksek') tapo.kalite = 'oto'; tapo.is = null; return tapoBagla(); } throw e; }
-    if (eski) eski.close(); tapo.pc = pc; tapo.olcu = null; tapo.az = 0; tapo.sesli = sesli; tapo.akis = a; tapo.hal = 'canli'; tapo.hata = null; tapo.deneme = 0; odaKodAl(); tapo.sonKare = tapo.sonCoz = -1; tapo.duran = tapo.yavas = tapo.kapkara = 0;
+    if (eski) eski.close(); tapo.pc = pc; tapo.olcu = null; tapo.az = 0; tapo.sesli = sesli; tapo.akis = a; tapo.hal = 'canli'; tapo.hata = null; tapo.deneme = 0; odaKodAl(); tapo.sonKare = tapo.sonCoz = tapo.sonSes = -1; tapo.duran = tapo.yavas = tapo.kapkara = tapo.sessiz = 0;
     // Chrome uzaktan gelen sesi ancak bir ses öğesine bağlıyken işler
     tapo.ses.srcObject = a; tapo.ses.play().catch(() => {});
     pc.onconnectionstatechange = () => { if (pc === tapo.pc && /failed|disconnected/.test(pc.connectionState)) tapoKoptu(new KopruHata('sure')); };
@@ -4800,13 +4800,15 @@ function tapoBagla() {
 }
 // Kare sayısına bakar: donarsa yeniden bağlanır, zayıf wifi'de düşük kaliteye iner
 async function tapoBak() {
-  const pc = tapo.pc; if (!pc || tapo.hal !== 'canli') return; let n = 0, c = 0; try { for (const x of (await pc.getStats()).values()) if (x.type === 'inbound-rtp' && x.kind === (tapo.sesli ? 'audio' : 'video')) { n = (tapo.sesli ? x.packetsReceived : x.framesReceived) || 0; c = tapo.sesli ? n : x.framesDecoded || 0; } } catch { return; }
+  const pc = tapo.pc; if (!pc || tapo.hal !== 'canli') return; let n = 0, c = 0, sp = -1; try { for (const x of (await pc.getStats()).values()) { if (x.type === 'inbound-rtp' && x.kind === (tapo.sesli ? 'audio' : 'video')) { n = (tapo.sesli ? x.packetsReceived : x.framesReceived) || 0; c = tapo.sesli ? n : x.framesDecoded || 0; } if (x.type === 'inbound-rtp' && x.kind === 'audio') sp = x.packetsReceived || 0; } } catch { return; }
   if (pc !== tapo.pc) return; const f = tapo.sonKare < 0 ? 99 : n - tapo.sonKare; tapo.sonKare = n;
   tapo.duran = f ? 0 : tapo.duran + 1; tapo.yavas = f < 9 ? tapo.yavas + 1 : 0; tapo.kapkara = f && c === tapo.sonCoz ? tapo.kapkara + 1 : 0; tapo.sonCoz = c;
   // Kare geliyor ama telefon açamıyorsa (çok büyük görüntü) düşük kaliteye iner
   if (tapo.kapkara >= 5 && tapo.secilen === 'yuksek' && tapo.kalite !== 'dusuk') { if (tapo.kalite === 'yuksek') { tapo.kalite = ayar.tapoKalite = 'oto'; ayarKaydet(); } tapo.secilen = 'dusuk'; bildir('Bu cihaz yüksek kaliteyi açamadı, düşük kaliteye geçildi.'); return void tapoBagla().catch(tapoKoptu); }
   if ((tapo.tik = (tapo.tik || 0) + 1) % 3 === 0) tapoHat();
   if (tapo.duran >= 5 && !tapo.durum.gizli) return tapoKoptu(new KopruHata('sure'));
+  // Görüntü geliyor ama ses durduysa (kameraya konuştuktan sonra kamera sesi bırakabiliyor) akışı yeniden açar; konuşurken kamera sesi kısar, o arada beklenir
+  if (sp >= 0 && !tapo.sesli) { const yeniSes = sp !== tapo.sonSes; tapo.sonSes = sp; tapo.sessiz = yeniSes || hoparlor.pc || hoparlor.is || tapo.durum.gizli ? 0 : (tapo.sessiz || 0) + 1; if (tapo.sessiz >= 3 && !tapo.duran) { tapo.sessiz = 0; console.warn('kameranın sesi durdu, yeniden bağlanıyor'); return void tapoBagla().catch(tapoKoptu); } }
   if (tapo.yavas >= 4 && tapo.kalite === 'oto' && tapo.secilen === 'yuksek' && !tapo.durum.gizli) { tapo.secilen = 'dusuk'; tapoBagla().catch(tapoKoptu); }
 }
 // Sesin ve görüntünün kameradan telefona nasıl ulaştığı (köprü ölçer)
@@ -4859,7 +4861,7 @@ async function hoparlorVer(ad, dugum) {
   zamanSil(hoparlor.z); sesiAc(); hoparlor.karisim = hoparlor.karisim || ctx.createMediaStreamDestination(); hoparlorAl(ad); dugum.connect(hoparlor.karisim); hoparlor.kaynak.set(ad, dugum);
   try { await hoparlorAc(); } catch (e) { hoparlorAl(ad); throw e; }
 }
-function hoparlorAl(ad) { const d = hoparlor.kaynak.get(ad); if (d) { try { d.disconnect(hoparlor.karisim); } catch {} hoparlor.kaynak.delete(ad); } zamanSil(hoparlor.z); if (!hoparlor.kaynak.size) hoparlor.z = zamanla(() => { if (!hoparlor.kaynak.size) hoparlorKapat(); }, 15e3); }
+function hoparlorAl(ad) { const d = hoparlor.kaynak.get(ad); if (d) { try { d.disconnect(hoparlor.karisim); } catch {} hoparlor.kaynak.delete(ad); } zamanSil(hoparlor.z); if (!hoparlor.kaynak.size) hoparlor.z = zamanla(() => { if (!hoparlor.kaynak.size) hoparlorKapat(); }, ad === 'muzik' ? 15e3 : 1200); }
 kopOlay.konusKoptu.add(() => { if (!hoparlor.pc) return; hoparlor.pc.close(); hoparlor.pc = null; if (hoparlor.kaynak.size && hoparlor.deneme++ < 3) hoparlorAc().catch((e) => { bildir(ham(tapoHata(e))); sesYolu(); }); });
 const kameradanSes = () => !!(akis && akis.tapo && ((tapoBilgi() || {}).bulut || uzakta()));
 // Uzaktaki telefonun sesi: kamera varsa kameradan, olmazsa bu cihazdan
