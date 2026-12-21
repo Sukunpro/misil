@@ -5072,11 +5072,16 @@ function dilBul(m, yoksa) {
   return e > t ? 'en' : t > e ? 'tr' : yoksa || 'tr';
 }
 const benDil = () => (ayar.dil === 'en' ? 'en' : 'tr'), oteDil = (d) => (d === 'en' ? 'tr' : 'en'), dilAdi = (d) => (d === 'en' ? 'English' : 'Türkçe');
-let cevNo = 0; const cevBekle = new Map();
+let cevNo = 0, yerliHazirV = false; const cevBekle = new Map();
 window.misilCeviri = (no, c, hata) => { const f = cevBekle.get(no); if (f) { cevBekle.delete(no); f(c, hata); } };
-const yerliCevir = (m, k, d) => new Promise((t, r) => { const no = ++cevNo, z = setTimeout(() => { cevBekle.delete(no); r(Object.assign(new Error('sure'), { kod: 'sure' })); }, 150e3); cevBekle.set(no, (c, x) => { clearTimeout(z); if (c == null) r(Object.assign(new Error(x || 'cevir'), { kod: x || 'cevir' })); else t(c); }); YERLI.cevir(no, m, k, d); });
+const yerliCevir = (m, k, d, sure = 150e3) => new Promise((t, r) => { const no = ++cevNo, z = setTimeout(() => { cevBekle.delete(no); r(Object.assign(new Error('sure'), { kod: 'sure' })); }, sure); cevBekle.set(no, (c, x) => { clearTimeout(z); if (c == null) r(Object.assign(new Error(x || 'cevir'), { kod: x || 'cevir' })); else t(c); }); YERLI.cevir(no, m, k, d); });
 const yerliModelVar = () => new Promise((t) => { if (!(YERLI && YERLI.ceviriHazir)) return t(false); const no = ++cevNo; cevBekle.set(no, (c) => t(c === 'true')); YERLI.ceviriHazir(no); setTimeout(() => { if (cevBekle.delete(no)) t(false); }, 8000); });
-async function tarayiciCevir(m, k, d) { if (!('Translator' in self)) return null; try { if ((await Translator.availability({ sourceLanguage: k, targetLanguage: d })) === 'unavailable') return null; const t = await Translator.create({ sourceLanguage: k, targetLanguage: d }); return await t.translate(m); } catch { return null; } }
+async function tarayiciCevir(m, k, d) { if (!('Translator' in self)) return null; const bek = (p, ms = 1e4) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('sure')), ms))]); try { if ((await bek(Translator.availability({ sourceLanguage: k, targetLanguage: d }), 3000)) === 'unavailable') return null; const t = await bek(Translator.create({ sourceLanguage: k, targetLanguage: d })); return await bek(t.translate(m)); } catch { return null; } }
+// Ücretsiz MyMemory çevirisi: anahtar istemez, günde birkaç bin harf; yazı oraya gider
+async function hafizaCevir(m, k, d) {
+  if (m.length > 480) return null; try { const c = await fetch(`https://api.mymemory.translated.net/get?langpair=${k}|${d}&q=${encodeURIComponent(m)}`, { signal: AbortSignal.timeout(12e3) }); if (!c.ok) return null; const j = await c.json(), t = String((j.responseData && j.responseData.translatedText) || '').trim();
+    return j.responseStatus == 200 && t && !/MYMEMORY WARNING|QUERY LENGTH|INVALID/i.test(t) ? t.slice(0, 2000) : null; } catch { return null; }
+}
 async function agCevir(m, k, d) {
   const istem = `Translate this ${k === 'tr' ? 'Turkish' : 'English'} chat message into natural ${d === 'tr' ? 'Turkish' : 'English'}. Keep emojis and names. Reply with the translation only, no quotes, no notes.\n\n${m}`;
   const c = await fetch('https://text.pollinations.ai/openai', { method: 'POST', signal: AbortSignal.timeout(30e3), headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: istem }] }) });
@@ -5087,22 +5092,23 @@ async function agCevir(m, k, d) {
 async function cevir(m, d, k) {
   m = String(m || '').trim().slice(0, 2000); if (!m) return ''; k = k || dilBul(m, oteDil(benDil())); d = d || (k === benDil() ? oteDil(k) : benDil()); if (k === d) return m;
   const a = `${k}>${d}:${m}`; if (ceviriBellek.has(a)) return ceviriBellek.get(a); let c = null, hata = null;
-  if (CEVIRI_YERLI) try { c = await yerliCevir(m, k, d); } catch (e) { hata = e; }
+  // Telefonun içindeki dil modeli hazırsa o; hazır değilse model arkada inerken bu seferlik internetten çevrilir
+  if (CEVIRI_YERLI) { const hazir = yerliHazirV || (yerliHazirV = await yerliModelVar()), y = yerliCevir(m, k, d, hazir ? 25e3 : 150e3); if (hazir) { try { c = await y; } catch (e) { hata = e; } } else { y.catch(() => {}); if (navigator.onLine) c = await hafizaCevir(m, k, d) ?? await agCevir(m, k, d).catch(() => null); if (c == null) try { c = await y; } catch (e) { hata = e; } } }
   if (c == null) c = await tarayiciCevir(m, k, d);
-  if (c == null) { if (!navigator.onLine) throw Object.assign(new Error('ag'), { kod: hata && hata.kod === 'model' ? 'model' : 'ag' }); c = await agCevir(m, k, d); }
+  if (c == null) { if (!navigator.onLine) throw Object.assign(new Error('ag'), { kod: hata && hata.kod === 'model' ? 'model' : 'ag' }); c = await hafizaCevir(m, k, d) ?? await agCevir(m, k, d); }
   ceviriBellek.set(a, c); while (ceviriBellek.size > 300) ceviriBellek.delete(ceviriBellek.keys().next().value); ceviriSakla(); return c;
 }
 const ceviriHata = (e) => T(e && e.kod === 'model' ? 'Çeviri için dil modeli bir kez internetle iner (yaklaşık 30 MB). İnternete bağlanınca yeniden dene.' : e && e.kod === 'sinir' ? 'Ücretsiz çeviri sınırı doldu. Bir dakika sonra yeniden dene.' : 'Çeviri şu an yapılamadı. İnternet var mı?');
 
 /* ---------- Mesajın altında çeviri ---------- */
-const ceviriler = new Map(), ceviriGizli = new Set(); // mesaj no → { c, d, hata, bek }
+const ceviriler = new Map(), ceviriGizli = new Set(), ceviriDustu = new Map(); // mesaj no → { c, d, hata, bek }; düşen oto çeviriler 2 dk yeniden denenmez
 function mesajCevir(id, m, yenile, oto) {
   const v = ceviriler.get(id); if (v && !oto) { if (!v.bek) { ceviriler.delete(id); ceviriGizli.add(id); yenile(); } return; } if (v) return; ceviriGizli.delete(id);
   const k = dilBul(m, oteDil(benDil())), d = k === benDil() ? oteDil(k) : benDil(); ceviriler.set(id, { bek: true, d }); yenile();
-  cevir(m, d, k).then((c) => { if (ceviriler.has(id)) { ceviriler.set(id, { c, d }); yenile(); } }, (e) => { if (oto) ceviriler.delete(id); else ceviriler.set(id, { hata: ceviriHata(e), d }); yenile(); });
+  cevir(m, d, k).then((c) => { if (ceviriler.has(id)) { ceviriler.set(id, { c, d }); yenile(); } }, (e) => { if (oto) { ceviriler.delete(id); ceviriDustu.set(id, Date.now()); } else ceviriler.set(id, { hata: ceviriHata(e), d }); yenile(); });
 }
 // Gelen mesaj telefonun dilinde değilse kendiliğinden çevrilir (ayar açıksa)
-function otoCevir(id, m, benim, yenile) { if (!ayar.otoCeviri || benim || !m || ceviriler.has(id) || ceviriGizli.has(id) || dilBul(m, benDil()) === benDil()) return; mesajCevir(id, m, yenile, true); }
+function otoCevir(id, m, benim, yenile) { if (!ayar.otoCeviri || benim || !m || ceviriler.has(id) || ceviriGizli.has(id) || Date.now() - (ceviriDustu.get(id) || 0) < 12e4 || dilBul(m, benDil()) === benDil()) return; mesajCevir(id, m, yenile, true); }
 const ceviriKutu = (id) => { const v = ceviriler.get(id); if (!v) return null; return h('p', { class: 'ceviri' + (v.hata ? ' hata' : '') }, h('small', {}, v.bek ? T('Çevriliyor…') : v.hata ? ham(v.hata) : ham(`${T('Çeviri')} · ${dilAdi(v.d)}`)), v.c && h('span', {}, ham(v.c))); };
 const cevrilir = (m) => typeof m === 'string' && m.trim().length > 0 && /\p{L}/u.test(m);
 
