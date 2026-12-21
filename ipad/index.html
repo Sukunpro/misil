@@ -2904,7 +2904,8 @@ const SOZLUK = {
   "Telefonda görüşme var: Mishil sessize geçti, uyarılar titreşimle gelir.": "A call is in progress: Mishil went quiet, alerts will vibrate.",
   "Telefonda görüşme var. Bitince konuşabilirsin.": "A call is in progress. You can talk when it ends.",
   "Telefonda görüşme varken (WhatsApp ya da normal arama) Mishil ses çıkarmaz, mikrofon açmaz; uyarılar titreşimle gelir. Görüşme artık bölünmez": "During a phone call (WhatsApp or a regular call) Mishil plays no sound and does not open the microphone; alerts vibrate. Calls are no longer interrupted",
-  "Mishil son açılışlarda kapandı, bu sefer kamera kendiliğinden açılmadı. Kamerayı aşağıdan açabilirsin.": "Mishil closed during the last launches, so the camera did not open by itself this time. You can open it below."
+  "Mishil son açılışlarda kapandı, bu sefer kamera kendiliğinden açılmadı. Kamerayı aşağıdan açabilirsin.": "Mishil closed during the last launches, so the camera did not open by itself this time. You can open it below.",
+  "Tapo'ya internetten konuşma: ses kameranın kendi ses biçimine (C250'de PCMU 16 kHz) çevrilip gönderilir; önceki biçimi kamera çalmıyordu": "Talking to the Tapo over the internet: sound is converted to the camera's own format (PCMU 16 kHz on the C250); the camera didn't play the old format"
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -2943,7 +2944,7 @@ function calanAdi(c) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.10'; // her sürümde build.gradle ile birlikte artar
+const SURUM_NO = '2.9.11'; // her sürümde build.gradle ile birlikte artar
 const SURUM = 'ipad'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -4906,7 +4907,7 @@ async function konusRapor(el) {
   let o; try { o = await kopru('konusOlc'); } catch { return; } if (!o || !el || !el.isConnected) return;
   const yol = { canli: T('canlı hattan'), aktarma: T('ayrı internet hattından'), ev: T('evdeki wifi\'den') }[o.yol] || T('hat açılamadı'), kb = Math.round((o.bayt || 0) / 1024);
   const kameraHata = (o.yanit || []).map((y) => (String(y).match(/"error_code"\s*:\s*(-?\d+)/) || [])[1]).find((k) => k && k !== '0');
-  tapo.konusNot = el.textContent = T('Son konuşma: kameraya {n} KB ses gitti ({yol}).', { n: kb, yol }) + (o.hata && !o.yol ? ' ' + T('Sorun: {h}.', { h: String(o.hata).slice(0, 120) }) : '') + (o.yazHata ? ' ' + T('Ses gönderilemedi.') : '') + (kameraHata ? ' ' + T('Kamera hata verdi: {k}.', { k: kameraHata }) : '');
+  tapo.konusNot = el.textContent = T('Son konuşma: kameraya {n} KB ses gitti ({yol}).', { n: kb, yol }) + (o.bicim ? ' ' + o.bicim + '.' : '') + (o.hata ? ' ' + T('Sorun: {h}.', { h: String(o.hata).slice(0, 120) }) : '') + (o.yazHata ? ' ' + T('Ses gönderilemedi.') : '') + (kameraHata ? ' ' + T('Kamera hata verdi: {k}.', { k: kameraHata }) : '');
 }
 /* ---------- Galeriye kaydetme ---------- */
 const b64 = (b) => new Promise((t, r) => { const o = new FileReader(); o.onload = () => t(String(o.result).split('base64,')[1] || ''); o.onerror = () => r(o.error); o.readAsDataURL(b); });
@@ -5948,6 +5949,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.11', ['Tapo\'ya internetten konuşma: ses kameranın kendi ses biçimine (C250\'de PCMU 16 kHz) çevrilip gönderilir; önceki biçimi kamera çalmıyordu']],
   ['2.9.10', ['Telefonda görüşme varken (WhatsApp ya da normal arama) Mishil ses çıkarmaz, mikrofon açmaz; uyarılar titreşimle gelir. Görüşme artık bölünmez']],
   ['2.9.9', ['Tapo\'ya internetten konuşma: ses artık canlı görüntünün hattından gider (ikinci hat kameranın sesini kesiyordu); konuşma bitince altta ne kadar ses gittiği yazar', 'Kameranın sesi konuştuktan sonra durursa Mishil hattı kendisi yeniden açar']],
   ['2.9.8', ['Canlı alt yazı artık Google\'ın telefon içi konuşma tanımasıyla (ML Kit) çalışır; Samsung\'da Tapo\'nun sesi de yazıya dökülür']],
