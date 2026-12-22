@@ -832,6 +832,8 @@ svg.avt{border-radius:50%;overflow:hidden}
 .konus.acik[data-d]{animation:tlZipla .35s cubic-bezier(.3,1.6,.5,1)}
 .konus.acik[data-d]::after{animation-name:tlHalkaG} @keyframes tlHalkaG{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.05,1.4)}} .yatay .konus.acik[data-d]::after{animation-name:tlHalka}
 .altdurum{margin:0;padding:10px 12px;border-radius:14px;background:var(--kutu);font-size:.88rem}
+
+.konustest{user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;text-align:left} .konustest p{font-size:.8rem;margin:6px 0}
 /* ===== iPad sürümü: geniş ekranda yan yana düzen ===== */
 html{font-size:18px}
 body{--yan:28px;max-width:860px}
@@ -1093,7 +1095,7 @@ const SOHBET_EN = {
 /* ===== AYAR VE KAYIT ===== */
 const oku = (k, v) => { try { const x = JSON.parse(localStorage.getItem(k)); return x ?? v; } catch { return v; } };
 const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const ayar = Object.assign({ ad: '', dogum: '', ses: 45, sure: 30, tini: 'kutu', sozlu: true, oto: true, karart: true, yankiOnle: true, hassas: 'orta', yon: 'environment', konusmaSesi: '', tema: 'oto', renk: 'mishil', desen: '', desenGuc: 60, desenBoy: 100, ozelRenk: null, mevsim: false, kopma: 5, kamSure: 0, denetHaber: true, kumBoy: 'k', konBoy: 'k', hareket: true, saglikHaber: true, uykuHaber: true, logo: 'bebek', logoRenk: 'mishil', rol: '', kod: '', esKod: '', dil: '', konusMod: 'bas', sesliMesaj: false, gosterSes: true, cihaz: '', benim: '', kaynak: '', tapoSes: true, tapoKalite: 'oto', sesKamera: false, unvan: '', parca: '', odaMod: 'alt', odaDar: false, odaSigdir: false, odaSaydam: 70, odaYer: 18, miniEn: 0, miniX: 1, miniY: .8, kucukPencere: true, arkada: true, calSn: 20, kalem: 'pastel', kalemRenk: '#E4637F', kalemBoy: 1, oyunSes: true, ekranAcik: true, izleDuzey: 100, sesAkis: 'oto', otoGuncel: true, sonSurum: '', apkGec: '', oyunKon: 50, oyunSigdir: false, oyunIpucu: false, oyunDuzey: 1, satrancSure: 10, yedekKulak: false, sesTemiz: true, tapoDuzey: 100, mikDuzey: 100, gorulenSurum: '', odaYazi: 100, odaKod: '', efektSes: true, sonHediye: 0, bilSus: { bit: 0, agla: false }, bebekAd: '', otoCeviri: false, altyazi: true, oyunPaylas: true, avHareket: false, konusBic: 0, konusBicTamam: false }, oku('misil.ayar', {}));
+const ayar = Object.assign({ ad: '', dogum: '', ses: 45, sure: 30, tini: 'kutu', sozlu: true, oto: true, karart: true, yankiOnle: true, hassas: 'orta', yon: 'environment', konusmaSesi: '', tema: 'oto', renk: 'mishil', desen: '', desenGuc: 60, desenBoy: 100, ozelRenk: null, mevsim: false, kopma: 5, kamSure: 0, denetHaber: true, kumBoy: 'k', konBoy: 'k', hareket: true, saglikHaber: true, uykuHaber: true, logo: 'bebek', logoRenk: 'mishil', rol: '', kod: '', esKod: '', dil: '', konusMod: 'bas', sesliMesaj: false, gosterSes: true, cihaz: '', benim: '', kaynak: '', tapoSes: true, tapoKalite: 'oto', sesKamera: false, unvan: '', parca: '', odaMod: 'alt', odaDar: false, odaSigdir: false, odaSaydam: 70, odaYer: 18, miniEn: 0, miniX: 1, miniY: .8, kucukPencere: true, arkada: true, calSn: 20, kalem: 'pastel', kalemRenk: '#E4637F', kalemBoy: 1, oyunSes: true, ekranAcik: true, izleDuzey: 100, sesAkis: 'oto', otoGuncel: true, sonSurum: '', apkGec: '', oyunKon: 50, oyunSigdir: false, oyunIpucu: false, oyunDuzey: 1, satrancSure: 10, yedekKulak: false, sesTemiz: true, tapoDuzey: 100, mikDuzey: 100, gorulenSurum: '', odaYazi: 100, odaKod: '', efektSes: true, sonHediye: 0, bilSus: { bit: 0, agla: false }, bebekAd: '', otoCeviri: false, altyazi: true, oyunPaylas: true, avHareket: false, konusYol: null }, oku('misil.ayar', {}));
 delete ayar.apiAnahtar;
 // İlk açılışta telefonun dili; önceden kurulmuş uygulamalar Türkçe kalır
 if (!['tr', 'en'].includes(ayar.dil)) ayar.dil = ayar.kuruldu || ayar.rol || /^tr/i.test(navigator.language) ? 'tr' : 'en';
@@ -2907,11 +2909,20 @@ const SOZLUK = {
   "Mishil son açılışlarda kapandı, bu sefer kamera kendiliğinden açılmadı. Kamerayı aşağıdan açabilirsin.": "Mishil closed during the last launches, so the camera did not open by itself this time. You can open it below.",
   "Tapo'ya internetten konuşma: ses kameranın kendi ses biçimine (C250'de PCMU 16 kHz) çevrilip gönderilir; önceki biçimi kamera çalmıyordu": "Talking to the Tapo over the internet: sound is converted to the camera's own format (PCMU 16 kHz on the C250); the camera didn't play the old format",
   "İnternetten kameraya konuşma: sekiz ses biçimi var. Konuştuktan sonra evdeki duymadıysa \"sıradakini dene\"ye dokun, duyulan biçim hatırlanır": "Talking to the camera over the internet: there are eight sound formats. If the person at home didn't hear you, tap \"try the next one\"; the format that works is remembered",
-  "Evdeki seni kameradan duydu mu? (biçim {n}/{t})": "Did the person at home hear you from the camera? (format {n}/{t})",
-  "Duydu": "Yes, heard",
-  "Duymadı, sıradakini dene": "No, try the next one",
-  "Harika, konuşma hep bu biçimle gidecek.": "Great, talking will always use this format.",
-  "Sıradaki biçime geçildi. Yeniden konuş.": "Switched to the next format. Talk again."
+  "İnternetten konuşma testi: Mishil kameraya giden sekiz yolu dener, her yol numarası kadar bip çalar. Duyulan sayıyı seçince konuşma o yoldan gider": "Internet talk test: Mishil tries eight routes to the camera and each plays as many beeps as its number. Pick the number that was heard and talking uses that route",
+  "Kameradan {n} bip çalınıyor ({n}/{t}). Evdeki kişi saysın.": "Playing {n} beeps from the camera ({n}/{t}). The person at home should count.",
+  "Testi durdur": "Stop the test",
+  "Bu sıradaki bitince duracak.": "It will stop after this one.",
+  "İnternetten konuşma testini yinele": "Repeat the internet talk test",
+  "İnternetten konuşma testi (1,5 dakika)": "Internet talk test (1.5 minutes)",
+  "Bipler kalın mıydı, ince mi?": "Were the beeps low or high?",
+  "Evdeki kişi kameradan kaç bip duydu?": "How many beeps did the person at home hear?",
+  "Kalın ya da ikisi": "Low, or both",
+  "Yalnız ince": "Only high",
+  "Hiç duymadı": "Heard none",
+  "Aşağıdaki satırların ekran görüntüsünü gönder.": "Send a screenshot of the lines below.",
+  "Harika! Artık internetten böyle konuşulacak. Bir dene.": "Great! Internet talk will use this from now on. Try it.",
+  "Bu test için 2.9.13 APK gerekiyor.": "This test needs the 2.9.13 APK."
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -2950,7 +2961,7 @@ function calanAdi(c) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.12'; // her sürümde build.gradle ile birlikte artar
+const SURUM_NO = '2.9.13'; // her sürümde build.gradle ile birlikte artar
 const SURUM = 'ipad'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -4880,19 +4891,38 @@ async function tapoKomut(d) {
 }
 
 /* ---------- Kameranın hoparlörü: konuşma ve ninni buradan çıkabilir ---------- */
-// İnternetten konuşmada kameranın hangisini çaldığı bilinmiyor; evdeki kişi duyana dek sırayla denenir (evde köprü bunlara bakmaz)
-const KONUSBIC = [{ kip: 'a' }, { kip: 'p' }, { kip: 'a', ayri: true }, { kip: 'a', ayri: true, sira: true }, { kip: 'a', hd: true }, { kip: 'u' }, { kip: 'u', ayri: true }, { kip: 'e' }];
-function konusSoru(d) {
-  const goster = !!tapo.konusSor && uzakta() && !ayar.konusBicTamam; d.hidden = !goster; if (!goster || d.dataset.n === String(ayar.konusBic)) return; d.dataset.n = ayar.konusBic;
-  d.replaceChildren(h('p', { class: 'not' }, ham(T('Evdeki seni kameradan duydu mu? (biçim {n}/{t})', { n: ayar.konusBic + 1, t: KONUSBIC.length }))), h('div', { class: 'ikili' },
-    h('button', { type: 'button', class: 'dugme', onclick: () => { ayar.konusBicTamam = true; ayarKaydet(); d.hidden = true; bildir('Harika, konuşma hep bu biçimle gidecek.'); } }, 'Duydu'),
-    h('button', { type: 'button', class: 'dugme ikinci', onclick: () => { ayar.konusBic = (ayar.konusBic + 1) % KONUSBIC.length; ayarKaydet(); tapo.konusSor = false; d.hidden = true; if (!hoparlor.kaynak.size) { zamanSil(hoparlor.z); hoparlorKapat(); } bildir('Sıradaki biçime geçildi. Yeniden konuş.'); } }, 'Duymadı, sıradakini dene')));
+// İnternetten konuşma testi: TP-Link hattını konuşma için açmanın olası yolları. Her yol kendi sıra numarası kadar bip çalar,
+// evdeki kişi kaç bip duyduğunu söyler. Liste sayfadan gider, yeni bir yol eklemek için APK gerekmez (köprü: konusdene.go).
+const KONUSYOL = [
+  { url: { type: 'talk', mode: 'aec', resolution: '' } }, { url: { type: 'audio', mode: 'aec', resolution: '' } },
+  { govde: { streamType: 1 } }, { govde: { streamType: 2 } }, { govde: { streamType: 3 } },
+  { bas: { 'X-Pull-Mode': '' } }, { url: { type: 'talk', mode: 'aec', resolution: '' }, bas: { 'X-Pull-Mode': '' } }, { govde: { streamType: 1 }, url: { type: 'talk', mode: 'aec' }, bas: { 'X-Pull-Mode': '' } }];
+const konusTest = { sira: -1, iz: [], bitti: false, dur: false, no: 0 };
+async function konusTestYap() {
+  if (konusTest.sira >= 0 || cagriEngel()) return; Object.assign(konusTest, { sira: 0, iz: [], bitti: false, dur: false, no: 0 }); zamanSil(hoparlor.z); hoparlorKapat();
+  for (let i = 0; i < KONUSYOL.length && !konusTest.dur; i++) {
+    konusTest.sira = i; tapoDegis(); let o;
+    try { o = await kopru('konusDene', { dene: KONUSYOL[i], bip: i + 1 }, 6e4); } catch (e) { o = { iz: [e.kod + (e.ayrinti ? ': ' + e.ayrinti : '')] }; if (e.kod === 'evde') konusTest.dur = true; }
+    if (!o || !o.iz) { bildir('Bu test için 2.9.13 APK gerekiyor.'); konusTest.sira = -1; return tapoDegis(); }
+    konusTest.iz.push((o.acildi ? '✓ ' : '✕ ') + (i + 1) + ': ' + o.iz.join(' · ').slice(0, 420)); if (!konusTest.dur) await new Promise((t) => zamanla(t, 1500));
+  }
+  konusTest.sira = -1; konusTest.bitti = true; tapoDegis();
+}
+function konusTestCiz(d) {
+  const t = konusTest, calisiyor = t.sira >= 0; d.hidden = !(uzakta() || calisiyor || t.bitti); const im = [ayar.dil, t.sira, t.iz.length, t.bitti, t.no, !!ayar.konusYol].join(); if (d.hidden || d.dataset.im === im) return; d.dataset.im = im;
+  const dg = (m, f, c = 'dugme ikinci') => h('button', { type: 'button', class: c, onclick: f }, m), sec = (kip) => { ayar.konusYol = { ...KONUSYOL[t.no - 1], kip }; ayarKaydet(); Object.assign(t, { bitti: false, iz: [], no: 0 }); hoparlorKapat(); bildir('Harika! Artık internetten böyle konuşulacak. Bir dene.'); tapoDegis(); };
+  if (calisiyor) return d.replaceChildren(h('p', { class: 'not' }, ham(T('Kameradan {n} bip çalınıyor ({n}/{t}). Evdeki kişi saysın.', { n: t.sira + 1, t: KONUSYOL.length }))), dg('Testi durdur', () => { t.dur = true; bildir('Bu sıradaki bitince duracak.'); }, 'dugme ikinci tam'));
+  if (!t.bitti) return d.replaceChildren(dg(ayar.konusYol ? 'İnternetten konuşma testini yinele' : 'İnternetten konuşma testi (1,5 dakika)', konusTestYap, 'dugme ikinci tam'));
+  d.replaceChildren(h('p', { class: 'not' }, t.no ? 'Bipler kalın mıydı, ince mi?' : 'Evdeki kişi kameradan kaç bip duydu?'),
+    t.no ? h('div', { class: 'ikili' }, dg('Kalın ya da ikisi', () => sec('a')), dg('Yalnız ince', () => sec('p')))
+      : h('div', { class: 'dortlu' }, ...KONUSYOL.map((_, i) => dg(ham(String(i + 1)), () => { t.no = i + 1; tapoDegis(); }))),
+    dg(t.no ? 'Geri' : 'Hiç duymadı', () => { if (t.no) t.no = 0; else { bildir('Aşağıdaki satırların ekran görüntüsünü gönder.'); } tapoDegis(); }, 'dugme ikinci tam'), h('div', { class: 'konustest' }, ...t.iz.map((x) => h('p', { class: 'soluk' }, ham(x)))));
 }
 const hoparlor = { pc: null, kaynak: new Map(), karisim: null, is: null, deneme: 0 };
 function hoparlorAc() {
   if (hoparlor.pc) return Promise.resolve(); if (hoparlor.is) return hoparlor.is; sesiAc();
   hoparlor.karisim = hoparlor.karisim || ctx.createMediaStreamDestination(); const t = hoparlor.karisim.stream.getAudioTracks()[0];
-  return hoparlor.is = yerelPc((p) => { const v = p.addTransceiver(t, { direction: 'sendonly' }), k = RTCRtpSender.getCapabilities('audio').codecs.filter((c) => /pcma/i.test(c.mimeType)); if (k.length) v.setCodecPreferences(k); }, (sdp) => kopru('konus', { sdp, ...(uzakta() ? KONUSBIC[ayar.konusBic] || KONUSBIC[0] : {}) }))
+  return hoparlor.is = yerelPc((p) => { const v = p.addTransceiver(t, { direction: 'sendonly' }), k = RTCRtpSender.getCapabilities('audio').codecs.filter((c) => /pcma/i.test(c.mimeType)); if (k.length) v.setCodecPreferences(k); }, (sdp) => kopru('konus', { sdp, ...(ayar.konusYol && uzakta() ? { dene: ayar.konusYol } : {}) }))
     .then((pc) => { hoparlor.pc = pc; hoparlor.deneme = 0; }).finally(() => { hoparlor.is = null; });
 }
 function hoparlorKapat() { if (hoparlor.pc) hoparlor.pc.close(); hoparlor.pc = null; if (KOPRU) kopru('konusDur').catch(() => {}); }
@@ -4920,7 +4950,6 @@ function sesYolu() {
 async function konusRapor(el) {
   let o; try { o = await kopru('konusOlc'); } catch { return; } if (!o || !el || !el.isConnected) return;
   const yol = { canli: T('canlı hattan'), aktarma: T('ayrı internet hattından'), ev: T('evdeki wifi\'den') }[o.yol] || T('hat açılamadı'), kb = Math.round((o.bayt || 0) / 1024);
-  tapo.konusSor = kb > 0 && / [aupe](\+|$)/.test(o.bicim || ''); // eski APK biçim seçmeyi bilmez
   const kameraHata = (o.yanit || []).map((y) => (String(y).match(/"error_code"\s*:\s*(-?\d+)/) || [])[1]).find((k) => k && k !== '0');
   tapo.konusNot = el.textContent = T('Son konuşma: kameraya {n} KB ses gitti ({yol}).', { n: kb, yol }) + (o.bicim ? ' ' + o.bicim + '.' : '') + (o.hata ? ' ' + T('Sorun: {h}.', { h: String(o.hata).slice(0, 120) }) : '') + (o.yazHata ? ' ' + T('Ses gönderilemedi.') : '') + (kameraHata ? ' ' + T('Kamera hata verdi: {k}.', { k: kameraHata }) : '');
 }
@@ -5017,7 +5046,7 @@ sayfalar.tapo = (yatay) => {
     canli.hidden = !c || g; canli.textContent = T(tapoKayit.acik ? 'Kaydediyor' : uzakta() ? 'Canlı, internetten' : 'Canlı'); const al2 = akis && akis.tapo ? algi : tapoAlgi; halC.hidden = !c || g; halC.textContent = T({ sakin: 'Oda sakin', ses: 'Sesler çıkarıyor', agliyor: 'Ağlıyor olabilir' }[al2.hal]);
     kal.textContent = T({ oto: 'Otomatik', yuksek: 'Yüksek', dusuk: 'Düşük' }[tapo.kalite]); yazd(vid, tapoKayit.acik ? 'Durdur' : 'Video', !!tapoKayit.acik); yazd(sesB, ayar.tapoSes ? 'Ses açık' : 'Ses kapalı', ayar.tapoSes); yazd(gizli, 'Gizlilik', g); yazd(alarm, tapo.durum.alarm ? 'Alarm açık' : 'Alarm kapalı', tapo.durum.alarm); yazd(sakin, aktif ? 'Durdur' : 'Sakinleştir', !!aktif);
     kY.textContent = T(aciliyor ? 'Bağlanıyor…' : mik ? (yatay ? 'Kapat' : 'Mikrofon açık, kapat') : yatay ? 'Konuş' : 'Kameradan konuş'); konus.classList.toggle('acik', !!mik); konus.setAttribute('aria-label', kY.textContent); konus.setAttribute('aria-pressed', String(!!mik)); yenile2(); not.textContent = mik ? T('Sesin kameranın hoparlöründen çıkıyor.') : tapo.durum.hata && b.bulut ? T(tapoHata(tapo.durum.hata)) : tapo.konusNot || ''; uzak.lastChild.textContent = T(hat ? 'Dışarıdan izleme açık' : 'Dışarıdan da izle'); kamSes.checked = !!ayar.sesKamera;
-    konusSoru(soru); if (mik) soru.hidden = true;
+    konusTestCiz(soru);
     disk.hidden = yerKap.hidden = !tapo.ptz; { const c = document.querySelector('.canlan'); if (c) c.hidden = !tapo.ptz; } if (tapo.yerler && tapo.yerler !== dondu) { dondu = tapo.yerler; yerCiz(); }
   };
   yerCiz(); tapo.izleyen.add(yenile); sayfalar.tapo.yenile = yenile; const z = tekrarla(yenile, 700); tapoIste('ekran').catch(() => {}); tapoDurumAl();
@@ -5965,6 +5994,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.13', ['İnternetten konuşma testi: Mishil kameraya giden sekiz yolu dener, her yol numarası kadar bip çalar. Duyulan sayıyı seçince konuşma o yoldan gider']],
   ['2.9.12', ['İnternetten kameraya konuşma: sekiz ses biçimi var. Konuştuktan sonra evdeki duymadıysa "sıradakini dene"ye dokun, duyulan biçim hatırlanır']],
   ['2.9.11', ['Tapo\'ya internetten konuşma: ses kameranın kendi ses biçimine (C250\'de PCMU 16 kHz) çevrilip gönderilir; önceki biçimi kamera çalmıyordu']],
   ['2.9.10', ['Telefonda görüşme varken (WhatsApp ya da normal arama) Mishil ses çıkarmaz, mikrofon açmaz; uyarılar titreşimle gelir. Görüşme artık bölünmez']],
