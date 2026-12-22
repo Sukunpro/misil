@@ -868,6 +868,11 @@ svg.avt{border-radius:50%;overflow:hidden}
 @media (orientation:landscape) and (max-height:560px){.oda[data-mod=ust] .minyon{left:auto;top:auto;right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}}
 .otoy{display:grid;gap:10px;padding:16px;border-radius:22px;background:var(--kutu)} .otoy h3,.otoy p{margin:0} .otoy summary{padding:8px 0;font-weight:600;cursor:pointer} .otoy details[open]{display:grid;gap:10px} .otoyl{list-style:none;margin:0;padding:0;display:grid;gap:8px} .otoyl li{display:flex;align-items:center;gap:10px} .otoyl li>span{flex:1;min-width:0} .otoyl small{display:block;color:var(--soluk)} .otoyl .dugme{min-height:40px;padding:0 16px;font-size:.88rem}
 .otoy .dugme.ikinci{background:var(--zemin)}
+
+.msay{display:flex;align-items:center;gap:8px;margin:-4px 22px 4px;height:30px;color:var(--soluk)} .msay svg{flex:none;width:17px;height:17px} .msay input[type=range]{flex:1;min-width:0;max-width:190px;height:30px}
+:root[data-mcam] .yenilik.cam{background:color-mix(in srgb,rgb(8 12 26) calc(var(--mdolu)*.4),transparent)} :root[data-mcam] .yenilik.cam>div{background:color-mix(in srgb,var(--yuz) var(--mdolu),transparent);text-shadow:0 0 3px var(--yuz),0 0 7px var(--yuz)}
+:root[data-mcam] .yenilik.cam :is(.dugme,.secenek button,.ikimod){text-shadow:none} :root[data-mcam] .yenilik.cam .soluk,:root[data-mcam] .cam .msay{color:inherit}
+:root[data-mcam] body:has(.yenilik.cam) .ekran>:is(.akank,.yazcubuk,.yagmurla,.minyon,.kulak,.ccb){visibility:hidden}
 </style>
 </head>
 <body>
@@ -3008,6 +3013,7 @@ const SOZLUK = {
   'Şu an bir yedek işi sürüyor, biraz sonra dene.': 'A backup is already running. Try again shortly.',
   'Her gece otomatik yedek: defter, anılar, fotoğraflar ve sesler telefonun İndirilenler/Mishil klasörüne yazılır, son 7 yedek durur. Uygulama silinse ya da sıfırlansa da kalır': 'Automatic backup every night: the diary, memories, photos and sounds are saved to Downloads/Mishil on the phone, keeping the last 7. They stay even if the app is removed or reset',
   'Yedek sayfasından istediğin gecenin yedeğini seçip geri yükle; Mishil sıfırlanırsa ilk açılışta kendisi önerir': 'Pick any night on the Backup page and restore it; if Mishil is ever reset, it offers the backup when first opened',
+  'Menünün saydamlığı': 'Menu transparency', 'Görüntünün üstünde açılan menülerin saydamlığı ayarlanır: başlığın altındaki damla sürgüsü': 'The menus over the picture can be made see-through: use the drop slider under the title',
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -5182,7 +5188,7 @@ function sesPaneli() {
     h('div', { class: 'ykay yigin' }, h('h3', {}, 'Görüntü kalitesi'), secenekler(KALITE, tapo.kalite, kaliteSec), geceP, h('h3', { class: 'genis' }, 'Ekrandaki düğmeler'), ...boyBolum(), ...dugmeSecimi([...document.querySelectorAll('.ekran')].find((x) => x.offsetParent !== null || x.classList.contains('yatay'))),
       h('h3', { class: 'genis' }, 'Bu telefon'), ...sesAyarlari(tapo.ses, tapoDegis), cubuk('Konuşurken senin sesin', ayar.mikDuzey, 10, 200, (v) => { ayar.mikDuzey = v; if (tapo.mikKazanc) tapo.mikKazanc.gain.value = (v / 100) ** 1.5; }, ayarKaydet),
       h('h3', { class: 'genis' }, 'Kamera'), kam)));
-  (document.fullscreenElement || document.body).append(d); addEventListener('keydown', tus); addEventListener('hashchange', kapat);
+  menuSaydam(d); (document.fullscreenElement || document.body).append(d); addEventListener('keydown', tus); addEventListener('hashchange', kapat);
 }
 
 /* ---------- Kamera sayfası ---------- */
@@ -5715,6 +5721,13 @@ function yansimaKur(ekran, video, oda) {
 }
 const arkaDegis = (v) => { ayar.sohArka = v; ayarKaydet(); document.querySelectorAll('.oda').forEach((o) => o.dispatchEvent(new Event('arka'))); };
 const arkaAlani = () => h('div', { class: 'alan' }, h('span', {}, 'Görüntü sığdırılınca sohbetin arkası'), secenekler([['seffaf', 'Şeffaf'], ['koyu', 'Koyu']], ayar.sohArka, arkaDegis));
+
+/* Görüntünün üstünde açılan menülerin saydamlığı: başlığın altındaki ince sürgü. 100 dolu, 20 cam gibi */
+const menuSaydamUygula = () => { const n = Math.min(100, Math.max(20, +ayar.menuDolu || 100)); document.documentElement.style.setProperty('--mdolu', n + '%'); document.documentElement.toggleAttribute('data-mcam', n < 100); }; menuSaydamUygula();
+function menuSaydam(d) {
+  if (![...document.querySelectorAll('.ekran')].some((x) => x.offsetWidth) || d.querySelector('.msay')) return; const b = d.querySelector('header'); if (!b) return;
+  const g = h('input', { type: 'range', min: 20, max: 100, step: 5, value: ayar.menuDolu || 100, 'aria-label': 'Menünün saydamlığı', oninput: () => { ayar.menuDolu = +g.value; menuSaydamUygula(); }, onchange: () => ayarKaydet() }); d.classList.add('cam'); b.after(h('div', { class: 'msay', svg: IKON.seffaf }, g));
+}
 
 /* ===== SESLİ MESAJ, DÜZENLEME VE SİLME =====
    Ses, evdeki telefonda ve dinleyen telefonlarda durur; telefondan telefona parçalar halinde gider. */
@@ -6262,7 +6275,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
-  ['2.9.15', ['Her gece otomatik yedek: defter, anılar, fotoğraflar ve sesler telefonun İndirilenler/Mishil klasörüne yazılır, son 7 yedek durur. Uygulama silinse ya da sıfırlansa da kalır', 'Yedek sayfasından istediğin gecenin yedeğini seçip geri yükle; Mishil sıfırlanırsa ilk açılışta kendisi önerir']],
+  ['2.9.15', ['Görüntünün üstünde açılan menülerin saydamlığı ayarlanır: başlığın altındaki damla sürgüsü', 'Her gece otomatik yedek: defter, anılar, fotoğraflar ve sesler telefonun İndirilenler/Mishil klasörüne yazılır, son 7 yedek durur. Uygulama silinse ya da sıfırlansa da kalır', 'Yedek sayfasından istediğin gecenin yedeğini seçip geri yükle; Mishil sıfırlanırsa ilk açılışta kendisi önerir']],
   ['2.9.14', ['Ekran daha ferah: Daralt ve Alta al yazı kutusunun hemen üstünde, Oto çeviri ile aynı sırada; yatay ekranda üstteki her şey tek sırada', 'Görüntü sığdırılınca sohbetin arkası siyah değil: kameranın yumuşak bir yansıması görünür. Damla düğmesiyle şeffaf ya da koyu yaparsın', 'Fotoğraf, video ve sessiz simgeleri görüntünün üstünde; üst sıradaki simgeler küçüldü, bildirimler artık onları kapatmıyor', 'Dik ekranda da kamerayı çeviren mini kumanda: küçük düğmeye dokun, açılır; istediğin yere sürükle', 'Kalp çubuğu, yan kulakçıklar, alt yazı kulakçığı ve mini kumanda gizlenebilir; ✨ menüsündeki Ekrandaki düğmeler\'den geri gelir', 'Ekranı çevirince sayfa büyüyüp kenardan taşmıyor', 'Evde değilken ninni, beyaz gürültü ve Sakinleştir de kameradan çalar: ses internette duyulduğu denenen yoldan gider', 'Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa dokununca dikey ya da yatay yapabilir, gizleyebilirsin', 'Mikrofon açınca odanın sesi kapanmıyor: iki taraf aynı anda konuşup duyabilir. Eskiden Mishil kendi mikrofonunu başka bir telefon görüşmesi sanıp odayı susturuyordu', 'Kamera konuşma sırasında ses türünü değiştirirse "vuuu" uğultusu çıkmıyor, ses kendiliğinden doğru çözülüyor', 'Tapo sayfasında "İki yönlü konuş": bir kez dokun, sen kapatana kadar iki yön de açık kalır']],
   ['2.9.13', ['Konuşurken odayı da duyarsın: iki taraf aynı anda konuşabilir. "Vuuu" sesi başlarken kısılır, takılan ses kendisi yeniden açılır', 'Alt yazı iki yönlü: odada Türkçe konuşulursa altında İngilizcesi, İngilizce konuşulursa altında Türkçesi çıkar', 'İnternetten konuşma testi: Mishil kameraya giden birkaç yolu dener, her yol numarası kadar bip çalar. Duyulan sayıyı seçince konuşma o yoldan gider']],
   ['2.9.12', ['İnternetten kameraya konuşma: sekiz ses biçimi var. Konuştuktan sonra evdeki duymadıysa "sıradakini dene"ye dokun, duyulan biçim hatırlanır']],
@@ -7984,7 +7997,7 @@ async function galeriyeYaz(blob, ad) { try { if (YERLI) { const n = YERLI.kaydet
 function altPanel(baslik, ...ic) {
   const kapat = () => { d.remove(); removeEventListener('keydown', tus); removeEventListener('hashchange', kapat); if (d.bitince) d.bitince(); }, tus = (e) => { if (e.key === 'Escape') kapat(); };
   const govde = h('div', { class: 'ykay yigin' }, ...ic), d = h('div', { class: 'yenilik', role: 'dialog', 'aria-modal': 'true', 'aria-label': baslik, onclick: (e) => { if (e.target === d) kapat(); } }, h('div', {}, h('header', {}, h('h2', {}, baslik), h('button', { type: 'button', class: 'ikon', 'aria-label': 'Kapat', svg: IKON.kapat, onclick: kapat })), govde));
-  (document.fullscreenElement || document.body).append(d); addEventListener('keydown', tus); addEventListener('hashchange', kapat); return { el: d, govde, kapat };
+  menuSaydam(d); (document.fullscreenElement || document.body).append(d); addEventListener('keydown', tus); addEventListener('hashchange', kapat); return { el: d, govde, kapat };
 }
 const ustAlt = (baslik, alt, ...sag) => { const u = ust(baslik, ...sag); u.children[1].append(h('p', { class: 'soluk' }, alt)); u.alt = u.children[1].lastChild; return u; };
 const uzunSure = (ms) => { const d = Math.max(0, Math.round(ms / 60e3)), s = Math.floor(d / 60); return s && d % 60 ? T('{s} saat {n} dakika', { s, n: d % 60 }) : s ? T('{s} saat', { s }) : T('{n} dakika', { n: d }); };
