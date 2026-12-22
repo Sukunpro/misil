@@ -5155,7 +5155,7 @@ sayfalar.tapo = (yatay) => {
     const ekran = h('div', { class: 'ekran genisek yatay' }, v, orta, h('div', { class: 'cipler' }, canli, halC)); yenile(); yagmurKur(ekran); const fk = efektKur(ekran, v), bk = boyaKur(ekran, v), ay0 = ayril; ayril = () => { bk.birak(); fk.birak(); ay0(); };
     ekran.append(h('button', { class: 'ikon kucult', 'aria-label': 'Tam ekrandan çık', svg: IKON.kucult, onclick: () => history.length > 1 ? history.back() : git('tapo') }), disk, h('div', { class: 'ustsag' }, foto, vid, sesB, setB, kal, geceC), konus, uyari); yakinKur(ekran, v); return ekran;
   }
-  const mikB = h('button', { type: 'button', class: 'mikb', 'aria-label': 'Kameradan konuş', svg: IKON.hopar, onclick: () => konus.click() }); yenile2 = () => { const a = !!mik; mikB.classList.toggle('acik', a); mikB.setAttribute('aria-pressed', String(a)); };
+  const mikB = h('button', { type: 'button', class: 'mikb', 'aria-label': 'İki yönlü konuş', svg: IKON.hopar, onclick: () => konus.click() }); yenile2 = () => { const a = !!mik; mikB.classList.toggle('acik', a); mikB.setAttribute('aria-pressed', String(a)); };
   yenile(); setTimeout(() => { if (!kapandi) ortakBaglan(); });
   const efektO = h('input', { type: 'checkbox', checked: ayar.efektSes, onchange: () => { ayar.efektSes = efektO.checked; ayarKaydet(); } });
   const bilgi = surumDugme(), bilgiZ = tekrarla(() => { bilgi.textContent = `Mishil ${SURUM_NO}` + (v.videoWidth ? ` (${v.videoWidth}×${v.videoHeight}, ${{ hd: '8800', rtsp: 'RTSP', dusuk: 'RTSP 2', bulut: 'TP-Link' }[tapo.yol] || '?'})` : ''); }, 1500);
