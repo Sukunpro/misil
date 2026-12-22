@@ -866,6 +866,8 @@ svg.avt{border-radius:50%;overflow:hidden}
 .oda .cipler .cip:not([hidden],.kalite,.sig){display:inline-flex;align-items:center} .oda .siki .cipler{gap:3px!important} .oda .siki .cipler .cip{padding:3px 6px;font-size:.72rem} .oda .siki .cipler .geri{width:36px;height:36px} .oda .siki .ekler .ikon{width:29px;height:29px}
 @media (max-width:400px){.ekran .yzserit{gap:4px;padding-right:0} .yzserit .akand{gap:3px} .yzserit .akand button{padding:0 7px 0 4px;font-size:.72rem;gap:2px} .yzserit .akand .aa,.oda.altli .yzserit .akand .arka{padding:0 7px} .ekran .yzserit .otoc{font-size:.72rem;gap:4px}}
 @media (orientation:landscape) and (max-height:560px){.oda[data-mod=ust] .minyon{left:auto;top:auto;right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}}
+.otoy{display:grid;gap:10px;padding:16px;border-radius:22px;background:var(--kutu)} .otoy h3,.otoy p{margin:0} .otoy summary{padding:8px 0;font-weight:600;cursor:pointer} .otoy details[open]{display:grid;gap:10px} .otoyl{list-style:none;margin:0;padding:0;display:grid;gap:8px} .otoyl li{display:flex;align-items:center;gap:10px} .otoyl li>span{flex:1;min-width:0} .otoyl small{display:block;color:var(--soluk)} .otoyl .dugme{min-height:40px;padding:0 16px;font-size:.88rem}
+.otoy .dugme.ikinci{background:var(--zemin)}
 </style>
 </head>
 <body>
@@ -2979,6 +2981,33 @@ const SOZLUK = {
   'Sohbetin arkası şeffaf': 'See-through chat background', 'Görüntü sığdırılınca sohbetin arkası': 'Behind the chat when the picture is fitted', 'Şeffaf': 'See-through', 'Koyu': 'Dark',
   'Görüntü sığdırılınca sohbetin arkası siyah değil: kameranın yumuşak bir yansıması görünür. Damla düğmesiyle şeffaf ya da koyu yaparsın': 'When the picture is fitted, the space behind the chat is no longer black: it shows a soft reflection of the camera. Use the drop button to switch between see-through and dark',
   'Ekran daha ferah: Daralt ve Alta al yazı kutusunun hemen üstünde, Oto çeviri ile aynı sırada; yatay ekranda üstteki her şey tek sırada': 'More room on screen: Collapse and Move below sit right above the message box, in line with Auto translate; in landscape everything at the top fits in one row',
+  'Her gece otomatik yedek': 'Automatic backup every night',
+  'Bunun için Android 10 ya da yenisi gerekiyor.': 'This needs Android 10 or newer.',
+  'Şimdi al': 'Back up now',
+  'Yedek alındı.': 'Backup done.',
+  'Otomatik yedek şifresi': 'Automatic backup password',
+  'Bundan sonraki otomatik yedekler şifreli.': 'Automatic backups will be encrypted from now on.',
+  'Şifre kaydedilemedi, yeniden dene.': 'The password could not be saved. Try again.',
+  'Her gece kendiliğinden yedek al': 'Back up by itself every night',
+  'Son otomatik yedek: {z}, {b}': 'Last automatic backup: {z}, {b}',
+  'Henüz otomatik yedek alınmadı.': 'No automatic backup yet.',
+  'Telefondaki yedekler ({n})': 'Backups on this phone ({n})',
+  'Şifre konmuş, değiştir ya da kaldır': 'Password is set. Change or remove it',
+  'Şifre koy (istersen)': 'Set a password (optional)',
+  'Şifreyi koy': 'Set password',
+  'Şifreyi kaldır': 'Remove password',
+  'Bundan sonraki otomatik yedekler şifresiz.': 'Automatic backups will not be encrypted from now on.',
+  'Gece 3 ile 6 arasında alınır; Mishil o saatte kapalıysa ilk açılışta. Son 7 yedek telefonun İndirilenler/Mishil klasöründe durur, uygulama silinse de kalır. Telefon kaybolursa yedek de kaybolur; arada bir tanesini Drive\'a da koy.': 'Runs between 3 and 6 at night, or the next time you open Mishil if it was closed. The last 7 backups stay in Downloads/Mishil on this phone, even if the app is removed. If the phone is lost, so are they, so copy one to Drive now and then.',
+  'Telefonda yedeğin var ({z}). Geri yükle': 'There is a backup on this phone ({z}). Restore it',
+  'Telefonda yer az, otomatik yedek alınamadı.': 'The phone is low on space, so the automatic backup did not run.',
+  'Otomatik yedek yazılamadı. Biraz sonra yeniden denenecek.': 'The automatic backup could not be written. It will try again later.',
+  'Otomatik yedek denetimden geçmedi, silindi. Eski yedekler duruyor.': 'The automatic backup failed its check and was deleted. Older backups are still there.',
+  'Otomatik yedek alınamıyor': 'Automatic backup is not working',
+  'Otomatik yedek alındı': 'Automatic backup done',
+  'Kendin yedek al': 'Back up yourself',
+  'Şu an bir yedek işi sürüyor, biraz sonra dene.': 'A backup is already running. Try again shortly.',
+  'Her gece otomatik yedek: defter, anılar, fotoğraflar ve sesler telefonun İndirilenler/Mishil klasörüne yazılır, son 7 yedek durur. Uygulama silinse ya da sıfırlansa da kalır': 'Automatic backup every night: the diary, memories, photos and sounds are saved to Downloads/Mishil on the phone, keeping the last 7. They stay even if the app is removed or reset',
+  'Yedek sayfasından istediğin gecenin yedeğini seçip geri yükle; Mishil sıfırlanırsa ilk açılışta kendisi önerir': 'Pick any night on the Backup page and restore it; if Mishil is ever reset, it offers the backup when first opened',
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -3017,7 +3046,7 @@ function calanAdi(c) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.14'; // her sürümde build.gradle ile birlikte artar
+const SURUM_NO = '2.9.15'; // her sürümde build.gradle ile birlikte artar
 const SURUM = 'telefon'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -4583,6 +4612,7 @@ sayfalar.kur = () => {
   const ad = h('input', { value: ayar.ad, maxlength: 24, autocomplete: 'off' }), dg = h('input', { type: 'date', value: ayar.dogum, max: gunAnahtar() });
   const basla = () => { ayar.ad = ad.value.trim(); ayar.dogum = dg.value; ayar.kuruldu = true; ayar.rol = 'bebek'; ayarKaydet(); sesiAc(); git('ev'); };
   return h('div', { class: 'yigin' }, dilSec(() => { ayar.ad = ad.value.trim(); ayar.dogum = dg.value; }), h('div', { style: 'max-width:300px;margin:6px auto -8px' }, donence(null)), h('h1', { style: 'font-size:2.8rem' }, ham('Mishil')), h('p', {}, 'Bebeğinle konuşan, ninni söyleyen, karın üstü oyun yaptıran ve odasını sana gösteren telefon.'),
+    otoYBulundu(),
     h('label', { class: 'alan genis' }, h('span', {}, 'Bebeğinin adı'), ad), h('label', { class: 'alan' }, h('span', {}, 'Doğum tarihi'), dg), h('p', { class: 'soluk kucuk' }, 'Hikâyeleri ve oyunları ayına göre seçmek için. İkisi de yalnızca bu telefonda durur.'),
     h('button', { class: 'dugme tam buyuk', onclick: basla }, 'Başla'), h('button', { class: 'dugme ikinci tam', onclick: () => git('izle') }, 'Bu telefonla izleyeceğim'), h('button', { class: 'dugme ikinci tam', onclick: () => git('yedek') }, 'Yedekten geri yükle'));
 };
@@ -6232,6 +6262,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.15', ['Her gece otomatik yedek: defter, anılar, fotoğraflar ve sesler telefonun İndirilenler/Mishil klasörüne yazılır, son 7 yedek durur. Uygulama silinse ya da sıfırlansa da kalır', 'Yedek sayfasından istediğin gecenin yedeğini seçip geri yükle; Mishil sıfırlanırsa ilk açılışta kendisi önerir']],
   ['2.9.14', ['Ekran daha ferah: Daralt ve Alta al yazı kutusunun hemen üstünde, Oto çeviri ile aynı sırada; yatay ekranda üstteki her şey tek sırada', 'Görüntü sığdırılınca sohbetin arkası siyah değil: kameranın yumuşak bir yansıması görünür. Damla düğmesiyle şeffaf ya da koyu yaparsın', 'Fotoğraf, video ve sessiz simgeleri görüntünün üstünde; üst sıradaki simgeler küçüldü, bildirimler artık onları kapatmıyor', 'Dik ekranda da kamerayı çeviren mini kumanda: küçük düğmeye dokun, açılır; istediğin yere sürükle', 'Kalp çubuğu, yan kulakçıklar, alt yazı kulakçığı ve mini kumanda gizlenebilir; ✨ menüsündeki Ekrandaki düğmeler\'den geri gelir', 'Ekranı çevirince sayfa büyüyüp kenardan taşmıyor', 'Evde değilken ninni, beyaz gürültü ve Sakinleştir de kameradan çalar: ses internette duyulduğu denenen yoldan gider', 'Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa dokununca dikey ya da yatay yapabilir, gizleyebilirsin', 'Mikrofon açınca odanın sesi kapanmıyor: iki taraf aynı anda konuşup duyabilir. Eskiden Mishil kendi mikrofonunu başka bir telefon görüşmesi sanıp odayı susturuyordu', 'Kamera konuşma sırasında ses türünü değiştirirse "vuuu" uğultusu çıkmıyor, ses kendiliğinden doğru çözülüyor', 'Tapo sayfasında "İki yönlü konuş": bir kez dokun, sen kapatana kadar iki yön de açık kalır']],
   ['2.9.13', ['Konuşurken odayı da duyarsın: iki taraf aynı anda konuşabilir. "Vuuu" sesi başlarken kısılır, takılan ses kendisi yeniden açılır', 'Alt yazı iki yönlü: odada Türkçe konuşulursa altında İngilizcesi, İngilizce konuşulursa altında Türkçesi çıkar', 'İnternetten konuşma testi: Mishil kameraya giden birkaç yolu dener, her yol numarası kadar bip çalar. Duyulan sayıyı seçince konuşma o yoldan gider']],
   ['2.9.12', ['İnternetten kameraya konuşma: sekiz ses biçimi var. Konuştuktan sonra evdeki duymadıysa "sıradakini dene"ye dokun, duyulan biçim hatırlanır']],
@@ -9108,7 +9139,7 @@ let linkForm = null; aktarBolum.form = (yenile) => {
    Şifre konursa her parça AES ile kapatılır. Şifresiz yedeğe oda ve davet kodları girmez. Kamera ve TP-Link şifreleri hiçbir yedeğe girmez. */
 const YBAS = 'MISHIL1\n', YTUZ = 310000, YKOD = ['kod', 'esKod', 'odaKod'];
 const yedekAnahtar = async (sif, tuz) => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: tuz, iterations: YTUZ }, await crypto.subtle.importKey('raw', new TextEncoder().encode(sif.normalize('NFC')), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-const YDISI = /^misil\.(gunc|aniSira|aracOda|ayar|yedekT|yedekSor|denetT|denetGun)$/;
+const YDISI = /^misil\.(gunc|aniSira|aracOda|ayar|yedekT|yedekSor|otoY|denetT|denetGun)$/;
 // Fotoğraf ve seslerin listesi: [ambar, kimlik]
 async function yedekListe() {
   await dosyaHazir; const l = [...dosyaVar].filter((x) => !/^(kuran-|gecekaresi)/.test(x)).map((x) => ['dosya', x]); for (const x of await sesIslem('readonly', (s) => s.getAllKeys()).catch(() => [])) l.push(['ses', x]); for (const x of await klipIslem('readonly', (s) => s.getAllKeys()).catch(() => [])) l.push(['klip', x]); return l;
@@ -9117,9 +9148,9 @@ function yedekVeri(gizli) {
   for (const d of Object.values(depolar)) d.simdi(); const ls = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^misil\./.test(k) && !YDISI.test(k) && (gizli || k !== 'misil.d.misafir')) ls[k] = oku(k, null); }
   const a = { ...ayar }; if (!gizli) for (const k of YKOD) delete a[k]; return { ls, ayar: a };
 }
-// yaz(Uint8Array) her parçada çağrılır; hata atarsa yedek yarıda kalır
+// sif: yazılan şifre ya da hazır {tuz, an}. yaz(Uint8Array) her parçada çağrılır; hata atarsa yedek yarıda kalır
 async function yedekYaz(sif, yazP, ilerle) {
-  const enc = new TextEncoder(), l = await yedekListe(), tuz = sif ? crypto.getRandomValues(new Uint8Array(16)) : null, an = sif ? await yedekAnahtar(sif, tuz) : null, bas = enc.encode(JSON.stringify({ v: 1, t: Date.now(), surum: SURUM_NO, sif: !!sif, tuz: tuz ? [...tuz] : 0, n: l.length }));
+  const enc = new TextEncoder(), l = await yedekListe(), hzr = sif && sif.an, tuz = hzr ? sif.tuz : sif ? crypto.getRandomValues(new Uint8Array(16)) : null, an = hzr ? sif.an : sif ? await yedekAnahtar(sif, tuz) : null, bas = enc.encode(JSON.stringify({ v: 1, t: Date.now(), surum: SURUM_NO, sif: !!sif, tuz: tuz ? [...tuz] : 0, n: l.length }));
   await yazP(enc.encode(YBAS)); const boy = new Uint8Array(4); new DataView(boy.buffer).setUint32(0, bas.length); await yazP(boy); await yazP(bas);
   const parca = async (tur, u) => { let iv = null; if (an) { iv = crypto.getRandomValues(new Uint8Array(12)); u = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new Uint8Array([tur]) }, an, u)); } const b = new Uint8Array(5 + (iv ? 12 : 0)); b[0] = tur; new DataView(b.buffer).setUint32(1, u.length + (iv ? 12 : 0)); if (iv) b.set(iv, 5); await yazP(b); for (let i = 0; i < u.length; i += 262144) await yazP(u.subarray(i, i + 262144)); };
   await parca(1, enc.encode(JSON.stringify(yedekVeri(!!sif)))); let i = 0, say = 0;
@@ -9142,7 +9173,7 @@ async function* yedekOku(f, bas, an) {
 }
 const yedekJson = (u) => JSON.parse(new TextDecoder().decode(u)), yedekDosya = (u) => { const n = new DataView(u.buffer, u.byteOffset).getUint32(0); return [yedekJson(u.subarray(4, 4 + n)), u.subarray(4 + n)]; };
 async function yedekDenetle(f, sif, ilerle) {
-  const bas = await yedekBasi(f), an = bas.sif ? await yedekAnahtar(sif || '', new Uint8Array(bas.tuz)) : null; let veri = null, n = 0, son = null; for await (const [tur, u, y] of yedekOku(f, bas, an)) { if (tur === 1) veri = yedekJson(u); if (tur === 2) { yedekDosya(u); n++; } if (tur === 9) son = yedekJson(u); ilerle(y / f.size); } if (!veri || !son || son.n !== n) throw new Error('yarim'); return { bas, an, veri, n };
+  const bas = await yedekBasi(f), an = !bas.sif ? null : sif && sif.an ? sif.an : await yedekAnahtar(sif || '', new Uint8Array(bas.tuz)); let veri = null, n = 0, son = null; for await (const [tur, u, y] of yedekOku(f, bas, an)) { if (tur === 1) veri = yedekJson(u); if (tur === 2) { yedekDosya(u); n++; } if (tur === 9) son = yedekJson(u); ilerle(y / f.size); } if (!veri || !son || son.n !== n) throw new Error('yarim'); return { bas, an, veri, n };
 }
 const birles = (a, b, f = (x) => x.id) => { const m = new Map((Array.isArray(b) ? b : []).map((x) => [f(x), x])); for (const x of Array.isArray(a) ? a : []) m.set(f(x), x); return [...m.values()]; };
 // yerine: bu telefon yedeği alan telefonun yerine geçiyor. sil: yedekten sonra silinenler de gelsin
@@ -9182,8 +9213,9 @@ sayfalar.yedek = () => {
   const isle = async (b, f) => { if (yedekMesgul) return; yedekMesgul = true; b.disabled = true; kilitAyarla(); try { await f(); } catch (e) { cub.hidden = true; if (e.message !== 'iptal') { console.warn('yedek', e); hal.textContent = yedekHata(e); hal.className = 'yhal uyari'; } else hal.textContent = ''; } yedekMesgul = false; b.disabled = false; };
   const alB = h('button', { class: 'dugme vurgu tam buyuk', onclick: () => { if (p1.value && p1.value.length < 6) return bildir('Şifre en az 6 karakter olsun.'); if (p1.value !== p2.value) return bildir('İki şifre aynı değil.'); hal.className = 'yhal'; isle(alB, async () => { hal.textContent = T('Yedek hazırlanıyor, uygulamayı kapatma…'); const n = await yedekAl(p1.value, (i, t) => iler(i / Math.max(1, t))); iler(1); hal.textContent = T('Yedek alındı, {b}.', { b: boyut(n) }); p1.value = p2.value = ''; sonY.textContent = T('Son yedek: {z}', { z: T('az önce') }); gunlukYaz('Yedek alındı'); }); } }, 'Yedek al'), sonY = h('p', { class: 'soluk' }, ham(son ? T('Son yedek: {z}', { z: onceYaz(son) }) : T('Henüz yedek alınmadı.')));
   const sec = h('input', { type: 'file', accept: 'application/octet-stream', hidden: true }), yB = h('button', { class: 'dugme ikinci tam', onclick: () => sec.click() }, 'Yedek dosyasını seç'), yK = h('div', { class: 'yigin' });
-  sec.onchange = async () => {
-    const f = sec.files[0]; sec.value = ''; if (!f) return; yK.replaceChildren(); let b; try { b = await yedekBasi(f); } catch (e) { hal.textContent = yedekHata(e); hal.className = 'yhal uyari'; return; } hal.textContent = ''; const s = h('input', { type: 'password', autocomplete: 'off', 'aria-label': 'Yedeğin şifresi' });
+  sec.onchange = () => { const f = sec.files[0]; sec.value = ''; if (f) dosyaAc(f); };
+  const dosyaAc = async (f) => {
+    if (yedekMesgul) return bildir('Şu an bir yedek işi sürüyor, biraz sonra dene.'); yK.replaceChildren(); let b; try { b = await yedekBasi(f); } catch (e) { hal.textContent = yedekHata(e); hal.className = 'yhal uyari'; return; } hal.textContent = ''; const s = h('input', { type: 'password', autocomplete: 'off', 'aria-label': 'Yedeğin şifresi' });
     const bakB = h('button', { class: 'dugme tam', onclick: () => isle(bakB, async () => {
       hal.className = 'yhal'; hal.textContent = T('Yedek denetleniyor…'); const d = await yedekDenetle(f, s.value, iler); cub.hidden = true; hal.textContent = ''; const ayni = !d.veri.ayar || d.veri.ayar.cihaz === ayar.cihaz, y = h('input', { type: 'checkbox', checked: !ayar.kuruldu }), sl = h('input', { type: 'checkbox' }), kim = [d.veri.ayar.benim, d.veri.ayar.ad].filter(Boolean).join(', ');
       const ykB = h('button', { class: 'dugme vurgu tam buyuk', onclick: () => isle(ykB, async () => { hal.textContent = T('Geri yükleniyor, uygulamayı kapatma…'); const r = await yedekYukle(f, d, { yerine: ayni || y.checked, sil: sl.checked }, iler); hal.textContent = T('Tamam. {k} kayıt, {n} fotoğraf ve ses geri geldi.', { k: r.yeniK, n: r.n }); yK.replaceChildren(h('button', { class: 'dugme vurgu tam buyuk', onclick: yedekSonu }, 'Mishil\'i yeniden başlat')); }) }, 'Geri yükle');
@@ -9191,12 +9223,84 @@ sayfalar.yedek = () => {
     }) }, 'Yedeği denetle');
     yK.replaceChildren(h('p', {}, ham(`${f.name}, ${boyut(f.size)}, ${gunAy(b.t)}`)), b.sif && h('label', { class: 'alan' }, h('span', {}, 'Yedeğin şifresi'), s), bakB); if (!b.sif) bakB.click();
   };
-  return h('div', { class: 'yigin yedeks' }, ust('Yedek'), sonY, ozet, h('label', { class: 'alan' }, h('span', {}, 'Yedek şifresi (istersen)'), p1), h('label', { class: 'alan' }, h('span', {}, 'Şifre, bir daha'), p2), h('p', { class: 'soluk kucuk' }, 'Drive\'a koyacaksan şifre koy. Şifreyi unutursan yedek açılamaz, Mishil de açamaz. Şifresiz yedeğe oda kodun girmez.'), alB, cub, hal,
+  return h('div', { class: 'yigin yedeks' }, ust('Yedek'), otoYedekKart((f) => { dosyaAc(f); yK.scrollIntoView({ block: 'center' }); }), YERLI && h('h3', { class: 'genis' }, 'Kendin yedek al'), sonY, ozet, h('label', { class: 'alan' }, h('span', {}, 'Yedek şifresi (istersen)'), p1), h('label', { class: 'alan' }, h('span', {}, 'Şifre, bir daha'), p2), h('p', { class: 'soluk kucuk' }, 'Drive\'a koyacaksan şifre koy. Şifreyi unutursan yedek açılamaz, Mishil de açamaz. Şifresiz yedeğe oda kodun girmez.'), alB, cub, hal,
     h('h3', { class: 'genis' }, 'Geri yükle'), yB, sec, yK, h('p', { class: 'soluk kucuk' }, 'Tapo ve TP-Link şifreleri güvenlik için yedeğe girmez, yeni telefonda bir kez yeniden yazılır.'));
 };
 function yedekSonu() { location.hash = '#ev'; location.reload(); }
 // Uzun süredir yedek yoksa ana sayfada bir kez hatırlatılır
-const yedekSerit = () => { if (YERLI && !YERLI.yedekAc) return null; const n = fotolar().length + defter.liste().length, s = oku('misil.yedekT', 0); if (n < 40 || Date.now() - s < 30 * GUN_MS || Date.now() - oku('misil.yedekSor', 0) < 14 * GUN_MS) return null; const k = h('div', { class: 'yserit' }, h('button', { class: 'sabahk saglikk', svg: minik('kavanoz'), onclick: () => git('yedek') }, h('span', {}, h('b', {}, 'Anıları yedekle'), h('small', {}, ham(s ? T('Son yedek: {z}', { z: onceYaz(s) }) : T('Henüz yedek alınmadı.'))))), h('button', { class: 'ikon', 'aria-label': 'Sonra hatırlat', svg: IKON.kapat, onclick: () => { yaz('misil.yedekSor', Date.now()); k.remove(); } })); return k; };
+const yedekSerit = () => { if (YERLI && !YERLI.yedekAc) return null; const ou = otoYedekUyari(); if (ou) return ou; const n = fotolar().length + defter.liste().length, s = oku('misil.yedekT', 0); if (n < 40 || Date.now() - s < 30 * GUN_MS || Date.now() - oku('misil.yedekSor', 0) < 14 * GUN_MS) return null; const k = h('div', { class: 'yserit' }, h('button', { class: 'sabahk saglikk', svg: minik('kavanoz'), onclick: () => git('yedek') }, h('span', {}, h('b', {}, 'Anıları yedekle'), h('small', {}, ham(s ? T('Son yedek: {z}', { z: onceYaz(s) }) : T('Henüz yedek alınmadı.'))))), h('button', { class: 'ikon', 'aria-label': 'Sonra hatırlat', svg: IKON.kapat, onclick: () => { yaz('misil.yedekSor', Date.now()); k.remove(); } })); return k; };
+
+/* ===== KENDİLİĞİNDEN YEDEK =====
+   Android'de her gece İndirilenler/Mishil klasörüne bir yedek yazılır, son yedisi durur. Uygulama silinse ya da sıfırlansa da dosyalar kalır.
+   Yazılan yedek baştan sona geri okunup denetlenmeden eskisi silinmez. Şifre konursa yalnızca ondan türeyen, dışarı alınamayan anahtar saklanır. */
+const otoYVar = () => { try { return !!(YERLI && YERLI.otoYedekVar && YERLI.otoYedekVar() === true); } catch { return false; } };
+const OTOY_ADET = 7, OTOY_ENCOK = 1.5e9, OTOY_BOS = 3e8, otoYBilgi = () => ({ t: 0, boy: 0, hata: '', dene: 0, ...oku('misil.otoY', {}) }), otoYYaz = (o) => yaz('misil.otoY', { ...otoYBilgi(), ...o });
+const otoYDosyalar = () => { try { const l = otoYVar() ? JSON.parse(YERLI.otoYedekListe()) : []; return Array.isArray(l) ? l : []; } catch { return []; } };
+const bekle = (ms) => new Promise((c) => zamanla(c, ms));
+// Anahtar deposu
+const otoYDb = () => new Promise((c, r) => { const i = indexedDB.open('misil-otoy', 1); i.onupgradeneeded = () => i.result.createObjectStore('k', { keyPath: 'id' }); i.onsuccess = () => c(i.result); i.onerror = () => r(i.error); });
+async function otoYKasa(kip, f) { const d = await otoYDb(); try { return await new Promise((c, r) => { const q = f(d.transaction('k', kip).objectStore('k')); q.onsuccess = () => c(q.result); q.onerror = () => r(q.error); }); } finally { d.close(); } }
+const otoYAnahtar = () => otoYKasa('readonly', (s) => s.get('an'));
+async function otoYSifre(sif) { if (!sif) return otoYKasa('readwrite', (s) => s.delete('an')); const tuz = crypto.getRandomValues(new Uint8Array(16)), k = { id: 'an', tuz, an: await yedekAnahtar(sif, tuz) }; await otoYKasa('readwrite', (s) => s.put(k)); }
+// Telefondaki yedeği, bütününü belleğe almadan dosya gibi okutur
+function otoYDosya(y) {
+  const dilim = async (a, b) => {
+    b = Math.min(b, y.boy); const u = new Uint8Array(Math.max(0, b - a)); let i = 0;
+    while (i < u.length) { const n = Math.min(786432, u.length - i), s = atob(YERLI.otoYedekOku(String(y.id), a + i, n) || ''); if (!s.length) throw new Error('yarim'); for (let k = 0; k < s.length; k++) u[i + k] = s.charCodeAt(k); i += s.length; if (i < u.length) await bekle(8); } return u;
+  };
+  return { name: y.ad, size: y.boy, slice: (a, b) => ({ arrayBuffer: async () => (await dilim(a, b)).buffer, text: async () => new TextDecoder().decode(await dilim(a, b)) }) };
+}
+// Yazılanla geri okunan aynı mı: Adler-32
+const otoYOzet = (z, u) => { let a = z & 65535, b = z >>> 16; for (let i = 0; i < u.length;) { const s = Math.min(i + 3800, u.length); for (; i < s; i++) { a += u[i]; b += a; } a %= 65521; b %= 65521; } return (b << 16 | a) >>> 0; };
+async function otoYedekAl(ilerle = () => {}) {
+  if (yedekMesgul) throw new Error('mesgul'); yedekMesgul = true; otoYYaz({ dene: Date.now() });
+  try {
+    const eski = otoYDosyalar(), bos = +YERLI.otoYedekYer(), enB = Math.max(0, ...eski.slice(0, OTOY_ADET).map((x) => x.boy)); if (bos >= 0 && bos < OTOY_BOS + enB) throw new Error('yer');
+    const an = await otoYAnahtar().catch(() => null); if (!YERLI.otoYedekAc(gunAnahtar())) throw new Error('yaz'); let no = '-1', top = 0, oz = 1;
+    try {
+      let bek = [], b = 0; const bosalt = async () => { if (!b) return; const v = new Blob(bek); bek = []; b = 0; if (!YERLI.otoYedekParca(await b64(v))) throw new Error('yaz'); await bekle(15); };
+      await yedekYaz(an || '', async (u) => { bek.push(u.slice()); b += u.length; top += u.length; oz = otoYOzet(oz, u); if (b > 500e3) await bosalt(); }, (i, n) => ilerle(i / Math.max(1, n) * .6)); await bosalt(); no = YERLI.otoYedekBit(true);
+    } catch (e) { YERLI.otoYedekBit(false); throw e; }
+    if (!(+no > 0)) throw new Error('yaz'); const yeni = otoYDosyalar().find((x) => String(x.id) === no);
+    try { if (!yeni || yeni.boy !== top) throw new Error('yarim'); const f = otoYDosya(yeni); let k = 1; for (let i = 0; i < top; i += 786432) { k = otoYOzet(k, new Uint8Array(await f.slice(i, i + 786432).arrayBuffer())); ilerle(.6 + i / top * .4); await bekle(8); } if (k !== oz) throw new Error('yarim'); } catch { YERLI.otoYedekSil(no); throw new Error('denet'); }
+    otoYBuda(yeni, eski); otoYYaz({ t: Date.now(), boy: top, hata: '' }); gunlukYaz('Otomatik yedek alındı'); return top;
+  } catch (e) { console.warn('oto yedek', e); otoYYaz({ hata: ['yer', 'yaz', 'denet'].includes(e.message) ? e.message : 'yaz' }); throw e; } finally { yedekMesgul = false; }
+}
+// Yeni yedek eskisinin yarısından küçükse veriler kaybolmuş olabilir: o zaman hiçbir eski yedek silinmez
+function otoYBuda(yeni, eski) {
+  if (!eski.length || yeni.boy < Math.max(...eski.map((x) => x.boy)) / 2) return; let top = yeni.boy;
+  eski.forEach((x, i) => { top += x.boy; if (i + 1 >= OTOY_ADET || (i + 1 >= 2 && top > OTOY_ENCOK)) YERLI.otoYedekSil(String(x.id)); });
+}
+// Gece 3 ile 6 arası; gece kaçtıysa gündüz telefon boştayken. Olmazsa iki saat sonra yeniden denenir
+function otoYZamani(simdi = new Date(), o = otoYBilgi()) {
+  const t = +simdi, s = simdi.getHours(), bugun = o.t && new Date(o.t).toDateString() === simdi.toDateString(); if (t - o.dene < 2 * 36e5 && o.dene > o.t) return false; return !bugun && ((s >= 3 && s < 6) || !o.t || t - o.t > 27 * 36e5);
+}
+const otoYBosta = () => gorus.hal === 'yok' && !telsizD.ben && ![...hoparlor.kaynak.keys()].some((k) => k !== 'muzik') && !oy.el && (!uygulamaOnde || document.hidden || Date.now() - (sonDokun || guncBas) > 9e4);
+async function otoYBak() { if (ayar.otoYedek === false || !ayar.kuruldu || yedekMesgul || !otoYVar() || !otoYZamani() || !otoYBosta()) return; try { await otoYedekAl(); } catch { /* neden Yedek sayfasında yazar */ } if (gorunum === 'yedek') document.dispatchEvent(new Event('otoyedek')); }
+tekrarla(otoYBak, 3e5); zamanla(otoYBak, 1e5);
+const OTOY_HATA = { yer: 'Telefonda yer az, otomatik yedek alınamadı.', yaz: 'Otomatik yedek yazılamadı. Biraz sonra yeniden denenecek.', denet: 'Otomatik yedek denetimden geçmedi, silindi. Eski yedekler duruyor.' };
+function otoYedekUyari() {
+  const o = otoYBilgi(); if (ayar.otoYedek === false || !o.hata || !o.t || Date.now() - o.t < 3 * GUN_MS || !otoYVar()) return null;
+  return h('div', { class: 'yserit' }, h('button', { class: 'sabahk saglikk', svg: minik('kavanoz'), onclick: () => git('yedek') }, h('span', {}, h('b', {}, 'Otomatik yedek alınamıyor'), h('small', {}, ham(T('Son yedek: {z}', { z: onceYaz(o.t) }))))));
+}
+function otoYedekKart(ac) {
+  if (!YERLI) return null; if (!otoYVar()) return h('section', { class: 'otoy' }, h('h3', {}, 'Her gece otomatik yedek'), h('p', { class: 'soluk kucuk' }, YERLI.otoYedekVar ? 'Bunun için Android 10 ya da yenisi gerekiyor.' : 'Bunun için yeni APK gerekiyor.'));
+  const el = h('section', { class: 'otoy' }), cub = h('div', { class: 'ycubuk', hidden: true }, h('i')); let sifreAcik = false, sifreli = false;
+  const ciz = () => {
+    const o = otoYBilgi(), l = otoYDosyalar(), acik = ayar.otoYedek !== false;
+    const al = h('button', { type: 'button', class: 'dugme ikinci', disabled: yedekMesgul, onclick: async () => { al.disabled = true; cub.hidden = false; try { await otoYedekAl((x) => { cub.firstChild.style.width = Math.round(x * 100) + '%'; }); bildir('Yedek alındı.'); } catch (e) { bildir(OTOY_HATA[e.message] || OTOY_HATA.yaz); } cub.hidden = true; ciz(); } }, 'Şimdi al');
+    const s1 = h('input', { type: 'password', autocomplete: 'new-password', maxlength: 60, 'aria-label': 'Otomatik yedek şifresi' }), s2 = h('input', { type: 'password', autocomplete: 'new-password', maxlength: 60, 'aria-label': 'Şifre, bir daha' });
+    const koy = async () => { if (s1.value.length < 6) return bildir('Şifre en az 6 karakter olsun.'); if (s1.value !== s2.value) return bildir('İki şifre aynı değil.'); try { await otoYSifre(s1.value); sifreli = true; sifreAcik = false; bildir('Bundan sonraki otomatik yedekler şifreli.'); } catch { bildir('Şifre kaydedilemedi, yeniden dene.'); } ciz(); };
+    el.replaceChildren(...[h('h3', {}, 'Her gece otomatik yedek'), onayKutu('Her gece kendiliğinden yedek al', acik, (v) => { ayar.otoYedek = v; ayarKaydet(); ciz(); }),
+      h('p', {}, ham(o.t ? T('Son otomatik yedek: {z}, {b}', { z: onceYaz(o.t), b: boyut(o.boy) }) : T('Henüz otomatik yedek alınmadı.'))), o.hata && h('p', { class: 'uyari' }, OTOY_HATA[o.hata] || OTOY_HATA.yaz), cub, al,
+      l.length > 0 && h('details', {}, h('summary', {}, ham(T('Telefondaki yedekler ({n})', { n: l.length }))), h('ul', { class: 'otoyl' }, l.map((y) => h('li', {}, h('span', {}, h('b', {}, ham(`${gunAy(y.t)}, ${saatKisa(y.t)}`)), h('small', {}, ham(boyut(y.boy)))), h('button', { type: 'button', class: 'dugme ikinci', onclick: () => ac(otoYDosya(y)) }, 'Geri yükle'))))),
+      h('details', { open: sifreAcik }, h('summary', {}, sifreli ? 'Şifre konmuş, değiştir ya da kaldır' : 'Şifre koy (istersen)'), h('label', { class: 'alan' }, h('span', {}, 'Otomatik yedek şifresi'), s1), h('label', { class: 'alan' }, h('span', {}, 'Şifre, bir daha'), s2), h('button', { type: 'button', class: 'dugme ikinci', onclick: koy }, 'Şifreyi koy'), sifreli && h('button', { type: 'button', class: 'dugme ikinci', onclick: async () => { await otoYSifre('').catch(() => {}); sifreli = false; bildir('Bundan sonraki otomatik yedekler şifresiz.'); ciz(); } }, 'Şifreyi kaldır')),
+      h('p', { class: 'soluk kucuk' }, 'Gece 3 ile 6 arasında alınır; Mishil o saatte kapalıysa ilk açılışta. Son 7 yedek telefonun İndirilenler/Mishil klasöründe durur, uygulama silinse de kalır. Telefon kaybolursa yedek de kaybolur; arada bir tanesini Drive\'a da koy.')].filter(Boolean));
+  };
+  ciz(); otoYAnahtar().then((k) => { if (k) { sifreli = true; ciz(); } }, () => {}); const dinle = () => { if (el.isConnected) ciz(); else document.removeEventListener('otoyedek', dinle); }; document.addEventListener('otoyedek', dinle); return el;
+}
+// İlk açılış: veriler sıfırlandıysa telefondaki son yedek hemen önerilir
+const otoYBulundu = () => { const l = otoYDosyalar(); return l.length ? h('button', { type: 'button', class: 'dugme vurgu tam', onclick: () => git('yedek') }, ham(T('Telefonda yedeğin var ({z}). Geri yükle', { z: gunAy(l[0].t) }))) : null; };
 
 /* ===== UYGULAMA KİLİDİ =====
    Kilidi Android çizer ve parmak izi, yüz ya da telefonun kendi şifresiyle açar; sayfa hiçbir şifre görmez. Kilitliyken gelen mesaj görüldü sayılmaz, ağlama ve arama yine çalar. */
@@ -9439,7 +9543,7 @@ let sonDokun = 0; const guncBas = Date.now(); for (const t of ['pointerdown', 'k
 const surumFark = (a, b) => { const x = String(a).split('.'), y = String(b).split('.'); for (let i = 0; i < 4; i++) { const d = (+x[i] || 0) - (+y[i] || 0); if (d) return d; } return 0; };
 const yerliSurum = () => YERLI ? (YERLI.uygulamaSurum ? YERLI.uygulamaSurum() : '1.8') : '';
 const apkYeni = () => !!(YERLI && gunc.apk && surumFark(gunc.apk, yerliSurum()) > 0);
-const mesgulMu = () => !!(hat || izleyici || akis || tapo.kim.size || aktif || gorus.hal !== 'yok' || oy.el || nobetAcik() || $('.yenilik'));
+const mesgulMu = () => !!(yedekMesgul || hat || izleyici || akis || tapo.kim.size || aktif || gorus.hal !== 'yok' || oy.el || nobetAcik() || $('.yenilik'));
 const gunDenendi = (v, yaz) => { try { if (yaz) sessionStorage.setItem('misil.gunc', v); return sessionStorage.getItem('misil.gunc') === v; } catch { return true; } };
 async function guncBak(elle) {
   if (!GUNC_VAR || gunc.hal === 'bakiyor' || gunc.hal === 'iniyor' || (!elle && Date.now() - gunc.t < 3e5)) return; const once = gunc.hal; if (elle) { gunc.hal = 'bakiyor'; guncCiz(); }
