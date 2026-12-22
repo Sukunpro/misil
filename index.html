@@ -839,6 +839,14 @@ svg.avt{border-radius:50%;overflow:hidden}
 .oda[data-mod=ust] .yagmurla .yagtut{width:44px;height:22px} .oda[data-mod=ust] .yagmurla .yagtut::before{transform:rotate(90deg)}
 @media (orientation:landscape){.oda[data-mod=ust] .yagmurla .yagtut{width:22px;height:48px} .oda[data-mod=ust] .yagmurla .yagtut::before{transform:none}}
 .oda[data-mod=alt] .yagmurla .yagtut{width:20px}
+/* Çubuğun duruşu seçilince görünümün kendi duruşunu geçer; gizlenenler kaybolur */
+.ekran .yagmurla[data-duz=dik]{flex-direction:column;padding:4px 0} .ekran .yagmurla[data-duz=yatay]{flex-direction:row;padding:0 4px}
+.ekran .yagmurla[data-duz=dik] .yagtut{width:44px;height:22px} .ekran .yagmurla[data-duz=dik] .yagtut::before{transform:rotate(90deg)} .ekran .yagmurla[data-duz=yatay] .yagtut{width:22px;height:48px} .ekran .yagmurla[data-duz=yatay] .yagtut::before{transform:none}
+:root[data-yag=g] .yagmurla,:root[data-cck=g] .ekran .ccb,:root[data-kulak=g] .oda .ekran .kulak:is(.sol,.sag){display:none}
+.minyon{--kumd:116px;position:absolute;left:8px;top:calc(44% + 76px);z-index:5;width:46px;height:46px;touch-action:none;user-select:none;-webkit-user-select:none} .minyon[hidden]{display:none} .minyon.acik{width:var(--kumd);height:var(--kumd)}
+.oda[data-mod=ust] .minyon{top:calc(24% + 132px)} .oda[data-mod=alt] .minyon{top:auto;left:34px;bottom:60px} .oda[data-mod=alt][data-sekme=kumanda] .minyon,.oda.klavye .minyon,.oda.ciziliyor .minyon,body.pip .minyon{display:none!important}
+.minyon>.mybas{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgb(0 0 0/.34);color:#fff;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);touch-action:none} .minyon>.mybas svg{width:23px;height:23px;filter:drop-shadow(0 0 1.500px rgba(0,0,0,.8))}
+.minyon.acik>.mybas,.minyon:not(.acik)>.disk{display:none} .minyon .disk{opacity:.93} .minyon .disk button:not(.o)::after{inset:-6px} .minyon.tasiniyor{filter:drop-shadow(0 6px 14px rgb(0 0 0/.5));z-index:6}
 </style>
 </head>
 <body>
@@ -2916,12 +2924,28 @@ const SOZLUK = {
   "Odanın sesi kesilmedi.": "The room sound did not drop.",
   "Kamera ses türünü değiştirdi.": "The camera changed its audio type.",
   "Evde değilken ninni, beyaz gürültü ve Sakinleştir de kameradan çalar: ses internette duyulduğu denenen yoldan gider": "When you are away, lullabies, white noise and Soothe also play from the camera, over the internet route that was tested as audible",
-  "Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa çift dokununca eski yerine döner": "Drag the heart, rose and smile bar anywhere you like; it keeps a separate place for portrait and landscape. Double-tap the dotted handle to put it back",
-  "Çubuğu taşı. Çift dokununca eski yerine döner": "Move the bar. Double-tap puts it back",
+  "Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa dokununca dikey ya da yatay yapabilir, gizleyebilirsin": "Drag the heart, rose and smile bar anywhere you like; it keeps a separate place for portrait and landscape. Tap the dotted handle to make it vertical or horizontal, or hide it",
   "Test yolu {n} (sen seçmedin).": "Test route {n} (not chosen by you).",
   "Bipler duyuldu, sayısını seç": "Beeps were heard, choose how many",
   "Duyulan bip sayısını değiştir": "Change how many beeps were heard",
   "Ekranı çevirince sayfa büyüyüp kenardan taşmıyor": "Turning the screen no longer leaves the page enlarged and cut off",
+  "Dik ekranda da kamerayı çeviren mini kumanda: küçük düğmeye dokun, açılır; istediğin yere sürükle": "A mini remote turns the camera in portrait too: tap the small button to open it and drag it anywhere",
+  "Kalp çubuğu, yan kulakçıklar, alt yazı kulakçığı ve mini kumanda gizlenebilir; ✨ menüsündeki Ekrandaki düğmeler'den geri gelir": "The heart bar, side tabs, subtitle tab and mini remote can be hidden; bring them back from Buttons on the screen in the ✨ menu",
+  "Çubuğu taşı, dokununca ayarları aç": "Move the bar, tap for its settings",
+  "Mini yön kumandası": "Mini camera remote",
+  "Mini yön kumandasını aç": "Open the mini camera remote",
+  "Mini yön kumandasını kapat": "Close the mini camera remote",
+  "Kalp çubuğunun duruşu": "Heart bar direction",
+  "Dikey": "Vertical",
+  "Yatay": "Horizontal",
+  "Kalp çubuğu görünsün": "Show the heart bar",
+  "Yan kulakçıklar görünsün": "Show the side tabs",
+  "Alt yazı kulakçığı görünsün": "Show the subtitle tab",
+  "Mini yön kumandası görünsün": "Show the mini camera remote",
+  "Yerlerini sıfırla": "Reset their places",
+  "Düğmeler eski yerine döndü.": "The buttons are back in place.",
+  "Çubuğu parmağınla istediğin yere sürükle.": "Drag the bar anywhere you like.",
+  "Çubuğu ve mini kumandayı parmağınla istediğin yere sürükle. Gizlediklerini ✨ menüsünden geri getirirsin.": "Drag the bar and the mini remote anywhere you like. Bring back what you hide from the ✨ menu.",
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -4138,29 +4162,6 @@ function yagmurGeldi(v, es) {
   if (!yagmurAd) { yagmurAd = h('div', { class: 'yagmurad' }); yagmurAd.n = 0; } if (yagmurAd.kim !== ad + k) { yagmurAd.kim = ad + k; yagmurAd.n = 0; } yagmurAd.n += Math.ceil(n / 3); yagmurAd.replaceChildren(h('img', { src: yagmurResim[k], alt: '' }), h('span', {}, ham(`${ad || T('Öteki telefon')} ×${yagmurAd.n}`)));
   yagmurAd.style.cssText = `left:${Math.max(12, Math.min(x - 150, innerWidth - 190))}px;top:${Math.max(12, y - 74)}px`; yagmurKatman().append(yagmurAd); zamanSil(yagmurAd.z); yagmurAd.z = zamanla(() => { yagmurAd.remove(); yagmurAd.kim = ''; }, 2600);
 }
-// Çubuk parmakla istenen yere sürüklenir. Yer, ekranın yönüne ve görünüme göre ayrı ayrı, görüntüye oranlı saklanır
-const YAG_KAYMA = 9;
-function yagmurTasi(ekran, g) {
-  const anahtar = () => `${innerWidth > innerHeight ? 'yatay' : 'dik'}-${(ekran.closest('.oda') || { dataset: {} }).dataset.mod || 'tam'}`;
-  const tut = h('button', { type: 'button', class: 'yagtut', 'aria-label': 'Çubuğu taşı. Çift dokununca eski yerine döner' }); g.prepend(tut);
-  const koy = (ox, oy) => { const w = ekran.clientWidth, y = ekran.clientHeight, gw = g.offsetWidth, gh = g.offsetHeight; if (!w || !gw) return; Object.assign(g.style, { left: `${arasi(ox * w - gw / 2, 4, Math.max(4, w - gw - 4))}px`, top: `${arasi(oy * y - gh / 2, 4, Math.max(4, y - gh - 4))}px`, right: 'auto', bottom: 'auto', transform: 'none' }); };
-  const yerles = () => { const y = (ayar.yagYer || {})[anahtar()]; if (y) koy(y[0], y[1]); else g.style.cssText = ''; };
-  const orta = () => { const r = ekran.getBoundingClientRect(), k = g.getBoundingClientRect(); return [(k.left + k.width / 2 - r.left) / r.width, (k.top + k.height / 2 - r.top) / r.height]; };
-  const sakla = (y) => { const l = { ...(ayar.yagYer || {}) }; if (y) l[anahtar()] = y.map((n) => Math.round(n * 1000) / 1000); else delete l[anahtar()]; ayar.yagYer = l; ayarKaydet(); yerles(); };
-  let s = null, sonTut = 0;
-  g.addEventListener('pointerdown', (e) => { if (e.button || s) return; e.stopPropagation(); const [ox, oy] = orta(), d = e.target.closest('button'); s = { id: e.pointerId, x: e.clientX, y: e.clientY, ox, oy, d, kay: false }; if (d && d.basti) d.basti(); try { g.setPointerCapture(e.pointerId); } catch {} });
-  g.addEventListener('pointermove', (e) => {
-    if (!s || e.pointerId !== s.id) return; e.stopPropagation(); const dx = e.clientX - s.x, dy = e.clientY - s.y; if (!s.kay) { if (Math.hypot(dx, dy) < YAG_KAYMA) return; s.kay = true; g.classList.add('tasiniyor'); titret([12]); }
-    const r = ekran.getBoundingClientRect(); koy(s.ox + dx / r.width, s.oy + dy / r.height);
-  });
-  const bitir = (e) => {
-    if (!s || e.pointerId !== s.id) return; e.stopPropagation(); const b = s; s = null; g.classList.remove('tasiniyor'); if (b.d && b.d.basti) b.d.basti(); if (b.kay) return sakla(orta()); if (e.type === 'pointercancel') return;
-    if (b.d === tut) { if (Date.now() - sonTut < 400) { sakla(null); sonTut = 0; } else sonTut = Date.now(); } else if (b.d && b.d.at) b.d.at();
-  };
-  g.addEventListener('pointerup', bitir); g.addEventListener('pointercancel', bitir); g.addEventListener('contextmenu', (e) => e.preventDefault());
-  tut.addEventListener('keydown', (e) => { const y = { ArrowLeft: [-.04, 0], ArrowRight: [.04, 0], ArrowUp: [0, -.04], ArrowDown: [0, .04] }[e.key]; if (!y) return; e.preventDefault(); const [a, b] = orta(); koy(a + y[0], b + y[1]); sakla(orta()); });
-  if (window.ResizeObserver) new ResizeObserver(() => { if (!s) yerles(); }).observe(ekran); const oda = ekran.closest('.oda'); if (oda && window.MutationObserver) new MutationObserver(() => { if (!s) yerles(); }).observe(oda, { attributes: true, attributeFilter: ['data-mod'] }); requestAnimationFrame(yerles);
-}
 // Görüntünün köşesindeki düğmeler; görüntüye çift dokunmak da kalp atar
 function yagmurKur(ekran) {
   const g = h('div', { class: 'yagmurla', role: 'group', 'aria-label': 'Sevgi gönder' }, Object.keys(YAGMUR).map((k) => { const b = h('button', { type: 'button', 'aria-label': YAGMUR[k][0], svg: yagmurCiz(k) }); let basti = 0; const at_ = b.at = () => { const r = b.getBoundingClientRect(); yagmurBas(k, r.left + r.width / 2, r.top + 6); }; b.basti = () => { basti = Date.now(); }; b.addEventListener('click', () => { if (Date.now() - basti > 900) at_(); }); b.addEventListener('contextmenu', (e) => e.preventDefault()); return b; }));
@@ -4615,7 +4616,7 @@ sayfalar.izle = () => {
     const bitirB = () => { if (ayril) { const a = ayril; ayril = null; a(); } odaRota = null; if (location.hash.startsWith('#izle/')) history.replaceState(null, '', '#izle'); giris(); };
     const kamB = kamSesDugme(); kamB.hidden = true; const kamBZ = tekrarla(() => { if (!kamB.isConnected && kamB.vardi) return zamanSil(kamBZ); kamB.vardi = kamB.isConnected; kamB.hidden = !kamSesYetki(); }, 800);
     const misB = misafirKarti(), misBak = () => { const m = odaV.misafir; misB.yaz_(m); if (!!m !== cerceve.el.classList.contains('misafirli')) { cerceve.el.classList.toggle('misafirli', !!m); cerceve.el.classList.toggle('pcli', !!(m && m.pc)); if (m) cerceve.sekmeSec('kumanda'); } };
-    const cerceve = odaKur({ video, orta, cipler: [canliC, halC], uyari, mik: mikB, adres: 'izle', geriF: ayar.kuruldu ? () => git('ev') : null, ekler: !YERLI && h('button', { type: 'button', class: 'ikon tamekran', 'aria-label': 'Tam ekran', svg: IKON.tam, onclick: tam }),
+    const cerceve = odaKur({ video, orta, cipler: [canliC, halC], uyari, mik: mikB, adres: 'izle', yon: { gonder: tGonder, varMi: () => !odaV.misafir && !!(oda && oda.tapo && oda.tapo.yerler && oda.tapo.yon) }, geriF: ayar.kuruldu ? () => git('ev') : null, ekler: !YERLI && h('button', { type: 'button', class: 'ikon tamekran', 'aria-label': 'Tam ekran', svg: IKON.tam, onclick: tam }),
       kumanda: [misB, h('div', { class: 'hal' }, hal, ek), dal, tapoK, modlar, konusB, kamB, konusN,
         h('div', { class: 'dortlu uclu' }, hizli('kalp', 'Ekrana gönder', () => odaV.hediyeAc('bebek')), hizli('dalga', 'Sakinleştir', () => izleyici.komut('sakin')), hizli('ay', 'Ninni', () => izleyici.komut('cal', { tur: 'ezgi', id: 'besik' }))),
         h('div', { class: 'simdi-calan' }, calan, durB), h('label', { class: 'alan' }, h('span', {}, 'Odanın sesi'), sesD),
@@ -5114,7 +5115,7 @@ function sesPaneli() {
     h('p', { class: 'soluk kucuk' }, 'Bunlar kameranın kendisinde değişir, Tapo uygulamasını ve öteki telefonu da etkiler.')].filter(Boolean)), (e) => kam.replaceChildren(h('p', { class: 'soluk kucuk' }, ham(tapoHata(e)))));
   const geceP = geceKur(() => (tapo.durum || {}).gece, (x) => tapoKomut(x).then(() => geceP.yenile(), (e) => bildir(ham(tapoHata(e))))); geceP.yenile();
   const d = h('div', { class: 'yenilik', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Ses ve görüntü', onclick: (e) => { if (e.target === d) kapat(); } }, h('div', {}, h('header', {}, h('h2', {}, 'Ses ve görüntü'), h('button', { type: 'button', class: 'ikon', 'aria-label': 'Kapat', svg: IKON.kapat, onclick: kapat })),
-    h('div', { class: 'ykay yigin' }, h('h3', {}, 'Görüntü kalitesi'), secenekler(KALITE, tapo.kalite, kaliteSec), geceP, h('h3', { class: 'genis' }, 'Ekrandaki düğmeler'), ...boyBolum(),
+    h('div', { class: 'ykay yigin' }, h('h3', {}, 'Görüntü kalitesi'), secenekler(KALITE, tapo.kalite, kaliteSec), geceP, h('h3', { class: 'genis' }, 'Ekrandaki düğmeler'), ...boyBolum(), ...dugmeSecimi([...document.querySelectorAll('.ekran')].find((x) => x.offsetParent !== null || x.classList.contains('yatay'))),
       h('h3', { class: 'genis' }, 'Bu telefon'), ...sesAyarlari(tapo.ses, tapoDegis), cubuk('Konuşurken senin sesin', ayar.mikDuzey, 10, 200, (v) => { ayar.mikDuzey = v; if (tapo.mikKazanc) tapo.mikKazanc.gain.value = (v / 100) ** 1.5; }, ayarKaydet),
       h('h3', { class: 'genis' }, 'Kamera'), kam)));
   (document.fullscreenElement || document.body).append(d); addEventListener('keydown', tus); addEventListener('hashchange', kapat);
@@ -5165,7 +5166,7 @@ sayfalar.tapo = (yatay) => {
   const efektO = h('input', { type: 'checkbox', checked: ayar.efektSes, onchange: () => { ayar.efektSes = efektO.checked; ayarKaydet(); } });
   const bilgi = surumDugme(), bilgiZ = tekrarla(() => { bilgi.textContent = `Mishil ${SURUM_NO}` + (v.videoWidth ? ` (${v.videoWidth}×${v.videoHeight}, ${{ hd: '8800', rtsp: 'RTSP', dusuk: 'RTSP 2', bulut: 'TP-Link' }[tapo.yol] || '?'})` : ''); }, 1500);
   const canlanB = canlanKur(tapoKomut, besigeDon);
-  cerceve = odaKur({ video: v, orta, cipler: [canli, halC], uyari, mik: mikB, adres: 'tapo', geriF: geri, kalite: kal, ekler: [setB, h('button', { type: 'button', class: 'ikon kucultb', 'aria-label': 'Küçült, uygulamada gezin', svg: IKON.pencere, onclick: () => { mini.gec = true; git('ev'); } }), h('button', { type: 'button', class: 'ikon tamekran', 'aria-label': 'Tam ekran', svg: IKON.tam, onclick: () => git('tapo/yatay') })],
+  cerceve = odaKur({ video: v, orta, cipler: [canli, halC], uyari, mik: mikB, adres: 'tapo', yon: { gonder, varMi: () => tapo.ptz && tapo.hal === 'canli' && !tapo.durum.gizli }, geriF: geri, kalite: kal, ekler: [setB, h('button', { type: 'button', class: 'ikon kucultb', 'aria-label': 'Küçült, uygulamada gezin', svg: IKON.pencere, onclick: () => { mini.gec = true; git('ev'); } }), h('button', { type: 'button', class: 'ikon tamekran', 'aria-label': 'Tam ekran', svg: IKON.tam, onclick: () => git('tapo/yatay') })],
     kumanda: [h('div', { class: 'araclar' + (GECE ? ' alti' : '') }, foto, vid, sesB, kay, GECE && dg('kayit30', aniYakala, 'Son 30 sn'), GECE && dg('ay', () => git('gece'), 'Nöbet')), h('div', { class: 'yonler' }, disk, yerKap), geceK, canlanB, konus, kamSesVar() && kamSesDugme(), not, soru, h('div', { class: 'dortlu uclu' }, sakin, gizli, alarm), h('div', {}, b.bulut && h('label', { class: 'onay' }, kamSes, h('span', {}, 'Ninni ve sesler kameradan çıksın')), h('label', { class: 'onay' }, efektO, h('span', {}, 'Kalp ve hediye sesleri bu telefonda çalsın'))), uzak,
       h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.ses, onclick: sesPaneli }, 'Ses ve görüntü ayarları'), bilSatir(), h('button', { class: 'dugme ikinci tam', svg: IKON.ayar, onclick: () => git('tapokur') }, 'Kamera ayarları'), KOPRU && h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.telefon, onclick: () => git('uzak') }, 'Evde değilken izle'), otoOda() && h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.video, onclick: () => git('pc') }, 'Bilgisayarda izle'), cikDugme(), h('div', { style: 'text-align:center' }, bilgi)] });
   odaRota = { ad: 'tapo', f: cerceve.rota }; cerceve.rota(alt || ''); const eskiAyril = ayril; ayril = () => { zamanSil(bilgiZ); cerceve.kapat(); eskiAyril(); }; okunmamis = 0;
@@ -5506,16 +5507,16 @@ yaziBoyu();
 const yaziAlani = () => { const g = h('input', { type: 'range', min: 70, max: 140, step: 5, value: ayar.odaYazi, oninput: () => { ayar.odaYazi = +g.value; ayarKaydet(); yaziBoyu(); } }); return h('label', { class: 'alan' }, h('span', {}, 'Sohbet yazısının boyu'), g); };
 
 /* ---------- Oda çerçevesi: üstte görüntü, altta sohbet ve kumanda; hepsi kulakçığa saklanabilir ---------- */
-function odaKur({ video, orta, cipler, kumanda, uyari, geriF, mik, ekler = [], kalite, adres }) {
+function odaKur({ video, orta, cipler, kumanda, uyari, geriF, mik, ekler = [], kalite, adres, yon }) {
   let sekme = 'sohbet', yeni = 0, acik = true, hp = null; const el = h('div', { class: 'oda' }), liste = h('div', { class: 'sohbetl', role: 'log', 'aria-live': 'polite' }), akan = h('div', { class: 'akan' }), kimler = h('div', { class: 'kimler' }), rozet = [0, 1].map(() => h('span', { class: 'rozet', hidden: true })), kutu = sohbetKutusu(mik, adres === 'izle');
   const kulak = (c, ik, a, f, ...i) => h('button', { type: 'button', class: 'kulak ' + c, 'aria-label': a, svg: IKON[ik], onclick: f }, ...i), mod = (m, s) => { ayar.odaMod = m; ayarKaydet(); if (s) sekme = s; yerles(); };
   const dar = h('button', { type: 'button', onclick: () => { ayar.odaDar = !ayar.odaDar; ayarKaydet(); ciz_(); } }), sig = h('button', { type: 'button', class: 'cip sig', onclick: () => { if (odaV.cizSig) odaV.cizSig = false; else ayar.odaSigdir = !ayar.odaSigdir; ayarKaydet(); yerles(); } });
   const sT = ['sohbet', 'kumanda'].map((k, i) => h('button', { type: 'button', onclick: () => { sekme = k; yerles(); } }, ['Sohbet', 'Kumanda'][i], i === 0 && rozet[0])), akanK = h('div', { class: 'akank' }, akan, h('div', { class: 'akand' }, h('button', { type: 'button', class: 'aa', 'aria-label': 'Yazı boyutu', onclick: () => { const b = [80, 100, 120]; ayar.odaYazi = b.find((x) => x > ayar.odaYazi) || b[0]; ayarKaydet(); yaziBoyu(); akan.scrollTop = akan.scrollHeight; } }, ham('Aa')), dar, h('button', { type: 'button', svg: IKON.panel, onclick: () => mod('alt', 'sohbet') }, h('span', {}, 'Alta al'))));
   const telB = h('button', { type: 'button', class: 'ikon telb', 'aria-label': 'Sesli görüşme', svg: IKON.tel, onclick: gorusSec });
   const calanK = h('div', { class: 'odacal', hidden: true });
-  const ekran = h('div', { class: 'ekran' }, video, orta, calanK, h('div', { class: 'cipler' }, geriF && h('button', { type: 'button', class: 'geri', 'aria-label': 'Geri', svg: IKON.geri, onclick: geriF }), cipler, sig, kalite), kimler, h('div', { class: 'ekler' }, telB, h('button', { type: 'button', class: 'ikon eglb', 'aria-label': 'Oyun, çizim ve efektler', 'aria-haspopup': 'menu', svg: IKON.parla, onclick: (e) => eglenceAc(e.currentTarget, [['oyun', 'Oyunlar', oyunAc], ['kalem', 'Ekrana çiz', () => { fk.kapat(); bk.ac(); }], ['parla', 'Efektler', () => { bk.kapat(); fk.ac(); }]]) }), ekler), akanK, kulak('sol', 'yon', 'Kumandayı aç', () => mod('alt', 'kumanda')), kulak('sag ac', 'kalp', 'Kalpleri ve sohbeti aç', () => mod('ust')), kulak('sag kapa', 'kapat', 'Hepsini gizle', () => mod('sade')), kulak('dip', 'yaz', 'Sohbeti aç', () => mod('alt', 'sohbet'), h('span', {}, 'Sohbet'), rozet[1]));
+  const ekran = h('div', { class: 'ekran' }, video, orta, calanK, h('div', { class: 'cipler' }, geriF && h('button', { type: 'button', class: 'geri', 'aria-label': 'Geri', svg: IKON.geri, onclick: geriF }), cipler, sig, kalite), kimler, h('div', { class: 'ekler' }, telB, h('button', { type: 'button', class: 'ikon eglb', 'aria-label': 'Oyun, çizim ve efektler', 'aria-haspopup': 'menu', svg: IKON.parla, onclick: (e) => eglenceAc(e.currentTarget, [['oyun', 'Oyunlar', oyunAc], ['kalem', 'Ekrana çiz', () => { fk.kapat(); bk.ac(); }], ['parla', 'Efektler', () => { bk.kapat(); fk.ac(); }], ['ayar', 'Ekrandaki düğmeler', () => ekranDugmeleri(ekran)]]) }), ekler), akanK, kulak('sol', 'yon', 'Kumandayı aç', () => mod('alt', 'kumanda')), kulak('sag ac', 'kalp', 'Kalpleri ve sohbeti aç', () => mod('ust')), kulak('sag kapa', 'kapat', 'Hepsini gizle', () => mod('sade')), kulak('dip', 'yaz', 'Sohbeti aç', () => mod('alt', 'sohbet'), h('span', {}, 'Sohbet'), rozet[1]));
   const sohbetB = h('section', { class: 'sohbetb' }, liste, !izleyici && !evde() && !otoOda() && adres === 'tapo' && h('button', { type: 'button', class: 'dugme ikinci', style: 'margin:0 16px 6px', svg: IKON.goz, onclick: () => { ayar.kaynak = 'tapo'; ayarKaydet(); git('kamera'); } }, 'Dışarıdan da izle')), kumB = h('section', { class: 'kumandab' }, kumanda), panel_ = h('div', { class: 'odap' }, kulak('ust', 'asagi', 'Gizle, görüntüyü büyüt', () => mod('sade')), h('header', {}, h('div', { class: 'ikimod', role: 'group', 'aria-label': 'Bölüm' }, sT), h('button', { type: 'button', class: 'ikon', 'aria-label': 'Sohbeti görüntünün üstüne al', svg: IKON.panel, onclick: () => mod('ust') })), sohbetB, kumB);
-  el.append(ekran, panel_, uyari); yagmurKur(ekran); const sigd = () => ayar.odaSigdir || !!odaV.cizSig || cizAcik, modu = () => (cizAcik ? 'sade' : ayar.odaMod); let cizAcik = false; const yk = yakinKur(ekran, video), kip = (a) => { cizAcik = a; el.classList.toggle('ciziliyor', a); yerles(); }, fk = efektKur(ekran, video, { kip }), bk = boyaKur(ekran, video, { sig: () => yerles(), kip }); ekran.addEventListener('yerdegis', () => bk.koy()); kumB.append(saydamAlani(el), yaziAlani(), ceviriAlani(() => odaDegis('tik'))); kutu.addEventListener('focusin', () => boy()); kutu.addEventListener('focusout', () => zamanla(() => boy(), 60));
+  el.append(ekran, panel_, uyari); yagmurKur(ekran); const yonBirak = yon ? miniYonKur(ekran, yon.gonder, yon.varMi) : () => {}; const sigd = () => ayar.odaSigdir || !!odaV.cizSig || cizAcik, modu = () => (cizAcik ? 'sade' : ayar.odaMod); let cizAcik = false; const yk = yakinKur(ekran, video), kip = (a) => { cizAcik = a; el.classList.toggle('ciziliyor', a); yerles(); }, fk = efektKur(ekran, video, { kip }), bk = boyaKur(ekran, video, { sig: () => yerles(), kip }); ekran.addEventListener('yerdegis', () => bk.koy()); kumB.append(saydamAlani(el), yaziAlani(), ceviriAlani(() => odaDegis('tik'))); kutu.addEventListener('focusin', () => boy()); kutu.addEventListener('focusout', () => zamanla(() => boy(), 60));
   const ciz_ = () => {
     const l = gorunenler(); if (ayar.odaMod === 'ust') { const alt_ = el.classList.contains('altli') && !ayar.odaDar, dip = akan.scrollHeight - akan.scrollTop - akan.clientHeight < 60, y0 = akan.scrollTop; akan.replaceChildren(...l.slice(ayar.odaDar ? -1 : alt_ ? -40 : -5).map((m) => sohbetSatiri(m, true))); akan.scrollTop = dip ? akan.scrollHeight : y0; dar.replaceChildren(T(ayar.odaDar ? 'Genişlet' : 'Daralt')); dar.insertAdjacentHTML('afterbegin', ayar.odaDar ? IKON.yukari : IKON.asagi); } else if (ayar.odaMod !== 'sade' && sekme === 'sohbet') sohbetCiz(liste, l);
     if (odaV.gorunur()) yeni = 0; for (const r of rozet) { r.hidden = !yeni; r.textContent = yeni; }
@@ -5542,7 +5543,7 @@ function odaKur({ video, orta, cipler, kumanda, uyari, geriF, mik, ekler = [], k
   odaV.gorunur = () => acik && !hp && (ayar.odaMod === 'ust' || (ayar.odaMod === 'alt' && sekme === 'sohbet')); odaV.hediyeAc = (k) => { odaV.hKime = k; git(adres + '/hediye'); };
   const rota = (ad) => { if (hp) { hp.remove(); hp = null; } if (ad === 'hediye') { hp = hediyePaneli(() => git(adres), odaV.hKime); odaV.hKime = null; el.append(hp); } else if (ad === 'ben') { hp = h('div', { class: 'hediyep' }, kimsin(() => { if (izleyici) izleyici.kimimYolla(); else if (evde()) odayaGir(odaBen()); git(adres); }, true)); el.append(hp); } else tikBak(); };
   const dinle = (tur, m) => { if (tur === 'calan') return calanCiz(calanK); if (tur === 'mesaj' && m && !['girdi', 'cikti', 'bebek', 'arama', 'oyun', 'konus'].includes(m.tur) && m.kim !== ayar.cihaz && !odaV.gorunur()) yeni++; ciz_(); }; odaDinle.add(dinle); calanCiz(calanK); document.body.classList.add('odali'); yerles(); requestAnimationFrame(() => { liste.scrollTop = liste.scrollHeight; }); sesTemizle();
-  return { el, ekran, rota, sekmeSec: (s) => mod('alt', s), kapat: () => { acik = false; bk.birak(); fk.birak(); kutu.kapat(); notCal.oge.pause(); odaV.duzenle = null; odaDinle.delete(dinle); odaV.gorunur = () => false; odaV.hediyeAc = null; document.body.classList.remove('odali'); if (window.visualViewport) visualViewport.removeEventListener('resize', boy); document.documentElement.style.removeProperty('--gy'); } };
+  return { el, ekran, rota, sekmeSec: (s) => mod('alt', s), kapat: () => { acik = false; yonBirak(); bk.birak(); fk.birak(); kutu.kapat(); notCal.oge.pause(); odaV.duzenle = null; odaDinle.delete(dinle); odaV.gorunur = () => false; odaV.hediyeAc = null; document.body.classList.remove('odali'); if (window.visualViewport) visualViewport.removeEventListener('resize', boy); document.documentElement.style.removeProperty('--gy'); } };
 }
 
 /* ---------- Ad, unvan ve avatar ---------- */
@@ -5551,6 +5552,62 @@ function kimsin(bitti, duzenle) {
   const bebek = ayar.ad || odaV.bebek ? T('{kimin} nesisin?', { kimin: halde({ ad: ayar.ad || odaV.bebek }, 'in') }) : T('Bebeğin nesisin?');
   const ciz_ = () => { un.replaceChildren(...Object.entries(UNVAN).map(([k, a]) => h('button', { type: 'button', 'aria-pressed': String(k === u), onclick: () => { u = u === k ? '' : k; if (!secti) p = { anne: 'ay', anneanne: 'kitap', babaanne: 'kitap', dede: 'top' }[u] || 'kus'; ciz_(); } }, a))); const pp = p + (hr ? '+' : ''); kip.replaceChildren(...[[false, 'Sade'], [true, 'Hareketli']].map(([v, a]) => h('button', { type: 'button', 'aria-pressed': String(v === hr), onclick: () => { hr = v; ciz_(); } }, a))); pr.replaceChildren(...Object.entries(PARCA).map(([k, a]) => h('button', { type: 'button', 'aria-label': a, 'aria-pressed': String(k === p), svg: parcaResim(k + (hr ? '+' : '')), onclick: () => { p = k; secti = true; ciz_(); } }))); on.replaceChildren(h('i', { svg: parcaResim(pp) }), h('div', {}, h('b', {}, ham(g.value.trim() || u ? kisiTam({ ad: g.value.trim(), un: u }) : T('Sen'))), h('small', {}, ham(`${T(PARCA[p])} · ${T(hr ? 'Hareketli' : 'Sade')}`)), h('small', {}, 'Sohbette, izleyenler listesinde ve oyunlarda bu görünür.'))); };
   ciz_(); return h('form', { class: 'kimsin', onsubmit: (e) => { e.preventDefault(); if (!g.value.trim() && !u) return bildir('Adını yaz ya da unvanını seç.'); Object.assign(ayar, { benim: g.value.trim(), unvan: u, parca: p, avHareket: hr }); ayarKaydet(); bitti(); } }, h('h1', {}, duzenle ? 'Adın ve unvanın' : 'Odaya kim giriyor?'), h('p', { class: 'soluk' }, 'Sohbette adın ve unvanın görünür'), h('label', { class: 'alan' }, h('span', {}, 'Adın'), g), h('div', {}, h('p', { class: 'et' }, ham(bebek)), un), on, h('div', {}, h('p', { class: 'et' }, 'Avatarın'), kip, pr), h('p', { class: 'soluk avnot' }, 'Hareketli seçersen göz kırpar, kulak sallar, hafifçe zıplar. Telefonda "Hareketi azalt" ya da Mishil\'de "Düğme animasyonları" kapalıysa durur.'), h('button', { class: 'dugme vurgu tam buyuk' }, duzenle ? 'Kaydet' : 'Odaya gir'));
+}
+
+/* ===== EKRANDAKİ DÜĞMELER =====
+   Görüntünün üstündeki sevgi çubuğu ve mini yön kumandası parmakla taşınır. Çubuk dik ya da yatay durur; çubuk, kulakçıklar ve mini kumanda gizlenip geri getirilir.
+   Geri getirme yolu hiç gizlenmez: görüntünün üstündeki ✨ menüsü, tam ekranda Ses ve görüntü. */
+const TASI_ESIK = 9, dugmeYenile = new Set();
+// Yer, ekranın yönüne ve görünüme göre ayrı ayrı, görüntüye oranlı saklanır
+const yerAnahtar = (ekran) => `${innerWidth > innerHeight ? 'yatay' : 'dik'}-${(ekran.closest('.oda') || { dataset: {} }).dataset.mod || 'tam'}`;
+// ad: ayar'daki yer listesi. dokun(öğe): sürüklemeden bırakılınca. haric(öğe): sürüklemeyi başlatmayan düğmeler
+function tasinir(ekran, g, ad, { dokun = () => {}, bas = () => {}, haric = () => false } = {}) {
+  const koy = (ox, oy) => { const w = ekran.clientWidth, y = ekran.clientHeight, gw = g.offsetWidth, gh = g.offsetHeight; if (!w || !gw) return; Object.assign(g.style, { left: `${arasi(ox * w - gw / 2, 4, Math.max(4, w - gw - 4))}px`, top: `${arasi(oy * y - gh / 2, 4, Math.max(4, y - gh - 4))}px`, right: 'auto', bottom: 'auto', transform: 'none' }); };
+  const yerles = () => { const y = (ayar[ad] || {})[yerAnahtar(ekran)]; if (y) koy(y[0], y[1]); else for (const k of ['left', 'top', 'right', 'bottom', 'transform']) g.style[k] = ''; };
+  const orta = () => { const r = ekran.getBoundingClientRect(), k = g.getBoundingClientRect(); return [(k.left + k.width / 2 - r.left) / r.width, (k.top + k.height / 2 - r.top) / r.height]; };
+  const sakla = (y) => { const l = { ...(ayar[ad] || {}) }; if (y) l[yerAnahtar(ekran)] = y.map((n) => Math.round(n * 1000) / 1000); else delete l[yerAnahtar(ekran)]; ayar[ad] = l; ayarKaydet(); yerles(); };
+  let s = null;
+  g.addEventListener('pointerdown', (e) => { if (e.button || s || haric(e.target)) return; e.stopPropagation(); const [ox, oy] = orta(), d = e.target.closest('button'); s = { id: e.pointerId, x: e.clientX, y: e.clientY, ox, oy, d, kay: false }; bas(d); try { g.setPointerCapture(e.pointerId); } catch {} });
+  g.addEventListener('pointermove', (e) => {
+    if (!s || e.pointerId !== s.id) return; e.stopPropagation(); const dx = e.clientX - s.x, dy = e.clientY - s.y; if (!s.kay) { if (Math.hypot(dx, dy) < TASI_ESIK) return; s.kay = true; g.classList.add('tasiniyor'); titret([12]); }
+    const r = ekran.getBoundingClientRect(); koy(s.ox + dx / r.width, s.oy + dy / r.height);
+  });
+  const bitir = (e) => { if (!s || e.pointerId !== s.id) return; e.stopPropagation(); const b = s; s = null; g.classList.remove('tasiniyor'); bas(b.d); if (b.kay) return sakla(orta()); if (e.type !== 'pointercancel' && b.d) dokun(b.d); };
+  g.addEventListener('pointerup', bitir); g.addEventListener('pointercancel', bitir); g.addEventListener('contextmenu', (e) => e.preventDefault());
+  g.addEventListener('keydown', (e) => { const y = { ArrowLeft: [-.04, 0], ArrowRight: [.04, 0], ArrowUp: [0, -.04], ArrowDown: [0, .04] }[e.key]; if (!y || !e.target.closest('.yagtut,.mybas')) return; e.preventDefault(); const [a, b] = orta(); koy(a + y[0], b + y[1]); sakla(orta()); });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!s) yerles(); }).observe(ekran); const oda = ekran.closest('.oda'); if (oda && window.MutationObserver) new MutationObserver(() => { if (!s) yerles(); }).observe(oda, { attributes: true, attributeFilter: ['data-mod'] }); requestAnimationFrame(yerles);
+  return { yerles, sakla, orta };
+}
+// Parmak kalkınca gelen tıklama, açılan panelin altına denk gelen düğmeye basmasın: tıklama geçtikten sonra açılır
+function tikSonra(f) { let bitti = false; const son = (e) => { if (bitti) return; bitti = true; removeEventListener('click', son, true); if (e && e.stopPropagation) e.stopPropagation(); setTimeout(f, 0); }; addEventListener('click', son, true); setTimeout(son, 160); }
+// Sevgi çubuğu: noktalı tutamağa dokununca ayarları açılır
+function yagmurTasi(ekran, g) {
+  const tut = h('button', { type: 'button', class: 'yagtut', 'aria-label': 'Çubuğu taşı, dokununca ayarları aç' }); g.prepend(tut); let acildi = 0; const ac = () => { acildi = Date.now(); tikSonra(() => ekranDugmeleri(ekran)); };
+  const t = tasinir(ekran, g, 'yagYer', { bas: (d) => { if (d && d.basti) d.basti(); }, dokun: (d) => { if (d === tut) ac(); else if (d.at) d.at(); } }); tut.addEventListener('click', () => { if (Date.now() - acildi > 900) ac(); });
+  const yenile = () => { if (!g.isConnected && g.cizildi) return void dugmeYenile.delete(yenile); g.cizildi = g.isConnected; const y = (ayar.yagDuz || {})[yerAnahtar(ekran)] || ''; if (g.dataset.duz !== y) g.dataset.duz = y; t.yerles(); };
+  g.duzAl = () => (getComputedStyle(g).flexDirection === 'column' ? 'dik' : 'yatay'); g.cevir = (v) => { const o = g.offsetWidth ? t.orta() : null; ayar.yagDuz = { ...(ayar.yagDuz || {}), [yerAnahtar(ekran)]: v }; yenile(); if (o) t.sakla(o); };
+  g.basaDon = () => { const l = { ...(ayar.yagDuz || {}) }; delete l[yerAnahtar(ekran)]; ayar.yagDuz = l; t.sakla(null); yenile(); };
+  dugmeYenile.add(yenile); if (window.ResizeObserver) new ResizeObserver(yenile).observe(ekran); const oda = ekran.closest('.oda'); if (oda && window.MutationObserver) new MutationObserver(yenile).observe(oda, { attributes: true, attributeFilter: ['data-mod'] }); requestAnimationFrame(yenile);
+}
+// Mini yön kumandası: küçük düğme dokununca açılır; oklara basılı tutunca kamera döner, ortasından tutup taşınır
+function miniYonKur(ekran, gonder, varMi) {
+  const g = h('div', { class: 'minyon', hidden: true, role: 'group', 'aria-label': 'Mini yön kumandası' }), bas = h('button', { type: 'button', class: 'mybas', 'aria-label': 'Mini yön kumandasını aç', svg: IKON.yon }), disk = yonDiski(gonder, () => {}), gob = disk.querySelector('.o'); gob.classList.add('mybas'); gob.setAttribute('aria-label', T('Mini yön kumandasını kapat'));
+  let degisti = 0; const ac = (v) => { degisti = Date.now(); ayar.miniYonAcik = v; ayarKaydet(); ciz_(); t.yerles(); }, ciz_ = () => { g.classList.toggle('acik', !!ayar.miniYonAcik); }; g.append(bas, disk);
+  const t = tasinir(ekran, g, 'miniYonYer', { haric: (e) => { const b = e.closest('button'); return !!b && !b.classList.contains('mybas'); }, dokun: (d) => ac(d === bas) }); for (const b of [bas, gob]) b.addEventListener('click', () => { if (Date.now() - degisti > 900) ac(b === bas); });
+  disk.addEventListener('pointerdown', (e) => { if (!e.target.closest('.mybas')) e.stopPropagation(); }); ekran.append(g); ciz_();
+  const yenile = () => { const v = !ayar.miniYonGizle && !!varMi(); if (g.hidden === v) { g.hidden = !v; if (v) t.yerles(); } }, z = tekrarla(yenile, 1000), bak = () => { yenile(); }; dugmeYenile.add(bak); yenile(); g.basaDon = () => t.sakla(null);
+  return () => { zamanSil(z); dugmeYenile.delete(bak); };
+}
+const dugmeUygula = () => { const d = document.documentElement.dataset; d.yag = ayar.yagGizle ? 'g' : ''; d.kulak = ayar.kulakGizle ? 'g' : ''; d.cck = ayar.ccGizle ? 'g' : ''; for (const f of [...dugmeYenile]) f(); };
+dugmeUygula();
+// Hangi düğmeler görünsün: ✨ menüsünden, çubuğun tutamağından ve Ses ve görüntü'den açılır
+function dugmeSecimi(ekran) {
+  const cub = ekran && ekran.querySelector('.yagmurla'), oda = !!(ekran && ekran.closest('.oda')), gor = (ad, k) => onayKutu(ad, !ayar[k], (v) => { ayar[k] = !v; ayarKaydet(); dugmeUygula(); }), l = [];
+  if (cub) { const kap = h('div', { class: 'yigin' }), c = () => kap.replaceChildren(h('div', { class: 'ikimod', role: 'group', 'aria-label': 'Kalp çubuğunun duruşu' }, [['dik', 'Dikey'], ['yatay', 'Yatay']].map(([k, a]) => h('button', { type: 'button', 'aria-pressed': String(cub.duzAl() === k), onclick: () => { cub.cevir(k); c(); } }, a)))); c(); l.push(h('p', { style: 'font-weight:600' }, 'Kalp çubuğunun duruşu'), kap); }
+  if (odaV.misafir) return l; l.push(gor('Kalp çubuğu görünsün', 'yagGizle')); if (oda) l.push(gor('Yan kulakçıklar görünsün', 'kulakGizle')); l.push(gor('Alt yazı kulakçığı görünsün', 'ccGizle')); if (oda) l.push(gor('Mini yön kumandası görünsün', 'miniYonGizle')); return l;
+}
+function ekranDugmeleri(ekran) {
+  const p = altPanel('Ekrandaki düğmeler', ...dugmeSecimi(ekran), h('button', { type: 'button', class: 'dugme ikinci tam', onclick: () => { const c = ekran.querySelector('.yagmurla'), m = ekran.querySelector('.minyon'); if (c && c.basaDon) c.basaDon(); if (m) m.basaDon(); p.kapat(); bildir('Düğmeler eski yerine döndü.'); } }, 'Yerlerini sıfırla'), h('p', { class: 'soluk kucuk' }, odaV.misafir ? 'Çubuğu parmağınla istediğin yere sürükle.' : 'Çubuğu ve mini kumandayı parmağınla istediğin yere sürükle. Gizlediklerini ✨ menüsünden geri getirirsin.')); return p;
 }
 
 /* ===== SESLİ MESAJ, DÜZENLEME VE SİLME =====
@@ -6099,7 +6156,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
-  ['2.9.14', ['Ekranı çevirince sayfa büyüyüp kenardan taşmıyor', 'Evde değilken ninni, beyaz gürültü ve Sakinleştir de kameradan çalar: ses internette duyulduğu denenen yoldan gider', 'Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa çift dokununca eski yerine döner', 'Mikrofon açınca odanın sesi kapanmıyor: iki taraf aynı anda konuşup duyabilir. Eskiden Mishil kendi mikrofonunu başka bir telefon görüşmesi sanıp odayı susturuyordu', 'Kamera konuşma sırasında ses türünü değiştirirse "vuuu" uğultusu çıkmıyor, ses kendiliğinden doğru çözülüyor', 'Tapo sayfasında "İki yönlü konuş": bir kez dokun, sen kapatana kadar iki yön de açık kalır']],
+  ['2.9.14', ['Dik ekranda da kamerayı çeviren mini kumanda: küçük düğmeye dokun, açılır; istediğin yere sürükle', 'Kalp çubuğu, yan kulakçıklar, alt yazı kulakçığı ve mini kumanda gizlenebilir; ✨ menüsündeki Ekrandaki düğmeler\'den geri gelir', 'Ekranı çevirince sayfa büyüyüp kenardan taşmıyor', 'Evde değilken ninni, beyaz gürültü ve Sakinleştir de kameradan çalar: ses internette duyulduğu denenen yoldan gider', 'Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa dokununca dikey ya da yatay yapabilir, gizleyebilirsin', 'Mikrofon açınca odanın sesi kapanmıyor: iki taraf aynı anda konuşup duyabilir. Eskiden Mishil kendi mikrofonunu başka bir telefon görüşmesi sanıp odayı susturuyordu', 'Kamera konuşma sırasında ses türünü değiştirirse "vuuu" uğultusu çıkmıyor, ses kendiliğinden doğru çözülüyor', 'Tapo sayfasında "İki yönlü konuş": bir kez dokun, sen kapatana kadar iki yön de açık kalır']],
   ['2.9.13', ['Konuşurken odayı da duyarsın: iki taraf aynı anda konuşabilir. "Vuuu" sesi başlarken kısılır, takılan ses kendisi yeniden açılır', 'Alt yazı iki yönlü: odada Türkçe konuşulursa altında İngilizcesi, İngilizce konuşulursa altında Türkçesi çıkar', 'İnternetten konuşma testi: Mishil kameraya giden birkaç yolu dener, her yol numarası kadar bip çalar. Duyulan sayıyı seçince konuşma o yoldan gider']],
   ['2.9.12', ['İnternetten kameraya konuşma: sekiz ses biçimi var. Konuştuktan sonra evdeki duymadıysa "sıradakini dene"ye dokun, duyulan biçim hatırlanır']],
   ['2.9.11', ['Tapo\'ya internetten konuşma: ses kameranın kendi ses biçimine (C250\'de PCMU 16 kHz) çevrilip gönderilir; önceki biçimi kamera çalmıyordu']],
