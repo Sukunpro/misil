@@ -2802,7 +2802,7 @@ const SOZLUK = {
   "Mor şerit": "Purple bar",
   "Renkler ne demek?": "What do the colours mean?",
   "Sesin yalnızca seçtiğin yerden çıkar. Diğerleri duymaz.": "Your voice only comes out where you choose. Others don't hear it.",
-  "Sesin önce evdeki telefona gider, oradan seçtiğin yere ulaşır. Telsiz gibi: biri konuşur, öteki dinler.": "Your voice goes to the home phone first, then on to where you chose. Like a walkie-talkie: one talks, the other listens.",
+  "Sesin önce evdeki telefona gider, oradan seçtiğin yere ulaşır. Odaya konuşurken odayı da duyarsın.": "Your voice goes to the home phone first, then on to where you chose. While you talk to the room, you still hear it.",
   "Sürekli açık, durdurana kadar": "Always on, until you stop",
   "Telefonunun kamerası açılır. Beyaz yuvarlağa dokununca fotoğraf çekilir ve hemen gider. Ok düğmesi ön ve arka kamerayı değiştirir.": "Your phone's camera opens. Tap the white circle to take the photo and it's sent right away. The arrow button switches front and back camera.",
   "Telsiz nasıl çalışır?": "How does the walkie-talkie work?",
@@ -2894,7 +2894,12 @@ const SOZLUK = {
   "İnternetten konuşma testi (1 dakika)": "Internet talk test (1 minute)",
   "Test ayrıntısı": "Test details",
   "Hiçbiri duyulmadı. {t} yoldan {n} tanesi açıldı. Bu satırın ekran görüntüsünü gönder.": "None were heard. {n} of {t} routes opened. Send a screenshot of this line.",
-  "Alt yazı iki yönlü: odada Türkçe konuşulursa altında İngilizcesi, İngilizce konuşulursa altında Türkçesi çıkar": "Two-way subtitles: Turkish speech gets English underneath, English speech gets Turkish underneath"
+  "Alt yazı iki yönlü: odada Türkçe konuşulursa altında İngilizcesi, İngilizce konuşulursa altında Türkçesi çıkar": "Two-way subtitles: Turkish speech gets English underneath, English speech gets Turkish underneath",
+  "Sen kapatana kadar odada duyulursun, sen de odayı duyarsın. Yankı olursa kulaklık tak.": "The room hears you until you turn it off, and you hear the room. If there is an echo, use headphones.",
+  "Konuşurken odayı da duyarsın. Bırakınca mikrofon kapanır.": "You still hear the room while you talk. The microphone closes when you let go.",
+  "Sesin kameranın hoparlöründen çıkıyor, sen de odayı duyuyorsun.": "Your voice comes from the camera's speaker, and you hear the room too.",
+  "Telefonun sesi takıldı. Düzelmezse Mishil'i tamamen kapatıp aç.": "This phone's sound got stuck. If it doesn't recover, fully close Mishil and open it again.",
+  "Konuşurken odayı da duyarsın: iki taraf aynı anda konuşabilir. \"Vuuu\" sesi başlarken kısılır, takılan ses kendisi yeniden açılır": "You hear the room while you talk: both sides can speak at once. Howling is turned down as it starts, and stuck sound reopens by itself"
 };
 const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
@@ -3740,9 +3745,9 @@ class Izleyici {
     if (ac) this.hedef = hedef; if (this.aktarIz) { if (!ac) { if (this.mik) this.mik.enabled = false; return; } telIzleDur(); }
     if (ac && this.araci) throw new KopruHata('araci'); this.surekli = ac && surekli; this.konusBildirdi = ac;
     if (ac && !this.mik) { this.mikAkis = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); this.mik = this.mikAkis.getAudioTracks()[0]; if (this.gonderici) await this.gonderici.replaceTrack(this.mik); }
-    if (this.mik) this.mik.enabled = ac; this.konusYolla(ac, surekli); servisAyarla(); altBak();
+    if (this.mik) this.mik.enabled = ac; if (this.cift) { this.cift(); this.cift = null; } if (ac && this.mikAkis) this.cift = ciftYon(this.mikAkis, this.ui.hatti, (v) => { if (this.konusBildirdi && this.mik && this.mik.enabled !== v > 0) this.mik.enabled = v > 0; }); this.konusYolla(ac, surekli); servisAyarla(); altBak();
   }
-  kapat(sessiz = false) { zamanSil(this.saat); if (!sessiz) this.gonder('ciktim'); const kk = this.k; zamanla(() => { this.hat.kapat(); if (kk && kk.kime) kk.close(); }, this.araci ? 600 : 0); const pc = this.pc; this.pc = null; this.bagli = false; if (pc) zamanla(() => pc.close(), 300); if (this.mikAkis) this.mikAkis.getTracks().forEach((t) => t.stop()); if (this.gelenSes) { this.gelenSes.srcObject = null; this.gelenSes = null; } if (telsizD.gelen || telsizD.ben) { telsizD.gelen = telsizD.ben = null; telsizDegis(); } }
+  kapat(sessiz = false) { zamanSil(this.saat); if (this.cift) { this.cift(); this.cift = null; } if (!sessiz) this.gonder('ciktim'); const kk = this.k; zamanla(() => { this.hat.kapat(); if (kk && kk.kime) kk.close(); }, this.araci ? 600 : 0); const pc = this.pc; this.pc = null; this.bagli = false; if (pc) zamanla(() => pc.close(), 300); if (this.mikAkis) this.mikAkis.getTracks().forEach((t) => t.stop()); if (this.gelenSes) { this.gelenSes.srcObject = null; this.gelenSes = null; } if (telsizD.gelen || telsizD.ben) { telsizD.gelen = telsizD.ben = null; telsizDegis(); } }
 }
 
 /* ===== ORTAK ODA =====
@@ -4537,10 +4542,10 @@ sayfalar.izle = () => {
     const konusCiz = () => {
       const su = ayar.konusMod === 'surekli'; for (const d of [konusB, mikB]) { d.classList.toggle('acik', konusuyorum); d.setAttribute('aria-pressed', String(konusuyorum)); d.dataset.d = konusuyorum ? (su ? 'dur' : 'bas') : 'kapali'; } modlar.dataset.k = su ? 'surekli' : 'bas';
       konusY.textContent = T(su ? (konusuyorum ? 'AÇIK · Durdurmak için dokun' : 'Dokun, konuşmaya başla') : konusuyorum ? 'AÇIK · Seni duyuyor' : 'Basılı tut, konuş');
-      konusN.textContent = T(su ? (konusuyorum ? 'Sen kapatana kadar odada duyulursun. Yankı olursa kulaklık tak.' : 'Bir kez dokun, ellerin boş kalsın.') : 'Bıraktığında mikrofon kapanır.');
+      konusN.textContent = T(su ? (konusuyorum ? 'Sen kapatana kadar odada duyulursun, sen de odayı duyarsın. Yankı olursa kulaklık tak.' : 'Bir kez dokun, ellerin boş kalsın.') : 'Konuşurken odayı da duyarsın. Bırakınca mikrofon kapanır.');
       modlar.replaceChildren(...[['bas', 'Bas konuş'], ['surekli', 'Sürekli konuş']].map(([k, a]) => h('button', { type: 'button', 'aria-pressed': String(ayar.konusMod === k), onclick: () => { if (ayar.konusMod === k) return; konusAc(false); ayar.konusMod = k; ayarKaydet(); konusCiz(); } }, a)));
     };
-    const konusAc = async (ac) => { if (ac === konusuyorum) return; konusuyorum = ac; const su = ayar.konusMod === 'surekli'; sesOge.volume = ac ? (su ? .5 : .15) : 1; konusCiz(); try { await izleyici.konus(ac, su); if (ac && !konusuyorum) izleyici.konus(false); } catch (x) { konusuyorum = false; sesOge.volume = 1; konusCiz(); izleyici.konus(false); bildir(izinMesaji(x, 'mikrofon')); } };
+    const konusAc = async (ac) => { if (ac === konusuyorum) return; konusuyorum = ac; const su = ayar.konusMod === 'surekli'; konusCiz(); try { await izleyici.konus(ac, su); if (ac && !konusuyorum) izleyici.konus(false); } catch (x) { konusuyorum = false; konusCiz(); izleyici.konus(false); bildir(izinMesaji(x, 'mikrofon')); } };
     const mikB = h('button', { type: 'button', class: 'mikb', 'aria-label': 'Odaya konuş', svg: IKON.hopar }); konusCiz();
     for (const d of [konusB, mikB]) {
       d.addEventListener('pointerdown', (e) => { if (ayar.konusMod === 'bas') { e.preventDefault(); konusAc(true); } }); for (const o of ['pointerup', 'pointercancel', 'pointerleave']) d.addEventListener(o, () => { if (ayar.konusMod === 'bas') konusAc(false); });
@@ -4563,6 +4568,7 @@ sayfalar.izle = () => {
     scrollTo(0, 0);
     ortakKapat(true); if (izleyici) izleyici.kapat(); if (odaKodu()) odaUzak = true;
     izleyici = new Izleyici(odaKodu() || ayar.esKod, {
+      hatti: sesOge, // konuşurken odanın sesi de sürer (cift.js)
       // Ortak odada kamerayı gören telefon kalmadı: sohbete dönülür
       kamerayok: () => { if (gorunum !== 'izle') return; bildir('Evde kamerayı gören telefon yok. Sohbet açık.'); odaUzak = false; git('tapo'); },
       araci: () => { orta.hidden = false; orta.replaceChildren(h('div', {}, h('p', {}, 'Bu internet hattında görüntü ve ses gelmiyor. Sohbet, ağlama uyarısı ve kumanda çalışıyor.'), h('button', { class: 'dugme', onclick: () => izleyici.dogrudanDene() }, 'Görüntüyü yeniden dene'))); canliC.hidden = true; },
@@ -4648,23 +4654,24 @@ const temizleUrl = () => URL.createObjectURL(new Blob([`(${temizleIsci})()`], { 
 /* Bir ses hattı: süzgeç, düzey ve patlamayı önleyen sınırlayıcı. iPad'de ve süzgecin açılamadığı yerde ses doğrudan çalar. */
 const odaHatlari = new Set();
 class OdaHatti {
-  constructor(olcu) { odaHatlari.add(this); this.olcu = olcu; this.oge = new Audio(); this.oge.muted = true; this.kapali = true; this.akis = null; this.kis = 1; }
+  constructor(olcu) { odaHatlari.add(this); this.olcu = olcu; this.oge = new Audio(); this.oge.muted = true; this.kapali = true; this.akis = null; this.kis = this.cift = this.ulu = 1; }
   set srcObject(a) { this.oge.srcObject = a; this.akis = a; this.kur(); } get srcObject() { return this.akis; }
   set muted(v) { if (v === this.kapali) return; this.kapali = v; this.kur(); } get muted() { return this.kapali; }
   set volume(v) { this.kis = v; this.duzeyle(); } get volume() { return this.kis; }
   play() { if (this.c && !this.kapali) this.c.resume(); return this.oge.play(); }
-  duzeyle() { const d = this.olcu() * (gorus.hal === 'acik' ? .35 : 1) * this.kis; if (this.duzey) this.duzey.gain.setTargetAtTime(d, this.c.currentTime, .03); this.oge.volume = Math.min(1, d); }
+  duzeyle() { const d = this.olcu() * (gorus.hal === 'acik' ? .35 : 1) * this.kis * this.cift * this.ulu; if (this.duzey) this.duzey.gain.setTargetAtTime(d, this.c.currentTime, .03); this.oge.volume = Math.min(1, d); }
   temizle() { if (!this.c) return; this.gir.frequency.value = ayar.sesTemiz ? 90 : 20; if (this.isci) this.isci.port.postMessage(!!ayar.sesTemiz); }
   kur() {
     const ac = !this.kapali && !cagrida && this.akis && this.akis.getAudioTracks().length, dogrudan = SURUM === 'ipad' || !window.AudioContext; this.oge.muted = !ac || !dogrudan; if (!this.kapali && this.akis) this.oge.play().catch(() => {});
     if (this.kay) { this.kay.disconnect(); this.kay = null; } if (dogrudan) return this.duzeyle(); if (!ac) { if (this.c) this.c.suspend(); return; }
     if (!this.c) {
-      const c = this.c = new AudioContext({ latencyHint: 'playback' }), s = c.createDynamicsCompressor(); this.gir = c.createBiquadFilter(); this.gir.type = 'highpass'; this.gir.Q.value = .7; this.duzey = c.createGain(); this.duzey.gain.value = 0;
+      const c = this.c = new AudioContext({ latencyHint: 'playback' }), s = c.createDynamicsCompressor(); this.gir = c.createBiquadFilter(); this.gir.type = 'highpass'; this.gir.Q.value = .7; this.duzey = c.createGain(); this.duzey.gain.value = 0; this.olc = c.createAnalyser(); this.olc.fftSize = 2048; this.olc.smoothingTimeConstant = .3;
       s.threshold.value = -5; s.knee.value = 4; s.ratio.value = 14; s.attack.value = .003; s.release.value = .18; this.gir.connect(this.duzey).connect(s).connect(c.destination);
       if (c.audioWorklet) { const u = temizleUrl(); c.audioWorklet.addModule(u).then(() => { this.isci = new AudioWorkletNode(c, 'temizle', { channelCount: 1, channelCountMode: 'explicit', outputChannelCount: [1] }); this.gir.disconnect(); this.gir.connect(this.isci).connect(this.duzey); this.temizle(); }).catch((e) => console.warn('süzgeç açılamadı', e.name)).finally(() => URL.revokeObjectURL(u)); }
     }
-    this.temizle(); this.duzeyle(); this.c.resume(); this.kay = this.c.createMediaStreamSource(this.akis); this.kay.connect(this.gir);
+    this.temizle(); this.duzeyle(); this.c.resume(); this.kay = this.c.createMediaStreamSource(this.akis); this.kay.connect(this.gir); this.kay.connect(this.olc);
   }
+  yenidenAc() { const c = this.c; if (this.kay) this.kay.disconnect(); this.kay = this.c = this.isci = this.olc = null; if (c) c.close().catch(() => {}); this.kur(); }
   kapat() { this.kapali = true; this.oge.srcObject = null; this.akis = null; if (this.kay) this.kay.disconnect(); this.kay = null; if (this.c) this.c.close(); this.c = null; }
 }
 /* Ses tamponu: internet dalgalanınca kesilmesin diye ses kısa bir süre bekletilir. Otomatikte kesinti ölçülür, oldukça büyür, düzelince yavaşça küçülür. Görüntü de aynı kadar bekler ki dudakla ses ayrılmasın. */
@@ -4705,6 +4712,57 @@ function izleSesPaneli(hatti, d, yetkili) {
   const t = d && d.tapo, k = (x) => izleyici.komut('tapo', x), a = t && t.sesA, p = altPanel('Ses ve görüntü', h('h3', {}, SURUM === 'ipad' || KOPRU ? 'Bu telefon' : 'Bu cihaz'), ...sesAyarlari(hatti),
     ...(yetkili && t ? [h('h3', { class: 'genis' }, 'Kamera'), h('p', { style: 'font-weight:600' }, 'Görüntü kalitesi'), secenekler(KALITE, t.kalite || 'oto', (v) => k({ is: 'kalite', k: v })), ...(a ? [a.mik != null && duzeyCubuk('Kameranın mikrofonu', a.mik, 10, 100, null, (v) => k({ is: 'mik', v })), a.hop != null && duzeyCubuk('Kameranın hoparlörü', a.hop, 0, 100, null, (v) => k({ is: 'hop', v }))].filter(Boolean) : []), h('p', { class: 'soluk kucuk' }, 'Bunlar kameranın kendisinde değişir, Tapo uygulamasını ve öteki telefonu da etkiler.')] : [])); return p;
 }
+
+/* ===== İKİ YÖNLÜ KONUŞMA VE SES BEKÇİSİ =====
+   Konuşurken oda da duyulur. Hoparlörden çıkan ses mikrofona dönüp büyümesin diye kim konuşuyorsa öteki biraz kısılır, hiç kesilmez.
+   Uluma ("vuuu") tek, sabit ve baskın bir tondur; başlarken yakalanıp kısılır. Takılan ses motoru kendiliğinden yeniden açılır. */
+const ciftler_ = new Set(); // süren konuşmalar
+const seviyeOlc = (o) => { const x = o.x_ || (o.x_ = new Float32Array(o.fftSize)); o.getFloatTimeDomainData(x); let t = 0; for (let i = 0; i < x.length; i++) t += x[i] * x[i]; return Math.sqrt(t / x.length); };
+// d: önceki ölçümler. Aynı ton uzun sürerse true. Ağlama ve konuşma çok tonludur, notalar kısa sürer
+function ulumaMi(o, d, sabir) {
+  const s = Date.now(), y = o.y_ || (o.y_ = new Float32Array(o.frequencyBinCount)); o.getFloatFrequencyData(y); const hz = o.context.sampleRate / o.fftSize, a = Math.max(2, Math.round(90 / hz)), b = Math.min(y.length - 3, Math.round(4500 / hz));
+  let en = a, top = 0; for (let i = a; i <= b; i++) { if (y[i] > y[en]) en = i; top += 10 ** (y[i] / 10); } let tepe = 0; for (let i = en - 2; i <= en + 2; i++) tepe += 10 ** (y[i] / 10);
+  const var_ = y[en] > -42 && tepe / Math.max(1e-12, top) > .82; if (!var_ || Math.abs(en - d.en) > 1) { d.en = en; d.t = var_ ? s : 0; return false; } if (!d.t) d.t = s; return s - d.t >= sabir;
+}
+// mikKis(v): karşıya giden sesi 0–1 arası kısar. Dönen işlev bitirir
+function ciftYon(mikAkis, hatti, mikKis) {
+  if (!(hatti instanceof OdaHatti)) hatti = null;
+  const c = sesiAc(), k = c.createMediaStreamSource(mikAkis), o = c.createAnalyser(); o.fftSize = 1024; k.connect(o);
+  const t = { hatti, mikKis, o, mg: .004, og: .004, mT: 0, oT: 0, sus: 0, kis: 1 }; ciftler_.add(t);
+  return () => { if (!ciftler_.delete(t)) return; try { k.disconnect(); } catch {} if (hatti) { hatti.cift = 1; hatti.duzeyle(); } };
+}
+const gurultu = (g, v) => Math.max(.0008, v < g ? g * .7 + v * .3 : Math.min(.05, g * 1.004));
+function ciftBak(t) {
+  const s = Date.now(), m = seviyeOlc(t.o); t.mg = gurultu(t.mg, m); if (m > Math.max(.012, t.mg * 3)) t.mT = s;
+  const ho = t.hatti && !t.hatti.kapali && t.hatti.kay && t.hatti.olc, r = ho ? seviyeOlc(ho) : 0; t.og = gurultu(t.og, r); if (r > Math.max(.008, t.og * 3)) t.oT = s;
+  const ben = s - t.mT < 350, oda = s - t.oT < 350, kis = s < t.sus ? 0 : ben || !oda ? 1 : .4; if (kis !== t.kis) { t.kis = kis; t.mikKis(kis); }
+  if (t.hatti) { const v = ben ? .55 : 1; if (v !== t.hatti.cift) { t.hatti.cift = v; t.hatti.duzeyle(); } }
+}
+function ulumaBak(h) {
+  const s = Date.now(), d = h.uluD || (h.uluD = { en: 0, t: 0, son: 0, tavan: 1 });
+  if (s > d.son + 1200 && ulumaMi(h.olc, d, ciftler_.size ? 600 : 1200)) {
+    d.tavan = s - d.son < 25e3 ? Math.max(.25, d.tavan * .6) : .7; d.son = s; d.t = 0; h.ulu = .06; h.duzeyle(); for (const t of ciftler_) t.sus = s + 900; console.warn('uluma söndürüldü'); return;
+  }
+  if (h.ulu >= 1 || s < d.son + 1200) return; if (s - d.son > 25e3) d.tavan = Math.min(1, d.tavan + .01); h.ulu = Math.min(d.tavan, h.ulu + .03); h.duzeyle();
+}
+// Ses motoru "çalışıyor" deyip durabiliyor (mikrofon açılınca, arama gelince): saati ilerlemiyorsa takılmıştır
+function takildiMi(c, d) {
+  const s = Date.now(); if (c !== d.c) { d.c = c; d.an = -1; d.t = s; d.calisti = false; } if (c.currentTime !== d.an) { d.calisti = d.calisti || d.an >= 0; d.an = c.currentTime; d.t = s; return false; }
+  return d.calisti && s - d.t > 2500;
+}
+const anaD = { c: null, an: -1, t: 0, son: 0, n: 0 };
+function sesBekci() {
+  for (const t of ciftler_) try { ciftBak(t); } catch (e) { console.warn('çift yön', e.name); }
+  for (const h of odaHatlari) {
+    if (h.kapali || !h.c || !h.kay || cagrida) { if (h.bekD) h.bekD.c = null; continue; } const s = Date.now(), d = h.bekD || (h.bekD = { c: null, son: 0 });
+    if (takildiMi(h.c, d)) { if (s - d.son > 8000) { d.son = s; console.warn('odanın sesi takıldı, yeniden açılıyor'); h.yenidenAc(); } continue; }
+    if (h.c.state === 'running') ulumaBak(h);
+  }
+  if (!ctx || cagrida || !(hoparlor.kaynak.size || aktif || ciftler_.size)) { anaD.c = null; return; }
+  if (!takildiMi(ctx, anaD)) { if (anaD.n && Date.now() - anaD.son > 2e4) anaD.n = 0; return; } if (Date.now() - anaD.son < 4000) return; anaD.son = Date.now();
+  if (++anaD.n === 4) bildir('Telefonun sesi takıldı. Düzelmezse Mishil\'i tamamen kapatıp aç.'); const c = ctx; Promise.race([c.suspend(), new Promise((r) => setTimeout(r, 800))]).catch(() => {}).then(() => c.resume()).catch(() => {});
+}
+tekrarla(sesBekci, 100);
 
 /* ===== KAMERA KUMANDASI =====
    Ortadaki karakter ve çevresindeki şekil temaya göre değişir; yön renkleri hep aynıdır ki el alışsın: yukarı mavi, sağ turuncu, aşağı yeşil, sol pembe. */
@@ -4803,7 +4861,7 @@ function tapoBagla() {
   tapo.hal = 'baglaniyor'; tapoDegis();
   return tapo.is = (async () => {
     const kalite = tapo.kalite === 'oto' ? tapo.secilen : tapo.kalite, sesli = GECE && !goruntuGerek(), a = new MediaStream(), eski = tapo.pc;
-    let pc; try { pc = await yerelPc((p) => { if (!sesli) p.addTransceiver('video', { direction: 'recvonly' }); p.addTransceiver('audio', { direction: 'recvonly' }); p.ontrack = (e) => a.addTrack(e.track); sesTamponu(p, () => (tapo.yol === 'bulut' ? 1300 : 300), () => (tapo.yol === 'bulut' ? tapo.olcu : null)); }, (sdp) => kopru('izle', { sdp, kalite: sesli ? 'dusuk' : kalite, sesli, uzak: !sesli }, 50e3).then((c) => { tapo.yol = c.yol || ''; return c; })); }
+    let pc; try { pc = await yerelPc((p) => { if (!sesli) p.addTransceiver('video', { direction: 'recvonly' }); p.addTransceiver('audio', { direction: 'recvonly' }); p.ontrack = (e) => a.addTrack(e.track); sesTamponu(p, () => (tapo.yol === 'bulut' ? (hoparlor.kaynak.has('mik') ? 700 : 1300) : 300), () => (tapo.yol === 'bulut' ? tapo.olcu : null)); }, (sdp) => kopru('izle', { sdp, kalite: sesli ? 'dusuk' : kalite, sesli, uzak: !sesli }, 50e3).then((c) => { tapo.yol = c.yol || ''; return c; })); }
     catch (e) { if (['codec', 'medya', 'mesgul', 'goruntu'].includes(e.kod) && kalite !== 'dusuk' && !sesli) { tapo.secilen = 'dusuk'; tapo.yuksekYok = true; if (tapo.kalite === 'yuksek') tapo.kalite = 'oto'; tapo.is = null; return tapoBagla(); } throw e; }
     if (eski) eski.close(); tapo.pc = pc; tapo.olcu = null; tapo.az = 0; tapo.sesli = sesli; tapo.akis = a; tapo.hal = 'canli'; tapo.hata = null; tapo.deneme = 0; odaKodAl(); tapo.sonKare = tapo.sonCoz = tapo.sonSes = -1; tapo.duran = tapo.yavas = tapo.kapkara = tapo.sessiz = 0;
     // Chrome uzaktan gelen sesi ancak bir ses öğesine bağlıyken işler
@@ -4814,15 +4872,16 @@ function tapoBagla() {
 }
 // Kare sayısına bakar: donarsa yeniden bağlanır, zayıf wifi'de düşük kaliteye iner
 async function tapoBak() {
-  const pc = tapo.pc; if (!pc || tapo.hal !== 'canli') return; let n = 0, c = 0, sp = -1; try { for (const x of (await pc.getStats()).values()) { if (x.type === 'inbound-rtp' && x.kind === (tapo.sesli ? 'audio' : 'video')) { n = (tapo.sesli ? x.packetsReceived : x.framesReceived) || 0; c = tapo.sesli ? n : x.framesDecoded || 0; } if (x.type === 'inbound-rtp' && x.kind === 'audio') sp = x.packetsReceived || 0; } } catch { return; }
+  const pc = tapo.pc; if (!pc || tapo.hal !== 'canli') return; let n = 0, c = 0, sp = -1, en = 0; try { for (const x of (await pc.getStats()).values()) { if (x.type === 'inbound-rtp' && x.kind === (tapo.sesli ? 'audio' : 'video')) { n = (tapo.sesli ? x.packetsReceived : x.framesReceived) || 0; c = tapo.sesli ? n : x.framesDecoded || 0; } if (x.type === 'inbound-rtp' && x.kind === 'audio') { sp = x.packetsReceived || 0; en = x.totalAudioEnergy || 0; } } } catch { return; }
   if (pc !== tapo.pc) return; const f = tapo.sonKare < 0 ? 99 : n - tapo.sonKare; tapo.sonKare = n;
   tapo.duran = f ? 0 : tapo.duran + 1; tapo.yavas = f < 9 ? tapo.yavas + 1 : 0; tapo.kapkara = f && c === tapo.sonCoz ? tapo.kapkara + 1 : 0; tapo.sonCoz = c;
   // Kare geliyor ama telefon açamıyorsa (çok büyük görüntü) düşük kaliteye iner
   if (tapo.kapkara >= 5 && tapo.secilen === 'yuksek' && tapo.kalite !== 'dusuk') { if (tapo.kalite === 'yuksek') { tapo.kalite = ayar.tapoKalite = 'oto'; ayarKaydet(); } tapo.secilen = 'dusuk'; bildir('Bu telefon yüksek kaliteyi açamadı, düşük kaliteye geçildi.'); return void tapoBagla().catch(tapoKoptu); }
   if ((tapo.tik = (tapo.tik || 0) + 1) % 3 === 0) tapoHat();
   if (tapo.duran >= 5 && !tapo.durum.gizli) return tapoKoptu(new KopruHata('sure'));
-  // Görüntü geliyor ama ses durduysa (kameraya konuştuktan sonra kamera sesi bırakabiliyor) akışı yeniden açar; konuşurken kamera sesi kısar, o arada beklenir
-  if (sp >= 0 && !tapo.sesli) { const yeniSes = sp !== tapo.sonSes; tapo.sonSes = sp; tapo.sessiz = yeniSes || hoparlor.pc || hoparlor.is || tapo.durum.gizli ? 0 : (tapo.sessiz || 0) + 1; if (tapo.sessiz >= 3 && !tapo.duran) { tapo.sessiz = 0; console.warn('kameranın sesi durdu, yeniden bağlanıyor'); return void tapoBagla().catch(tapoKoptu); } }
+  // Görüntü geliyor ama ses durduysa ya da paketler bomboşsa (kameraya konuşunca kamera sesi bırakabiliyor) akışı yeniden açar; konuşurken daha sabırlıdır
+  if (sp >= 0 && !tapo.sesli) { const yeniSes = sp !== tapo.sonSes; tapo.sonSes = sp; const konus = hoparlor.pc || hoparlor.is, bos = yeniSes && en > 0 && !tapo.ses.kapali && tapo.ses.c && tapo.ses.c.state === 'running' && en - (tapo.sonEn || 0) < 1e-11; if (en > (tapo.sonEn || 0) || en < (tapo.sonEn || 0)) tapo.sonEn = en;
+    tapo.sessiz = (yeniSes && !bos) || tapo.durum.gizli || (tapo.sesA && tapo.sesA.sessiz) ? 0 : (tapo.sessiz || 0) + 1; if (tapo.sessiz >= (konus || bos ? 5 : 3) && !tapo.duran && (!(konus || bos) || Date.now() - (tapo.sesYenile || 0) > 6e4)) { tapo.sessiz = 0; tapo.sesYenile = Date.now(); console.warn('kameranın sesi durdu, yeniden bağlanıyor'); return void tapoBagla().catch(tapoKoptu); } }
   if (tapo.yavas >= 4 && tapo.kalite === 'oto' && tapo.secilen === 'yuksek' && !tapo.durum.gizli) { tapo.secilen = 'dusuk'; tapoBagla().catch(tapoKoptu); }
 }
 // Sesin ve görüntünün kameradan telefona nasıl ulaştığı (köprü ölçer)
@@ -5003,11 +5062,11 @@ sayfalar.tapo = (yatay) => {
   const foto = dg('foto', () => fotografCek(v).catch(() => bildir('Galeriye kaydedilemedi. Telefonda yer var mı?')), 'Fotoğraf'), vid = dg('video', videoKaydi), sesB = dg('ses', () => { ayar.tapoSes = !ayar.tapoSes; ayarKaydet(); yenile(); }), kay = dg('kayit', () => git('tapokayit'), 'Kayıtlar');
   const bulutlu = (f) => () => (b.bulut || uzakta() ? f() : bildir('Bunun için Tapo hesabının şifresi gerekiyor. Kamera ayarlarından ekle.'));
   const gizli = dg('gizli', bulutlu(() => (tapo.durum.gizli ? (plan.mola ? molaBitir() : gonder({ is: 'gizli', ac: false })) : molaSec(() => { planYaz((p) => { p.mola = null; }); gonder({ is: 'gizli', ac: true }); }))), 'Gizlilik'), alarm = dg('alarm', bulutlu(() => gonder({ is: 'alarm', ac: !tapo.durum.alarm }))), sakin = dg('dalga', () => { if (aktif) durdur(); else sakinlestir(false); yenile(); });
-  const soru = h('div', { hidden: true }); let mik = null, aciliyor = false; const kY = h('span'), konus = h('button', { type: 'button', class: 'dugme tam buyuk konus', svg: IKON.mik, onclick: bulutlu(async () => {
+  const soru = h('div', { hidden: true }); let mik = null, aciliyor = false, ciftDur = null; const kY = h('span'), konus = h('button', { type: 'button', class: 'dugme tam buyuk konus', svg: IKON.mik, onclick: bulutlu(async () => {
     if (aciliyor) return; if (mik) { mikKapat(); return yenile(); } if (cagriEngel()) return; const tm = [...telsiz.values()].find((t) => t.l.includes('oda')); if (tm) return bildir(ham(T('Hat meşgul: {kim} konuşuyor. Bitince sıra sende.', { kim: kisiAdi(tm.kisi) }))); aciliyor = true; yenile();
-    try { const a = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); mik = a; const k_ = sesiAc().createGain(); k_.gain.value = (ayar.mikDuzey / 100) ** 1.5; tapo.mikKazanc = k_; sesiAc().createMediaStreamSource(a).connect(k_); await hoparlorVer('mik', k_); if (kapandi) mikKapat(); } catch (e) { mikKapat(); if (e.kod === 'uzakkonus' && (odaV.kam || []).some((x) => x !== ayar.cihaz)) { bildir('Evdeki telefon üzerinden konuşabilirsin. Mikrofona yeniden dokun.'); odaUzak = true; aciliyor = false; return git('izle'); } bildir(e instanceof KopruHata ? ham(tapoHata(e)) : izinMesaji(e, 'mikrofon')); }
+    try { const a = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); mik = a; const k_ = sesiAc().createGain(); k_.gain.value = (ayar.mikDuzey / 100) ** 1.5; tapo.mikKazanc = k_; const k2 = ctx.createGain(); sesiAc().createMediaStreamSource(a).connect(k_).connect(k2); await hoparlorVer('mik', k2); if (kapandi || mik !== a) mikKapat(); else ciftDur = ciftYon(a, tapo.ses, (v_) => k2.gain.setTargetAtTime(v_, ctx.currentTime, .04)); } catch (e) { mikKapat(); if (e.kod === 'uzakkonus' && (odaV.kam || []).some((x) => x !== ayar.cihaz)) { bildir('Evdeki telefon üzerinden konuşabilirsin. Mikrofona yeniden dokun.'); odaUzak = true; aciliyor = false; return git('izle'); } bildir(e instanceof KopruHata ? ham(tapoHata(e)) : izinMesaji(e, 'mikrofon')); }
     aciliyor = false; yenile();
-  }) }, kY), mikKapat = () => { const vardi = !!mik; hoparlorAl('mik'); if (mik) mik.getTracks().forEach((t) => t.stop()); mik = null; servisAyarla(); if (vardi && KOPRU) zamanla(() => konusRapor(not), 600); };
+  }) }, kY), mikKapat = () => { const vardi = !!mik; if (ciftDur) { ciftDur(); ciftDur = null; } hoparlorAl('mik'); if (mik) mik.getTracks().forEach((t) => t.stop()); mik = null; servisAyarla(); if (vardi && KOPRU) zamanla(() => konusRapor(not), 600); };
   const geceK = geceKur(() => (tapo.durum || {}).gece, gonder), geceC = h('button', { type: 'button', class: 'cip kalite gecec', hidden: true, onclick: () => { const l = GECEMOD.map((x) => x[0]), y = l[(l.indexOf((tapo.durum || {}).gece) + 1) % 3]; gonder({ is: 'gece', k: y }).then(() => { if ((tapo.durum || {}).gece === y) bildir(GECESOZ[y]); }); } });
   const kal = h('button', { type: 'button', class: 'cip kalite', onclick: () => { const s = ['oto', 'yuksek', 'dusuk']; kaliteSec(s[(s.indexOf(tapo.kalite) + 1) % 3]); } }), setB = h('button', { type: 'button', class: 'ikon setb', 'aria-label': 'Ses ve görüntü', svg: IKON.ayar, onclick: sesPaneli });
   const kamSes = h('input', { type: 'checkbox', checked: !!ayar.sesKamera, onchange: () => { ayar.sesKamera = kamSes.checked; ayarKaydet(); sesYolu(); } }), uzak = h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.goz, onclick: () => { ayar.kaynak = 'tapo'; ayarKaydet(); git('kamera'); } }, h('span'));
@@ -5015,12 +5074,12 @@ sayfalar.tapo = (yatay) => {
   tapo.agladi = () => uy('Bebeğin ağlıyor olabilir.'); tapo.sustu = () => uy(null); let ortaSon = '', sonAkis = null, kapandi = false, dondu = 0, cerceve = null, yenile2 = () => {};
   const yenile = () => {
     if (tapo.akis !== sonAkis) { sonAkis = tapo.akis; v.srcObject = sonAkis; if (sonAkis) { v.play().catch(() => {}); tapoDinleKur(); } else tapoDinleDur(); }
-    tapo.ses.muted = !ayar.tapoSes || !!mik || document.body.dataset.sayfa !== 'tapo'; const g = tapo.durum.gizli, c = tapo.hal === 'canli';
+    tapo.ses.muted = !ayar.tapoSes || document.body.dataset.sayfa !== 'tapo'; const g = tapo.durum.gizli, c = tapo.hal === 'canli';
     orta.hidden = c && !g; const oy_ = JSON.stringify([g, c, tapo.hal, tapo.hata && tapo.hata.kod, !!plan.mola, plan.mola && Math.ceil((plan.mola.bit - Date.now()) / 60e3), !!uzakIstek, uzakAcik(), odaKodu()]); if (oy_ !== ortaSon) { ortaSon = oy_; orta.replaceChildren(...(g ? [h('div', { svg: IKON.gizli }, h('b', {}, plan.mola ? 'Mola' : 'Gizlilik açık'), h('p', {}, plan.mola ? ham(T('{n} dakika sonra kendisi açılır', { n: Math.max(0, Math.ceil((plan.mola.bit - Date.now()) / 60e3)) })) : 'Kamera görüntü ve ses almıyor.'), plan.mola && h('button', { class: 'dugme', onclick: () => git('mola') }, 'Süreyi değiştir ya da aç'))] : [tapo.hal === 'koptu' ? h('div', {}, h('p', {}, ham(tapoHata(tapo.hata))), ['sifre', 'ayarsiz'].includes(tapo.hata.kod) ? h('button', { class: 'dugme', onclick: () => git('tapokur') }, 'Kamera ayarları') : uzakYardim(tapo.hata)) : h('p', {}, 'Kameraya bağlanıyor…')])); }
     geceK.yenile(); const gm = tapo.durum.gece; geceC.hidden = !gm || !c || g; if (gm && geceC.dataset.g !== gm) { geceC.dataset.g = gm; geceC.innerHTML = GECEIK()[gm]; geceC.append(T({ auto: 'Oto görüş', off: 'Gündüz', on: 'Gece' }[gm])); geceC.setAttribute('aria-label', T('Kameranın görüşü')); }
     canli.hidden = !c || g; canli.textContent = T(tapoKayit.acik ? 'Kaydediyor' : uzakta() ? 'Canlı, internetten' : 'Canlı'); const al2 = akis && akis.tapo ? algi : tapoAlgi; halC.hidden = !c || g; halC.textContent = T({ sakin: 'Oda sakin', ses: 'Sesler çıkarıyor', agliyor: 'Ağlıyor olabilir' }[al2.hal]);
     kal.textContent = T({ oto: 'Otomatik', yuksek: 'Yüksek', dusuk: 'Düşük' }[tapo.kalite]); yazd(vid, tapoKayit.acik ? 'Durdur' : 'Video', !!tapoKayit.acik); yazd(sesB, ayar.tapoSes ? 'Ses açık' : 'Ses kapalı', ayar.tapoSes); yazd(gizli, 'Gizlilik', g); yazd(alarm, tapo.durum.alarm ? 'Alarm açık' : 'Alarm kapalı', tapo.durum.alarm); yazd(sakin, aktif ? 'Durdur' : 'Sakinleştir', !!aktif);
-    kY.textContent = T(aciliyor ? 'Bağlanıyor…' : mik ? (yatay ? 'Kapat' : 'Mikrofon açık, kapat') : yatay ? 'Konuş' : 'Kameradan konuş'); konus.classList.toggle('acik', !!mik); konus.setAttribute('aria-label', kY.textContent); konus.setAttribute('aria-pressed', String(!!mik)); yenile2(); not.textContent = mik ? T('Sesin kameranın hoparlöründen çıkıyor.') : tapo.durum.hata && b.bulut ? T(tapoHata(tapo.durum.hata)) : tapo.konusNot || ''; uzak.lastChild.textContent = T(hat ? 'Dışarıdan izleme açık' : 'Dışarıdan da izle'); kamSes.checked = !!ayar.sesKamera;
+    kY.textContent = T(aciliyor ? 'Bağlanıyor…' : mik ? (yatay ? 'Kapat' : 'Mikrofon açık, kapat') : yatay ? 'Konuş' : 'Kameradan konuş'); konus.classList.toggle('acik', !!mik); konus.setAttribute('aria-label', kY.textContent); konus.setAttribute('aria-pressed', String(!!mik)); yenile2(); not.textContent = mik ? T('Sesin kameranın hoparlöründen çıkıyor, sen de odayı duyuyorsun.') : tapo.durum.hata && b.bulut ? T(tapoHata(tapo.durum.hata)) : tapo.konusNot || ''; uzak.lastChild.textContent = T(hat ? 'Dışarıdan izleme açık' : 'Dışarıdan da izle'); kamSes.checked = !!ayar.sesKamera;
     konusTestCiz(soru);
     disk.hidden = yerKap.hidden = !tapo.ptz; { const c = document.querySelector('.canlan'); if (c) c.hidden = !tapo.ptz; } if (tapo.yerler && tapo.yerler !== dondu) { dondu = tapo.yerler; yerCiz(); }
   };
@@ -5579,7 +5638,7 @@ async function tBenBasla(h) {
   const ak = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }), iz = ak.getAudioTracks()[0];
   if (tMesgul(k.id, l) || telsiz.has(k.id)) { ak.getTracks().forEach((x) => x.stop()); return { mesgul: '' }; }
   const t = { kisi: k, ben: true, hedef: h, l, bas: Date.now(), geri: [() => ak.getTracks().forEach((x) => x.stop())] }; telsiz.set(k.id, t);
-  if (l.includes('oda')) { const g = sesiAc().createGain(); g.gain.value = (ayar.mikDuzey / 100) ** 1.5; sesiAc().createMediaStreamSource(ak).connect(g); try { await hoparlorVer('telsiz', g); t.geri.push(() => hoparlorAl('telsiz')); } catch (e) { tBitir(k.id, false); throw e; } }
+  if (l.includes('oda')) { const g = sesiAc().createGain(); g.gain.value = (ayar.mikDuzey / 100) ** 1.5; sesiAc().createMediaStreamSource(ak).connect(g); try { await hoparlorVer('telsiz', g); const kz = g.gain.value; t.geri.push(() => hoparlorAl('telsiz'), ciftYon(ak, tapo.ses, (v) => g.gain.setTargetAtTime(kz * v, ctx.currentTime, .04))); } catch (e) { tBitir(k.id, false); throw e; } }
   const n = await tAktar(t, iz); if (!n) { tBitir(k.id, false); return { neden: 'ulasilmaz' }; } servisAyarla(); return {};
 }
 
@@ -5673,7 +5732,7 @@ const tDemoDug = (tur) => h('span', { class: 'tdemo ' + tur, 'aria-hidden': 'tru
 function telsizYardim() {
   const ben = kimligim().pr, renk = (c, a, b) => h('span', { class: 'trenk' }, h('i', { style: 'background:' + c }), h('span', {}, h('b', {}, a), h('small', {}, b)));
   altPanel(T('Telsiz nasıl çalışır?'),
-    h('div', { class: 'tbuyukakis' }, tAkis(ben, { svg: IKON.video }, true), h('p', { class: 'soluk kucuk' }, 'Sesin önce evdeki telefona gider, oradan seçtiğin yere ulaşır. Telsiz gibi: biri konuşur, öteki dinler.')),
+    h('div', { class: 'tbuyukakis' }, tAkis(ben, { svg: IKON.video }, true), h('p', { class: 'soluk kucuk' }, 'Sesin önce evdeki telefona gider, oradan seçtiğin yere ulaşır. Odaya konuşurken odayı da duyarsın.')),
     yardimAdim(1, 'Kime konuşacağını seç', '"Kime konuşacaksın" düğmesine dokun. Tapo kamera bebeğin odasındaki hoparlörden, odadaki telefon bebeğin yanındaki telefondan, bir kişi kendi telefonundan duyar. Herkes hepsine birden gider.', h('span', { class: 'tdemo kime', 'aria-hidden': 'true' }, h('i', { svg: IKON.video }), h('i', { svg: parcaResim('tavsan') }), h('i', { svg: IKON.kalp }))),
     yardimAdim(2, 'Bas konuş', 'Kırmızı düğmeyi basılı tut, konuş. Düğme yeşil olur ve "AÇIK" yazar. Parmağını kaldırınca konuşma biter, düğme yine kırmızı olur. Kısa şeyler için: "Geliyorum", "Uyu bebeğim".', tDemoDug('bas')),
     yardimAdim(3, 'Sürekli', 'Önce Sürekli\'yi seç, sonra kırmızı düğmeye bir kez dokun. Düğme mavi olur, sen durdurana kadar sesin gider. Ekran kilitlense de sürer (uygulamada). Bitirmek için düğmeye ya da üstteki "Durdur"a dokun.', tDemoDug('sur')),
@@ -5969,7 +6028,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
-  ['2.9.13', ['Alt yazı iki yönlü: odada Türkçe konuşulursa altında İngilizcesi, İngilizce konuşulursa altında Türkçesi çıkar', 'İnternetten konuşma testi: Mishil kameraya giden birkaç yolu dener, her yol numarası kadar bip çalar. Duyulan sayıyı seçince konuşma o yoldan gider']],
+  ['2.9.13', ['Konuşurken odayı da duyarsın: iki taraf aynı anda konuşabilir. "Vuuu" sesi başlarken kısılır, takılan ses kendisi yeniden açılır', 'Alt yazı iki yönlü: odada Türkçe konuşulursa altında İngilizcesi, İngilizce konuşulursa altında Türkçesi çıkar', 'İnternetten konuşma testi: Mishil kameraya giden birkaç yolu dener, her yol numarası kadar bip çalar. Duyulan sayıyı seçince konuşma o yoldan gider']],
   ['2.9.12', ['İnternetten kameraya konuşma: sekiz ses biçimi var. Konuştuktan sonra evdeki duymadıysa "sıradakini dene"ye dokun, duyulan biçim hatırlanır']],
   ['2.9.11', ['Tapo\'ya internetten konuşma: ses kameranın kendi ses biçimine (C250\'de PCMU 16 kHz) çevrilip gönderilir; önceki biçimi kamera çalmıyordu']],
   ['2.9.10', ['Telefonda görüşme varken (WhatsApp ya da normal arama) Mishil ses çıkarmaz, mikrofon açmaz; uyarılar titreşimle gelir. Görüşme artık bölünmez']],
