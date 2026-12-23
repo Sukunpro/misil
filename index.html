@@ -1199,6 +1199,28 @@ svg.avt{border-radius:50%;overflow:hidden}
 <button id="goster" hidden aria-label="Kapat"></button>
 <div id="bildiri" role="status" hidden></div>
 <script>
+/* Açılış nöbetçisi: asıl betikten önce, ondan bağımsız çalışır. Beş saniye sonra ekran hâlâ boşsa nedenini ve çıkış yolunu yazar */
+(function () {
+  var hata = [], bas = Date.now(), ekle = function (s) { s = String(s || '').slice(0, 260); if (s && hata.indexOf(s) < 0 && hata.length < 4) hata.push(s); };
+  addEventListener('error', function (e) { ekle((e.message || 'hata') + (e.lineno ? ' @' + e.lineno + ':' + e.colno : '') + (e.error && e.error.stack ? ' ' + String(e.error.stack).split('\n').slice(1, 3).join(' ').replace(/https?:\/\/[^ )]*\//g, '') : '')); });
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; ekle((r && r.message) || r); });
+  var bak = function () {
+    var k = document.getElementById('kok'); if (!k || document.getElementById('nobetci')) return;
+    // İçerik var ama görünmüyor olabilir: yazı ve boy birlikte ölçülür
+    var q = k.getBoundingClientRect(), dolu = k.children.length > 0 && q.height > 40 && (k.innerText || '').trim().length > 10; if (dolu) return;
+    var en = false; try { en = (JSON.parse(localStorage.getItem('misil.ayar')) || {}).dil === 'en'; } catch (e) { ekle('ayar: ' + e.message); }
+    var d = document.createElement('div'); d.id = 'nobetci'; d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:#1a1145;color:#fff;font:16px/1.5 system-ui,sans-serif;padding:28px 22px;box-sizing:border-box';
+    var yaz = function (t, s) { var p = document.createElement('p'); p.textContent = t; p.style.cssText = 'margin:0 0 14px;overflow-wrap:anywhere;' + (s || ''); d.appendChild(p); };
+    var dug = function (t, f) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.style.cssText = 'margin:0 10px 12px 0;padding:12px 18px;border:0;border-radius:14px;background:#b9a4ff;color:#1a1145;font:600 16px system-ui,sans-serif;cursor:pointer'; b.onclick = f; d.appendChild(b); };
+    yaz(en ? 'Mishil could not open' : 'Mishil açılamadı', 'font-size:24px;font-weight:700'); yaz(en ? 'Your records are safe. If refreshing does not help, send a photo of this screen.' : 'Kayıtların yerinde duruyor. Yenilemek işe yaramazsa bu ekranın fotoğrafını gönder.');
+    dug(en ? 'Refresh' : 'Yenile', function () { location.replace(location.pathname + '?t=' + Date.now()); }); dug(en ? 'Close' : 'Kapat', function () { d.remove(); });
+    yaz([window.misilAsama ? 'aşama: ' + window.misilAsama : 'aşama: betik çalışmadı', 'sayfa: ' + (document.body.dataset.sayfa || '-') + ', içerik ' + k.children.length + ', boy ' + Math.round(q.height), (navigator.userAgent.match(/(Chrome|Firefox|Version)\/[\d.]+/) || [''])[0] + ', ' + innerWidth + 'x' + innerHeight + ', ' + Math.round((Date.now() - bas) / 1000) + ' sn'].concat(hata.length ? hata : ['hata kaydı yok']).join(' | '), 'font-size:13px;opacity:.85;user-select:text');
+    document.body.appendChild(d);
+  };
+  setTimeout(bak, 5000);
+})();
+</script>
+<script>
 'use strict';
 /* ===== ARKA PLAN ZAMANLAYICISI =====
    Tarayıcı gizli sayfada setTimeout'u saniyede bire düşürür; ağlama algısı ve ninniler bozulur.
@@ -5690,9 +5712,11 @@ if (/^https?:$/.test(location.protocol)) {
   const a = location.origin + location.pathname, m = { name: 'Mishil', short_name: 'Mishil', lang: ayar.dil, start_url: a, scope: a, id: a, display: 'standalone', background_color: '#dbe5ee', theme_color: '#1c2850', icons: [...document.querySelectorAll('link[rel=icon]')].map((l) => ({ src: l.href, sizes: l.sizes.value, type: 'image/png', purpose: 'any maskable' })) };
   document.head.append(h('link', { rel: 'manifest', href: 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(m)) }));
 }
-(async () => { tema(); dilUygula(); esBaglantisi(); 
+(async () => {
+  const adim = (a, f) => { window.misilAsama = a; try { f(); } catch (e) { console.error(e); dispatchEvent(new ErrorEvent('error', { message: `${a}: ${e.message}`, error: e })); } }; // biri takılsa da sayfa çizilir
+  adim('tema', tema); adim('dil', dilUygula); adim('bağlantı', esBaglantisi); window.misilAsama = 'depo'; 
   // Tarayıcının deposu bazen hiç cevap vermez: ilk sayfa onu en çok 1,2 saniye bekler, kayıtlar gelince sayfa tazelenir
-  let cizildi = false; const oku_ = klipleriOku().then(() => { if (cizildi && klipler.length && ['ev', 'sesim', 'sakin'].includes(gorunum)) ciz(); }); await Promise.race([oku_, new Promise((f) => setTimeout(f, 1200))]); cizildi = true; ciz(); })();
+  let cizildi = false; const oku_ = klipleriOku().then(() => { if (cizildi && klipler.length && ['ev', 'sesim', 'sakin'].includes(gorunum)) ciz(); }); await Promise.race([oku_, new Promise((f) => setTimeout(f, 1200))]); cizildi = true; adim('sayfa', ciz); window.misilAsama = 'bitti'; })();
 
 /* ===== ODANIN SESİ =====
    Kameranın sesi dinleyiciye buradan gider. Sürekli cızırtı her tonda ayrı ayrı ölçülüp azaltılır, ses açılıp kapanmaz: kısık sesler ve mırıltılar yutulmaz.
