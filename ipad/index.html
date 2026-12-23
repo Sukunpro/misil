@@ -374,11 +374,11 @@ body.pip .oda>[role=alert]:not(:empty){position:fixed;inset:0;max-width:none;mar
 #gorus.gelen{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#12301f;color:#fff;text-align:center} #gorus.gelen .yuzu svg{width:132px;height:132px} #gorus.gelen h1{margin:8px 0 0;font-size:2.2rem} #gorus.gelen p{margin:0;font-size:1.1rem;color:#cfe6d6} #gorus.gelen>div:last-of-type{display:flex;gap:64px;margin-top:56px} #gorus.gelen button{position:relative;width:78px;height:78px;border-radius:50%} #gorus.gelen button svg{width:34px;height:34px} #gorus.gelen .ac{background:#3d9a58} #gorus.gelen button span{position:absolute;top:86px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:600} body.pip #gorus{display:none!important}
 @media (max-height:460px){#gorus.gelen .yuzu{display:none} #gorus.gelen>div:last-of-type{margin:14px 0 30px}}
 @media (max-width:385px){.oda .ekler{gap:4px} .oda .ekler .ikon{width:36px;height:36px}}
-body:has(.oda>[role=alert]:not(:empty)) #gorus.gcubuk{top:calc(max(8px,env(safe-area-inset-top)) + 190px)}
+body:has(.oda>[role=alert]:not(:empty)) #gorus.gcubuk{top:calc(var(--bild,60px) + 50px)}
 
 /* çalan ses: odadaki herkes durdurabilir */
 .odacal{position:absolute;z-index:5;left:12px;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 98px);display:grid;gap:6px;justify-items:start;pointer-events:none} .odacal[hidden]{display:none} .odacal button{pointer-events:auto;display:flex;align-items:center;gap:10px;min-height:44px;max-width:100%;padding:4px 5px 4px 14px;border-radius:22px;background:#16372a;color:#fff;font-size:.86rem;text-align:left;box-shadow:0 5px 18px rgba(0,0,0,.35)} .odacal b{padding:7px 14px;border-radius:17px;background:#fff;color:#16372a} body.odali #calan{display:none} body:has(.odacal:not([hidden])) #gorus.gcubuk{top:calc(max(8px,env(safe-area-inset-top)) + 152px)} .oda.klavye .odacal{display:none}
-.oda:has(>[role=alert]:not(:empty)) .odacal{top:calc(max(8px,env(safe-area-inset-top)) + 186px)} body:has(.oda>[role=alert]:not(:empty)):has(.odacal:not([hidden])) #gorus.gcubuk{top:calc(max(8px,env(safe-area-inset-top)) + 242px)}
+.oda:has(>[role=alert]:not(:empty)) .odacal{top:calc(var(--bild,60px) + 46px)} body:has(.oda>[role=alert]:not(:empty)):has(.odacal:not([hidden])) #gorus.gcubuk{top:calc(var(--bild,60px) + 102px)}
 
 /* gece */
 .kimler .bekler{opacity:.5;border-style:dashed} .geceb{justify-content:flex-start;padding-inline:22px} .geceb span{flex:1;text-align:left} .geceb small{color:var(--soluk);font-weight:500;font-size:.88rem} .ikidug{display:grid;grid-template-columns:1fr 1fr;gap:10px} .ikidug .dugme{min-width:0;padding-inline:12px;font-size:.92rem;line-height:1.2}
@@ -710,7 +710,7 @@ body:has(#gorus.gcubuk) .yhs .yhdr{visibility:hidden} /* görüşme sürerken ba
 .ccb svg{width:16px;height:16px} .ccb[aria-pressed=true]{opacity:.95} .ccb[aria-pressed=false]{opacity:.55} .ccb[aria-pressed=false]::after{width:19px}
 .ccb[aria-pressed=true]::after{content:'';position:absolute;right:4px;top:7px;width:5px;height:5px;border-radius:50%;background:#7fe0b8;box-shadow:0 0 3px rgba(0,0,0,.6)}
 .ccb::before{inset:-10px -16px -10px 0}
-.oda .ekran .ccb{top:calc(44% - 54px)} .oda[data-mod=ust] .ekran .ccb{top:calc(24% + 72px)} .oda[data-mod=alt] .ekran .ccb{top:auto;bottom:66px}
+
 /* Sesli mesajın yazıya dökülmüşü */
 .sesyazi{max-width:min(100%,420px);margin-top:6px} .sesyazi:not(.dolu):not(.suruyor){margin-top:4px}
 .sesyazi>p{margin:0;padding:8px 12px;border-radius:14px;background:var(--kutu);font-size:.95rem;line-height:1.4;white-space:pre-wrap} .sesyazi.suruyor>p{opacity:.75}
@@ -862,7 +862,7 @@ svg.avt{border-radius:50%;overflow:hidden}
 /* Çubuğun duruşu seçilince görünümün kendi duruşunu geçer; gizlenenler kaybolur */
 .ekran .yagmurla[data-duz=dik]{flex-direction:column;padding:4px 0} .ekran .yagmurla[data-duz=yatay]{flex-direction:row;padding:0 4px}
 .ekran .yagmurla[data-duz=dik] .yagtut{width:44px;height:22px} .ekran .yagmurla[data-duz=dik] .yagtut::before{transform:rotate(90deg)} .ekran .yagmurla[data-duz=yatay] .yagtut{width:22px;height:48px} .ekran .yagmurla[data-duz=yatay] .yagtut::before{transform:none}
-:root[data-yag=g] .yagmurla,:root[data-cck=g] .ekran .ccb,:root[data-kulak=g] .oda .ekran .kulak:is(.sol,.sag){display:none}
+:root[data-yag=g] .yagmurla,:root[data-cck=g] .ccb.ccb,:root[data-kulak=g] .oda .ekran .kulak:is(.sol,.sag){display:none}
 .minyon{--kumd:78px;--myb:32px;position:absolute;left:8px;top:calc(44% + 76px);z-index:5;width:var(--myb);height:var(--myb);touch-action:none;user-select:none;-webkit-user-select:none} .minyon[hidden]{display:none} .minyon.acik{width:var(--kumd);height:var(--kumd)}
 .oda[data-mod=ust] .minyon{top:calc(24% + 132px)} .oda[data-mod=alt] .minyon{top:auto;left:34px;bottom:60px} .oda[data-mod=alt][data-sekme=kumanda] .minyon,.oda.klavye .minyon,.oda.ciziliyor .minyon,body.pip .minyon{display:none!important}
 .minyon>.mybas{position:relative;width:var(--myb);height:var(--myb);border-radius:50%;display:grid;place-items:center;background:rgb(0 0 0/.34);color:#fff;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);touch-action:none} .minyon>.mybas svg{width:52%;height:52%;filter:drop-shadow(0 0 1.500px rgba(0,0,0,.8))}
@@ -876,7 +876,7 @@ svg.avt{border-radius:50%;overflow:hidden}
 .minyon .disk button:not(.o)::after{inset:-4px} .minyon .disk .halka{opacity:.9}
 .yansi{display:none;position:absolute;inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);filter:blur(26px) saturate(1.45) brightness(.6);pointer-events:none} .yansili .yansi{display:block}
 .akand .arka{display:none;padding:0 10px} .oda.altli .akand .arka{display:flex} .akand .arka svg{width:18px;height:18px} .akand .arka[aria-pressed=true]{color:var(--ana)}
-.oda.altli[data-mod=ust] .ekran .ccb{top:max(96px,calc(24% - 52px))}
+
 .akand button{white-space:nowrap} @media (max-width:340px){.akand{gap:4px} .akand button{padding:0 9px 0 7px;font-size:.78rem}}
 /* Tek sıra üst bar ve yazı kutusuna bitişik düğmeler */
 .oda .cipler .kalite{min-height:28px;padding:4px 11px;font-size:.8rem}
@@ -1215,11 +1215,11 @@ svg.avt{border-radius:50%;overflow:hidden}
 .oda[data-mod=ust]:not(.klavye) .akank{bottom:calc(81px + env(safe-area-inset-bottom))} .oda[data-mod=ust] .yagmurla{bottom:calc(97px + env(safe-area-inset-bottom))} .oda.klavye .akank{bottom:84px}
 .oda .yazcubuk>.kayitc{padding:1px 2px 1px 6px} .oda .yazcubuk>.kayitc button{width:36px;height:36px}
 .pill{display:grid;gap:6px} .pill button{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-align:left;min-height:52px;padding:7px 14px;border-radius:16px;background:var(--kutu);color:var(--murekkep)} .pill i{display:grid} .pill i svg{width:28px;height:28px} .pill span{display:grid;min-width:0;line-height:1.25} .pill small{opacity:.78;font-size:.82rem;font-weight:400} .pill button[aria-pressed=true]{background:var(--ana);color:var(--ana-yazi)}
-body[data-sayfa] .ev .ust:has(>.pile){gap:0} body[data-sayfa] .ev .ust:has(>.pile)>.ikon{width:37px;min-width:0;padding:0} body[data-sayfa] .ev .ust>.pile{margin-left:4px} @media (max-width:340px){body[data-sayfa] .ev .ust:has(>.pile)>.ikon{width:33px}} @media (max-width:359px){body[data-sayfa] .ev .ust:has(>.pile) h1{font-size:1.4rem}}
+body[data-sayfa] .ev .ust:has(>.pile){gap:0} body[data-sayfa] .ev .ust:has(>.pile)>.ikon{width:37px;min-width:0;padding:0} body[data-sayfa] .ev .ust>.pile.pile{width:50px;margin-left:2px} @media (max-width:340px){body[data-sayfa] .ev .ust:has(>.pile)>.ikon{width:33px}} @media (max-width:359px){body[data-sayfa] .ev .ust:has(>.pile) h1{font-size:1.4rem}}
 .pilkart{width:min(252px,calc(100% - 16px));padding:9px 9px 9px} .pilkart header{padding:1px 30px 3px 5px;font-size:.9rem} .pilkart .pill{gap:3px} .pilkart .pill button{min-height:44px;padding:4px 10px;border-radius:13px;background:none;color:#fff;grid-template-columns:26px 1fr;gap:9px} .pilkart .pill button[aria-pressed=true]{background:rgb(255 255 255/.17);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3)} .pilkart .pill i svg{width:25px;height:25px} .pilkart .pill b{font-size:.9rem} .pilkart .pill small{font-size:.74rem;opacity:.85}
-.pile{position:relative} .pile .isi{position:absolute;left:-6px;right:-6px;bottom:-3px;text-align:center;font:700 11.5px/12px Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--murekkep)} .ikon.pile>svg.ip{width:31px;height:32px;overflow:visible;margin-top:-13px}
+.pile{position:relative} .ip .isi{font:800 11.800px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;fill:#3a1c06;stroke:#fffdf2;stroke-opacity:.72;stroke-width:1.700px;stroke-linejoin:round;paint-order:stroke} .ikon.pile>svg.ip{flex:none;width:47px;height:37px;overflow:visible;margin-top:-8px}
 .ip{overflow:visible} .ipd path{animation:ip-dal 2.4s steps(6) infinite} .ipd path:nth-child(2){animation-delay:-.8s} .ipd path:nth-child(3){animation-delay:-1.6s} .iph{animation:ip-kor 1.8s steps(5) infinite alternate} @keyframes ip-dal{0%{opacity:.3;transform:translateY(2px)}45%{opacity:1}100%{opacity:.3;transform:translateY(-2px)}} @keyframes ip-kor{from{opacity:.5}to{opacity:1}} .ip{animation:ip-gec .5s ease-out} .ipa{transform-box:fill-box;transform-origin:50% 100%;animation:ip-alev .9s steps(4) infinite alternate} .ipa.f2{animation-duration:1.1s;animation-delay:-.4s} .ipa.f3{animation-duration:1.3s;animation-delay:-.8s} .ipy{animation:ip-kiv 1.6s steps(7) infinite} .ipy.y1{animation-delay:-.6s} .ipy.y2{animation-delay:-1.1s} .ipp{transform-box:fill-box;transform-origin:50% 50%;animation:ip-pir 2.6s steps(6) infinite} .ipp:nth-last-child(2n){animation-delay:-1.3s} .ipm{animation:ip-dam 2.4s steps(9) infinite} @keyframes ip-gec{from{opacity:.25}} @keyframes ip-alev{from{transform:scale(1,.9) skewX(-3deg)}to{transform:scale(.95,1.12) skewX(5deg)}} @keyframes ip-kiv{0%{opacity:0;transform:translateY(3px)}40%{opacity:1}100%{opacity:0;transform:translateY(-4px)}} @keyframes ip-pir{0%,100%{transform:scale(1)}50%{transform:scale(.45) rotate(40deg);opacity:.5}} @keyframes ip-dam{0%{transform:translateY(-1.5px)}60%{transform:none}100%{transform:translateY(3px)}} @media (prefers-reduced-motion:reduce){.ip,.ip *{animation:none}}
-.cip.pilk:has(.isi){padding:0 8px 0 5px} .cip.pilk .isi{font:700 .76rem/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ir)} .cip.pilk svg.ip{width:23px;height:24px} .cip.pilk:has(.isi){grid-auto-flow:column;gap:3px} .cip.pilk.dar .isi{display:none}
+.oda .ekran .cip.pilk:has(.isi){padding:0 3px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none} .cip.pilk svg.ip{width:39px;height:31px;margin-top:-7px} .cip.pilk .ip .isi{font-size:12.400px}
 .srnm{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;display:grid;place-items:center;color:#1f86d6;background:#e6f6ff;box-shadow:0 0 0 3px #8fd6ff66,0 0 14px #58b8ff;animation:srn-kup .4s ease-out} .cip.pilk .srnm{left:16px;width:24px;height:24px;margin:-12px;box-shadow:0 0 0 2px #8fd6ff66,0 0 9px #58b8ff} .cip.pilk .srnm svg{width:17px!important;height:17px!important} .srnm svg{width:21px;height:21px;animation:srn-don 2.4s linear infinite}
 @keyframes srn-don{to{transform:rotate(360deg)}} @keyframes srn-kup{from{opacity:0;transform:scale(.7)}60%{transform:scale(1.04)}} @keyframes srn-titre{0%,100%{transform:translateX(-1.4px) rotate(-.7deg)}50%{transform:translateX(1.4px) rotate(.7deg)}} @keyframes srn-gel{from{opacity:0;transform:translateY(14px)}} @keyframes srn-kar{from{transform:translateY(-40px) rotate(0)}to{transform:translate(18px,calc(100vh + 40px)) rotate(240deg)}} @keyframes srn-hab{from{opacity:0;transform:translate(-50%,-10px)}} @keyframes srn-nab{50%{opacity:.35}}
 .srnmn{position:absolute;z-index:8;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;padding:4px 11px 4px 5px;border-radius:16px;color:#12264d;background:linear-gradient(#f7fcff,#d8efff);box-shadow:inset 0 0 0 1px #fff,0 4px 14px #06183d73;font-size:.78rem;animation:srn-gel .3s ease-out} .srnmn>i{flex:none;width:23px;height:23px;color:#1c5fa8} .srnmn svg{width:100%;height:100%;display:block} .srnmn span{display:grid;line-height:1.2} .srnmn small{font-size:.74rem;font-weight:500} .srnmn small[hidden]{display:none}
@@ -1276,6 +1276,23 @@ body[data-miksus='1'] .ekler [data-hz=ses]::before{content:'';position:absolute;
 .ynk .y-uc{position:relative;width:100%;justify-content:center} .ynk .y-uc .y-yrdB{--r:#8fd6e8;position:absolute;right:14px;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0} .ynk .y-uc .y-yrdB svg{width:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .ynk .y-uc .y-yrdB::before{content:'';position:absolute;inset:-6px} .ynk .y-uc .y-yrdB[aria-pressed=true]{background:#fff} .ynk .y-uc .y-yrdB[aria-pressed=true] svg{stroke:#2a2258}
 .y-yl{list-style:none;width:100%;margin:0;padding:0;display:grid;gap:5px} .y-yl li{display:grid;grid-template-columns:9px 74px minmax(0,1fr);align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:#0c0828;text-align:left;font-size:12.500px} .y-yl i{width:8px;height:8px;border-radius:50%} .y-yl b{color:#cfc6ee;font-weight:600} .y-yl span{display:grid;line-height:1.3;min-width:0} .y-yl strong{color:#fff;font-size:13.500px} .ynk .y-orn .y-yl small{width:auto;text-align:left;font-size:12px;color:#b9aee6} .y-yl .pas{opacity:.45}
 .yndkm{margin-bottom:6px}
+
+/* ===== Ağlama bandı: tek satır, minik. Odanın hâli: renkli nokta ve tek kelime (uyari.js) ===== */
+:is(.oda,.yatay)>[role=alert]{display:grid;gap:6px;justify-items:center;pointer-events:none} :is(.oda,.yatay)>[role=alert]>.uyari{pointer-events:auto;display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;box-sizing:border-box;min-height:40px;padding:4px 5px 4px 12px;border-radius:20px;font-size:.86rem;line-height:1.25;box-shadow:0 4px 16px rgb(0 0 0/.35);animation:srn-gel .25s ease-out}
+:is(.oda,.yatay)>[role=alert]>.uyari>i{flex:none;display:grid;width:17px;height:17px} :is(.oda,.yatay)>[role=alert]>.uyari>i svg{width:100%;height:100%} :is(.oda,.yatay)>[role=alert]>.uyari>span{min-width:0} :is(.oda,.yatay)>[role=alert]>.uyari>.dugme{position:relative;flex:none;margin:0;min-height:31px;min-width:0;padding:2px 13px;border-radius:16px;font-size:.82rem} :is(.oda,.yatay)>[role=alert]>.uyari>.dugme::after{content:'';position:absolute;inset:-7px -5px}
+.uyari.agu{background:#c9364f;color:#fff} .uyari.agu .dugme{color:#a81f39}
+.cip.halc.halc.halc{display:inline-flex;align-items:center;gap:5px;min-height:22px;height:22px;padding:0 8px;border-radius:11px;font:600 11.500px/1 Figtree,sans-serif;letter-spacing:.01em;position:relative;--hr:#7fd6a4} .cip.halc[hidden]{display:none!important} .cip.halc::before{content:'';position:absolute;inset:-9px -3px} .cip.halc>i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--hr)} .cip.halc>svg{width:13px;height:13px;flex:none;opacity:.9}
+.cip.halc.halc.halc.halc[data-h=ses]{--hr:#8fd0ff} .cip.halc.halc.halc.halc[data-h=mizmiz]{--hr:#ffc95c} .cip.halc.halc.halc.halc[data-h=agliyor]{--hr:#ff7d8d} .oda .cipler .cip.canli{min-height:22px;height:22px;padding:0 8px;border-radius:11px;font-size:11.500px}
+body:not(.pip) .oda>[role=alert]{top:var(--bild,60px)}
+/* ===== Taşınan simgeler (simge.js) ===== */
+.ccb.ccb.ccb.ccb{touch-action:none;width:30px;height:30px;padding:0} .ccb.yuvada.yuvada.yuvada.yuvada.yuvada{position:relative;inset:auto;margin:0 6px 0 auto;flex:none} .ccb.serbest.serbest{position:absolute} .ccb.yuvada+.ikon{margin-left:0}
+.cip.pilk{touch-action:none} .cip.pilk.serbest.serbest.serbest{position:absolute;z-index:5;margin:0} .tasiniyor{opacity:.28}
+.simgol.simgol.simgol.simgol.simgol{position:fixed!important;z-index:200;margin:0!important;transform:translate(-50%,-50%) scale(1.18)!important;pointer-events:none;opacity:.95;transition:none;right:auto!important;bottom:auto!important}
+.serbest[data-park]:not(.cikti):not(.x).serbest.serbest.serbest.serbest{width:9px;min-width:0;height:36px;min-height:0;padding:0;border-radius:0 7px 7px 0;opacity:.6;background:linear-gradient(rgb(255 255 255/.75),rgb(255 255 255/.45));box-shadow:0 0 0 1px rgb(0 0 0/.25)} .serbest[data-park=sag]:not(.cikti):not(.x).serbest.serbest.serbest.serbest{border-radius:7px 0 0 7px} .serbest[data-park]:not(.cikti)>*{display:none!important} .serbest[data-park]:not(.cikti)::after{content:none!important} .serbest.serbest.serbest[data-park]:not(.cikti)::before{content:'';position:absolute;inset:-10px -16px;opacity:0}
+/* ===== Ana sayfanın başlığı: ad ile simgeler aynı çizgide ===== */
+body[data-sayfa=ev] .ev .ust h1{display:flex;align-items:center;min-height:48px;margin:0;line-height:1.1} body[data-sayfa=ev] .ev .ust>div>p{margin-top:-7px} body[data-sayfa=ev] .ev .ust>.ikon{height:48px;display:flex;align-items:center;justify-content:center}
+body[data-sayfa=ev] .ev .ust:has(>.pile .isi) h1{white-space:nowrap} @media (max-width:365px){body[data-sayfa=ev] .ev .ust:has(>.pile .isi) h1{font-size:1.42rem}} @media (max-width:340px){body[data-sayfa=ev] .ev .ust:has(>.pile .isi) h1{font-size:1.24rem}}
+.oda .cipler .cip:is(.sig,.kalite):not([hidden]){min-height:24px;padding:2px 9px;font-size:.74rem}
 /* ===== iPad sürümü: geniş ekranda yan yana düzen ===== */
 html{font-size:18px}
 body{--yan:28px;max-width:860px}
@@ -3423,7 +3440,7 @@ const SOZLUK = {
   "Yerlerini sıfırla": "Reset their places",
   "Düğmeler eski yerine döndü.": "The buttons are back in place.",
   "Çubuğu parmağınla istediğin yere sürükle.": "Drag the bar anywhere you like.",
-  "Çubuğu, mini kumandayı ve kalp kilidi parmağınla istediğin yere sürükle. Gizlediklerini ✨ menüsünden geri getirirsin.": "Drag the bar, the mini remote and the heart lock anywhere you like. Bring back what you hide from the ✨ menu.",
+  "Çubuğu, mini kumandayı, kalp kilidi, alt yazı simgesini ve pili parmağınla istediğin yere sürükle. Alt yazı simgesi ile pil kenara itilince park eder. Gizlediklerini ✨ menüsünden geri getirirsin.": "Drag the bar, the mini remote, the heart lock, the subtitles icon and the battery anywhere you like. Push the subtitles icon or the battery to the edge to park it. Bring back what you hide from the ✨ menu.",
   "Fotoğraf, video ve sessiz simgeleri görüntünün üstünde; üst sıradaki simgeler küçüldü, bildirimler artık onları kapatmıyor": "Photo, video and mute icons are on top of the picture; the top icons are smaller and notices no longer cover them",
   "Video çek": "Record a video",
   "Videoyu durdur": "Stop the video",
@@ -4295,6 +4312,16 @@ const SOZLUK = {
   'Çok sıcak': 'Very hot',
   'Serin bir nefes': 'A cool breath',
   'Buz tutuyoruz': 'Ice is forming',
+  'Mızmız': 'Fussy',
+  'Gördüm': 'Got it',
+  'Uyarıyı 10 dakika sustur': 'Mute the alert for 10 minutes',
+  'Ağlama uyarısı 10 dakika susacak. Yeniden açmak için yukarıdaki yazıya dokun.': 'The crying alert is muted for 10 minutes. Tap the label at the top to turn it back on.',
+  'Ağlama uyarısı yeniden açık.': 'The crying alert is on again.',
+  'Uyarı susturuldu, açmak için dokun.': 'Alert muted, tap to turn it on.',
+  'Yanında biri görünüyor, uyarı çalmıyor.': 'Someone is with the baby, so the alert stays quiet.',
+  'Ağlama 3 dakikadır sürüyor, yanında biri görünüyor.': 'Crying for 3 minutes, someone is with the baby.',
+  'Ağlama uyarısı artık mızmızlanmada çalmaz. Sustur 10 dakika geçerli, bebeğin yanında bir büyük görünüyorsa kendiliğinden susar': 'The crying alert no longer goes off for fussing. Mute lasts 10 minutes, and it goes quiet by itself when an adult is seen with the baby',
+  'Alt yazı simgesi ve odadaki pil parmakla taşınır, kenara itince park eder. Pilin derecesi pilin içinde yazar': 'The subtitles icon and the battery in the room can be dragged; push them to the edge to park. The battery temperature is written inside the battery',
   'Yakın hattan yaz': 'Write on the nearby line', 'Yakın hat kilidi görünsün': 'Show the nearby line lock',
   '{kim} yakında': '{kim} is nearby', 'Yakın hat bağlandı': 'Nearby line connected', 'bağlı': 'connected',
   'Yakın hat bağlanınca, hangi sayfada olursan ol, iki kalp birleşip kilitlenir. Yazış\'taki Yakın hat simgesi de hat açıkken kenetlenmiş bir kalp gibi atar': 'When the nearby line connects, two hearts join and lock, whichever page you are on. The Nearby line icon in Messages also beats like a joined heart while the line is open',
@@ -4427,13 +4454,12 @@ function pilKart(btn) {
 // Kısayol simgesi: ana sayfada ve odada
 function pilDugme(sinif) {
   const b = h('button', { type: 'button', class: sinif, 'aria-haspopup': 'dialog', onclick: (e) => { e.stopPropagation(); pilKart(b); } }), ciz = () => {
-    const s = SERIN && isiD.s, im = pilAna() + (s ? isiY(s.t) + s.d : ''); if (im === son) return; son = im; const k = s ? Math.round(isiGor(s) * 4) / 4 + '-' + pilAna() : pilAna(); if (k !== cz) { cz = k; b.innerHTML = s ? isiPil(Math.round(isiGor(s) * 4) / 4, pilAna() === 2) : pilIkon(); } if (s) { let i = b.querySelector('.isi'); if (!i) b.append(i = h('span', { class: 'isi' })); i.textContent = isiY(s.t) + '°'; b.style.setProperty('--ir', isiRenk(s)); }
+    const s = SERIN && isiD.s, im = pilAna() + (s ? isiY(s.t) + s.d : ''); if (im === son) return; son = im; const k = s ? Math.round(isiGor(s) * 4) / 4 + '-' + pilAna() : pilAna(), y = s && (oda ? Math.round(s.t) : isiY(s.t)) + '°';
+    if (k !== cz) { cz = k; b.innerHTML = s ? isiPil(Math.round(isiGor(s) * 4) / 4, pilAna() === 2, y) : pilIkon(); } if (s) b.querySelector('.isi').textContent = y;
     b.setAttribute('aria-label', T('Pil modu: {m}', { m: T(PILMOD[PILSIRA[pilAna()]][0]) }) + (s ? ', ' + isiY(s.t) + '°' : ''));
-  }; let son = '', cz = ''; ciz();
+  }; let son = '', cz = ''; const oda = b.classList.contains('cip'); ciz();
   for (const x of [...pilDinle]) if (x.el && !x.el.isConnected && Date.now() - x.t > 4000) pilDinle.delete(x); // eski sayfaların düğmeleri birikmesin
   const f = () => { if (b.isConnected) ciz(); }; f.el = b; f.t = Date.now(); pilDinle.add(f);
-  // Odadaki üst sıra dolarsa derece yazısı çekilir, simge kalır; sıra ikiye bölünmesin
-  if (SERIN && b.classList.contains('cip')) setTimeout(() => { const k = b.parentElement; if (!k) return; const ilk = k.firstElementChild, bak = () => { b.classList.remove('dar'); if (b.offsetTop > ilk.offsetTop + ilk.offsetHeight / 2) b.classList.add('dar'); }, ro = new ResizeObserver(bak); for (const x of k.children) if (x !== b) ro.observe(x); ro.observe(k); }, 0);
   return b;
 }
 
@@ -4900,8 +4926,14 @@ function islikMi(x, hiz) {
 class Dinleyici {
   constructor(olay) { this.olay = olay; this.sifirla(); }
   sifirla() {
-    Object.assign(this, { taban: -60, gecmis: [], puan: 0, agliyor: false, sonAglama: 0, agBas: 0, uyarildi: false, ifade: null, sus: 0, islikT: 0, seviye: 0, hal: 'sakin', sonSes: 0 });
+    Object.assign(this, { taban: -60, gecmis: [], puan: 0, agliyor: false, sonAglama: 0, agBas: 0, uyarildi: false, ifade: null, sus: 0, islikT: 0, seviye: 0, hal: 'sakin', sonSes: 0, kl: [], kulakT: 0, kapiT: 0, kapiBas: 0, kapiN: 0, kapiSon: 0, kulakAg: 0, konusT: 0 });
   }
+  // Kulağın (isit.js) bir penceresi: a = ağlamaya benzerlik. Pencereler süreleriyle birikir, son 12 saniyenin ne kadarının ağlama olduğu buradan okunur
+  kulakVer(r, t) {
+    const a = Math.max(r.agla, r.inle * .5) - r.gul * .6; this.kl.push({ t, s: Math.min(1100, this.kulakT && t - this.kulakT < 1500 ? t - this.kulakT : 500), a }); this.kulakT = t;
+    if (a > .12) this.kulakAg = t; if (r.konus > .4 && a < .3) this.konusT = t;
+  }
+  kanit(t) { while (this.kl.length && t - this.kl[0].t > 12e3) this.kl.shift(); let n = 0; for (const x of this.kl) if (x.a > .12) n += x.s; return n; }
   // dt: saniye, calan: telefon kendi ses çıkarıyor mu, konusan: telefon konuşuyor mu
   besle(o, t, dt, { calan, konusan, hassas = 0 } = {}) {
     // Ortam tabanı: son 20 saniyenin alt yüzde 15'i. Ağlamadaki nefes araları tabanı düşük tutar.
@@ -4912,9 +4944,13 @@ class Dinleyici {
     const bebekPerde = o.f0 > 280 && o.f0 < 750 && !o.islik;
     const agKare = bebekPerde && fark > 15 + pay && o.db > -44 + pay && o.parlak > 750;
     const k = dt / 4.5; this.puan += ((agKare ? 1 : 0) - this.puan) * k;
-    if (o.islik && !this.agliyor) this.islikT = t; if (agKare) this.sonAglama = t;
-    if (!this.agliyor && this.puan > (calan ? .5 : .4)) { this.agliyor = true; this.agBas = t; this.uyarildi = false; this.ifade = null; this.olay('agladi'); }
-    if (this.agliyor && t - this.sonAglama > 8000) { this.agliyor = false; this.puan = 0; this.olay('sustu', t - this.agBas); }
+    // Kulak yalnız bebek sesine benzeyen bir şey varken çalışır (kapı); telefon boş yere ısınmaz
+    if ((o.f0 > 250 && o.f0 < 850 && !o.islik && fark > 8 && o.db > -56) || (fark > 16 && o.db > -44)) { if (t - this.kapiSon > 700) this.kapiN = 0; this.kapiSon = t; if (++this.kapiN >= 3) { if (t - this.kapiT > 5000) this.kapiBas = t; this.kapiT = t; } }
+    const kulakli = t - this.kulakT < 4000, kural = !kulakli && !(kulakHazir() && t - this.kapiBas < 4000), ag = this.kanit(t);
+    if (o.islik && !this.agliyor) this.islikT = t; if (kural ? agKare : t - this.kulakAg < 1500) this.sonAglama = t;
+    // Ağlama: son 12 saniyenin yarıya yakını ağlama sesi. Arada bir gelen kısa sesler mızmızlanmadır, uyarı çalmaz. Kulak çalışmıyorsa eski kural geçerli
+    if (!this.agliyor && (kural ? this.puan > (calan ? .5 : .4) : kulakli && ag >= (calan ? 6800 : 5600) - hassas * 230)) { this.agliyor = true; this.kulakla = !kural; this.agBas = t; this.uyarildi = false; this.ifade = null; this.olay('agladi'); }
+    if (this.agliyor && t - this.agBas > 5000 && (this.kulakla && !kural ? ag < 1800 : t - this.sonAglama > 8000)) { this.agliyor = false; this.puan = 0; this.olay('sustu', t - this.agBas); }
     if (this.agliyor && !this.uyarildi && t - this.agBas > 180e3) { this.uyarildi = true; this.olay('ihtiyac'); }
 
     // Agu algısı
@@ -4925,12 +4961,26 @@ class Dinleyici {
       const i = this.ifade, sure = i.son - i.bas; this.ifade = null;
       if (sure > 150 && sure < 3500 && i.perde.length >= 3 && this.puan < .3) this.olay('agu', i.perde);
     }
-    this.hal = this.agliyor ? 'agliyor' : (t - this.sonSes < 2500 ? 'ses' : 'sakin');
+    this.hal = this.agliyor ? 'agliyor' : ag >= 900 ? 'mizmiz' : (t - this.sonSes < 2500 ? 'ses' : 'sakin');
   }
 }
 
+/* ---------- Kulağı dinlemeye bağlar: kapı açıkken yarım saniyede bir bakar, kapanınca bırakır ---------- */
+const kulakHazir = () => isit.hazir, kulakPay = { t: 0 }; // Yankı aynı kamerayı dinliyorsa onun baktığı pencere kullanılır, iki kez bakılmaz
+let kulakDen = 0;
+function kulakKur(din, kaynak) {
+  let p = null, g = null, a = null, z = 0, bosT = 0; const kapat = () => { if (!p) return; p.onaudioprocess = null; try { kaynak.disconnect(p); } catch {} p.disconnect(); g.disconnect(); p = g = a = null; };
+  const ac = () => { a = isitAkis(ctx.sampleRate); p = ctx.createScriptProcessor(4096, 1, 1); g = ctx.createGain(); g.gain.value = 0; kaynak.connect(p); p.connect(g); g.connect(ctx.destination); z = Date.now(); bosT = z; p.onaudioprocess = (e) => {
+    a.ver(new Float32Array(e.inputBuffer.getChannelData(0))); const t = Date.now(), ara = din.agliyor || t - bosT < 6000 ? 480 : 950; if (t - z < ara || t - kulakPay.t < 1200) return; z = t;
+    isitBak(a.al()).then((r) => { if (!r || !p) return; if (Math.max(r.agla, r.inle) > .05) bosT = Date.now(); din.kulakVer(r, Date.now()); }); }; };
+  return { bak() {
+    const t = Date.now(), acik = t - din.kapiT < 5000 || din.agliyor || (din.kl.length && din.hal === 'mizmiz'); if (!acik) return kapat();
+    if (!kulakHazir()) { if (t - kulakDen > 600e3) { kulakDen = t; isitAc(); } return; } if (!p) ac();
+  }, kapat };
+}
+
 /* ---------- Mikrofon, kamera ---------- */
-let akis = null, cozumleyici = null, mikDugum = null, dinlemeSaat = null, hareket = 0, oncekiKare = null;
+let akis = null, akisKulak = null, cozumleyici = null, mikDugum = null, dinlemeSaat = null, hareket = 0, oncekiKare = null;
 const algi = new Dinleyici((tip, veri) => algiOlayi(tip, veri));
 const ADIM = 70;
 const sesKisit = () => ({ echoCancellation: ayar.yankiOnle, noiseSuppression: false, autoGainControl: false });
@@ -4947,21 +4997,21 @@ async function akisAl(kamera) {
   akis = yeni; akisBagla(); return akis;
 }
 function akisBagla() {
-  sesiAc(); if (mikDugum) mikDugum.disconnect();
-  mikDugum = ctx.createMediaStreamSource(akis); cozumleyici = ctx.createAnalyser(); cozumleyici.fftSize = 2048; mikDugum.connect(cozumleyici);
+  sesiAc(); if (akisKulak) akisKulak.kapat(); if (mikDugum) mikDugum.disconnect();
+  mikDugum = ctx.createMediaStreamSource(akis); cozumleyici = ctx.createAnalyser(); cozumleyici.fftSize = 2048; mikDugum.connect(cozumleyici); akisKulak = kulakKur(algi, mikDugum);
   if (!akis.tapo) akis.getAudioTracks()[0].onended = () => { if (akis) { gunlukYaz('Mikrofon kesildi'); mikDurdu = true; durumYolla(); akisKapat(); } };
   mikDurdu = false; Object.assign(akis.getAudioTracks()[0], { onmute: () => { mikDurdu = true; gunlukYaz('Mikrofon duraklatıldı'); durumYolla(); }, onunmute: () => { if (mikDurdu) gunlukYaz('Mikrofon yeniden açıldı'); mikDurdu = false; durumYolla(); } });
   const x = new Float32Array(2048); algi.sifirla(); zamanSil(dinlemeSaat); let son = performance.now(), say = 0;
   dinlemeSaat = tekrarla(() => {
     cozumleyici.getFloatTimeDomainData(x); const s = performance.now(), dt = Math.min(.5, (s - son) / 1000); son = s;
     algi.besle(kareOlc(x, ctx.sampleRate), Date.now(), dt, { calan: (!!aktif && aktif.tur !== 'sohbet') || odadaKonusan(), konusan: konusuyor > 0 || yankilaniyor || Date.now() - sonKonusma < 500, hassas: { az: -5, orta: 0, cok: 6 }[ayar.hassas] });
-    if (++say % 8 === 0) hareketOlc();
+    akisKulak.bak(); if (++say % 8 === 0) hareketOlc();
     if (say % [2, 3, 6][pilNo()] === 0) durumCiz();
   }, ADIM);
   document.body.dispatchEvent(new Event('akis'));
 }
 function akisKapat() {
-  zamanSil(dinlemeSaat); akisBirak(); akis = null; if (mikDugum) mikDugum.disconnect(); mikDugum = null;
+  zamanSil(dinlemeSaat); akisBirak(); akis = null; if (akisKulak) akisKulak.kapat(); akisKulak = null; if (mikDugum) mikDugum.disconnect(); mikDugum = null;
   kamera.srcObject = null; algi.sifirla(); durumCiz();
 }
 let yankilaniyor = false, mikDurdu = false;
@@ -5144,7 +5194,7 @@ let durumNo = 0;
 function durumYolla(hemen) {
   if (!evde() || !izleyenSayisi) return; const az = hemen === true || ++durumNo % 4 === 0, yay = (v) => esler.forEach((e) => { if (!(e.araci || e.bek) || az) esYolla(e, 'durum', v); });
   if (!hat) return yay({ seviye: 0, hal: 'sakin', klipler: [], tapo: {}, sade: 1, surum: 4 });
-  yay({ seviye: +algi.seviye.toFixed(2), hal: algi.hal, uyari: algi.agliyor && algi.uyarildi, hareket: +hareket.toFixed(2), dil: ayar.dil, calan: aktif ? (([baslik, alt]) => ({ tur: aktif.tur, id: aktif.id, adim: aktif.adim, baslik: ['klip', 'soz', 'hikaye', 'dosya'].includes(aktif.tur) ? aktif.baslik : baslik, alt }))(calanAdi(aktif)) : null,
+  yay({ seviye: +algi.seviye.toFixed(2), hal: algi.hal === 'mizmiz' ? 'ses' : algi.hal, mz: algi.hal === 'mizmiz' ? 1 : 0, kns: Date.now() - algi.konusT < 20e3 ? 1 : 0, uyari: algi.agliyor && algi.uyarildi, hareket: +hareket.toFixed(2), dil: ayar.dil, calan: aktif ? (([baslik, alt]) => ({ tur: aktif.tur, id: aktif.id, adim: aktif.adim, baslik: ['klip', 'soz', 'hikaye', 'dosya'].includes(aktif.tur) ? aktif.baslik : baslik, alt }))(calanAdi(aktif)) : null,
     pil: pil ? Math.round(pil.level * 100) : null, sarj: pil ? pil.charging : null, ses: ayar.ses, oto: ayar.oto, lamba: karanlikAcik && lamba, gizli: document.visibilityState !== 'visible', mikDurdu, tapo: akis && akis.tapo ? { canli: tapo.hal === 'canli', yon: tapo.ptz, yerler: (tapo.yerler || []).slice(0, 8), bulut: !!(tapoBilgi() || {}).bulut || uzakta(), gizli: !!tapo.durum.gizli, alarm: !!tapo.durum.alarm, gece: tapo.durum.gece || '', kalite: tapo.kalite, uzak: uzakta(), sesA: tapo.sesA && { mik: tapo.sesA.mik, hop: tapo.sesA.hop } } : null, surum: 4, ks: kamSesOzet(), onde: ekrandaMi(), klipler: klipler.map((k) => ({ id: k.id, ad: k.ad })) });
 }
 async function kameraCevir() {
@@ -5722,7 +5772,7 @@ const geri = () => git('ev');
 function ust(baslik, ...sag) { return h('header', { class: 'ust' }, h('button', { class: 'ikon', 'aria-label': 'Geri', svg: IKON.geri, onclick: geri }), h('div', {}, h('h1', {}, baslik)), ...sag); }
 function secenekler(list, deger, sec) { const d = h('div', { class: 'secenek' }); const ciz = () => d.replaceChildren(...list.map(([v, a]) => h('button', { type: 'button', 'aria-pressed': String(v === deger), onclick: () => { deger = v; sec(v); ciz(); } }, a))); ciz(); return d; }
 const tarih = (t) => new Date(t).toLocaleTimeString(ayar.dil === 'en' ? 'en-GB' : 'tr', { hour: '2-digit', minute: '2-digit' });
-const HAL = { sakin: 'Dinliyor, ortam sakin', ses: 'Sesler çıkarıyor', agliyor: 'Ağlıyor olabilir' };
+const HAL = { sakin: 'Dinliyor, ortam sakin', ses: 'Sesler çıkarıyor', mizmiz: 'Mızmızlanıyor', agliyor: 'Ağlıyor olabilir' };
 let sahneGece = false; // izleme ve ninni ekranı her zaman koyu
 // Ana ekranda gökyüzünün en üst rengi durum çubuğuna da geçer
 function gokRengi() { try { const p = h('i', { style: 'position:absolute;background:var(--gok)' }); document.body.append(p); const r = getComputedStyle(p).backgroundColor; p.remove(); const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = r; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return d[3] ? '#' + [...d].slice(0, 3).map((x) => x.toString(16).padStart(2, '0')).join('') : ''; } catch { return ''; } }
@@ -6013,7 +6063,7 @@ sayfalar.izle = () => {
     // iPad'de ses öğesi dokunuş sırasında bir kez çalmalı; sessiz akışla kilidi açılır
     try { sesOge.srcObject = alarmCtx.createMediaStreamDestination().stream; sesOge.play().catch(() => {}); } catch {}
     video.onclick = () => { video.play().catch(() => {}); sesOge.play().catch(() => {}); };
-    const orta = h('div', { class: 'orta' }, 'Bağlanıyor…'), etiket = h('span', { class: 'etiket soluk kucuk', hidden: true }), canliC = h('span', { class: 'cip canli', hidden: true }, 'Canlı'), halC = h('span', { class: 'cip', hidden: true });
+    const orta = h('div', { class: 'orta' }, 'Bağlanıyor…'), etiket = h('span', { class: 'etiket soluk kucuk', hidden: true }), canliC = h('span', { class: 'cip canli', hidden: true }, 'Canlı'), halC = halCip(() => ag_);
     const tam = async () => { try { if (document.fullscreenElement || document.webkitFullscreenElement) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else if (cerceve.el.requestFullscreen) await cerceve.el.requestFullscreen(); else if (cerceve.el.webkitRequestFullscreen) cerceve.el.webkitRequestFullscreen(); else video.webkitEnterFullscreen(); } catch { bildir('Tam ekran açılamadı.'); } };
     // Odada Tapo kamera varsa buradan çevrilir
     const tGonder = (d) => izleyici.komut('tapo', d), tYer = h('div', { class: 'yerler', role: 'group', 'aria-label': 'Kayıtlı yönler' }), tDisk = yonDiski(tGonder, () => { const y = besik((oda && oda.tapo && oda.tapo.yerler) || []); if (!y) return bildir('Önce evdeki telefonda kameranın beşik yönünü kaydet.'); tGonder({ is: 'yer', id: y.id }); });
@@ -6026,7 +6076,10 @@ sayfalar.izle = () => {
     sesD.oninput = () => { clearTimeout(sesZ); sesZ = setTimeout(() => { izleyici.komut('ses', +sesD.value); sesZ = null; }, 200); };
     const oto = h('input', { type: 'checkbox', onchange: () => izleyici.komut('oto', oto.checked) }), lam = h('input', { type: 'checkbox', onchange: () => izleyici.komut('lamba', lam.checked) });
     const parlak = h('input', { type: 'range', min: 100, max: 400, value: 100, 'aria-label': 'Görüntü parlaklığı', oninput: () => { video.style.filter = `brightness(${parlak.value}%)`; } });
-    const uy = (m, alarm) => { if (odaV.misafir) return uyari.replaceChildren(); uyari.replaceChildren(m ? h('div', { class: 'uyari' }, m, h('br'), h('button', { class: 'dugme', onclick: () => { sustu = Date.now(); alarmDur(); yerliUyariSil(); uyari.replaceChildren(); } }, 'Gördüm, sustur')) : ''); if (m) yerliUyar('Mishil', T(m), !!alarm); else yerliUyariSil(); if (alarm && Date.now() - sustu > 60e3) alarmCal(alarm); if (!m) alarmDur(); };
+    let digB = null, agB = null; const bantCiz = () => uyari.replaceChildren(...[agB, digB].filter(Boolean));
+    // Ağlama uyarısı (uyari.js): sustur 10 dakika geçerli, bebeğin yanında bir büyük görünüyorsa kendiliğinden susar
+    const ag_ = aglaKur(video, video, { goster: (m) => { agB = aglaBant(m, () => ag_.sustur()); bantCiz(); }, gizle: () => { agB = null; bantCiz(); }, konusma: () => !!(oda && oda.kns), sessiz: () => !!odaV.misafir });
+    const uy = (m, alarm) => { if (odaV.misafir) { digB = agB = null; return bantCiz(); } digB = m ? h('div', { class: 'uyari' }, h('span', {}, m), h('button', { type: 'button', class: 'dugme', onclick: () => { sustu = Date.now(); alarmDur(); yerliUyariSil(); digB = null; bantCiz(); } }, 'Gördüm')) : null; bantCiz(); if (m) yerliUyar('Mishil', T(m), !!alarm); else yerliUyariSil(); if (alarm && Date.now() - sustu > 60e3) alarmCal(alarm); if (!m) alarmDur(); };
     const klipSec = h('optgroup', { label: 'Senin sesin' }), sec = h('select', { 'aria-label': 'Çalınacak şey' }, klipSec, h('optgroup', { label: 'Ninni' }, EZGILER.filter((e) => e.tur === 'ninni').map((e) => h('option', { value: 'ezgi/' + e.id }, e.ad))), h('optgroup', { label: 'Hikâye' }, HIKAYELER.map((e) => h('option', { value: 'hikaye/' + e.id }, e.ad))), h('optgroup', { label: 'Şarkı' }, EZGILER.filter((e) => e.tur === 'sarki').map((e) => h('option', { value: 'ezgi/' + e.id }, e.ad))), h('optgroup', { label: 'Ses' }, SESLER.map((e) => h('option', { value: 'ses/' + e.id }, e.ad)))); sec.value = 'ezgi/besik';
 
     /* Konuşma: basılı tutarak ya da sürekli */
@@ -6068,17 +6121,18 @@ sayfalar.izle = () => {
       akis: (a) => { video.srcObject = new MediaStream(a.getVideoTracks()); video.play().catch(() => {}); if (!a.getAudioTracks().length) return; sesOge.srcObject = new MediaStream(a.getAudioTracks()); const don = (e) => { if (e.name === 'NotAllowedError') bildir('Ses için görüntüye dokun.'); }; sesOge.play().catch(don); zamanla(() => { if (sesOge.c && sesOge.c.state === 'suspended') { bildir('Ses için görüntüye dokun.'); addEventListener('pointerdown', () => sesOge.play().catch(() => {}), { once: true }); } }, 900); }, konusolmadi: () => konusAc(false), canli: () => { orta.hidden = true; canliC.hidden = false; }, bekle: (m) => { orta.hidden = false; m = T(m); if (orta.textContent !== m) orta.textContent = m; etiket.hidden = canliC.hidden = halC.hidden = true; },
       goruntu: (var_, gizli) => { canliC.hidden = !var_; if (var_) { orta.hidden = true; return; } orta.hidden = false; orta.textContent = T(gizli ? 'Bebek telefonunda Mishil arka planda, kamera durdu. Ses ve ağlama uyarısı sürüyor.' : 'Görüntü gelmiyor. Ses ve ağlama uyarısı sürüyor.'); yerliUyar('Mishil', orta.textContent); if (!alarmZ && !odaV.misafir) alarmCal('kopuk', true); },
       yol: (m) => { etiket.hidden = false; etiket.textContent = m; },
-      kopuk: (k) => { if (k) { uy('Bebek telefonuyla bağlantı koptu. Odaya git, kontrol et.', 'kopuk'); sonHal = ''; oda = null; hal.textContent = T('Oda bilgisi alınamıyor'); ek.textContent = ''; calan.textContent = ''; durB.hidden = true; dal.style.setProperty('--s', 0); } else { uy(null); } }, gunluk: (g) => gun.replaceChildren(...g.map((x) => h('li', {}, h('time', {}, tarih(x.t)), ham(gunlukMetni(x))))),
+      kopuk: (k) => { if (k) { ag_.hal(''); uy('Bebek telefonuyla bağlantı koptu. Odaya git, kontrol et.', 'kopuk'); sonHal = ''; oda = null; hal.textContent = T('Oda bilgisi alınamıyor'); ek.textContent = ''; calan.textContent = ''; durB.hidden = true; dal.style.setProperty('--s', 0); } else { uy(null); } }, gunluk: (g) => gun.replaceChildren(...g.map((x) => h('li', {}, h('time', {}, tarih(x.t)), ham(gunlukMetni(x))))),
       durum: (d) => {
-        oda = d; tapoCiz(d.tapo); dal.style.setProperty('--s', d.seviye); hal.textContent = halC.textContent = T({ sakin: 'Oda sakin', ses: 'Sesler çıkarıyor', agliyor: 'Ağlıyor olabilir' }[d.hal] || ''); halC.hidden = canliC.hidden;
+        oda = d; tapoCiz(d.tapo); dal.style.setProperty('--s', d.seviye); const hl = d.hal === 'ses' && d.mz ? 'mizmiz' : d.hal; hal.textContent = T((HALK[hl] || ['', ''])[1]); halC.yaz(hl); halC.hidden = canliC.hidden;
         ek.textContent = [T(d.hareket > .25 ? 'Hareketli' : 'Az hareket'), d.pil != null && T(d.sarj ? 'pil %{n} şarjda' : 'pil %{n}', { n: d.pil })].filter(Boolean).join(', '); const [cAd, cAlt] = d.calan ? calanAdi(d.calan) : []; calan.textContent = d.calan ? T('Çalıyor: {m}', { m: cAd + (cAlt ? ` (${cAlt})` : '') }) : T('Şu an bir şey çalmıyor'); durB.hidden = !d.calan;
         if (document.activeElement !== sesD && !sesZ) sesD.value = d.ses; oto.checked = d.oto; lam.checked = d.lamba; const ks = JSON.stringify(d.klipler); if (klipSec.dataset.k !== ks) { klipSec.dataset.k = ks; const v = sec.value; klipSec.replaceChildren(...d.klipler.map((k) => h('option', { value: 'klip/' + k.id }, ham(k.ad)))); sec.value = v; }
-        const yeni = d.mikDurdu ? (d.tapo ? 'kam' : 'mik') : d.uyari ? 'uyari' : d.hal === 'agliyor' ? 'agliyor' : d.pil != null && d.pil < 15 && !d.sarj ? 'pil' : '';
-        if (yeni !== sonHal) { if (yeni !== 'pil') sustu = 0; if (yeni === 'agliyor') uy('Bebeğin ağlıyor olabilir.', 'agla'); else if (yeni === 'uyari') uy('Ağlama 3 dakikadır sürüyor. Bebeğinin sana ihtiyacı var.', 'agla'); else if (yeni === 'mik') uy('Bebek telefonunda mikrofon durdu, ağlama duyulamaz. Odaya git, kontrol et.', 'kopuk'); else if (yeni === 'kam') uy('Oda kamerasına ulaşılamıyor, ağlama duyulamaz. Odaya git, kontrol et.', 'kopuk'); else if (yeni === 'pil') uy('Bebek telefonunun pili azalıyor, şarja tak.'); else uy(null); sonHal = yeni; }
+        const yeni = d.mikDurdu ? (d.tapo ? 'kam' : 'mik') : d.pil != null && d.pil < 15 && !d.sarj ? 'pil' : '';
+        if (yeni !== sonHal) { if (yeni !== 'pil') sustu = 0; if (yeni === 'mik') uy('Bebek telefonunda mikrofon durdu, ağlama duyulamaz. Odaya git, kontrol et.', 'kopuk'); else if (yeni === 'kam') uy('Oda kamerasına ulaşılamıyor, ağlama duyulamaz. Odaya git, kontrol et.', 'kopuk'); else if (yeni === 'pil') uy('Bebek telefonunun pili azalıyor, şarja tak.'); else uy(null); sonHal = yeni; }
+        ag_.hal(d.mikDurdu ? '' : d.uyari ? 'uyari' : hl === 'agliyor' || hl === 'mizmiz' ? hl : '');
       },
     });
     odaRota = { ad: 'izle', f: cerceve.rota }; cerceve.rota(location.hash.split('/')[1] || '');
-    ayril = () => { const don = izleyici && izleyici.oto && /^#(tapo|yazis)$/.test(location.hash); if (izleyici) izleyici.kapat(don); izleyici = null; odaUzak = false; odaV.misafir = null; odaV.yonet = false; odaDinle.delete(misBak); cerceve.kapat(); sesOge.kapat(); kap.className = 'yigin'; alarmDur(); yerliUyariSil(); servisAyarla(); };
+    ayril = () => { const don = izleyici && izleyici.oto && /^#(tapo|yazis)$/.test(location.hash); if (izleyici) izleyici.kapat(don); izleyici = null; odaUzak = false; odaV.misafir = null; odaV.yonet = false; odaDinle.delete(misBak); cerceve.kapat(); ag_.kapat(); sesOge.kapat(); kap.className = 'yigin'; alarmDur(); yerliUyariSil(); servisAyarla(); };
   };
   giris(); return kap;
 };
@@ -6513,13 +6567,13 @@ async function videoKaydi() {
 
 /* ---------- Kamera ekranı açıkken ağlama dinleme ---------- */
 const tapoAlgi = new Dinleyici((tip) => { if (tip === 'agladi') { gunlukYaz('Ağlama sesi algılandı'); aglamaOldu(); if (tapo.agladi && !(nobetAcik() && !ekrandaMi())) tapo.agladi(); } if (tip === 'sustu') { gunlukYaz('Ağlama sesi kesildi'); aglamaBitti(); if (tapo.sustu) tapo.sustu(); } if (tip === 'agu') sabahSesi(); });
-const tapoDinle = { dugum: null, z: null };
+const tapoDinle = { dugum: null, z: null, kulak: null };
 function tapoDinleKur() {
-  if (tapoDinle.dugum) tapoDinle.dugum.disconnect(); zamanSil(tapoDinle.z); tapoDinle.dugum = null; if (!tapo.akis || !tapo.akis.getAudioTracks().length || (akis && akis.tapo)) return;
-  sesiAc(); const c = ctx.createAnalyser(); c.fftSize = 2048; tapoDinle.dugum = ctx.createMediaStreamSource(tapo.akis); tapoDinle.dugum.connect(c); const x = new Float32Array(2048); let son = performance.now(); if (Date.now() - (tapoDinle.son || 0) > 20e3) tapoAlgi.sifirla();
-  tapoDinle.z = tekrarla(() => { c.getFloatTimeDomainData(x); const s = performance.now(), dt = Math.min(.5, (s - son) / 1000); son = s; tapoDinle.son = Date.now(); tapoAlgi.besle(kareOlc(x, ctx.sampleRate), Date.now(), dt, { calan: hoparlor.kaynak.size > 0, konusan: hoparlor.kaynak.has('mik'), hassas: { az: -5, orta: 0, cok: 6 }[ayar.hassas] }); }, ADIM);
+  if (tapoDinle.kulak) tapoDinle.kulak.kapat(); tapoDinle.kulak = null; if (tapoDinle.dugum) tapoDinle.dugum.disconnect(); zamanSil(tapoDinle.z); tapoDinle.dugum = null; if (!tapo.akis || !tapo.akis.getAudioTracks().length || (akis && akis.tapo)) return;
+  sesiAc(); const c = ctx.createAnalyser(); c.fftSize = 2048; tapoDinle.dugum = ctx.createMediaStreamSource(tapo.akis); tapoDinle.dugum.connect(c); const kl = tapoDinle.kulak = kulakKur(tapoAlgi, tapoDinle.dugum); const x = new Float32Array(2048); let son = performance.now(); if (Date.now() - (tapoDinle.son || 0) > 20e3) tapoAlgi.sifirla();
+  tapoDinle.z = tekrarla(() => { c.getFloatTimeDomainData(x); const s = performance.now(), dt = Math.min(.5, (s - son) / 1000); son = s; tapoDinle.son = Date.now(); tapoAlgi.besle(kareOlc(x, ctx.sampleRate), Date.now(), dt, { calan: hoparlor.kaynak.size > 0, konusan: hoparlor.kaynak.has('mik'), hassas: { az: -5, orta: 0, cok: 6 }[ayar.hassas] }); kl.bak(); }, ADIM);
 }
-function tapoDinleDur() { if (tapoDinle.dugum) tapoDinle.dugum.disconnect(); tapoDinle.dugum = null; zamanSil(tapoDinle.z); }
+function tapoDinleDur() { if (tapoDinle.kulak) tapoDinle.kulak.kapat(); tapoDinle.kulak = null; if (tapoDinle.dugum) tapoDinle.dugum.disconnect(); tapoDinle.dugum = null; zamanSil(tapoDinle.z); }
 
 IKON.kayit30 = S('<path d="M4.500 12a7.500 7.500 0 1 0 2.600-5.700L4.500 8.500M4.500 4v4.500H9"/><text x="12" y="15.200" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none">30</text>');
 /* ---------- Kameranın görüşü: otomatik, gündüz (renkli), gece (kızılötesi, siyah beyaz) ---------- */
@@ -6564,7 +6618,7 @@ function sesPaneli() {
 sayfalar.tapo = (yatay) => {
   const b = tapoBilgi(); if (!b) return sayfalar.tapokur(); const alt = yatay; yatay = yatay === 'yatay';
   if (!yatay && !ayar.parca) return kimsin(() => ciz()); if (KOPRU) YERLI.yatay(yatay); alarmHazirla();
-  const v = h('video', { muted: true, autoplay: true }); v.playsInline = true; const orta = h('div', { class: 'orta' }), canli = h('span', { class: 'cip canli' }), halC = h('span', { class: 'cip' }), uyari = h('div', { role: 'alert' }), not = h('p', { class: 'soluk kucuk', role: 'status', style: 'text-align:center;min-height:1.4em' });
+  const v = h('video', { muted: true, autoplay: true }); v.playsInline = true; const orta = h('div', { class: 'orta' }), canli = h('span', { class: 'cip canli' }), halC = halCip(() => ag_), uyari = h('div', { role: 'alert' }), not = h('p', { class: 'soluk kucuk', role: 'status', style: 'text-align:center;min-height:1.4em' });
   const gonder = (d) => tapoKomut(d).catch((e) => { if (d.is !== 'yonDur') bildir(ham(tapoHata(e))); });
   const yerKap = h('div', { class: 'yerler', role: 'group', 'aria-label': 'Kayıtlı yönler' }), yerEkle = async () => { const ad = tapo.yerler && tapo.yerler.length ? (prompt(T('Bu yöne bir ad ver:'), '') || '').trim().slice(0, 20) : T('Beşik'); if (!ad) return; try { await kopru('yerEkle', { ad }); tapo.yerler = await kopru('yerler'); yerCiz(); durumYolla(); bildir('Yön kaydedildi.'); } catch (e) { bildir(ham(tapoHata(e))); } };
   const yerCiz = () => yerDugmeleri(yerKap, tapo.yerler || [], gonder, tapo.yerler && tapo.yerler.length < 8 && yerEkle);
@@ -6582,21 +6636,21 @@ sayfalar.tapo = (yatay) => {
   const geceK = geceKur(() => (tapo.durum || {}).gece, gonder), geceC = h('button', { type: 'button', class: 'cip kalite gecec', hidden: true, onclick: () => { const l = GECEMOD.map((x) => x[0]), y = l[(l.indexOf((tapo.durum || {}).gece) + 1) % 3]; gonder({ is: 'gece', k: y }).then(() => { if ((tapo.durum || {}).gece === y) bildir(GECESOZ[y]); }); } });
   const kal = h('button', { type: 'button', class: 'cip kalite', onclick: () => { const s = ['oto', 'yuksek', 'dusuk']; kaliteSec(s[(s.indexOf(tapo.kalite) + 1) % 3]); } }), setB = h('button', { type: 'button', class: 'ikon setb', 'aria-label': 'Ses ve görüntü', svg: IKON.ayar, onclick: sesPaneli });
   const kamSes = h('input', { type: 'checkbox', checked: !!ayar.sesKamera, onchange: () => { ayar.sesKamera = kamSes.checked; ayarKaydet(); sesYolu(); } }), uzak = h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.goz, onclick: () => { ayar.kaynak = 'tapo'; ayarKaydet(); git('kamera'); } }, h('span'));
-  const uy = (m) => { uyari.replaceChildren(...(m ? [h('div', { class: 'uyari' }, m, h('br'), h('button', { class: 'dugme', onclick: () => { alarmDur(); yerliUyariSil(); uy(null); } }, 'Gördüm, sustur'))] : [])); if (m) { yerliUyar('Mishil', T(m), true); alarmCal('agla'); } else { alarmDur(); yerliUyariSil(); } };
-  tapo.agladi = () => uy('Bebeğin ağlıyor olabilir.'); tapo.sustu = () => uy(null); let ortaSon = '', sonAkis = null, kapandi = false, dondu = 0, cerceve = null, yenile2 = () => {}, hizCiz = () => {};
+  const ag_ = aglaKur(v, v, { goster: (m) => uyari.replaceChildren(aglaBant(m, () => ag_.sustur())), gizle: () => uyari.replaceChildren(), konusma: () => Date.now() - (akis && akis.tapo ? algi : tapoAlgi).konusT < 20e3 });
+  tapo.agladi = () => ag_.hal('agliyor'); tapo.sustu = () => ag_.hal(''); let mizG = false, ortaSon = '', sonAkis = null, kapandi = false, dondu = 0, cerceve = null, yenile2 = () => {}, hizCiz = () => {};
   const yenile = () => {
     if (tapo.akis !== sonAkis) { sonAkis = tapo.akis; v.srcObject = sonAkis; if (sonAkis) { v.play().catch(() => {}); tapoDinleKur(); } else tapoDinleDur(); }
     tapo.ses.muted = !ayar.tapoSes || document.body.dataset.sayfa !== 'tapo'; const g = tapo.durum.gizli, c = tapo.hal === 'canli';
     orta.hidden = c && !g; const oy_ = JSON.stringify([g, c, tapo.hal, tapo.hata && tapo.hata.kod, !!plan.mola, plan.mola && Math.ceil((plan.mola.bit - Date.now()) / 60e3), !!uzakIstek, uzakAcik(), odaKodu()]); if (oy_ !== ortaSon) { ortaSon = oy_; orta.replaceChildren(...(g ? [h('div', { svg: IKON.gizli }, h('b', {}, plan.mola ? 'Mola' : 'Gizlilik açık'), h('p', {}, plan.mola ? ham(T('{n} dakika sonra kendisi açılır', { n: Math.max(0, Math.ceil((plan.mola.bit - Date.now()) / 60e3)) })) : 'Kamera görüntü ve ses almıyor.'), plan.mola && h('button', { class: 'dugme', onclick: () => git('mola') }, 'Süreyi değiştir ya da aç'))] : [tapo.hal === 'koptu' ? h('div', {}, h('p', {}, ham(tapoHata(tapo.hata))), ['sifre', 'ayarsiz'].includes(tapo.hata.kod) ? h('button', { class: 'dugme', onclick: () => git('tapokur') }, 'Kamera ayarları') : uzakYardim(tapo.hata)) : h('p', {}, 'Kameraya bağlanıyor…')])); }
     geceK.yenile(); const gm = tapo.durum.gece; geceC.hidden = !gm || !c || g; if (gm && geceC.dataset.g !== gm) { geceC.dataset.g = gm; geceC.innerHTML = GECEIK()[gm]; geceC.append(T({ auto: 'Oto görüş', off: 'Gündüz', on: 'Gece' }[gm])); geceC.setAttribute('aria-label', T('Kameranın görüşü')); }
-    canli.hidden = !c || g; yz_(canli, T(tapoKayit.acik ? 'Kaydediyor' : uzakta() ? 'Canlı, internetten' : 'Canlı')); const al2 = akis && akis.tapo ? algi : tapoAlgi; halC.hidden = !c || g; yz_(halC, T({ sakin: 'Oda sakin', ses: 'Sesler çıkarıyor', agliyor: 'Ağlıyor olabilir' }[al2.hal]));
+    canli.hidden = !c || g; yz_(canli, T(tapoKayit.acik ? 'Kaydediyor' : uzakta() ? 'Canlı, internetten' : 'Canlı')); const al2 = akis && akis.tapo ? algi : tapoAlgi; halC.hidden = !c || g; halC.yaz(al2.hal); if (al2.hal === 'mizmiz') { mizG = true; ag_.hal('mizmiz'); } else if (!al2.agliyor && mizG) { mizG = false; ag_.hal(''); } else if (al2.uyarildi && !(nobetAcik() && !ekrandaMi())) ag_.hal('uyari');
     yz_(kal, T({ oto: 'Otomatik', yuksek: 'Yüksek', dusuk: 'Düşük' }[tapo.kalite])); yazd(vid, tapoKayit.acik ? 'Durdur' : 'Video', !!tapoKayit.acik); yazd(sesB, ayar.tapoSes ? 'Ses açık' : 'Ses kapalı', ayar.tapoSes); hizCiz(); yazd(gizli, 'Gizlilik', g); yazd(alarm, tapo.durum.alarm ? 'Alarm açık' : 'Alarm kapalı', tapo.durum.alarm); yazd(sakin, aktif && aktif.tur !== 'sohbet' ? 'Durdur' : 'Sakinleştir', !!aktif && aktif.tur !== 'sohbet');
     yz_(kY, T(aciliyor ? 'Bağlanıyor…' : mik ? (yatay ? 'Kapat' : 'İki yön açık, kapat') : yatay ? 'Konuş' : 'İki yönlü konuş')); konus.classList.toggle('acik', !!mik); konus.setAttribute('aria-label', kY.textContent); konus.setAttribute('aria-pressed', String(!!mik)); yenile2(); yz_(not, mik ? T('Sesin kameranın hoparlöründen çıkıyor, sen de odayı duyuyorsun.') : tapo.durum.hata && b.bulut ? T(tapoHata(tapo.durum.hata)) : tapo.konusNot || ''); yz_(uzak.lastChild, T(hat ? 'Dışarıdan izleme açık' : 'Dışarıdan da izle')); kamSes.checked = !!ayar.sesKamera;
     konusTestCiz(soru);
     disk.hidden = yerKap.hidden = !tapo.ptz; { const c = document.querySelector('.canlan'); if (c) c.hidden = !tapo.ptz; } if (tapo.yerler && tapo.yerler !== dondu) { dondu = tapo.yerler; yerCiz(); }
   };
   yerCiz(); tapo.izleyen.add(yenile); sayfalar.tapo.yenile = yenile; const z = tekrarla(yenile, 700); tapoIste('ekran').catch(() => {}); tapoDurumAl();
-  ayril = () => { ortakBirak(); kapandi = true; tapo.izleyen.delete(yenile); zamanSil(z); mikKapat(); tapo.agladi = tapo.sustu = null; alarmDur(); yerliUyariSil(); if (!nobetAcik()) tapoDinleDur(); tapo.ses.muted = true; if (mini.gec) { mini.gec = false; zamanla(miniAc); } if (tapoKayit.acik) kopru('kaydetDur').catch(() => {}); tapoBirak('ekran'); if (KOPRU) YERLI.yatay(false); };
+  ayril = () => { ortakBirak(); kapandi = true; tapo.izleyen.delete(yenile); zamanSil(z); mikKapat(); ag_.kapat(); tapo.agladi = tapo.sustu = null; alarmDur(); yerliUyariSil(); if (!nobetAcik()) tapoDinleDur(); tapo.ses.muted = true; if (mini.gec) { mini.gec = false; zamanla(miniAc); } if (tapoKayit.acik) kopru('kaydetDur').catch(() => {}); tapoBirak('ekran'); if (KOPRU) YERLI.yatay(false); };
   if (yatay) {
     hizliSesBagla(sesB, sesH);
     const ekran = h('div', { class: 'ekran genisek yatay' }, v, orta, h('div', { class: 'cipler' }, canli, halC)); yenile(); yagmurKur(ekran); const fk = efektKur(ekran, v), bk = boyaKur(ekran, v), ay0 = ayril; ayril = () => { bk.birak(); fk.birak(); ay0(); };
@@ -6835,7 +6889,7 @@ function odaIsle(tip, v, es) {
   }
 }
 function odaBebek(k) { if (hat && izleyenSayisi) mesajEkle({ id: yeniNo(), tur: 'bebek', kim: 'bebek', k, t: Date.now() }); }
-tekrarla(() => { if (hat && akis && algi.hal === 'ses' && Date.now() - sonMirilti > 600e3) { sonMirilti = Date.now(); odaBebek('ses'); } }, 1000);
+tekrarla(() => { if (hat && akis && ['ses', 'mizmiz'].includes(algi.hal) && Date.now() - sonMirilti > 600e3) { sonMirilti = Date.now(); odaBebek('ses'); } }, 1000);
 
 /* ---------- Yeni bir şey gelince: animasyon, ses, titreşim, bildirim ---------- */
 function titret(l) { if (YERLI && YERLI.titret) YERLI.titret(l.join(',')); else if (navigator.vibrate) navigator.vibrate(l); }
@@ -6958,7 +7012,7 @@ function odaKur({ video, orta, cipler, kumanda, uyari, geriF, mik, ekler = [], k
   const calanK = h('div', { class: 'odacal', hidden: true });
   const ekran = h('div', { class: 'ekran' }, video, orta, calanK, h('div', { class: 'cipler' }, geriF && h('button', { type: 'button', class: 'geri', 'aria-label': 'Geri', svg: IKON.geri, onclick: geriF }), cipler, sig, kalite, pilDugme('cip pilk')), kimler, h('div', { class: 'ekler' }, telB, h('button', { type: 'button', class: 'ikon eglb', 'aria-label': 'Oyun, çizim ve efektler', 'aria-haspopup': 'menu', svg: IKON.parla, onclick: (e) => eglenceAc(e.currentTarget, [['oyun', 'Oyunlar', oyunAc], ['kalem', 'Ekrana çiz', () => { fk.kapat(); bk.ac(); }], ['parla', 'Efektler', () => { bk.kapat(); fk.ac(); }], ['kalp', 'İkinize özel', () => git('ikimiz')], ['ayar', 'Ekrandaki düğmeler', () => ekranDugmeleri(ekran)]]) }), ekler), akanK, kulak('sol', 'yon', 'Kumandayı aç', () => mod('alt', 'kumanda')), kulak('sag ac', 'kalp', 'Kalpleri ve sohbeti aç', () => mod('ust')), kulak('sag kapa', 'kapat', 'Hepsini gizle', () => mod('sade')), kulak('dip', 'yaz', 'Sohbeti aç', () => mod('alt', 'sohbet'), h('span', {}, 'Sohbet'), rozet[1]));
   const sohbetB = h('section', { class: 'sohbetb' }, liste, !izleyici && !evde() && !otoOda() && adres === 'tapo' && h('button', { type: 'button', class: 'dugme ikinci', style: 'margin:0 16px 6px', svg: IKON.goz, onclick: () => { ayar.kaynak = 'tapo'; ayarKaydet(); git('kamera'); } }, 'Dışarıdan da izle')), kumB = h('section', { class: 'kumandab' }, kumanda), panel_ = h('div', { class: 'odap' }, kulak('ust', 'asagi', 'Gizle, görüntüyü büyüt', () => mod('sade')), h('header', {}, h('div', { class: 'ikimod', role: 'group', 'aria-label': 'Bölüm' }, sT), h('button', { type: 'button', class: 'ikon', 'aria-label': 'Sohbeti görüntünün üstüne al', svg: IKON.panel, onclick: () => mod('ust') })), sohbetB, kumB);
-  el.append(ekran, panel_, uyari); yagmurKur(ekran); yhKisa('oda', ekran); ynmKur(ekran); const yonBirak = yon ? miniYonKur(ekran, yon.gonder, yon.varMi) : () => {}; const sigd = () => ayar.odaSigdir || !!odaV.cizSig || cizAcik, modu = () => (cizAcik ? 'sade' : ayar.odaMod); let cizAcik = false; const yk = yakinKur(ekran, video), kip = (a) => { cizAcik = a; el.classList.toggle('ciziliyor', a); yerles(); }, fk = efektKur(ekran, video, { kip }), bk = boyaKur(ekran, video, { sig: () => yerles(), kip }); ekran.addEventListener('yerdegis', () => bk.koy()); const yansiCiz = yansimaKur(ekran, video, el), arkaCiz = () => { arkaB.setAttribute('aria-pressed', String(ayar.sohArka !== 'koyu')); yansiCiz(); }; el.addEventListener('arka', arkaCiz); arkaCiz(); kumB.append(saydamAlani(el), arkaAlani(), yaziAlani(), ceviriAlani(() => odaDegis('tik'))); kutu.addEventListener('focusin', () => boy()); kutu.addEventListener('focusout', () => zamanla(() => boy(), 60));
+  el.append(ekran, panel_, uyari); { const p = ekran.querySelector('.pilk'), c = ekran.querySelector('.cipler'); simgeTasi(ekran, p, 'pilYer', { yuva: () => ({ kap: c }) }); } yagmurKur(ekran); yhKisa('oda', ekran); ynmKur(ekran); const yonBirak = yon ? miniYonKur(ekran, yon.gonder, yon.varMi) : () => {}; const sigd = () => ayar.odaSigdir || !!odaV.cizSig || cizAcik, modu = () => (cizAcik ? 'sade' : ayar.odaMod); let cizAcik = false; const yk = yakinKur(ekran, video), kip = (a) => { cizAcik = a; el.classList.toggle('ciziliyor', a); yerles(); }, fk = efektKur(ekran, video, { kip }), bk = boyaKur(ekran, video, { sig: () => yerles(), kip }); ekran.addEventListener('yerdegis', () => bk.koy()); const yansiCiz = yansimaKur(ekran, video, el), arkaCiz = () => { arkaB.setAttribute('aria-pressed', String(ayar.sohArka !== 'koyu')); yansiCiz(); }; el.addEventListener('arka', arkaCiz); arkaCiz(); kumB.append(saydamAlani(el), arkaAlani(), yaziAlani(), ceviriAlani(() => odaDegis('tik'))); kutu.addEventListener('focusin', () => boy()); kutu.addEventListener('focusout', () => zamanla(() => boy(), 60));
   // Üst sıra: solda etiketler, sağda simgeler. Yan yana sığmazsa simgeler alt satıra iner; bildirim ikisinin de altında çıkar
   const ustYer = () => {
     const c = ekran.querySelector('.cipler'), e = ekran.querySelector('.ekler'), er = ekran.getBoundingClientRect(); if (!er.width || !e.offsetWidth) return; c.style.right = `${kimler.offsetWidth + 18}px`;
@@ -7062,7 +7116,7 @@ function cakisCoz(ekran) {
   if (cakisCalisiyor || !ekran.isConnected || ekran.querySelector('.tasiniyor')) return; const kok = ekran.closest('.oda') || ekran, E = ekran.getBoundingClientRect(), gorunur = (e) => e && !e.hidden && e.offsetWidth > 0; if (!E.width) return;
   const kutu = (e) => { const r = e.getBoundingClientRect(); return [r.left - E.left, r.top - E.top, r.right - E.left, r.bottom - E.top]; };
   const L = CAKIS.map((k) => ekran.querySelector(k)).filter((e) => gorunur(e) && e.hamYer); if (!L.length) return;
-  const engel = [...kok.querySelectorAll('.cipler>*,.ekler button,.kimler,.yazcubuk,.ccb,.kulak')].filter(gorunur).map(kutu), pn = kok.querySelector('.odap'), pr = gorunur(pn) ? kutu(pn) : null; let W = E.width, H = E.height;
+  const engel = [...kok.querySelectorAll('.cipler>*,.ekler button,.kimler,.yazcubuk,.ccb,.pilk.serbest,.kulak')].filter(gorunur).map(kutu), pn = kok.querySelector('.odap'), pr = gorunur(pn) ? kutu(pn) : null; let W = E.width, H = E.height;
   if (pr && pr[0] < W - 20 && pr[2] > 20 && pr[1] > H * .4) H = Math.min(H, pr[1]);
   const imza = () => JSON.stringify([W, H, engel.map((r) => r.map(Math.round)), L.map((e) => [e.className, e.offsetWidth, e.offsetHeight, e.style.left, e.style.top, e.dataset.duz])]); if (ekran.cakisImza === imza()) return;
   cakisCalisiyor = true; try {
@@ -7146,7 +7200,7 @@ function dugmeSecimi(ekran) {
   if (odaV.misafir) return l; l.push(gor('Kalp çubuğu görünsün', 'yagGizle')); if (oda) l.push(gor('Fotoğraf, video ve sessiz simgeleri görünsün', 'hizGizle')); if (oda) l.push(onayKutu('Pil modu simgesi görünsün', !ayar.pilGizle, (v) => { ayar.pilGizle = !v; ayarKaydet(); pilKoy(); })); if (oda && YH && yhD.esli) l.push(gor('Yakın hat kilidi görünsün', 'yhkGizle')); if (oda && ynkSt.yas > 0) l.push(onayKutu('Minik Yankı görünsün', ynkSt.mg !== true, (v) => { ynkSt.mg = !v; ynkStYaz(); for (const m of ynmler) m.ciz(); })); if (oda) l.push(gor('Yan kulakçıklar görünsün', 'kulakGizle')); l.push(gor('Alt yazı kulakçığı görünsün', 'ccGizle')); if (oda) l.push(gor('Mini yön kumandası görünsün', 'miniYonGizle'), h('div', { class: 'alan' }, h('span', {}, 'Mini kumandanın boyu'), secenekler([['k', 'Küçük'], ['o', 'Normal'], ['b', 'Büyük']], ayar.miniYonBoy || 'k', (v) => { ayar.miniYonBoy = v; ayarKaydet(); dugmeUygula(); }))); return l;
 }
 function ekranDugmeleri(ekran) {
-  const p = altPanel('Ekrandaki düğmeler', ...dugmeSecimi(ekran), h('button', { type: 'button', class: 'dugme ikinci tam', onclick: () => { const c = ekran.querySelector('.yagmurla'), m = ekran.querySelector('.minyon'), y = ekran.querySelector('.yhkisa'); if (y) y.basaDon(); if (ayar.ynmYer) { ayar.ynmYer = {}; ayarKaydet(); } if (c && c.basaDon) c.basaDon(); if (m) m.basaDon(); p.kapat(); bildir('Düğmeler eski yerine döndü.'); } }, 'Yerlerini sıfırla'), h('p', { class: 'soluk kucuk' }, odaV.misafir ? 'Çubuğu parmağınla istediğin yere sürükle.' : 'Çubuğu, mini kumandayı ve kalp kilidi parmağınla istediğin yere sürükle. Gizlediklerini ✨ menüsünden geri getirirsin.')); return p;
+  const p = altPanel('Ekrandaki düğmeler', ...dugmeSecimi(ekran), h('button', { type: 'button', class: 'dugme ikinci tam', onclick: () => { const c = ekran.querySelector('.yagmurla'), m = ekran.querySelector('.minyon'), y = ekran.querySelector('.yhkisa'); if (y) y.basaDon(); for (const k of ['ynmYer', 'ccYer', 'pilYer']) ayar[k] = {}; ayarKaydet(); dugmeUygula(); if (c && c.basaDon) c.basaDon(); if (m) m.basaDon(); p.kapat(); bildir('Düğmeler eski yerine döndü.'); } }, 'Yerlerini sıfırla'), h('p', { class: 'soluk kucuk' }, odaV.misafir ? 'Çubuğu parmağınla istediğin yere sürükle.' : 'Çubuğu, mini kumandayı, kalp kilidi, alt yazı simgesini ve pili parmağınla istediğin yere sürükle. Alt yazı simgesi ile pil kenara itilince park eder. Gizlediklerini ✨ menüsünden geri getirirsin.')); return p;
 }
 
 /* Görüntü sığdırılmışken boş kalan yer: koyu zemin yerine kameranın bulanık yansıması. Saniyede iki küçük kare çizilir. */
@@ -7709,8 +7763,8 @@ function miniAc() {
     if (tapo.akis !== son) { son = tapo.akis; v.srcObject = son; if (son) { v.play().catch(() => {}); tapoDinleKur(); } else tapoDinleDur(); } tapo.ses.muted = !ayar.tapoSes;
     const m = tapo.durum.gizli ? 'Gizlilik açık' : tapo.hal === 'canli' ? '' : tapo.hal === 'koptu' ? 'Kameraya ulaşılamıyor' : 'Kameraya bağlanıyor…'; yazi.hidden = !m; yazi.textContent = T(m);
   }, 400);
-  tapo.agladi = () => { el.classList.add('agliyor'); bildir('Bebeğin ağlıyor olabilir.'); yerliUyar('Mishil', T('Bebeğin ağlıyor olabilir.'), true); alarmCal('agla'); }; tapo.sustu = () => { el.classList.remove('agliyor'); alarmDur(); yerliUyariSil(); };
-  el.addEventListener('pointerdown', () => { if (el.classList.contains('agliyor')) tapo.sustu(); }, true); addEventListener('resize', miniYerles); ortakBaglan();
+  const ag_ = aglaKur(v, v, { goster: (m) => { el.classList.add('agliyor'); bildir(m); }, gizle: () => el.classList.remove('agliyor'), konusma: () => Date.now() - tapoAlgi.konusT < 20e3 }); tapo.agladi = () => ag_.hal('agliyor'); tapo.sustu = () => ag_.hal('');
+  el.addEventListener('pointerdown', () => { if (el.classList.contains('agliyor')) ag_.sustur(); }, true); addEventListener('resize', miniYerles); ortakBaglan();
 }
 // devral: aynı görüntüyü kullanan sayfa açıldı
 function miniKapat(devral = false) {
@@ -7728,7 +7782,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
-  ['2.9.17', ['Pil simgesi telefonun ısısını gösterir: serinken buz tutar, ısındıkça kordan aleve döner. Dokununca derece, beş dakikalık fark ve Serinlet düğmesi açılır.', 'Serinlet: Mishil kendi yükünü azaltır, RAM boşaltır, sonra gerçek farkı yazar. Oto serinlet 10 dakikada bir bakar, istersen kapat.', 'Serinlet odada küçük çalışır: Yankı minik bir buz kalıbına girer, görüntü kapanmaz. Büyük donma ana sayfada.', 'Isı ölçümü ve Serinlet için yeni APK gerekir (2.9.17).']],
+  ['2.9.17', ['Ağlama uyarısı artık mızmızlanmada çalmaz. Sustur 10 dakika geçerli, bebeğin yanında bir büyük görünüyorsa kendiliğinden susar', 'Alt yazı simgesi ve odadaki pil parmakla taşınır, kenara itince park eder. Pilin derecesi pilin içinde yazar', 'Pil simgesi telefonun ısısını gösterir: serinken buz tutar, ısındıkça kordan aleve döner. Dokununca derece, beş dakikalık fark ve Serinlet düğmesi açılır.', 'Serinlet: Mishil kendi yükünü azaltır, RAM boşaltır, sonra gerçek farkı yazar. Oto serinlet 10 dakikada bir bakar, istersen kapat.', 'Serinlet odada küçük çalışır: Yankı minik bir buz kalıbına girer, görüntü kapanmaz. Büyük donma ana sayfada.', 'Isı ölçümü ve Serinlet için yeni APK gerekir (2.9.17).']],
   ['2.9.16', ['Telefon daha az ısınır: Yankı oda sessizken söz tanımayı bırakır, kimse yokken kamerayı dinlendirir, süsler dokunulmayınca durur.', 'Odadaki yazı kutusu, hoparlör ve mikrofon düğmeleri küçüldü, üstteki simgelerle aynı boyda.', 'Pil modu: Tam, Dengeli ya da Tasarruf. Ana sayfadaki ve odadaki pil simgesine dokunup seçersin. Ağlama uyarısı üçünde de aynı çalışır.', 'Yankı sesle açılıp kapanır: “Yankı aktifleş”, “Yankı dinle”, “Yankı pasifleş”, İngilizcesi de olur. Yankı sayfasındaki ? düğmesi bütün komutları gösterir.', 'Yankı artık kendiliğinden kapanmıyor: kamera ya da internet kopunca bekler, gelince sürer. Mishil yeniden açılınca da kaldığı hâlden devam eder.', 'Görüntünün üstündeki sohbette fotoğraflar küçük resim olarak görünür. Dokununca büyür, oradan galeriye kaydedilir. Dosya ve konuma da dokunulur.', 'Kodlar sayfası: kod üretirken izinleri tek tek işaretlersin. Kendine tam yetkili, başkasına sınırlı kod. İzinleri sonradan değiştirince kod aynı kalır.', 'Kendi bilgisayarından bakarken Yankı uyuyor görünmüyor: evdeki gerçek hâli ve yaptıkları orada da görünür.', 'Odadaki ses kartında oda ve mikrofon için ayrı "Sustur" düğmesi var.', 'Odadaki ses çubuğunu sıfıra çekip yeniden açınca odanın sesi ya da mikrofonun neredeyse duyulmaz kalıyordu; düzeltildi.']],
   ['2.9.15', ['Odadaki ses simgesine dokununca odanın sesi ve mikrofonun kısılır, yükselir ya da kapanır. Uzun basınca oda doğrudan susar.', 'Bilgisayarda bazen açılışta boş kalan ekran düzeltildi.', 'Yankı artık odada: minik hâli gezer, öğrenirken büyüteçle bakar, kapalıyken uyur. Dokununca kartı açılır; boyutu, görünürlüğü ve hayalet modu orada.', 'Yankı\'nın dünyası: yeni karakterler, renkler, şapkalar, temalar ve künyesi. Sevgi verdikçe büyür, kutularından sürpriz çıkar.', 'Söyledikleri odada balonda belirir, sonra ana sayfadaki günlükte durur. Her telefon kendi dilinde görür.', '“Yankı, fotoğraf çek” deyince iki kare çeker. İstersen kapatırsın.', 'Yankı artık siz kapatana kadar çalışır: başka sayfaya geçince ve telefon kilitliyken de sürer. Saat simgesinden süre seçilir ya da gün ve saat programı kurulur', 'Yankı\'nın üç hâli var: Aktif dinler ve konuşur, Öğreniyor hiç ses çıkarmadan dinler, Kapalı durur. Hâli değişince kameradan söyler; bebek uyurken fısıldar ya da yalnızca yazar', 'Öpücük ve Ritim sayfaları, titreşmeyen bilgisayar ve tablette en iyi telefonda çalıştığını küçük bir notla söyler', 'Ayarlar\'da yeni İnternet kullanımı sayfası: Mishil\'in hangi özelliği bugün, son 7 ya da 30 günde ne kadar harcadı, mobil ve Wi-Fi ayrı ayrı görünür. Ayarlar düğmesi artık bir çark', 'Yankı evden uzaktayken de Tapo kameradan dinleyip öğrenir, telefon kilitliyken de: Yankı\'da kamera düğmesine, sonra mikrofona dokun. Bu sırada odada ses çıkarmaz, ağlama duyarsa haber verir. İzleme sayfasının açık kalması gerekmez. Mobil verin bitmesin diye günlük MB sınırı koyabilir, kullanımı görebilir, kota dostu dinlemeyi açabilir ya da dışarıdan dinlemeyi tümden kapatabilirsin', 'Yankı telefon kilitliyken de çalışır: mikrofonunu aç, telefonu kilitle. Bebeğini duyar ve karşılık verir; görmesi ekran açılınca geri gelir. Pil için kapatabilirsin: Yankı > ekranı karart simgesi', 'Yakın hat artık ana sayfada (Öpücük ile Ritim arasında) ve oda ekranında da var: hat açıkken küçük kalp kilit kenetlenir. Dokununca sesli ara, görüntülü ara ve yaz düğmeleri açılır. Odadaki kilidi parmağınla istediğin yere taşı', 'Yakın hat bağlanınca, hangi sayfada olursan ol, iki kalp birleşip kilitlenir. Yazış\'taki Yakın hat simgesi de hat açıkken kenetlenmiş bir kalp gibi atar', 'Yankı artık görüyor: ön kameradan bebeğinin yüzünü bulur, gözleriyle onu izler, saklanır ve o bakarken fırlar. Yankı sayfasındaki telefon simgesinden ekranı karartabilirsin; istersen seçtiğin sürede kendiliğinden kararır. Ekran kapkarayken de görür, duyar ve karşılık verir. Oda karanlıksa evdeki Tapo\'nun gece görüşünden bakar. Yankı\'nın gördüğü kaydedilmez, telefondan çıkmaz', 'Yankı bebeğinin hâlini anlamaya çalışıyor: neşeli mi, sıkıldı mı, acıktı mı, uykusu mu geldi, gazı mı var, korktu mu? Sesine ve defterdeki saatlerine bakar, ona göre davranır. Yanılınca düzeltirsin; her cevabınla bebeğini biraz daha tanır. Tahmindir, sağlık ölçümü değildir', 'Yankı: Sohbet sayfasında artık bebeğinin sesini komik tonlarla geri söyleyen, ondan şarkı yapan, saklanan ve düşünen bir arkadaş var. Anne, baba ve ilk duaları söyler, gece pışpışlar, dışarıdaki havaya göre giyinir. Sık duyduğu sözleri sana sorarak öğrenir, kendi sesinle de öğretebilirsin', 'Yankı\'nın sesi yumuşadı: kalın, robot gibi ve boğuk tonlar kalktı, sözlerini artık yumuşak bir kadın sesiyle söylüyor', 'Yankı\'nın gerçek bir kulağı var: ağlamayı, gülmeyi ve ev gürültüsünü ayırır. Ağlamayı taklit etmez, hemen susup yerini sana bırakır', 'İkinize özel: parmak öpücüğü, kalp ritmi, iki dilde günün sorusu ve eve dönüş yolu. Ana sayfadaki dört minik düğmeden açılır', 'İzleme ekranındaki düğmeler yenilendi: her birinin rengi işini anlatır, dokununca hareket eder. Konuşma açıkken düğmesi yeşil yanıp dalgalanır', 'İzleme ekranında birkaç küçük sürpriz saklı', 'Görüntünün üstünde açılan menülerin saydamlığı ayarlanır: başlığın altındaki damla sürgüsü', 'Her gece otomatik yedek: defter, anılar, fotoğraflar ve sesler telefonun İndirilenler/Mishil klasörüne yazılır, son 7 yedek durur. Uygulama silinse ya da sıfırlansa da kalır', 'Yedek sayfasından istediğin gecenin yedeğini seçip geri yükle; Mishil sıfırlanırsa ilk açılışta kendisi önerir']],
   ['2.9.14', ['Ekran daha ferah: Daralt ve Alta al yazı kutusunun hemen üstünde, Oto çeviri ile aynı sırada; yatay ekranda üstteki her şey tek sırada', 'Görüntü sığdırılınca sohbetin arkası siyah değil: kameranın yumuşak bir yansıması görünür. Damla düğmesiyle şeffaf ya da koyu yaparsın', 'Fotoğraf, video ve sessiz simgeleri görüntünün üstünde; üst sıradaki simgeler küçüldü, bildirimler artık onları kapatmıyor', 'Dik ekranda da kamerayı çeviren mini kumanda: küçük düğmeye dokun, açılır; istediğin yere sürükle', 'Kalp çubuğu, yan kulakçıklar, alt yazı kulakçığı ve mini kumanda gizlenebilir; ✨ menüsündeki Ekrandaki düğmeler\'den geri gelir', 'Ekranı çevirince sayfa büyüyüp kenardan taşmıyor', 'Evde değilken ninni, beyaz gürültü ve Sakinleştir de kameradan çalar: ses internette duyulduğu denenen yoldan gider', 'Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa dokununca dikey ya da yatay yapabilir, gizleyebilirsin', 'Mikrofon açınca odanın sesi kapanmıyor: iki taraf aynı anda konuşup duyabilir. Eskiden Mishil kendi mikrofonunu başka bir telefon görüşmesi sanıp odayı susturuyordu', 'Kamera konuşma sırasında ses türünü değiştirirse "vuuu" uğultusu çıkmıyor, ses kendiliğinden doğru çözülüyor', 'Tapo sayfasında "İki yönlü konuş": bir kez dokun, sen kapatana kadar iki yön de açık kalır']],
@@ -8552,7 +8606,7 @@ function oAc(kendi = true) {
   oy.kendiActi = kendi || oy.kendiActi; if (oy.el) return; const v = h('video', { muted: true, autoplay: true }); v.playsInline = true;
   const ik = (i, a, f, c = '') => h('button', { type: 'button', class: 'ikon ' + c, 'aria-label': a, svg: IKON[i], onclick: f });
   oy.sesB = ik(ayar.oyunSes ? 'ses' : 'sessiz', 'Oyun sesi', () => { ayar.oyunSes = !ayar.oyunSes; ayarKaydet(); oy.sesB.innerHTML = IKON[ayar.oyunSes ? 'ses' : 'sessiz']; oy.sesB.setAttribute('aria-pressed', String(ayar.oyunSes)); oSes('tik'); }); oy.sesB.setAttribute('aria-pressed', String(ayar.oyunSes));
-  oy.canli = h('span', { class: 'cip canli', hidden: true }, 'Canlı'); oy.halC = h('span', { class: 'cip', hidden: true }); oy.kimler = h('div', { class: 'kimler' }); oy.lafB = ik('gulen', 'Laf at', () => oLafAc(), 'olaf'); oy.sohB = ik('yaz', 'Sohbet', () => oSohbet()); oy.bekB = ik('bekle', 'Oyunu durdur', () => oDur('ara'));
+  oy.canli = h('span', { class: 'cip canli', hidden: true }, 'Canlı'); oy.halC = halCip(); oy.kimler = h('div', { class: 'kimler' }); oy.lafB = ik('gulen', 'Laf at', () => oLafAc(), 'olaf'); oy.sohB = ik('yaz', 'Sohbet', () => oSohbet()); oy.bekB = ik('bekle', 'Oyunu durdur', () => oDur('ara'));
   oy.serit = h('div', { class: 'oyserit' }, v, h('div', { class: 'cipler' }, ik('geri', 'Oyundan çık', () => history.back()), oy.canli, oy.halC), oy.kimler, h('div', { class: 'oyek' }, oy.lafB, oy.sohB, oy.sesB, oy.bekB)); oy.v = v; oy.ust = h('div', { class: 'oyust', hidden: true }); oy.ic = h('div', { class: 'oyic' }); oy.kap = h('div', { class: 'oykap' }, oy.ust, oy.ic);
   oy.el = h('div', { id: 'oyun', role: 'dialog', 'aria-label': 'Oyunlar' }, oy.serit, oy.kap); document.body.append(oy.el); oKaydir(); document.body.classList.add('oyunda'); history.pushState({ oyun: 1 }, '', location.href);
   if (tapoBilgi() && !tapo.durum.gizli) tapoIste('oyun').catch(() => {}); ortakBaglan(); oBak(); oy.bakZ = tekrarla(oBak, 700); addEventListener('resize', oYerles); kilitAyarla(); oRekorSor();
@@ -8582,7 +8636,7 @@ const bebekAgliyor = () => (tapo.akis && tapoDinle.dugum ? tapoAlgi.agliyor : ak
 let oAgladi = false;
 function oBak() {
   if (!oy.el) return; const s = document.querySelector('.oda .ekran video'), a = tapo.akis && tapo.akis.getVideoTracks().length ? tapo.akis : s && s.srcObject && s.srcObject.getVideoTracks().length ? s.srcObject : null; if (oy.v.srcObject !== a) { oy.v.srcObject = a; if (a) oy.v.play().catch(() => {}); }
-  const var_ = !!a && !tapo.durum.gizli; if (oy.serit.classList.toggle('bos', !var_) !== oy.bosH) { oy.bosH = !var_; oYerles(); } const ag = bebekAgliyor(); oy.canli.hidden = !var_; oy.halC.hidden = !var_; oy.halC.textContent = T(ag ? 'Ağlıyor olabilir' : (tapo.akis ? tapoAlgi.hal : akis ? algi.hal : odaV.bHal) === 'ses' ? 'Sesler çıkarıyor' : 'Oda sakin');
+  const var_ = !!a && !tapo.durum.gizli; if (oy.serit.classList.toggle('bos', !var_) !== oy.bosH) { oy.bosH = !var_; oYerles(); } const ag = bebekAgliyor(); oy.canli.hidden = !var_; oy.halC.hidden = !var_; oy.halC.yaz(ag ? 'agliyor' : (tapo.akis ? tapoAlgi.hal : akis ? algi.hal : odaV.bHal) || 'sakin');
   const kl = odaV.kisiler.slice(0, 3), ks = kl.map((k) => k.id + k.pr).join(); if (oy.kimler.dataset.k !== ks) { oy.kimler.dataset.k = ks; oy.kimler.replaceChildren(...kl.map((k) => h('span', { svg: parcaResim(k.pr) }))); } if (ag && !oAgladi && oy.hal === 'oyun' && !oy.dur) oDur('agla'); oAgladi = ag;
   oy.sohB.classList.toggle('yeni', !oy.soh && oy.yeniM > 0);
   if (oy.hal === 'oyun' && !oy.tek) { if (Date.now() - (oy.nb || 0) > 2000) { oy.nb = Date.now(); oYolla('nb'); } if (Date.now() - oy.duyulan > 8000 && !oy.dur && ekrandaMi()) oDur('kop'); }
@@ -10051,7 +10105,7 @@ tekrarla(() => document.body.classList.toggle('arkada', !ekrandaMi() && !documen
 let aracSon = '', aracOda = oku('misil.aracOda', null);
 function aracVeri() {
   const m = defSon('mama'), a = acikUyku(), su = defSon('uyku'), t = uykuTahmini(), tz = (z) => (gunu(z) === bugun() ? saatKisa(z) : gunAy(z)), hal = tapo.hal === 'canli' ? tapoAlgi.hal : izleyici && odaV.bHal ? odaV.bHal : '';
-  if (hal) { const y = { h: hal === 'agliyor' ? 'agliyor' : hal === 'ses' ? 'ses' : 'sakin', z: Date.now() }; if (!aracOda || aracOda.h !== y.h || y.z - aracOda.z > 300e3) { aracOda = y; yaz('misil.aracOda', y); } } const o = aracOda && Date.now() - aracOda.z < GUN_MS ? aracOda : null, s = saglikSiradaki(3);
+  if (hal) { const y = { h: hal === 'agliyor' ? 'agliyor' : ['ses', 'mizmiz'].includes(hal) ? 'ses' : 'sakin', z: Date.now() }; if (!aracOda || aracOda.h !== y.h || y.z - aracOda.z > 300e3) { aracOda = y; yaz('misil.aracOda', y); } } const o = aracOda && Date.now() - aracOda.z < GUN_MS ? aracOda : null, s = saglikSiradaki(3);
   return { ad: ayar.ad || 'Mishil', renk: ayar.logoRenk || 'mishil', alt: s ? `${s.m}, ${gunSoz(gunFark(s.z))}` : '', kutu: [
     [T('Son mama'), m ? tz(m.z) : '–', m ? (m.a === 'bib' && m.n ? `${m.n} ml` : m.a === 'em' ? T('Emdi') : m.a === 'ek' ? m.m || T('Ek gıda') : '') : T('Henüz yok')],
     [a ? T('Uyudu') : T('Uyandı'), a ? saatKisa(a.z) : su && su.b ? tz(su.b) : '–', a ? T('Uyuyor') : t && !t.eksik && Date.now() < t.ust ? T('Uykusu {s}', { s: saatKisa(t.z) }) : ''],
@@ -10556,7 +10610,7 @@ function altGeldi(y) {
 IKON.cc = S('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.500 10.200a2.300 2.300 0 1 0 0 3.600M17 10.200a2.300 2.300 0 1 0 0 3.600"/>');
 function altKutu(ekran) {
   const yazi = h('div', { class: 'altyazi', 'aria-live': 'polite' }), b = h('button', { type: 'button', class: 'ccb', svg: IKON.cc, onclick: (e) => { e.stopPropagation(); altYaziMenu(); } });
-  b.addEventListener('pointerup', (e) => e.stopPropagation()); yazi.dug = b; ekran.append(yazi, b); altKutular.add(yazi); altCiz(); return yazi;
+  b.addEventListener('pointerup', (e) => e.stopPropagation()); yazi.dug = b; ekran.append(yazi, b); altKutular.add(yazi); altCiz(); simgeTasi(ekran, b, 'ccYer', altYeri(ekran)); return yazi;
 }
 function altSec(v) {
   ayar.altyazi = v; ayarKaydet(); if (!v) altSat.clear(); altCiz(); altBak();
@@ -12296,7 +12350,7 @@ function yankiKur() {
    let k=ctx.createMediaStreamSource(new MediaStream([iz]));const p=ctx.createScriptProcessor(2048,1,1),sz=ctx.createGain(),blok=2048/ctx.sampleRate,ara=kam?2600:350;sz.gain.value=0;k.connect(p);p.connect(sz);sz.connect(ctx.destination);let zem=.006,on=[],l=null,sus=0,t0=0;
    // Kulak her çeyrek saniyede son bir saniyeye bakar. Yankı konuşurken duyduğu kendi sesidir, ağlama kanıtı sayılmaz
    const dny=isitAkis(ctx.sampleRate);let pen=[],kanit=0,kanS=0,bakT=0,sesT=0; // kanS: sahne sürerken ayrı ve daha katı sayılır
-   const kulakTik=(q)=>{const t=Date.now();if(q>Math.max(.0025,Math.min(zem*1.5,.012))||l)sesT=t;if(t-bakT<(t-sesT>1500&&kanit<.2&&kanS<.2?900:pilKulak())||!isit.hazir)return;bakT=t;const kendi=mesgul||t-son<(kam?2600:100)+975;isitBak(dny.al()).then((r)=>{if(!r||mik!==m)return;pen.push({t,r});while(t-pen[0].t>4000)pen.shift();if(!kendi){kanS=0;kanit=isitKanit(kanit,r);if(Math.max(r.carp,r.kapi)>=.3&&r.agla<.3){gurT=t;gurKapi=r.kapi>=r.carp}}else if(hal==='sahne'&&!(simdi&&simdi.k==='neseli'))kanS=r.agla>.4?isitKanit(kanS,r):kanS*.93;if(kanit>1.4||kanS>2.4){kanit=kanS=0;aglama(enCok(pen.slice(-8).map((w)=>w.r)))}})};
+   const kulakTik=(q)=>{const t=Date.now();if(q>Math.max(.0025,Math.min(zem*1.5,.012))||l)sesT=t;if(t-bakT<(t-sesT>1500&&kanit<.2&&kanS<.2?900:pilKulak())||!isit.hazir)return;bakT=t;const kendi=mesgul||t-son<(kam?2600:100)+975;isitBak(dny.al()).then((r)=>{if(!r||mik!==m)return;kulakPay.t=Date.now();(!kam||akis&&akis.tapo?algi:tapoAlgi).kulakVer(kendi?{agla:0,inle:0,gul:0,konus:0}:r,kulakPay.t);pen.push({t,r});while(t-pen[0].t>4000)pen.shift();if(!kendi){kanS=0;kanit=isitKanit(kanit,r);if(Math.max(r.carp,r.kapi)>=.3&&r.agla<.3){gurT=t;gurKapi=r.kapi>=r.carp}}else if(hal==='sahne'&&!(simdi&&simdi.k==='neseli'))kanS=r.agla>.4?isitKanit(kanS,r):kanS*.93;if(kanit>1.4||kanS>2.4){kanit=kanS=0;aglama(enCok(pen.slice(-8).map((w)=>w.r)))}})};
    const enCok=(l)=>Object.fromEntries(Object.keys(ISIT_G).map((q)=>[q,Math.max(0,...l.map((w)=>w[q]))]));
    // Parça bitti: ağlama taklit edilmez, kapı ve süpürge sesi duymazdan gelinir
    async function tart(b,t0){
@@ -12735,28 +12789,29 @@ const isiOnce = () => { const z = Date.now(), l = isiD.l.filter((x) => z - x.z >
 const ISIRENK = [[29, '#ffffff', '#c4ecff', '#5aaef0', '#2b6fc0', '#c3ebff'], [34, '#f6fdff', '#a6e1ff', '#48a7ea', '#2a78bd', '#8ad8ff'], [38, '#f3fffc', '#b5ece6', '#5cc3c4', '#2c8792', '#9be9e2'], [40, '#fbffee', '#dcefb4', '#a9cf74', '#6d8f3a', '#cdebb0'], [41.5, '#fffbe6', '#ffe392', '#f3c04f', '#a87a1c', '#ffe08a'], [43.5, '#ffeeb4', '#ffb044', '#e56a1c', '#a4440e', '#ffb648'], [46, '#fff2b0', '#ff8a2a', '#dc2f0f', '#8c1906', '#ff8a5c'], [49, '#ffffff', '#ffd04a', '#f2360c', '#760f04', '#ff7a5c']];
 const isiAra = (t, i) => { let n = 1; while (n < ISIRENK.length - 1 && t > ISIRENK[n][0]) n++; const a = ISIRENK[n - 1], b = ISIRENK[n], o = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))), k = (s, j) => parseInt(s.slice(1 + j * 2, 3 + j * 2), 16); return '#' + [0, 1, 2].map((j) => Math.round(k(a[i], j) + (k(b[i], j) - k(a[i], j)) * o).toString(16).padStart(2, '0')).join(''); };
 let isiPilNo = 0;
-function isiPil(t, yaprak) {
+// yazi verilirse pil genişler, derece gövdenin içine yazılır; süsler gövdeyle birlikte yayılır, yazının üstüne gelmez
+function isiPil(t, yaprak, yazi = '') {
   const g = 'ip' + (++isiPilNo), [p, o, k, s] = [1, 2, 3, 4].map((i) => isiAra(t, i)), S = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a))), n = (x) => +x.toFixed(2);
-  const don = 1 - S(t, 30, 37.5), erime = Math.min(S(t, 35.5, 37), 1 - S(t, 39, 40.2)), kor = S(t, 41, 47), alev = S(t, 44.6, 48.5); let arka = '', on = '', ust = '';
+  const don = 1 - S(t, 30, 37.5), erime = Math.min(S(t, 35.5, 37), 1 - S(t, 39, 40.2)), kor = S(t, 41, 47), alev = S(t, 44.6, 48.5); const G = yazi ? 1.44 : 1, X = (x) => n(2 + (x - 2) * G), en = n(22.3 * G); let arka = '', on = '', ust = '';
   // Donma: buz sarkıtları uzar, üstüne kar oturur, kar tanesi belirir, pırıltılar çoğalır
   if (don > .06) {
-    const L = 1 + don * 4.2, sar = [[5.2, 1.5, .8], [9.6, 1.9, 1.15], [14.6, 1.6, .75], [19.6, 1.9, 1]].map(([x, w, u]) => `M${n(x - w / 2)} 25.200q${n(w * .3)} ${n(L * u * .45)} ${n(w / 2)} ${n(L * u)}q${n(w * .2)} ${n(-L * u * .55)} ${n(w / 2)} ${n(-L * u)}z`).join('');
-    on += `<path d="${sar}" fill="#e6f8ff" stroke="${k}" stroke-width=".55" stroke-linejoin="round"/><g class="ipk" stroke="#fff" stroke-width="${n(1.1 + don * .6)}" stroke-linecap="round" opacity="${n(.45 + don * .55)}" transform="translate(13.100 19.300) scale(${n(.72 + don * .3)})"><path d="M0-4.200v8.400M-3.600-2.100l7.200 4.200M3.600-2.100l-7.200 4.200"/><path d="M-1.300-3.600 0-2.500l1.300-1.100M-1.300 3.600 0 2.500l1.300 1.100" stroke-width=".9" fill="none"/></g>`;
-    if (don > .3) { const y = n(.8 + don * 2.4); on += `<path d="M2.700 14.600C2.300 ${n(12.6 - y * .5)} 4.600 ${n(12.2 - y)} 7 ${n(12.3 - y)}c2-1 3.600-.7 5 .1 2-1.100 4.200-.9 5.600.1 2.800-.4 6 .4 6 2.700.2 ${n(y * .7)}-.6 ${n(1.6 + y * .4)}-1.700 1.500-1.300 0-1-1.500-2.200-1.500s-1.200 ${n(1 + y * .5)}-2.500 1-1.200-1.300-2.500-1.200-1.500 ${n(1.2 + y * .5)}-2.900 1.100-1.100-1.500-2.400-1.400-1.300 1.300-2.700 1.300-1.900-.9-2-2.400z" fill="#fff" stroke="#b9e2f8" stroke-width=".5"/>`; }
-    [[2.4, 7.6, 1.5], [25.2, 8.8, 1.8], [22.4, 4.4, 1.2], [5.8, 3.6, 1]].slice(0, Math.round(don * 4)).forEach(([x, y, r]) => { ust += `<path class="ipp" d="M${x} ${n(y - r)}l${n(r * .28)} ${n(r * .72)}l${n(r * .72)} ${n(r * .28)}l${n(-r * .72)} ${n(r * .28)}l${n(-r * .28)} ${n(r * .72)}l${n(-r * .28)} ${n(-r * .72)}l${n(-r * .72)} ${n(-r * .28)}l${n(r * .72)} ${n(-r * .28)}z" fill="#fff" stroke="#6cc2f5" stroke-width=".5"/>`; });
+    const L = 1 + don * 4.2, sar = [[5.2, 1.5, .8], [9.6, 1.9, 1.15], [14.6, 1.6, .75], [19.6, 1.9, 1]].map(([x, w, u]) => `M${n(X(x) - w / 2)} ${yazi ? 26.3 : 25.2}q${n(w * .3)} ${n(L * u * .45)} ${n(w / 2)} ${n(L * u)}q${n(w * .2)} ${n(-L * u * .55)} ${n(w / 2)} ${n(-L * u)}z`).join('');
+    on += `<path d="${sar}" fill="#e6f8ff" stroke="${k}" stroke-width=".55" stroke-linejoin="round"/>`; if (!yazi) on += `<g class="ipk" stroke="#fff" stroke-width="${n(1.1 + don * .6)}" stroke-linecap="round" opacity="${n(.45 + don * .55)}" transform="translate(13.100 19.300) scale(${n(.72 + don * .3)})"><path d="M0-4.200v8.400M-3.600-2.100l7.200 4.200M3.600-2.100l-7.200 4.200"/><path d="M-1.300-3.600 0-2.500l1.300-1.100M-1.300 3.600 0 2.500l1.300 1.100" stroke-width=".9" fill="none"/></g>`;
+    if (don > .3) { const y = n(.8 + don * 2.4); on += `<path d="M2.700 14.600C2.300 ${n(12.6 - y * .5)} 4.600 ${n(12.2 - y)} 7 ${n(12.3 - y)}c2-1 3.600-.7 5 .1 2-1.100 4.200-.9 5.600.1 2.800-.4 6 .4 6 2.700.2 ${n(y * .7)}-.6 ${n(1.6 + y * .4)}-1.700 1.500-1.300 0-1-1.500-2.200-1.500s-1.200 ${n(1 + y * .5)}-2.500 1-1.200-1.300-2.500-1.200-1.500 ${n(1.2 + y * .5)}-2.900 1.100-1.100-1.500-2.400-1.400-1.300 1.300-2.700 1.300-1.900-.9-2-2.400z" fill="#fff" stroke="#b9e2f8" stroke-width=".5"${yazi ? ` transform="translate(${n(2 - 2 * G)} -1.300) scale(${G} 1)"` : ''}/>`; }
+    [[2.4, 7.6, 1.5], [25.2, 8.8, 1.8], [22.4, 4.4, 1.2], [5.8, 3.6, 1]].slice(0, Math.round(don * 4)).forEach(([x, y, r]) => { ust += `<path class="ipp" d="M${X(x)} ${n(y - r)}l${n(r * .28)} ${n(r * .72)}l${n(r * .72)} ${n(r * .28)}l${n(-r * .72)} ${n(r * .28)}l${n(-r * .28)} ${n(r * .72)}l${n(-r * .28)} ${n(-r * .72)}l${n(-r * .72)} ${n(-r * .28)}l${n(r * .72)} ${n(-r * .28)}z" fill="#fff" stroke="#6cc2f5" stroke-width=".5"/>`; });
   }
   // Eriyen buz: tek damla
   if (erime > .15) on += `<path class="ipm" d="M9 25.600c1.500 1.900 1.500 3.700 0 3.700s-1.500-1.800 0-3.700z" fill="#8fdcf5" stroke="#3aa0c4" stroke-width=".5" opacity="${n(erime)}"/>`;
   // Isınma: önce sıcak bir hale, sonra dalgalar, sonra alev ve kıvılcım
-  if (kor > 0) arka += `<ellipse class="iph" cx="13.200" cy="${n(19.2 - alev * 3)}" rx="${n(12.5 + kor * 4)}" ry="${n(8 + kor * 5 + alev * 2)}" fill="url(#${g}h)" opacity="${n(.35 + kor * .65)}"/>`;
-  if (t >= 42.2 && alev < .12) { const x = t < 43.4 ? [13.2] : t < 44.4 ? [9.8, 16.6] : [7.2, 13.2, 19.2]; arka += `<g class="ipd" fill="none" stroke="${k}" stroke-width="1.700" stroke-linecap="round">${x.map((x_) => `<path d="M${x_} 10.200c-1.800-1.600-1.800-2.700 0-4.100s1.800-2.600 0-4.100"/>`).join('')}</g>`; }
+  if (kor > 0) arka += `<ellipse class="iph" cx="${X(13.2)}" cy="${n(19.2 - alev * 3)}" rx="${n((12.5 + kor * 4) * G)}" ry="${n(8 + kor * 5 + alev * 2)}" fill="url(#${g}h)" opacity="${n(.35 + kor * .65)}"/>`;
+  if (t >= 42.2 && alev < .12) { const x = t < 43.4 ? [13.2] : t < 44.4 ? [9.8, 16.6] : [7.2, 13.2, 19.2]; arka += `<g class="ipd" fill="none" stroke="${k}" stroke-width="1.700" stroke-linecap="round">${x.map((x_) => `<path d="M${X(x_)} 10.200c-1.800-1.600-1.800-2.700 0-4.100s1.800-2.600 0-4.100"/>`).join('')}</g>`; }
   if (alev >= .12) {
-    const F = (x, w, y, sinif) => `<path class="ipa ${sinif}" d="M${n(x - w)} 15C${n(x - w * 1.35)} ${n(15 - y * .42)} ${n(x - w * .15)} ${n(15 - y * .52)} ${n(x - w * .1)} ${n(15 - y)}C${n(x + w * .5)} ${n(15 - y * .7)} ${n(x + w * .55)} ${n(15 - y * .6)} ${n(x + w * .62)} ${n(15 - y * .5)}C${n(x + w * 1.3)} ${n(15 - y * .34)} ${n(x + w * 1.1)} ${n(15 - y * .15)} ${n(x + w)} 15Z"`, h_ = 10.5 + alev * 4.5;
+    const F = (x0, w, y, sinif, x = X(x0)) => `<path class="ipa ${sinif}" d="M${n(x - w)} 15C${n(x - w * 1.35)} ${n(15 - y * .42)} ${n(x - w * .15)} ${n(15 - y * .52)} ${n(x - w * .1)} ${n(15 - y)}C${n(x + w * .5)} ${n(15 - y * .7)} ${n(x + w * .55)} ${n(15 - y * .6)} ${n(x + w * .62)} ${n(15 - y * .5)}C${n(x + w * 1.3)} ${n(15 - y * .34)} ${n(x + w * 1.1)} ${n(15 - y * .15)} ${n(x + w)} 15Z"`, h_ = 10.5 + alev * 4.5;
     arka += `<g>${F(6.8, 4, h_ * .74, 'f1')} fill="url(#${g}a)"/>${F(19.8, 4.1, h_ * .8, 'f2')} fill="url(#${g}a)"/>${F(13.2, 5.2, h_, 'f3')} fill="url(#${g}a)"/>${F(13.2, 2.7, h_ * .62, 'f1')} fill="#fff0a0"/>${F(7, 1.8, h_ * .42, 'f2')} fill="#ffe27a"/>${F(19.6, 1.9, h_ * .46, 'f3')} fill="#ffe27a"/></g>`;
-    ust += [[3.6, 5.4, .75], [22.8, 4.2, .85], [16.8, 1.6, .65]].slice(0, Math.ceil(alev * 3)).map(([x, y, r], i) => `<circle class="ipy y${i}" cx="${x}" cy="${y}" r="${r}" fill="#ff9d2e"/>`).join('');
-    on += `<path class="iph" d="M6 17.200h14" stroke="#fffdea" stroke-width="${n(1.4 + alev * 1.4)}" stroke-linecap="round" opacity="${n(.55 + alev * .45)}"/>`;
+    ust += [[3.6, 5.4, .75], [22.8, 4.2, .85], [16.8, 1.6, .65]].slice(0, Math.ceil(alev * 3)).map(([x, y, r], i) => `<circle class="ipy y${i}" cx="${X(x)}" cy="${y}" r="${r}" fill="#ff9d2e"/>`).join('');
+    if (!yazi) on += `<path class="iph" d="M6 17.200h14" stroke="#fffdea" stroke-width="${n(1.4 + alev * 1.4)}" stroke-linecap="round" opacity="${n(.55 + alev * .45)}"/>`;
   }
-  return `<svg class="ip" viewBox="-1 0 30 31" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${o}"/><stop offset=".32" stop-color="${p}"/><stop offset=".6" stop-color="${o}"/><stop offset="1" stop-color="${k}"/></linearGradient>${kor > 0 ? `<radialGradient id="${g}h"><stop offset=".3" stop-color="${o}" stop-opacity=".9"/><stop offset="1" stop-color="${k}" stop-opacity="0"/></radialGradient>` : ''}${alev >= .12 ? `<linearGradient id="${g}a" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffd04a"/><stop offset=".45" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e2330c"/></linearGradient>` : ''}</defs>${arka}<path d="M24.300 16.500h1.300a1.500 1.500 0 0 1 1.500 1.500v2.200a1.500 1.500 0 0 1-1.500 1.500h-1.300z" fill="${k}" stroke="${s}" stroke-width=".8"/><rect x="2" y="12.700" width="22.300" height="12.800" rx="3.900" fill="url(#${g})" stroke="${s}" stroke-width="1.200"/><path d="M5.200 15.300h9.500" stroke="#fff" stroke-width="1.100" stroke-linecap="round" opacity=".75"/>${on}${ust}${yaprak ? '<path d="M19 30.500c-.6-5 2.600-8.400 9-8.400.3 5.900-3.300 9-8 7.600" fill="#2f9e64" stroke="#fff" stroke-width="1.100" stroke-linejoin="round"/>' : ''}</svg>`;
+  return `<svg class="ip" viewBox="-1 0 ${n(7.7 + en)} 31" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${o}"/><stop offset=".32" stop-color="${p}"/><stop offset=".6" stop-color="${o}"/><stop offset="1" stop-color="${k}"/></linearGradient>${kor > 0 ? `<radialGradient id="${g}h"><stop offset=".3" stop-color="${o}" stop-opacity=".9"/><stop offset="1" stop-color="${k}" stop-opacity="0"/></radialGradient>` : ''}${alev >= .12 ? `<linearGradient id="${g}a" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffd04a"/><stop offset=".45" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e2330c"/></linearGradient>` : ''}</defs>${arka}<path d="M${n(2 + en)} ${yazi ? 16 : 16.5}h1.300a1.500 1.500 0 0 1 1.500 1.500v2.200a1.500 1.500 0 0 1-1.500 1.500h-1.300z" fill="${k}" stroke="${s}" stroke-width=".8"/><rect x="2" y="${yazi ? 11.4 : 12.7}" width="${en}" height="${yazi ? 15.2 : 12.8}" rx="${yazi ? 4.6 : 3.9}" fill="url(#${g})" stroke="${s}" stroke-width="1.200"/>${yazi ? '' : '<path d="M5.200 15.300h9.500" stroke="#fff" stroke-width="1.100" stroke-linecap="round" opacity=".75"/>'}${on}${ust}${yazi ? `<text class="isi" x="${n(2 + en / 2)}" y="23.200" text-anchor="middle">${yazi}</text>` : ''}${yaprak ? `<path${yazi ? ' transform="translate(' + n(en - 22.3) + ' 0)"' : ''} d="M19 30.500c-.6-5 2.600-8.400 9-8.400.3 5.900-3.300 9-8 7.600" fill="#2f9e64" stroke="#fff" stroke-width="1.100" stroke-linejoin="round"/>` : ''}</svg>`;
 }
 
 /* ---------- İşin kendisi ---------- */
@@ -12905,6 +12960,125 @@ function serinBlok(baslat) {
     const l = [...isiD.l, { z: s.z, t: s.t }], z0 = Math.min(l[0].z, s.z - 300e3), en = Math.min(...l.map((x) => x.t)) - .3, cok = Math.max(...l.map((x) => x.t)) + .3; ck.querySelector('polyline').setAttribute('points', l.map((x) => `${(4 + (x.z - z0) / (s.z - z0) * 240).toFixed(1)},${(34 - (x.t - en) / (cok - en) * 28).toFixed(1)}`).join(' '));
   };
   isiBak(); ciz_(); isiD.dinle.add(ciz_); return kap;
+}
+
+/* ===== AĞLAMA UYARISI: ne zaman çalar, ne zaman susar =====
+   Mızmızlanma uyarı çalmaz (algi.js). "Sustur" 10 dakika geçerlidir, ses kesilip yeniden başlasa da unutulmaz.
+   Görüntüde bebeğin yanında bir büyük varsa uyarı kendiliğinden susar; gidince yine çalar. Emin değilse çalar. */
+const AG_SUS = 600e3, agS = { bit: +oku('misil.agSus', 0) || 0, dinle: new Set() };
+const agSusuk = () => Date.now() < agS.bit && agS.bit - Date.now() <= AG_SUS, agSusKoy = (ms) => { agS.bit = ms ? Date.now() + ms : 0; yaz('misil.agSus', agS.bit); for (const f of [...agS.dinle]) f(); };
+
+/* ---------- Yanında bir büyük var mı? Yalnız ses gelirken, bu cihazda bakılır; görüntü dışarı çıkmaz ----------
+   Önce insanlar bulunur (SSD MobileNet v2), sonra her birinin büyük mü bebek mi olduğuna bakılır (MobileNet v3 özeti + kendi ağırlıklarımız; web/yanindaki/).
+   Ağırlıklar açık fotoğraflarla (Open Images) öğretildi; oyuncak bebekler ve minderler "büyük değil" diye gösterildi. */
+const YAN_O = 0.0132268, YAN_B = -0.20934, YAN_W = '+AwIEf/9F/EcLQG9AfrvEgMX/eojFQkS7Qc7+fTmqiIfDegt6xXzBj4oHAwTMQ/4EiXMBRbxCeDpIdL/3vcy+/vQ9ioSBwjxLUXy1A7TDgnbCBoMI+EE8ewFDy3u6h8kyuEN3QEHDCoD3gj++wgW7C7nCQAK6/kD5gLtDfAj1gbj6/0b7xcACQQDARYFf/z18/DcDAAkE+z889gS6u7+Ji4K6ca9Efnz5/sGGwvOFBHyJcT35xHyBvME7NQB3tEYr+kBIsfmEe797ycS8vMDBAgA/SYYCQIBHwfj+g/09gb54uIDD+8CKAAL6OQZCWvp8/cAEtwND/YD/REaAAfX3vrjHSEAzeP76Pj+/yAoFQ4D9ecf+jW54Ewp4QMW1uv7/vQO4wnoBeYkCQIC/wzs7AQO9jIVy+gfBh3uGBbvF+b55vgW3P8MJvP5CwATIOri2hUF9PJLCQEG9vgeB//sG/7lIfXf8WUfFvblBfcI9gbb+f4Z6O7zM9MZ5hjx1wIVNv/v9RQPD9n39gsV+hoeQ/Ht6hkBDhMNEd4CQOP4APLcKunc9wwn+xDp39vwFfkJ4egI9wn40hXaCtQC1Qcg+hb1HQZHBzUdGCAK+CQR8fz+DRUOCfv+HC33AQ4tILj/+v31/wwbJSnvrRTT6ikHHvPf+xMb0QoM+QQbKeMAqgcVB+8u+SP85wvPveoGDAAS+tz3+gLp1977HNrjAxD8/fPd9v3q46jo9U7UBfINKRACA/gzCx4H+MMUEAEeL9T47vrtHCsYBfP8BhHi4BTsCB8GxPTbxhL2BwTn6gLdS+0R2vgE/CUF1fv/4/3y7On5B935Hi9A8ikR7B79DOzk7u8F0BlK9v8S/A/q0g4cC/fl4vQMCiw7Fg4B+xQf6QX6I+3rKv0C3971HQoEER8SHNEc2fAM+jEI+kctCfP8B9kHBPLE7yEg/gUDEAbv1xEc2xXGEyHy5AICvM4qCdU/9PcVFdM1IdYpDBPz+978AfYC9+fjEPsACesIHRT58R0VCPbl3wsK4ebwBtbgCw/6/fQ07/kI7QJHFCX+EAIE6gAEDe/y0vPWD+Yy/snx6xkzzx7z0yMV/UHY9g/2GQL9/Ab0FuYXHCT+3/vW6PEU/OgK3fIHJezuASLyAC4RBPLxJewD3+DhEQcxHwo3ywINBwkIz+goDQL2JjAkHSLe8AjX8ukyC+vjCQ77CTQTACrZ5BMr9Pj+DdkN6esU+fEv/f0Mf+HfAwEYKu00/wb04ADG/Os0JB8PIfgABgYO5wYdBBksBzL1ASWj9vvv+wzp3wu2AOfS+QbyCfoV4+7pBAroAhbz9BMWDPYE7yXwDjX44u3qGA4VDd8CAAj4DBIkFg==';
+const yanG = { is: null, hazir: false, den: 0, t: 0 };
+async function yanDosya(no, ad, enAz) {
+  const b = await dosyaAl(no); if (b && b.size > enAz) return new Uint8Array(await b.arrayBuffer());
+  const r = await fetch(ZEKA + ad); if (!r.ok) throw new Error(ad + ' ' + r.status); const v = await r.arrayBuffer(); await dosyaYaz(no, new Blob([v])).catch(() => {}); return new Uint8Array(v);
+}
+function yanAc() {
+  return yanG.is = yanG.is || (async () => {
+    await zekaAc(); const [a, b] = await Promise.all([yanDosya('zeka-insan1', 'insan.tflite', 4e6), yanDosya('zeka-goz1', 'goz.tflite', 3e6)]), k = (v) => ({ baseOptions: { modelAssetBuffer: v, delegate: 'CPU' }, runningMode: 'IMAGE' });
+    yanG.bul = await efS.M.ObjectDetector.createFromOptions(efS.wf, { ...k(a), scoreThreshold: .3, maxResults: 6, categoryAllowlist: ['person'] }); yanG.oz = await efS.M.ImageEmbedder.createFromOptions(efS.wf, { ...k(b), l2Normalize: true, quantize: false });
+    yanG.w = Int8Array.from(atob(YAN_W), (c) => c.charCodeAt(0)); const c = (w, h_) => Object.assign(document.createElement('canvas'), { width: w, height: h_ }); yanG.k = c(960, 540); yanG.kes = c(224, 224); yanG.iz = c(40, 24); return yanG.hazir = true;
+  })().catch((e) => { console.warn('yanındaki', e.message); yanG.is = null; yanG.den = Date.now(); return false; });
+}
+// Bir kare: 2 kesin bir büyük var, 1 olabilir (konuşma da duyulduysa sayılır), 0 yok
+function yanKare(kaynak, W, H) {
+  const o = Math.min(1, 960 / W), w = Math.round(W * o), h_ = Math.round(H * o), k = yanG.k; k.width = w; k.height = h_; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(kaynak, 0, 0, w, h_);
+  const kg = yanG.kes.getContext('2d', { willReadFrequently: true }), l = yanG.bul.detect(k).detections.slice(0, 4).map(({ boundingBox: b }) => {
+    const m = .06, x = Math.max(0, b.originX - b.width * m), y = Math.max(0, b.originY - b.height * m), bw = Math.min(w - x, b.width * (1 + 2 * m)), bh = Math.min(h_ - y, b.height * (1 + 2 * m)); if (bw < 12 || bh < 16) return null;
+    kg.drawImage(k, x, y, bw, bh, 0, 0, 224, 224); const v = yanG.oz.embed(yanG.kes).embeddings[0].floatEmbedding; let s = YAN_B; for (let i = 0; i < v.length; i++) s += v[i] * yanG.w[i] * YAN_O; return { x: b.originX, y: b.originY, w: b.width, h: b.height, s };
+  }).filter(Boolean);
+  const ort = (a, b) => { const q = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)); return q / (a.w * a.h + b.w * b.h - q); };
+  const enB = Math.max(-9, ...l.map((x) => x.s)), iki = l.some((a) => a.s > -.2 && l.some((b) => a !== b && ort(a, b) < .55 && a.w * a.h > b.w * b.h * 1.32 && Math.max(a.x, b.x) - Math.min(a.x + a.w, b.x + b.w) < a.h * .4));
+  return enB > .4 || iki ? 2 : enB > -.1 ? 1 : 0;
+}
+// video: bakılacak görüntü, konusma(): son 20 saniyede odada konuşan oldu mu
+function yanIzle(video, konusma) {
+  let l = [], var_ = false, son = 0, sonIste = 0, izT = null; const degis = (v) => { if (var_ !== v) { var_ = v; for (const f of [...agS.dinle]) f(); } };
+  return { var_: () => var_, bekliyor: () => yanG.hazir && l.length < 3 && Date.now() - sonIste < 4000, sifirla() { l = []; var_ = false; }, bak(iste) {
+    const t = Date.now(); l = l.filter((x) => t - x.t < 26e3); if (var_ && !l.length) degis(false); if (!iste) return; sonIste = t; if (!video.videoWidth || video.readyState < 2 || t - son < (l.length < 3 ? 650 : pilNo() > 1 ? 8000 : 5000)) return;
+    if (!yanG.hazir) { if (t - yanG.den > 120e3) yanAc(); return; } son = t;
+    // Sekme arkadayken görüntü donmuş olabilir: kare değişmiyorsa bakılmış sayılmaz
+    const g = yanG.iz.getContext('2d', { willReadFrequently: true }); try { g.drawImage(video, 0, 0, 40, 24); const d = g.getImageData(0, 0, 40, 24).data; let f = 0; if (izT) for (let i = 0; i < d.length; i += 4) f += Math.abs(d[i] - izT[i]); const donuk = izT && f === 0; izT = d; if (donuk) return;
+      const s = yanKare(video, video.videoWidth, video.videoHeight); l.push({ t, s: s === 2 || (s === 1 && konusma()) }); } catch (e) { console.warn('yanındaki', e.message); return; }
+    const q = l.slice(-4), n = q.filter((x) => x.s).length; if (!var_ && n >= 2) degis(true); else if (var_ && q.slice(-3).length === 3 && !q.slice(-3).some((x) => x.s)) degis(false);
+  } };
+}
+
+/* ---------- Uyarının kendisi: izleme, kamera sayfası ve küçük pencere aynı kuralı kullanır ----------
+   goster(metin, sesli): bandı koyar; gizle(): kaldırır. hal(): '' | 'mizmiz' | 'agliyor' | 'uyari' (3 dakikadır) */
+function aglaKur(el, video, { goster, gizle, konusma = () => false, sessiz = () => false }) {
+  const y = yanIzle(video, konusma); let h_ = '', acik = '', basT = 0;
+  const kapat = () => { if (!acik) return; acik = ''; gizle(); alarmDur(); yerliUyariSil(); };
+  const bak = () => {
+    const iste = h_ === 'agliyor' || h_ === 'uyari'; y.bak(!!h_ && !agSusuk()); if (!iste) { basT = 0; return kapat(); } if (!basT) basT = Date.now();
+    if (agSusuk() || sessiz()) return kapat(); const yaninda = y.var_();
+    if (yaninda && h_ !== 'uyari') return kapat(); if (!acik && Date.now() - basT < 2600 && y.bekliyor()) return;
+    const k = h_ + (yaninda ? '+' : ''); if (acik === k) return; const ses = !yaninda && !acik; acik = k;
+    const m = h_ === 'agliyor' ? 'Bebeğin ağlıyor olabilir.' : yaninda ? 'Ağlama 3 dakikadır sürüyor, yanında biri görünüyor.' : 'Ağlama 3 dakikadır sürüyor. Bebeğinin sana ihtiyacı var.'; goster(m); if (yaninda) alarmDur(); else { yerliUyar('Mishil', T(m), true); if (ses || h_ === 'uyari') alarmCal('agla'); }
+  };
+  agS.dinle.add(bak); if (el) bagliyken(el, bak, 600, () => agS.dinle.delete(bak));
+  return { hal(x) { if (x === h_) return; h_ = x; bak(); }, var_: () => y.var_(), sustur() { agSusKoy(AG_SUS); bildir('Ağlama uyarısı 10 dakika susacak. Yeniden açmak için yukarıdaki yazıya dokun.'); }, bak, kapat() { h_ = ''; kapat(); agS.dinle.delete(bak); } };
+}
+const aglaBant = (m, sustur) => h('div', { class: 'uyari agu' }, h('i', { svg: S('<path d="M12 3c3.600 4.600 6 7.500 6 10.800a6 6 0 0 1-12 0C6 10.500 8.400 7.600 12 3z" fill="currentColor"/>') }), h('span', {}, m), h('button', { type: 'button', class: 'dugme', 'aria-label': 'Uyarıyı 10 dakika sustur', onclick: sustur }, 'Sustur'));
+
+/* ---------- Odanın hâli: minik simge ve tek kelime ---------- */
+const HALK = { sakin: ['Sakin', 'Oda sakin'], ses: ['Sesli', 'Sesler çıkarıyor'], mizmiz: ['Mızmız', 'Mızmızlanıyor'], agliyor: ['Ağlıyor', 'Ağlıyor olabilir'] };
+const HALIK = { sus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 9.500-4.900M18 11v5l1.500 2H8M10.500 20.500a1.800 1.800 0 0 0 3 0M4 4l16 16"/></svg>', yan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7.500" r="3.500"/><path d="M3 20c0-4 2.500-6.500 6-6.500s6 2.500 6 6.500"/><circle cx="17.500" cy="12.500" r="2.200"/><path d="M21.500 20c0-2.300-1.500-3.800-4-3.800"/></svg>' };
+function halCip(ag) { const b = h('button', { type: 'button', class: 'cip halc', hidden: true, onclick: (e) => { e.stopPropagation(); if (agSusuk()) { agSusKoy(0); return bildir('Ağlama uyarısı yeniden açık.'); } const k = HALK[b.dataset.h]; if (k) bildir(b.dataset.e === 'yan' ? ham(`${T(k[1])}. ${T('Yanında biri görünüyor, uyarı çalmıyor.')}`) : k[1]); } }); b.yaz = (hal) => { b.hal_ = hal; halYaz(b, hal, ag && ag()); };
+  // Susturulunca ya da yanında biri görülünce sıradaki ses haberi beklenmez
+  const f = () => { if (b.hal_ !== undefined) b.yaz(b.hal_); }; agS.dinle.add(f); bagliyken(b, () => {}, 3000, () => agS.dinle.delete(f)); return b; }
+function halYaz(b, hal, a) {
+  const k = HALK[hal], e = !k ? '' : agSusuk() ? 'sus' : a && a.var_() && hal !== 'sakin' ? 'yan' : '', im = hal + e + ayar.dil; if (b.dataset.im === im) return; b.dataset.im = im; b.dataset.h = hal || ''; b.dataset.e = e; if (!k) return b.replaceChildren();
+  b.replaceChildren(h('i', {}), h('span', {}, k[0])); if (e) b.insertAdjacentHTML('beforeend', HALIK[e]); b.setAttribute('aria-label', T(k[1]) + (e === 'sus' ? '. ' + T('Uyarı susturuldu, açmak için dokun.') : e ? '. ' + T('Yanında biri görünüyor, uyarı çalmıyor.') : ''));
+}
+
+/* ===== TAŞINAN SİMGELER: alt yazı düğmesi ve odadaki pil =====
+   Parmakla istenen yere sürüklenir. Kenara itilince park eder: ince bir çentik kalır, dokununca çıkar, bırakılınca geri çekilir.
+   Evine (üst sıraya ya da panelin başlığına) bırakılınca eski sırasına döner. Yer, ekranın yönüne ve görünüme göre ayrı saklanır. */
+// Görüntünün ekranda gerçekten kapladığı yer (sığdırılmışken kenarlarda boşluk kalır)
+function gorRect(ekran) {
+  const v = [...ekran.querySelectorAll('video')].find((x) => x.offsetWidth), W = ekran.clientWidth, H = ekran.clientHeight; if (!v) return { x: 0, y: 0, w: W, h: H }; const s = getComputedStyle(v), e = ekran.getBoundingClientRect(), r = v.getBoundingClientRect();
+  const x0 = r.left - e.left, y0 = r.top - e.top; if (s.objectFit !== 'contain') return { x: x0, y: y0, w: r.width, h: r.height }; const o = (v.videoWidth || 16) / (v.videoHeight || 9), w = Math.min(r.width, r.height * o), h_ = w / o, p = s.objectPosition.split(' ').map((q) => (q.endsWith('%') ? parseFloat(q) / 100 : .5));
+  return { x: x0 + (r.width - w) * p[0], y: y0 + (r.height - h_) * (p[1] === undefined ? .5 : p[1]), w, h: h_ };
+}
+// yuva(): simgenin evi (kapsayıcı) ya da null; ilk(W, H, g): evi yoksa ilk yeri [x, y, 'sol'|'sag'|'']
+function simgeTasi(ekran, g, ad, { yuva = () => null, ilk = null } = {}) {
+  let s = null, golge = null, surT = 0, cikZ = null; const an = () => yerAnahtar(ekran), yer = () => (ayar[ad] || {})[an()], alt = () => { const p = (ekran.closest('.oda') || ekran).querySelector('.odap'), E = ekran.getBoundingClientRect(), r = p && p.offsetWidth ? p.getBoundingClientRect() : null; return r && r.left < E.right - 20 && r.top > E.top + E.height * .4 ? Math.min(E.height, r.top - E.top) : E.height; };
+  const yerles = () => {
+    if (s || !ekran.isConnected || !ekran.clientWidth) return; const y = yer(), ev = y ? null : yuva(), W = ekran.clientWidth, H = alt();
+    if (ev) { if (g.parentElement !== ev.kap) { if (ev.once) ev.once.before(g); else ev.kap.append(g); } g.classList.remove('serbest'); g.classList.add('yuvada'); delete g.dataset.park; for (const k of ['left', 'top', 'right', 'bottom', 'transform']) g.style[k] = ''; return; }
+    if (g.parentElement !== ekran) ekran.append(g); g.classList.remove('yuvada'); g.classList.add('serbest'); const q = y || ilk(W, H, g), p = q[2] || ''; if (p) { if (g.dataset.park !== p) g.dataset.park = p; } else if ('park' in g.dataset) delete g.dataset.park; const gw = g.offsetWidth, gh = g.offsetHeight, x = y ? q[0] * W : q[0], t = y ? q[1] * ekran.clientHeight : q[1];
+    Object.assign(g.style, { left: `${p === 'sol' ? 0 : p === 'sag' ? W - gw : arasi(x - gw / 2, 4, Math.max(4, W - gw - 4))}px`, top: `${arasi(t - gh / 2, 4, Math.max(4, H - gh - 4))}px`, right: 'auto', bottom: 'auto', transform: 'none' });
+  };
+  const yaz_ = (y) => { const l = { ...(ayar[ad] || {}) }; if (y) l[an()] = [Math.round(y[0] * 1000) / 1000, Math.round(y[1] * 1000) / 1000, ...(y[2] ? [y[2]] : [])]; else delete l[an()]; ayar[ad] = l; ayarKaydet(); yerles(); cakisCoz(ekran); }, icerde = (k, x, y, p = 8) => { const r = k.getBoundingClientRect(); return r.width > 0 && x > r.left - p && x < r.right + p && y > r.top - p && y < r.bottom + p; };
+  const cik = () => { clearTimeout(cikZ); g.classList.add('cikti'); yerles(); cikZ = setTimeout(() => { g.classList.remove('cikti'); yerles(); }, 4500); };
+  g.style.touchAction = 'none'; g.addEventListener('contextmenu', (e) => e.preventDefault());
+  g.addEventListener('pointerdown', (e) => { if (e.button || s) return; e.stopPropagation(); const r = g.getBoundingClientRect(); s = { id: e.pointerId, x: e.clientX, y: e.clientY, gx: r.left + r.width / 2, gy: r.top + r.height / 2, kay: false }; try { g.setPointerCapture(e.pointerId); } catch {} });
+  g.addEventListener('pointermove', (e) => {
+    if (!s || e.pointerId !== s.id) return; e.stopPropagation(); const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    // Sürüklenen bir kopyadır: simge hangi kutuda olursa olsun kesilmeden parmağı izler
+    if (!s.kay) { if (Math.hypot(dx, dy) < TASI_ESIK) return; s.kay = true; titret([12]); golge = g.cloneNode(true); golge.classList.add('simgol'); golge.classList.remove('yuvada', 'serbest', 'cikti'); delete golge.dataset.park; golge.removeAttribute('style'); (document.fullscreenElement || document.body).append(golge); g.classList.add('tasiniyor'); }
+    golge.style.left = `${s.gx + dx}px`; golge.style.top = `${s.gy + dy}px`;
+  });
+  const bitir = (e) => {
+    if (!s || e.pointerId !== s.id) return; e.stopPropagation(); const b = s, x = b.gx + e.clientX - b.x, y = b.gy + e.clientY - b.y; s = null; if (!b.kay) return; surT = Date.now(); const gw = golge.offsetWidth; golge.remove(); golge = null; g.classList.remove('tasiniyor', 'cikti'); if (e.type === 'pointercancel') return yerles();
+    const l = ayar[ad], son = l && l[an()]; if (son) { const k = { ...l }; delete k[an()]; ayar[ad] = k; } const ev = yuva(); if (son) ayar[ad] = l; if (ev && icerde(ev.alan || ev.kap, x, y)) return yaz_(null);
+    const E = ekran.getBoundingClientRect(); yaz_([arasi((x - E.left) / E.width, 0, 1), arasi((y - E.top) / E.height, 0, 1), x - gw / 2 - E.left < 3 ? 'sol' : E.right - x - gw / 2 < 3 ? 'sag' : '']);
+  };
+  g.addEventListener('pointerup', bitir); g.addEventListener('pointercancel', bitir);
+  g.addEventListener('click', (e) => { if (Date.now() - surT < 450) { e.stopImmediatePropagation(); e.preventDefault(); return; } if (g.dataset.park && !g.classList.contains('cikti')) { e.stopImmediatePropagation(); e.preventDefault(); cik(); } }, true);
+  g.addEventListener('keydown', (e) => { const y = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key]; if (!y) return; e.preventDefault(); const E = ekran.getBoundingClientRect(), r = g.getBoundingClientRect(); yaz_([arasi((r.left + r.width / 2 + y[0] - E.left) / E.width, 0, 1), arasi((r.top + r.height / 2 + y[1] - E.top) / E.height, 0, 1)]); g.focus(); });
+  const oda = ekran.closest('.oda'), yeni_ = () => requestAnimationFrame(yerles), ro = window.ResizeObserver && new ResizeObserver(yeni_); if (ro) { ro.observe(ekran); ro.observe(g); } if (oda && window.MutationObserver) new MutationObserver(yeni_).observe(oda, { attributes: true, attributeFilter: ['data-mod', 'class', 'data-sekme'] }); for (const v of ekran.querySelectorAll('video')) v.addEventListener('resize', yeni_);
+  dugmeYenile.add(yerles); bagliyken(ekran, () => {}, 3000, () => dugmeYenile.delete(yerles)); setTimeout(yerles, 0); return { yerles, basaDon: () => yaz_(null) };
+}
+// Alt yazı düğmesi: panel açıkken başlığında durur; görüntü sığdırılmışsa altındaki boşlukta, boşluk yoksa kenarda park eder
+function altYeri(ekran) {
+  const oda = ekran.closest('.oda'); return { yuva: () => { const b = oda && oda.dataset.mod === 'alt' && oda.querySelector('.odap>header'); return b && b.offsetWidth ? { kap: b, once: b.querySelector(':scope>.ikon') } : null; },
+    ilk: (W, H, g) => { const r = gorRect(ekran), n = 32, y = ekran.querySelector('.yazcubuk'), dip = y && y.offsetWidth ? Math.min(H, y.getBoundingClientRect().top - ekran.getBoundingClientRect().top) : H; if (dip - (r.y + r.h) >= n + 12) return [8 + n / 2, r.y + r.h + 8 + n / 2]; if (r.x >= n + 14) return [r.x / 2, H * .42]; return [0, H * .4, 'sol']; } };
 }
 
 /* ===== DIŞARIDAN İZLEME =====
