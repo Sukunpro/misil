@@ -1206,8 +1206,9 @@ svg.avt{border-radius:50%;overflow:hidden}
   addEventListener('unhandledrejection', function (e) { var r = e.reason; ekle((r && r.message) || r); });
   var bak = function () {
     var k = document.getElementById('kok'); if (!k || document.getElementById('nobetci')) return;
-    // İçerik var ama görünmüyor olabilir: yazı ve boy birlikte ölçülür
-    var q = k.getBoundingClientRect(), dolu = k.children.length > 0 && q.height > 40 && (k.innerText || '').trim().length > 10; if (dolu) return;
+    // Oda gibi sayfalar sabit konumludur, #kok'un boyu 0 kalır: çocukların boyuna da bakılır
+    var q = k.getBoundingClientRect(), boylu = function (e, d) { var r = e.getBoundingClientRect(); if (r.height > 40 && r.width > 40) return true; if (d < 4) for (var i = 0; i < e.children.length; i++) if (boylu(e.children[i], d + 1)) return true; return false; };
+    if (k.children.length && boylu(k, 0)) return;
     var en = false; try { en = (JSON.parse(localStorage.getItem('misil.ayar')) || {}).dil === 'en'; } catch (e) { ekle('ayar: ' + e.message); }
     var d = document.createElement('div'); d.id = 'nobetci'; d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:#1a1145;color:#fff;font:16px/1.5 system-ui,sans-serif;padding:28px 22px;box-sizing:border-box';
     var yaz = function (t, s) { var p = document.createElement('p'); p.textContent = t; p.style.cssText = 'margin:0 0 14px;overflow-wrap:anywhere;' + (s || ''); d.appendChild(p); };
@@ -4002,6 +4003,7 @@ const SOZLUK = {
   'Kayıtların yerinde duruyor. Yenilemek çoğu zaman yeter.': 'Your records are safe. Refreshing usually fixes it.',
   'Yenile': 'Refresh',
   'Bilgisayarda bazen açılışta boş kalan ekran düzeltildi.': 'Fixed the blank screen that sometimes appeared on a computer.',
+  'Yumurtada': 'In the egg',
   'Yakın hattan yaz': 'Write on the nearby line', 'Yakın hat kilidi görünsün': 'Show the nearby line lock',
   '{kim} yakında': '{kim} is nearby', 'Yakın hat bağlandı': 'Nearby line connected', 'bağlı': 'connected',
   'Yakın hat bağlanınca, hangi sayfada olursan ol, iki kalp birleşip kilitlenir. Yazış\'taki Yakın hat simgesi de hat açıkken kenetlenmiş bir kalp gibi atar': 'When the nearby line connects, two hearts join and lock, whichever page you are on. The Nearby line icon in Messages also beats like a joined heart while the line is open',
@@ -11892,8 +11894,8 @@ async function ynkFoto() {
 function ynkAsili() {
   const hal = h('small', { class: 'ynas' }); let son = '', bagli = false;
   const ciz = () => {
-    const b = hal.parentNode; if (!b) return; const d = ynmDurum(), yum = !ynkSt.yas && !d.uzak, k = JSON.stringify([d.h, d.t, d.r, d.s, d.ad, yum]); if (k === son) return; son = k;
-    b.dataset.h = d.h; b.classList.toggle('ynasb', !yum); b.querySelector('svg').outerHTML = yum ? kece('yuz') : ynkMinik(d.t, { r: d.r, s: d.s, hal: d.h }); b.querySelector('span').textContent = d.ad; hal.hidden = yum; hal.textContent = T(YNMHAL[d.h][0]);
+    const b = hal.parentNode; if (!b) return; const d = ynmDurum(), yum = ynkSt.yas <= 3 && !d.uzak, k = JSON.stringify([d.h, d.t, d.r, d.s, d.ad, yum]); if (k === son) return; son = k;
+    b.dataset.h = d.h; b.classList.add('ynasb'); b.querySelector('svg').outerHTML = yum ? ynkYum : ynkMinik(d.t, { r: d.r, s: d.s, hal: d.h }); b.querySelector('span').textContent = d.ad; hal.textContent = T(yum ? 'Yumurtada' : YNMHAL[d.h][0]);
   };
   setTimeout(ciz); const z = tekrarla(() => { if (hal.isConnected) { bagli = true; ciz(); } else if (bagli) zamanSil(z); }, 700); return hal;
 }
