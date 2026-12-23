@@ -3982,7 +3982,14 @@ const SOZLUK = {
   'Yankı artık görüyor: ön kameradan bebeğinin yüzünü bulur, gözleriyle onu izler, saklanır ve o bakarken fırlar. Yankı sayfasındaki telefon simgesinden ekranı karartabilirsin; istersen seçtiğin sürede kendiliğinden kararır. Ekran kapkarayken de görür, duyar ve karşılık verir. Oda karanlıksa evdeki Tapo\'nun gece görüşünden bakar. Yankı\'nın gördüğü kaydedilmez, telefondan çıkmaz': 'Yankı can see now: it finds your baby\'s face with the front camera, follows with its eyes, hides and pops out while your baby is looking. You can darken the screen from the phone icon on the Yankı page, or let it go dark by itself after the time you choose. With the screen fully dark it still sees, hears and answers. If the room is dark, it looks through the night vision of the Tapo camera at home. What Yankı sees is not recorded and never leaves the phone',
   'Yankı bebeğinin hâlini anlamaya çalışıyor: neşeli mi, sıkıldı mı, acıktı mı, uykusu mu geldi, gazı mı var, korktu mu? Sesine ve defterdeki saatlerine bakar, ona göre davranır. Yanılınca düzeltirsin; her cevabınla bebeğini biraz daha tanır. Tahmindir, sağlık ölçümü değildir': 'Yankı tries to read your baby\'s mood: happy, bored, hungry, sleepy, gassy or scared? It goes by the sounds and the times in your log, and acts to match. Correct it when it\'s wrong; every answer helps it know your baby better. It\'s a guess, not a health measurement',
 };
-const T = (m, p) => { let r = m; if (ayar.dil === 'en' && typeof m === 'string') { r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof r === 'function') r = r(p); } return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
+const ceviriDoldur = (r, p) => { if (typeof r === 'function') r = r(p); return p ? r.replace(/\{(\w+)\}/g, (a, k) => (k in p ? p[k] : a)) : r; };
+const T = (m, p) => {
+  let r = m; if (ayar.dil === 'en' && typeof m === 'string') r = Object.hasOwn(SOZLUK, m) ? SOZLUK[m] : (T.eksik.add(m), m); if (typeof m !== 'string') return r; r = ceviriDoldur(r, p);
+  if (r && !(ayar.dil !== 'en' && !p)) { T.iz.delete(r); T.iz.set(r, [m, p]); if (T.iz.size > 900) T.iz.delete(T.iz.keys().next().value); } return r;
+};
+T.iz = new Map(); // yazılan metnin aslı: başka dildeki telefona kendi dilinde gitsin diye
+// Ekrandaki bir metnin Türkçesi ve İngilizcesi. Aslı bilinmiyorsa (bebeğin adı, öğrenilen söz) ikisi de kendisidir
+const ikiDil = (s, d = 0) => { const k = T.iz.get(s) || [s]; if (d > 3 || typeof k[0] !== 'string') return [s, s]; const p = (i) => k[1] && Object.fromEntries(Object.entries(k[1]).map(([a, v]) => [a, typeof v === 'string' && v !== s ? ikiDil(v, d + 1)[i] : v])); return [ceviriDoldur(k[0], p(0)), Object.hasOwn(SOZLUK, k[0]) ? ceviriDoldur(SOZLUK[k[0]], p(1)) : ceviriDoldur(k[0], p(1))]; };
 T.eksik = new Set(); // denetim için: İngilizcede karşılığı bulunamayan metinler
 const ham = (m) => document.createTextNode(m); // kullanıcının yazdığı metin, çevrilmez
 
@@ -11759,9 +11766,12 @@ let ynkLogL = oku('misil.yankiLog', []); if (!Array.isArray(ynkLogL)) ynkLogL = 
 // Bekleme ve düğme cevapları günlüğe yazılmaz
 const YNKBOS = ['Seni dinliyor', 'Sessizce dinliyor', 'Uzaktan dinliyor', 'Hmm…', 'Kulaklarını açıyor', 'Kameraya bağlanıyor', 'Yankı kapalı', 'Seni gördü', 'Kota için ara verdi', 'Süresi doldu', 'Ay!', 'Gıdıklandı', 'Şimdi yalnızca dinliyor', 'İçeride biri var', 'İçinde kim var?', 'Nereye gitti?', 'Buradayım!', 'Yankı ara verdi', 'Merhaba kuzucuk', 'Oda karanlık, göremiyor', 'Evden uzakta mısın?', 'Dışarıdan dinleme kapalı', 'Hava bilgisi alınamadı', 'Şimdi sırası değil', 'Haber ulaştı', 'Bunu taklit etmez'];
 const ynkLog = () => { const g = new Date(); g.setHours(0, 0, 0, 0); g.setDate(g.getDate() - 1); return ynkLogL.filter((x) => x && +x.t >= g.getTime() && typeof x.a === 'string'); };
-function ynkLogla(a, b) {
-  if (ynkSt.lg === false || !a || YNKBOS.some((x) => T(x) === a) || /…$/.test(a)) return; const s = Date.now(), y = ynkLogL.slice(-6).find((x) => x.a === a && x.b === b && s - x.t < 6e5);
-  if (y) { y.n = (y.n || 1) + 1; y.t = s; ynkLogL.sort((p, q) => p.t - q.t); } else ynkLogL = [...ynkLog(), { t: s, a: a.slice(0, 80), b: b.slice(0, 100) }].slice(-80); yaz('misil.yankiLog', ynkLogL); for (const f of ynkLogDinle) f();
+// c: aynı satırın İngilizcesi [a, b]
+const ynkSatir = (x) => (ayar.dil === 'en' && Array.isArray(x.c) && typeof x.c[0] === 'string' ? { ...x, a: x.c[0], b: String(x.c[1] || '') } : x);
+function ynkLogla(a, b, c) {
+  if (!c) { const p = ikiDil(a), q = ikiDil(b); a = p[0]; b = q[0]; c = [p[1], q[1]]; }
+  if (ynkSt.lg === false || !a || YNKBOS.includes(a) || /…$/.test(a)) return; const s = Date.now(), y = ynkLogL.slice(-6).find((x) => x.a === a && x.b === b && s - x.t < 6e5);
+  if (y) { y.n = (y.n || 1) + 1; y.t = s; ynkLogL.sort((p, q) => p.t - q.t); } else ynkLogL = [...ynkLog(), { t: s, a: a.slice(0, 80), b: b.slice(0, 100), c: [c[0].slice(0, 80), c[1].slice(0, 100)] }].slice(-80); yaz('misil.yankiLog', ynkLogL); for (const f of ynkLogDinle) f();
 }
 const ynkLogDinle = new Set();
 // Yankı'nın yazısı değişince: balon, günlük ve odayı izleyen öteki telefonlar
@@ -11770,10 +11780,10 @@ function ynkAksiyon(a, b) {
   a = String(a || '').trim(); b = String(b || '').trim(); if (!a || !yankiSayfa || yankiSayfa.halNe() === 'kapali' || (a === ynkSon[0] && b === ynkSon[1] && Date.now() - ynkSon[2] < 1500)) return;
   ynkSon = [a, b, Date.now()]; ynkLogla(a, b); for (const m of ynmler) m.soz(a, b); ynkYay(a, b);
 }
-const ynkYay = (a = '', b = '') => { if (!evde() || !izleyenSayisi) return; ynkYolT = Date.now(); haberYolla({ is: 'ynk', h: yankiSayfa ? yankiSayfa.halNe() : 'kapali', a: a.slice(0, 80), b: b.slice(0, 100), t: ynkSt.tur, r: ynkSt.r, s: ynkSt.s, ad: ynkSt.ad }); };
+const ynkYay = (a = '', b = '') => { if (!evde() || !izleyenSayisi) return; ynkYolT = Date.now(); haberYolla({ is: 'ynk', h: yankiSayfa ? yankiSayfa.halNe() : 'kapali', a: ikiDil(a)[0].slice(0, 80), b: ikiDil(b)[0].slice(0, 100), ea: ikiDil(a)[1].slice(0, 80), eb: ikiDil(b)[1].slice(0, 100), t: ynkSt.tur, r: ynkSt.r, s: ynkSt.s, ad: ynkSt.ad }); };
 // Evdeki telefonun Yankı'sı, izleyen telefonda da görünür
 let ynkUzak = null;
-haberIs.ynk = (v, k) => { if (!izleyici || k.mis || odaV.misafir) return; ynkUzak = { h: Object.hasOwn(YNMHAL, String(v.h)) ? v.h : 'kapali', t: Object.hasOwn(TUR, String(v.t)) ? v.t : 'kaktus', r: YNKRNK.includes(v.r) ? v.r : 0, s: Object.hasOwn(YNKSAP, String(v.s)) ? v.s : 'yok', ad: metinSuz(v.ad, 14).trim(), z: Date.now() }; const a = metinSuz(v.a, 80), b = metinSuz(v.b, 100); if (a && ynkUzak.h !== 'kapali') { ynkLogla(a, b); for (const m of ynmler) m.soz(a, b); } for (const m of ynmler) m.ciz(); };
+haberIs.ynk = (v, k) => { if (!izleyici || k.mis || odaV.misafir) return; ynkUzak = { h: Object.hasOwn(YNMHAL, String(v.h)) ? v.h : 'kapali', t: Object.hasOwn(TUR, String(v.t)) ? v.t : 'kaktus', r: YNKRNK.includes(v.r) ? v.r : 0, s: Object.hasOwn(YNKSAP, String(v.s)) ? v.s : 'yok', ad: metinSuz(v.ad, 14).trim(), z: Date.now() }; const a = metinSuz(v.a, 80), b = metinSuz(v.b, 100); if (a && ynkUzak.h !== 'kapali') { const ea = metinSuz(v.ea, 80) || a, eb = metinSuz(v.eb, 100) || b, en = ayar.dil === 'en'; ynkLogla(a, b, [ea, eb]); for (const m of ynmler) m.soz(en ? ea : a, en ? eb : b); } for (const m of ynmler) m.ciz(); };
 let ynkHalSon = 'kapali'; tekrarla(() => { const n = yankiSayfa ? yankiSayfa.halNe() : 'kapali'; if (n !== ynkHalSon || (n !== 'kapali' && Date.now() - ynkYolT > 3e4)) { ynkHalSon = n; ynkYay(); } }, 2000);
 const ynmDurum = () => { const n = yankiSayfa ? yankiSayfa.halNe() : 'kapali'; if (n === 'kapali' && izleyici && ynkUzak && ynkUzak.h !== 'kapali' && Date.now() - ynkUzak.z < 9e4) return { ...ynkUzak, uzak: true, ad: ynkUzak.ad || 'Yankı' }; return { h: n, t: ynkSt.tur, r: ynkSt.r, s: ynkSt.s, ad: ynkAd() }; };
 /* ---------- Hayalet ---------- */
@@ -11863,7 +11873,7 @@ const YNDIK = { oyna: '<circle cx="16" cy="16" r="13" fill="#ffd978"/><path d="M
 const ynkKutu = (c = '#ff7fa6') => `<svg viewBox="0 0 150 150" aria-hidden="true"><path d="M22 66h106v66q0 8-8 8H30q-8 0-8-8z" fill="${c}"/><path d="M98 66h30v66q0 8-8 8H98z" fill="#0002"/><path d="M64 66h22v74H64z" fill="#ffe08a"/><g class="kp"><path d="M14 44h122q6 0 6 6v16q0 6-6 6H14q-6 0-6-6V50q0-6 6-6z" fill="${c}"/><path d="M14 44h122q6 0 6 6v4H8v-4q0-6 6-6z" fill="#fff5"/><path d="M64 44h22v28H64z" fill="#ffe08a"/><path d="M75 44C52 6 20 16 32 34 38 44 60 46 75 44ZM75 44C98 6 130 16 118 34 112 44 90 46 75 44Z" fill="none" stroke="#ffe08a" stroke-width="11" stroke-linejoin="round"/></g></svg>`;
 const ynkSapka = (k) => `<svg viewBox="-92 -66 184 110" aria-hidden="true">${YNKSAP[k][1] || '<circle cy="-10" r="34" fill="none" stroke="#cfc6ee" stroke-width="8"/><path d="M-24 14l48-48" stroke="#cfc6ee" stroke-width="8"/>'}</svg>`;
 const ynkKendi = (ek = {}) => (ynkSt.yas > 3 ? ynkMinik(ynkSt.tur, { r: ynkSt.r, s: ynkSt.s, ...ek }) : ynkYum), ynkTemaR = () => { const [, a, b] = YNKTEMA[ynkSt.te]; if (ynkSt.te !== 'gun') return [a, b]; return ynkGeceMi() ? ['#2a2163', '#5a4694'] : [a, b]; };
-function ynkLogListe(l) { return h('ol', { class: 'ynlog' }, l.map((x) => h('li', {}, h('time', {}, ham(tarih(x.t))), h('span', {}, h('b', {}, ham(x.a + (x.n > 1 ? ` ×${x.n}` : ''))), x.b && h('small', {}, ham(x.b)))))); }
+function ynkLogListe(l) { return h('ol', { class: 'ynlog' }, l.map(ynkSatir).map((x) => h('li', {}, h('time', {}, ham(tarih(x.t))), h('span', {}, h('b', {}, ham(x.a + (x.n > 1 ? ` ×${x.n}` : ''))), x.b && h('small', {}, ham(x.b)))))); }
 function ynkLogBol(l) { const g = new Date(); g.setHours(0, 0, 0, 0); const s = [...l].reverse(), b = s.filter((x) => x.t >= g.getTime()), d = s.filter((x) => x.t < g.getTime()); return [b.length && h('h4', {}, 'Bugün'), b.length && ynkLogListe(b), d.length && h('h4', {}, 'Dün'), d.length && ynkLogListe(d)].filter(Boolean); }
 sayfalar.yankim = (ilk) => {
   let sek = Object.hasOwn(YNDSEK, String(ilk)) ? ilk : ynkSt.hd ? 'sevgi' : 'susle', silS = false; const ic = h('div', { class: 'yndi' }), el = h('div', { class: 'ynd' }), hayB = h('button', { type: 'button', class: 'yndh', svg: YNMHYL, hidden: true, onclick: () => { ynkHayaletKoy(false); bildir(ham(T('{ad} odada yeniden görünüyor.', { ad: ynkAd() }))); } }, h('span')), bas = h('b', { class: 'yndb' });
@@ -11905,7 +11915,7 @@ sayfalar.yankim = (ilk) => {
 };
 /* ---------- Ana sayfadaki tek satır ---------- */
 function ynkSerit() {
-  if (odaV.misafir) return null; const b = h('button', { type: 'button', class: 'ynkser', hidden: true, onclick: () => git('yankim/kunye') }), ciz_ = () => { const x = ynkSt.lg !== false && ynkLog().pop(); b.hidden = !x; if (x) b.replaceChildren(h('i', { svg: ynkMinik(ynkSt.tur, { r: ynkSt.r, s: ynkSt.s, ek: false }) }), h('time', {}, ham(tarih(x.t))), h('span', {}, ham(x.a))); if (!b.isConnected && b.gordu) ynkLogDinle.delete(ciz_); b.gordu = b.isConnected; };
+  if (odaV.misafir) return null; const b = h('button', { type: 'button', class: 'ynkser', hidden: true, onclick: () => git('yankim/kunye') }), ciz_ = () => { const x = ynkSt.lg !== false && ynkLog().map(ynkSatir).pop(); b.hidden = !x; if (x) b.replaceChildren(h('i', { svg: ynkMinik(ynkSt.tur, { r: ynkSt.r, s: ynkSt.s, ek: false }) }), h('time', {}, ham(tarih(x.t))), h('span', {}, ham(x.a))); if (!b.isConnected && b.gordu) ynkLogDinle.delete(ciz_); b.gordu = b.isConnected; };
   ciz_(); for (const f of ynkLogDinle) if (f.sr) ynkLogDinle.delete(f); ciz_.sr = true; ynkLogDinle.add(ciz_); return b;
 }
 
