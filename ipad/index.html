@@ -6819,10 +6819,38 @@ function hizliSesBagla(b, s) {
 const TASI_ESIK = 9, dugmeYenile = new Set();
 // Yer, ekranın yönüne ve görünüme göre ayrı ayrı, görüntüye oranlı saklanır
 const yerAnahtar = (ekran) => `${innerWidth > innerHeight ? 'yatay' : 'dik'}-${(ekran.closest('.oda') || { dataset: {} }).dataset.mod || 'tam'}`;
+// Kullanıcının bu düzende eliyle koyduğu parça olduğu yerde kalır (üst üste bile binse); yalnız sohbet panelinin altında kesiliyorsa yukarı çıkar.
+// Hiç taşınmamış parça ise başka bir şeyin üstüne düşerse en yakın boş yere kayar; sığmıyorsa çubuk öbür yöne döner.
+const CAKIS = ['.minyon', '.yagmurla', '.yhkisa']; let cakisCalisiyor = false;
+function cakisCoz(ekran) {
+  if (cakisCalisiyor || !ekran.isConnected || ekran.querySelector('.tasiniyor')) return; const kok = ekran.closest('.oda') || ekran, E = ekran.getBoundingClientRect(), gorunur = (e) => e && !e.hidden && e.offsetWidth > 0; if (!E.width) return;
+  const kutu = (e) => { const r = e.getBoundingClientRect(); return [r.left - E.left, r.top - E.top, r.right - E.left, r.bottom - E.top]; };
+  const L = CAKIS.map((k) => ekran.querySelector(k)).filter((e) => gorunur(e) && e.hamYer); if (!L.length) return;
+  const engel = [...kok.querySelectorAll('.cipler>*,.ekler button,.kimler,.yazcubuk,.ccb,.kulak')].filter(gorunur).map(kutu), pn = kok.querySelector('.odap'), pr = gorunur(pn) ? kutu(pn) : null; let W = E.width, H = E.height;
+  if (pr && pr[0] < W - 20 && pr[2] > 20 && pr[1] > H * .4) H = Math.min(H, pr[1]);
+  const imza = () => JSON.stringify([W, H, engel.map((r) => r.map(Math.round)), L.map((e) => [e.className, e.offsetWidth, e.offsetHeight, e.style.left, e.style.top, e.dataset.duz])]); if (ekran.cakisImza === imza()) return;
+  cakisCalisiyor = true; try {
+    const yan = ekran.querySelector('.ynm'), y = gorunur(yan) && !yan.classList.contains('puf') ? [kutu(yan)] : [], dolu = [...engel], bin = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    // [uzaklık ya da çakışan alan, x, y]
+    const bul = (gw, gh, bx, by, l, enAz) => { let en = null; for (let j = 4; j <= Math.max(4, H - gh - 4); j += 5) for (let i = 4; i <= Math.max(4, W - gw - 4); i += 5) { const u = Math.hypot(i - bx, j - by); if (!enAz && en && u >= en[0]) continue; const q = [i - 3, j - 3, i + gw + 3, j + gh + 3]; let alan = Math.max(0, j + gh - H) * gw; for (const e of l) { alan += bin(q, e); if (alan && !enAz) break; } if (enAz) { const p = alan * 1e3 + u; if (!en || p < en[0]) en = [p, i, j]; } else if (!alan) en = [u, i, j]; } return en; };
+    const elle = (e) => !!(ayar[e.yerAd] || {})[yerAnahtar(ekran)]; for (const e of L.sort((a, b) => elle(b) - elle(a))) {
+      const duz = e.dataset.duz, cubuk = e.classList.contains('yagmurla'); if (cubuk) { const d = (ayar.yagDuz || {})[yerAnahtar(ekran)] || ''; if (duz !== d) e.dataset.duz = d; } e.hamYer();
+      const b = kutu(e); if (elle(e)) { if (b[3] > H - 4) e.style.top = `${Math.max(4, H - e.offsetHeight - 4)}px`; dolu.push(kutu(e)); continue; }
+      const rahat = b[0] >= 0 && b[1] >= 0 && b[2] <= W + 1 && b[3] <= H + 1 && !dolu.some((x) => bin([b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1], x));
+      if (!rahat) {
+        const dene = (enAz) => bul(e.offsetWidth, e.offsetHeight, b[0], b[1], enAz ? dolu : [...dolu, ...y], enAz) || (enAz ? null : bul(e.offsetWidth, e.offsetHeight, b[0], b[1], dolu)); let n = dene();
+        if (!n && cubuk) { const ilk = e.dataset.duz; e.dataset.duz = e.duzAl() === 'dik' ? 'yatay' : 'dik'; n = dene(); if (!n) e.dataset.duz = ilk; } n = n || dene(true);
+        if (n) Object.assign(e.style, { left: `${n[1]}px`, top: `${n[2]}px`, right: 'auto', bottom: 'auto', transform: 'none' });
+      }
+      dolu.push(kutu(e));
+    }
+    ekran.cakisImza = imza();
+  } finally { cakisCalisiyor = false; }
+}
 // ad: ayar'daki yer listesi. dokun(öğe): sürüklemeden bırakılınca. haric(öğe): sürüklemeyi başlatmayan düğmeler
 function tasinir(ekran, g, ad, { dokun = () => {}, bas = () => {}, haric = () => false } = {}) {
   const koy = (ox, oy) => { const w = ekran.clientWidth, y = ekran.clientHeight, gw = g.offsetWidth, gh = g.offsetHeight; if (!w || !gw) return; Object.assign(g.style, { left: `${arasi(ox * w - gw / 2, 4, Math.max(4, w - gw - 4))}px`, top: `${arasi(oy * y - gh / 2, 4, Math.max(4, y - gh - 4))}px`, right: 'auto', bottom: 'auto', transform: 'none' }); };
-  const yerles = () => { const y = (ayar[ad] || {})[yerAnahtar(ekran)]; if (y) koy(y[0], y[1]); else for (const k of ['left', 'top', 'right', 'bottom', 'transform']) g.style[k] = ''; };
+  const hamYer = () => { const y = (ayar[ad] || {})[yerAnahtar(ekran)]; if (y) koy(y[0], y[1]); else for (const k of ['left', 'top', 'right', 'bottom', 'transform']) g.style[k] = ''; }, yerles = () => { hamYer(); cakisCoz(ekran); }; g.hamYer = hamYer; g.yerAd = ad;
   const orta = () => { const r = ekran.getBoundingClientRect(), k = g.getBoundingClientRect(); return [(k.left + k.width / 2 - r.left) / r.width, (k.top + k.height / 2 - r.top) / r.height]; };
   const sakla = (y) => { const l = { ...(ayar[ad] || {}) }; if (y) l[yerAnahtar(ekran)] = y.map((n) => Math.round(n * 1000) / 1000); else delete l[yerAnahtar(ekran)]; ayar[ad] = l; ayarKaydet(); yerles(); };
   let s = null;
@@ -6843,7 +6871,7 @@ function tikSonra(f) { let bitti = false; const son = (e) => { if (bitti) return
 function yagmurTasi(ekran, g) {
   const tut = h('button', { type: 'button', class: 'yagtut', 'aria-label': 'Çubuğu taşı, dokununca ayarları aç' }); g.prepend(tut); let acildi = 0; const ac = () => { acildi = Date.now(); tikSonra(() => ekranDugmeleri(ekran)); };
   const t = tasinir(ekran, g, 'yagYer', { bas: (d) => { if (d && d.basti) d.basti(); }, dokun: (d) => { if (d === tut) ac(); else if (d.at) d.at(); } }); tut.addEventListener('click', () => { if (Date.now() - acildi > 900) ac(); });
-  const yenile = () => { if (!g.isConnected && g.cizildi) return void dugmeYenile.delete(yenile); g.cizildi = g.isConnected; const y = (ayar.yagDuz || {})[yerAnahtar(ekran)] || ''; if (g.dataset.duz !== y) g.dataset.duz = y; t.yerles(); };
+  const yenile = () => { if (!g.isConnected && g.cizildi) return void dugmeYenile.delete(yenile); g.cizildi = g.isConnected; const y = (ayar.yagDuz || {})[yerAnahtar(ekran)] || ''; if (g.dataset.duz !== y) g.dataset.duz = y; t.yerles(); }; tekrarla(function bak() { if (g.isConnected) cakisCoz(ekran); }, 700);
   g.duzAl = () => (getComputedStyle(g).flexDirection === 'column' ? 'dik' : 'yatay'); g.cevir = (v) => { const o = g.offsetWidth ? t.orta() : null; ayar.yagDuz = { ...(ayar.yagDuz || {}), [yerAnahtar(ekran)]: v }; yenile(); if (o) t.sakla(o); };
   g.basaDon = () => { const l = { ...(ayar.yagDuz || {}) }; delete l[yerAnahtar(ekran)]; ayar.yagDuz = l; t.sakla(null); yenile(); };
   dugmeYenile.add(yenile); if (window.ResizeObserver) new ResizeObserver(yenile).observe(ekran); const oda = ekran.closest('.oda'); if (oda && window.MutationObserver) new MutationObserver(yenile).observe(oda, { attributes: true, attributeFilter: ['data-mod'] }); requestAnimationFrame(yenile);
