@@ -1217,6 +1217,27 @@ svg.avt{border-radius:50%;overflow:hidden}
 .pill{display:grid;gap:6px} .pill button{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-align:left;min-height:52px;padding:7px 14px;border-radius:16px;background:var(--kutu);color:var(--murekkep)} .pill i{display:grid} .pill i svg{width:28px;height:28px} .pill span{display:grid;min-width:0;line-height:1.25} .pill small{opacity:.78;font-size:.82rem;font-weight:400} .pill button[aria-pressed=true]{background:var(--ana);color:var(--ana-yazi)}
 body[data-sayfa] .ev .ust:has(>.pile){gap:0} body[data-sayfa] .ev .ust:has(>.pile)>.ikon{width:37px;min-width:0;padding:0} body[data-sayfa] .ev .ust>.pile{margin-left:4px} @media (max-width:340px){body[data-sayfa] .ev .ust:has(>.pile)>.ikon{width:33px}} @media (max-width:359px){body[data-sayfa] .ev .ust:has(>.pile) h1{font-size:1.4rem}}
 .pilkart{width:min(252px,calc(100% - 16px));padding:9px 9px 9px} .pilkart header{padding:1px 30px 3px 5px;font-size:.9rem} .pilkart .pill{gap:3px} .pilkart .pill button{min-height:44px;padding:4px 10px;border-radius:13px;background:none;color:#fff;grid-template-columns:26px 1fr;gap:9px} .pilkart .pill button[aria-pressed=true]{background:rgb(255 255 255/.17);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3)} .pilkart .pill i svg{width:25px;height:25px} .pilkart .pill b{font-size:.9rem} .pilkart .pill small{font-size:.74rem;opacity:.85}
+.pile{position:relative} .pile .isi{position:absolute;left:-6px;right:-6px;bottom:-3px;text-align:center;font:700 11.5px/12px Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--murekkep)} .ikon.pile>svg.ip{width:31px;height:32px;overflow:visible;margin-top:-13px}
+.ip{overflow:visible} .ipd path{animation:ip-dal 2.4s steps(6) infinite} .ipd path:nth-child(2){animation-delay:-.8s} .ipd path:nth-child(3){animation-delay:-1.6s} .iph{animation:ip-kor 1.8s steps(5) infinite alternate} @keyframes ip-dal{0%{opacity:.3;transform:translateY(2px)}45%{opacity:1}100%{opacity:.3;transform:translateY(-2px)}} @keyframes ip-kor{from{opacity:.5}to{opacity:1}} @media (prefers-reduced-motion:reduce){.ip *{animation:none}}
+.cip.pilk:has(.isi){padding:0 8px 0 5px} .cip.pilk .isi{font:700 .76rem/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ir)} .cip.pilk svg.ip{width:23px;height:24px} .cip.pilk:has(.isi){grid-auto-flow:column;gap:3px} .cip.pilk.dar .isi{display:none}
+.srnm{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;display:grid;place-items:center;color:#1f86d6;background:#e6f6ff;box-shadow:0 0 0 3px #8fd6ff66,0 0 14px #58b8ff;animation:srn-kup .4s ease-out} .cip.pilk .srnm{left:19px} .srnm svg{width:21px!important;height:21px!important;animation:srn-don 2.4s linear infinite}
+@keyframes srn-don{to{transform:rotate(360deg)}} @keyframes srn-kup{from{opacity:0;transform:scale(.7)}60%{transform:scale(1.04)}} @keyframes srn-titre{0%,100%{transform:translateX(-1.4px) rotate(-.7deg)}50%{transform:translateX(1.4px) rotate(.7deg)}} @keyframes srn-gel{from{opacity:0;transform:translateY(14px)}} @keyframes srn-kar{from{transform:translateY(-40px) rotate(0)}to{transform:translate(18px,calc(100vh + 40px)) rotate(240deg)}} @keyframes srn-hab{from{opacity:0;transform:translate(-50%,-10px)}} @keyframes srn-nab{50%{opacity:.35}}
+.hsk.srnkart{width:min(292px,calc(100% - 16px));padding:11px;gap:8px;border-radius:22px;max-height:calc(100dvh - 20px);overflow-y:auto} .srnkart header{font-size:.95rem!important} .srnk{display:grid;gap:8px} .srnk small{color:#d9d0ff;font-size:.78rem;font-weight:500} .srnk p{margin:0}
+.srng{display:flex;align-items:center;gap:12px} .srnp svg{width:58px;height:60px;display:block} .srnu{display:flex;align-items:baseline;gap:8px} .srnd1{font:400 2rem/1 var(--baslik);font-variant-numeric:tabular-nums} .srnu b+b{color:var(--ir);font-size:.9rem} .srng small{display:flex;align-items:center;gap:6px;margin-top:5px} .srnv{width:7px;height:7px;border-radius:50%;background:#7fe0a8;animation:srn-nab 1.6s infinite}
+.srne{padding:8px 11px;border-radius:14px;background:#ffffff14} .srne p{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;font-variant-numeric:tabular-nums} .srne .art{color:#ffc46b} .srne .dus{color:#9be3ff} .srnq svg{width:100%;height:34px;display:block;margin-top:5px} .srnq polyline{stroke:var(--ir)}
+.srnbas{min-height:46px;padding:6px 14px;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:8px;color:#0d2b52;background:linear-gradient(#e9f8ff,#9fdcff);font:800 .95rem/1.15 Figtree,sans-serif;box-shadow:inset 0 1px 0 #fff,0 6px 18px #58b8ff52} .srnbas svg{width:20px;height:20px;flex:none}
+.srnl{display:flex;align-items:center;gap:10px;padding:3px 4px 3px 11px;border-radius:14px;background:#ffffff14} .srnl>span{flex:1;min-width:0;display:grid;line-height:1.25} .srnl b{font-size:.86rem} .srnl small{font-size:.78rem;opacity:.85;font-weight:500} .pilayar .srnl{background:var(--kutu);padding:7px 8px 7px 14px;border-radius:16px;color:var(--murekkep)} .pilayar .srnl b{font-size:1rem} .pilayar .srnl small{font-size:.82rem}
+.srnw{flex:none;position:relative;width:52px;height:44px;min-width:0;min-height:0;padding:0;background:none;border-radius:14px} .srnw::before{content:'';position:absolute;inset:9px 4px;border-radius:13px;background:#8d86b0;transition:background .2s} .srnw::after{content:'';position:absolute;left:7px;top:12px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s} .srnw[aria-checked=true]::before{background:#2486d3} .srnw[aria-checked=true]::after{transform:translateX(18px)}
+.srnkart .pill{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#0000003d} .srnkart .pill button{grid-template-columns:1fr;justify-items:center;text-align:center;padding:4px 2px} .srnkart .pill i,.srnkart .pill small{display:none} .srnkart .pill b{font-size:.82rem}
+.srnh{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 68px);transform:translateX(-50%);z-index:62;width:max-content;max-width:calc(100% - 32px);padding:8px 15px 8px 9px;border-radius:22px;display:flex;align-items:center;gap:10px;color:#12264d;background:linear-gradient(#f7fcff,#dff2ff);box-shadow:inset 0 0 0 1px #fff,0 8px 24px #06183d59;animation:srn-hab .35s ease-out} body.odali .srnh{top:calc(max(10px,env(safe-area-inset-top)) + 92px)} .srnh i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#1f6fb8;background:#cbeaff} .srnh svg{width:18px;height:18px} .srnh span{display:grid;line-height:1.25;font-size:.9rem} .srnh small{font-size:.82rem;font-weight:500}
+.srnd{position:fixed;inset:0;z-index:90;overflow:hidden;color:#fff;background:linear-gradient(#cfeeff66,#5fa8e07a 45%,#0c2a5ec2);-webkit-backdrop-filter:blur(5px) saturate(.75);backdrop-filter:blur(5px) saturate(.75);transition:opacity .8s;animation:none} .srnd.erit{opacity:0} .srnd canvas{position:absolute;inset:0;width:100%;height:100%} .srnkr{position:absolute;top:0;opacity:.85;animation:srn-kar 6s linear infinite} .srnkr svg{width:100%;height:100%;display:block}
+.srno{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px} .srnb{position:relative;width:206px;height:226px;flex:0 1 auto;animation:srn-kup .6s ease-out} .srnb>i{position:absolute;inset:0} .srnb>i svg{width:100%;height:100%;display:block} .srnb .srny{inset:20px 33px} .srnb .srny svg{overflow:visible} .srnb.titre .srny{animation:srn-titre .13s linear infinite}
+.srno h2{margin:0;font:400 1.65rem/1.2 var(--baslik);color:#fff;text-shadow:0 2px 14px #06204cb3} .srno ul{list-style:none;margin:0;padding:13px 17px;width:min(276px,100%);box-sizing:border-box;border-radius:20px;background:#0b2350c7;box-shadow:inset 0 0 0 1px #ffffff40;display:grid;gap:9px;font-weight:600;font-size:.92rem} .srno li{display:flex;align-items:center;gap:10px;opacity:.65} .srno li i{flex:none;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid #ffffff59} .srno .sur,.srno .bit{opacity:1} .srno .sur i{border-top-color:#fff;animation:srn-don .8s linear infinite} .srno .bit i{border-color:#7fe0a8;background:#7fe0a8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2350' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.srns{position:fixed;left:14px;right:14px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:64;max-width:430px;margin:0 auto;box-sizing:border-box;padding:16px;border-radius:26px;display:grid;gap:12px;color:#12264d;background:linear-gradient(#f7fcff,#dff2ff);box-shadow:inset 0 0 0 1.5px #fff,0 18px 46px #06183d80;animation:srn-gel .45s ease-out;max-height:calc(100dvh - 24px);overflow-y:auto} .srns header{display:flex;align-items:center;justify-content:space-between;gap:8px} .srns h2{margin:0;font:400 1.4rem/1.2 var(--baslik);color:inherit} .srnx{width:44px;height:44px;min-width:0;min-height:0;margin:-9px;padding:0;background:none;color:#3f5682;display:grid;place-items:center} .srnx svg{width:17px;height:17px}
+.srnf{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;padding:10px 14px;border-radius:18px;background:#ffffffb8} .srnf span{display:grid} .srnf span:last-child{text-align:right} .srnf small{font-size:.82rem;color:#465a83;font-weight:500} .srnf b{font:400 1.95rem/1.15 var(--baslik);font-variant-numeric:tabular-nums} .srna{color:#a34a08} .srnz{color:#0b62ac} .srnf svg{width:24px;height:24px;color:#6b83b3;display:block} .srns p{margin:0} .srnt{display:grid;gap:6px} .srnt p{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.92rem} .srnt .say{font-variant-numeric:tabular-nums} .srnc{height:7px;border-radius:4px;background:#b9d8ee;overflow:hidden} .srnc i{display:block;height:100%;width:0;border-radius:4px;background:#1f86d6;transition:width .9s linear}
+.srnr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding-top:10px;border-top:1px solid #b9d5ea;font-size:.92rem} .srnr b{color:#0a6b3d} .srnn{font-size:.82rem;color:#40547d}
+@media (max-height:480px){.srno{flex-direction:row;flex-wrap:wrap;gap:8px 26px;align-content:center} .srnb{width:140px;height:154px} .srnb .srny{inset:14px 22px} .srno h2{width:100%;text-align:center;font-size:1.3rem;order:-1} .srns{bottom:10px}}
+@media (prefers-reduced-motion:reduce){.srnh,.srns,.srnb,.srnm,.srnm svg{animation:none}} body.pip .srnh,body.pip .srnd,body.pip .srns{display:none}
 .cip.pilk{position:relative;padding:0 7px;min-width:0;display:grid;place-items:center} .cip.pilk svg{width:22px;height:22px;display:block} .cip.pilk::before{content:'';position:absolute;inset:-7px -4px} html[data-pilk=g] .cip.pilk{display:none}
 html[data-pil=denge] .ekran *,html[data-pil=tasarruf] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .hsr{display:grid;grid-template-columns:36px 1fr 62px;grid-template-rows:auto auto;column-gap:9px;align-items:center} .hsk .hsb{grid-row:1/3;position:relative;width:36px;height:36px;min-width:0;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;color:#1b1145;background:linear-gradient(#e6deff,#a08cf0)} .hsk .hsb svg{width:19px;height:19px} .hsk .hsb::before{content:'';position:absolute;inset:-4px}
@@ -4178,6 +4199,49 @@ const SOZLUK = {
   'Telefon daha az ısınır: Yankı oda sessizken söz tanımayı bırakır, kimse yokken kamerayı dinlendirir, süsler dokunulmayınca durur.': 'The phone runs cooler: Yankı stops recognising speech while the room is quiet, rests the camera when nobody is there, and decorations stop when you don\'t touch the screen.',
   'Gözleri dinleniyor': 'Resting its eyes',
   'Ses gelince ya da dokununca yine bakar': 'Looks again when it hears you or you touch the screen',
+  'Pil ve ısı': 'Battery and heat',
+  'Normal': 'Normal',
+  'Isınmış': 'Warm',
+  'Sıcak': 'Hot',
+  '{n}° serinledi': 'Cooled by {n}°',
+  '{a}° idi, şimdi {b}°': 'It was {a}°, now {b}°',
+  'Şarjdayken telefon zor serinler.': 'A phone cools slowly while charging.',
+  'Kılıfı çıkarmak ve parlaklığı kısmak yardımcı olur.': 'Taking off the case and dimming the screen helps.',
+  'Isı aynı kaldı: {n}°': 'Same temperature: {n}°',
+  'Isı {n}° arttı': '{n}° warmer',
+  'Kendiliğinden serinletildi': 'Cooled automatically',
+  '{n} MB RAM boşaldı, ısı ölçülüyor': '{n} MB of RAM freed, measuring heat',
+  'Yük azaltıldı, ısı ölçülüyor': 'Load reduced, measuring heat',
+  'Telefonun ısısı okunamadı.': 'Could not read the phone temperature.',
+  'RAM boşaltılıyor': 'Freeing RAM',
+  'Kamera ve çizimler dinleniyor': 'Resting the camera and drawings',
+  'Isı ölçülüyor': 'Measuring heat',
+  'Serinletiliyor': 'Cooling',
+  'Donuyoruz, brrr': 'Freezing, brrr',
+  'Serinletme sonucu': 'Cooling result',
+  'Basınca': 'When tapped',
+  'Şimdi, anlık': 'Now, live',
+  'Kapatsan da ölçüm sürer. Ağlama uyarısı ve aramalar bu sırada da çalışır.': 'Measuring goes on if you close this. Cry alerts and calls keep working.',
+  'Mishil hafifledi': 'Mishil is lighter',
+  '2 dakikalık ölçüm bitti': 'The 2 minute check is done',
+  'Fark 2 dakikada belli olur': 'The change shows in 2 minutes',
+  'Boş RAM {a} GB, şimdi {b} GB': 'Free RAM {a} GB, now {b} GB',
+  'Boşaltacak artık yoktu': 'Nothing left to free',
+  '{n} MB RAM boşaldı': '{n} MB of RAM freed',
+  'Oto serinlet': 'Auto cool',
+  '10 dakikada bir, ısındıysa': 'Every 10 minutes, if warm',
+  'Kapalı, yalnız sen basınca': 'Off, only when you tap',
+  'Pilin ısısı, anlık': 'Battery temperature, live',
+  'Serinlet ve RAM boşalt': 'Cool down and free RAM',
+  '2 dk önce {a}°, şimdi {b}°': '2 min ago {a}°, now {b}°',
+  '2 dakika sonra farkı da yazar': 'Shows the change after 2 minutes',
+  'Serinletme sesi': 'Cooling sound',
+  'Bebek uyurken çalmaz, yalnız titrer': 'Silent while baby sleeps, only vibrates',
+  'Kapalı, yalnız titrer': 'Off, only vibrates',
+  'Isıyı görmek ve serinletmek için yeni APK\'yı (2.9.17) kur.': 'Install the new APK (2.9.17) to see the heat and cool down.',
+  'Pil simgesi telefonun ısısını gösterir: serinken buz mavisi, ısınınca kor gibi parlar. Dokununca derece, iki dakikalık fark ve Serinlet düğmesi açılır.': 'The battery icon shows how warm the phone is: ice blue when cool, glowing like embers when hot. Tap it for the temperature, the change over two minutes and the Cool down button.',
+  'Serinlet: Mishil kendi yükünü azaltır, RAM boşaltır, sonra gerçek farkı yazar. Oto serinlet 10 dakikada bir bakar, istersen kapat.': 'Cool down: Mishil lightens its own load, frees RAM, then shows the real change. Auto cool checks every 10 minutes; you can turn it off.',
+  'Isı ölçümü ve Serinlet için yeni APK gerekir (2.9.17).': 'The temperature and Cool down need the new APK (2.9.17).',
   'Yakın hattan yaz': 'Write on the nearby line', 'Yakın hat kilidi görünsün': 'Show the nearby line lock',
   '{kim} yakında': '{kim} is nearby', 'Yakın hat bağlandı': 'Nearby line connected', 'bağlı': 'connected',
   'Yakın hat bağlanınca, hangi sayfada olursan ol, iki kalp birleşip kilitlenir. Yazış\'taki Yakın hat simgesi de hat açıkken kenetlenmiş bir kalp gibi atar': 'When the nearby line connects, two hearts join and lock, whichever page you are on. The Nearby line icon in Messages also beats like a joined heart while the line is open',
@@ -4230,12 +4294,14 @@ function calanAdi(c) {
    Üç kademe: tam, dengeli, tasarruf. Yalnız bu cihaz için geçerlidir. Süsü, çizim hızını, Yankı'nın gözünü ve kamera kalitesini kısar.
    Ağlama algısına, uyarılara, nöbete, aramalara ve seslere dokunmaz. */
 const PILMOD = { tam: ['Tam', 'Her şey açık, en iyi görüntü'], denge: ['Dengeli', 'Süsler kısa oynar, sonra durur'], tasarruf: ['Tasarruf', 'Animasyon yok, görüntü sade'] }, PILSIRA = Object.keys(PILMOD);
-const pilNo = () => Math.max(0, PILSIRA.indexOf(ayar.pilMod)), pilDinle = new Set();
+// serinBit: "Serinlet"ten sonraki iki dakika Tam mod da Dengeli gibi davranır
+let serinBit = 0;
+const pilAna = () => Math.max(0, PILSIRA.indexOf(ayar.pilMod)), pilNo = () => Math.max(pilAna(), serinBit > Date.now() ? 1 : 0), pilDinle = new Set();
 // Çizimler arası süre (ms): Yankı kıpırdarken, bir süredir dokunulmamışken ve uyurken
 const pilKare = (durgun) => [[33, 50, 66], [50, 66, 100], [80, 100, 160]][pilNo()][durgun], pilKulak = () => [240, 360, 480][pilNo()];
 // Bebeğin yanındaki telefonun kamerası
 const pilKamera = () => { const [w, y, f] = [[1280, 720, 15], [960, 540, 15], [640, 360, 10]][pilNo()]; return { width: { ideal: w }, height: { ideal: y }, frameRate: { ideal: f, max: pilNo() === 2 ? 12 : 24 } }; };
-const pilIkon = (n = pilNo()) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round"><rect x="2.500" y="7" width="16.500" height="10" rx="3"/><path d="M21.500 10.500v3"/><rect x="5" y="9.500" width="${[11.5, 6, 2.6][n]}" height="5" rx="1.200" fill="${['currentColor', '#e3a63a', '#3fb27a'][n]}" stroke="none"/></svg>`;
+const pilIkon = (n = pilAna()) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round"><rect x="2.500" y="7" width="16.500" height="10" rx="3"/><path d="M21.500 10.500v3"/><rect x="5" y="9.500" width="${[11.5, 6, 2.6][n]}" height="5" rx="1.200" fill="${['currentColor', '#e3a63a', '#3fb27a'][n]}" stroke="none"/></svg>`;
 
 /* Sonsuz süs animasyonları: dengelide birkaç saniye oynar, tasarrufta ilk turda durur. Bir şey haber verenler (kayıt, arama, konuşma, bekleme) sürer */
 const PILSUR = '.kirmizi,.doner,#ariyor,.oyagla,.kyb,.cevb,.yhcnok,.yznok,.tldug,.konus,.tldalga,.tleq,.kayitta,.cdg.acik,.cdt,[data-cd=video],.opiz,.bul,.soruB,.ynbek,#goster,.oyunk,.oyic,.boyaa', pilSus = new Set(); let pilZ = 0;
@@ -4265,10 +4331,13 @@ for (const o of ['pointerdown', 'keydown']) addEventListener(o, () => { if (susD
 
 function pilKoy() { document.documentElement.dataset.pil = PILSIRA[pilNo()]; document.documentElement.dataset.pilk = ayar.pilGizle ? 'g' : ''; }
 pilKoy();
-function pilSec(k) {
-  if (susDur) susAc();
-  if (!PILMOD[k] || k === PILSIRA[pilNo()]) return; const once = pilNo(); ayar.pilMod = k; ayarKaydet(); pilKoy(); hareketUygula();
+// Kademe değişti: süsler ve görünüm yeni kademeye uyar
+function pilUygula() {
+  if (susDur) susAc(); pilKoy(); hareketUygula();
   for (const a of pilSus) if (a.effect && a.effect.target.isConnected) { a.effect.updateTiming({ iterations: Infinity }); a.play(); } pilSus.clear(); pilTara();
+}
+function pilSec(k) {
+  if (!PILMOD[k] || k === PILSIRA[pilAna()]) return; const once = pilNo(); ayar.pilMod = k; ayarKaydet(); pilUygula();
   // Kamera: yalnız kalite Otomatik iken ve kayıt sürmüyorken değişir
   if ((once === 2) !== (pilNo() === 2) && tapo.kalite === 'oto' && tapo.secilen === 'yuksek' && tapo.hal === 'canli' && !tapo.sesli && !tapoKayit.acik) tapoBagla().catch(tapoKoptu);
   if (akis && !akis.tapo) for (const t of akis.getVideoTracks()) t.applyConstraints(pilKamera()).catch(() => {});
@@ -4287,15 +4356,15 @@ function pilKarart() {
 setInterval(() => { pilKarart(); susTik(); }, 1000);
 
 /* ---------- Seçim: Ayarlar'daki kart ve hızlı kart ---------- */
-const pilSatir = (bitti) => { const k = h('div', { class: 'pill', role: 'group', 'aria-label': 'Pil modu' }), ciz = () => k.replaceChildren(...PILSIRA.map((m, i) => h('button', { type: 'button', 'data-m': m, 'aria-pressed': String(i === pilNo()), onclick: () => { pilSec(m); if (bitti) bitti(); } }, h('i', { svg: pilIkon(i) }), h('span', {}, h('b', {}, PILMOD[m][0]), h('small', {}, PILMOD[m][1]))))); ciz(); k.ciz = ciz; return k; };
+const pilSatir = (bitti) => { const k = h('div', { class: 'pill', role: 'group', 'aria-label': 'Pil modu' }), ciz = () => k.replaceChildren(...PILSIRA.map((m, i) => h('button', { type: 'button', 'data-m': m, 'aria-pressed': String(i === pilAna()), onclick: () => { pilSec(m); if (bitti) bitti(); } }, h('i', { svg: pilIkon(i) }), h('span', {}, h('b', {}, PILMOD[m][0]), h('small', {}, PILMOD[m][1]))))); ciz(); k.ciz = ciz; return k; };
 function pilAyar() {
   const k = pilSatir(), f = () => { if (k.isConnected) k.ciz(); else pilDinle.delete(f); }; pilDinle.add(f);
-  return h('div', { class: 'yigin pilayar' }, k, h('p', { class: 'soluk kucuk' }, 'Dengeli: Yankı daha seyrek çizilir, buzlu cam görünümü kalkar. Tasarruf: ayrıca kamera Otomatik ise düşük kaliteye iner, Yankı’nın gözü kapanır, sesli komutlar tek dilde çalışır ve 3 dakika dokunmazsan ekran kararır.'), h('p', { class: 'soluk kucuk' }, 'Ağlama uyarısı, gece nöbeti, aramalar ve sesler üç modda da aynıdır. Seçim yalnızca bu telefonda geçerlidir.'));
+  return h('div', { class: 'yigin pilayar' }, k, SERIN && serinOtoSatir(), SERIN && serinAnahtar('Serinletme sesi', (v) => (v ? 'Bebek uyurken çalmaz, yalnız titrer' : 'Kapalı, yalnız titrer'), 'serinSes'), h('p', { class: 'soluk kucuk' }, 'Dengeli: Yankı daha seyrek çizilir, buzlu cam görünümü kalkar. Tasarruf: ayrıca kamera Otomatik ise düşük kaliteye iner, Yankı’nın gözü kapanır, sesli komutlar tek dilde çalışır ve 3 dakika dokunmazsan ekran kararır.'), h('p', { class: 'soluk kucuk' }, 'Ağlama uyarısı, gece nöbeti, aramalar ve sesler üç modda da aynıdır. Seçim yalnızca bu telefonda geçerlidir.'));
 }
 let pilKartKapat = null;
 function pilKart(btn) {
   if (pilKartKapat) return pilKartKapat(); const kap = btn.closest('.oda') || document.body; let gecmis = true;
-  const el = h('div', { class: 'hsk pilkart', role: 'dialog', 'aria-label': 'Pil modu' }, h('header', {}, h('b', {}, 'Pil modu')), pilSatir(() => kapat()), h('button', { type: 'button', class: 'hsx', 'aria-label': 'Kapat', svg: IKON.kapat, onclick: () => kapat() }));
+  const el = h('div', { class: 'hsk pilkart' + (SERIN ? ' srnkart' : ''), role: 'dialog', 'aria-label': SERIN ? 'Pil ve ısı' : 'Pil modu' }, h('header', {}, h('b', {}, SERIN ? 'Pil ve ısı' : 'Pil modu')), SERIN && serinBlok(() => { const g = gecmis; gecmis = false; kapat(); serinDon(g); }), pilSatir(() => kapat()), YERLI && !SERIN && h('p', { class: 'soluk kucuk' }, 'Isıyı görmek ve serinletmek için yeni APK\'yı (2.9.17) kur.'), h('button', { type: 'button', class: 'hsx', 'aria-label': 'Kapat', svg: IKON.kapat, onclick: () => kapat() }));
   for (const o of ['pointerdown', 'pointerup', 'click', 'touchstart', 'wheel']) el.addEventListener(o, (e) => e.stopPropagation());
   const dis = (e) => { if (!el.contains(e.target) && !btn.contains(e.target)) kapat(); }, pop = () => { gecmis = false; kapat(); }, tus = (e) => { if (e.key === 'Escape') kapat(); };
   const kapat = () => { if (!pilKartKapat) return; pilKartKapat = null; el.remove(); btn.setAttribute('aria-expanded', 'false'); removeEventListener('pointerdown', dis, true); removeEventListener('popstate', pop); removeEventListener('keydown', tus); removeEventListener('resize', yer); if (gecmis) history.back(); };
@@ -4304,14 +4373,20 @@ function pilKart(btn) {
 }
 // Kısayol simgesi: ana sayfada ve odada
 function pilDugme(sinif) {
-  const b = h('button', { type: 'button', class: sinif, 'aria-haspopup': 'dialog', onclick: (e) => { e.stopPropagation(); pilKart(b); } }), ciz = () => { b.innerHTML = pilIkon(); b.setAttribute('aria-label', T('Pil modu: {m}', { m: T(PILMOD[PILSIRA[pilNo()]][0]) })); }; ciz();
+  const b = h('button', { type: 'button', class: sinif, 'aria-haspopup': 'dialog', onclick: (e) => { e.stopPropagation(); pilKart(b); } }), ciz = () => {
+    const s = SERIN && isiD.s, im = pilAna() + (s ? isiY(s.t) + isiSicak(s) : ''); if (im === son) return; son = im; const k = s ? isiSicak(s) + '-' + pilAna() : pilAna(); if (k !== cz) { cz = k; b.innerHTML = s ? isiPil(isiSicak(s), pilAna() === 2) : pilIkon(); } if (s) { let i = b.querySelector('.isi'); if (!i) b.append(i = h('span', { class: 'isi' })); i.textContent = isiY(s.t) + '°'; b.style.setProperty('--ir', isiRenk(s)); }
+    b.setAttribute('aria-label', T('Pil modu: {m}', { m: T(PILMOD[PILSIRA[pilAna()]][0]) }) + (s ? ', ' + isiY(s.t) + '°' : ''));
+  }; let son = '', cz = ''; ciz();
   for (const x of [...pilDinle]) if (x.el && !x.el.isConnected && Date.now() - x.t > 4000) pilDinle.delete(x); // eski sayfaların düğmeleri birikmesin
-  const f = () => { if (b.isConnected) ciz(); }; f.el = b; f.t = Date.now(); pilDinle.add(f); return b;
+  const f = () => { if (b.isConnected) ciz(); }; f.el = b; f.t = Date.now(); pilDinle.add(f);
+  // Odadaki üst sıra dolarsa derece yazısı çekilir, simge kalır; sıra ikiye bölünmesin
+  if (SERIN && b.classList.contains('cip')) setTimeout(() => { const k = b.parentElement; if (!k) return; const ilk = k.firstElementChild, bak = () => { b.classList.remove('dar'); if (b.offsetTop > ilk.offsetTop + ilk.offsetHeight / 2) b.classList.add('dar'); }, ro = new ResizeObserver(bak); for (const x of k.children) if (x !== b) ro.observe(x); ro.observe(k); }, 0);
+  return b;
 }
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.16'; // her sürümde build.gradle ile birlikte artar
+const SURUM_NO = '2.9.17'; // her sürümde build.gradle ile birlikte artar
 const SURUM = 'telefon'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -7600,6 +7675,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.17', ['Pil simgesi telefonun ısısını gösterir: serinken buz mavisi, ısınınca kor gibi parlar. Dokununca derece, iki dakikalık fark ve Serinlet düğmesi açılır.', 'Serinlet: Mishil kendi yükünü azaltır, RAM boşaltır, sonra gerçek farkı yazar. Oto serinlet 10 dakikada bir bakar, istersen kapat.', 'Isı ölçümü ve Serinlet için yeni APK gerekir (2.9.17).']],
   ['2.9.16', ['Telefon daha az ısınır: Yankı oda sessizken söz tanımayı bırakır, kimse yokken kamerayı dinlendirir, süsler dokunulmayınca durur.', 'Odadaki yazı kutusu, hoparlör ve mikrofon düğmeleri küçüldü, üstteki simgelerle aynı boyda.', 'Pil modu: Tam, Dengeli ya da Tasarruf. Ana sayfadaki ve odadaki pil simgesine dokunup seçersin. Ağlama uyarısı üçünde de aynı çalışır.', 'Yankı sesle açılıp kapanır: “Yankı aktifleş”, “Yankı dinle”, “Yankı pasifleş”, İngilizcesi de olur. Yankı sayfasındaki ? düğmesi bütün komutları gösterir.', 'Yankı artık kendiliğinden kapanmıyor: kamera ya da internet kopunca bekler, gelince sürer. Mishil yeniden açılınca da kaldığı hâlden devam eder.', 'Görüntünün üstündeki sohbette fotoğraflar küçük resim olarak görünür. Dokununca büyür, oradan galeriye kaydedilir. Dosya ve konuma da dokunulur.', 'Kodlar sayfası: kod üretirken izinleri tek tek işaretlersin. Kendine tam yetkili, başkasına sınırlı kod. İzinleri sonradan değiştirince kod aynı kalır.', 'Kendi bilgisayarından bakarken Yankı uyuyor görünmüyor: evdeki gerçek hâli ve yaptıkları orada da görünür.', 'Odadaki ses kartında oda ve mikrofon için ayrı "Sustur" düğmesi var.', 'Odadaki ses çubuğunu sıfıra çekip yeniden açınca odanın sesi ya da mikrofonun neredeyse duyulmaz kalıyordu; düzeltildi.']],
   ['2.9.15', ['Odadaki ses simgesine dokununca odanın sesi ve mikrofonun kısılır, yükselir ya da kapanır. Uzun basınca oda doğrudan susar.', 'Bilgisayarda bazen açılışta boş kalan ekran düzeltildi.', 'Yankı artık odada: minik hâli gezer, öğrenirken büyüteçle bakar, kapalıyken uyur. Dokununca kartı açılır; boyutu, görünürlüğü ve hayalet modu orada.', 'Yankı\'nın dünyası: yeni karakterler, renkler, şapkalar, temalar ve künyesi. Sevgi verdikçe büyür, kutularından sürpriz çıkar.', 'Söyledikleri odada balonda belirir, sonra ana sayfadaki günlükte durur. Her telefon kendi dilinde görür.', '“Yankı, fotoğraf çek” deyince iki kare çeker. İstersen kapatırsın.', 'Yankı artık siz kapatana kadar çalışır: başka sayfaya geçince ve telefon kilitliyken de sürer. Saat simgesinden süre seçilir ya da gün ve saat programı kurulur', 'Yankı\'nın üç hâli var: Aktif dinler ve konuşur, Öğreniyor hiç ses çıkarmadan dinler, Kapalı durur. Hâli değişince kameradan söyler; bebek uyurken fısıldar ya da yalnızca yazar', 'Öpücük ve Ritim sayfaları, titreşmeyen bilgisayar ve tablette en iyi telefonda çalıştığını küçük bir notla söyler', 'Ayarlar\'da yeni İnternet kullanımı sayfası: Mishil\'in hangi özelliği bugün, son 7 ya da 30 günde ne kadar harcadı, mobil ve Wi-Fi ayrı ayrı görünür. Ayarlar düğmesi artık bir çark', 'Yankı evden uzaktayken de Tapo kameradan dinleyip öğrenir, telefon kilitliyken de: Yankı\'da kamera düğmesine, sonra mikrofona dokun. Bu sırada odada ses çıkarmaz, ağlama duyarsa haber verir. İzleme sayfasının açık kalması gerekmez. Mobil verin bitmesin diye günlük MB sınırı koyabilir, kullanımı görebilir, kota dostu dinlemeyi açabilir ya da dışarıdan dinlemeyi tümden kapatabilirsin', 'Yankı telefon kilitliyken de çalışır: mikrofonunu aç, telefonu kilitle. Bebeğini duyar ve karşılık verir; görmesi ekran açılınca geri gelir. Pil için kapatabilirsin: Yankı > ekranı karart simgesi', 'Yakın hat artık ana sayfada (Öpücük ile Ritim arasında) ve oda ekranında da var: hat açıkken küçük kalp kilit kenetlenir. Dokununca sesli ara, görüntülü ara ve yaz düğmeleri açılır. Odadaki kilidi parmağınla istediğin yere taşı', 'Yakın hat bağlanınca, hangi sayfada olursan ol, iki kalp birleşip kilitlenir. Yazış\'taki Yakın hat simgesi de hat açıkken kenetlenmiş bir kalp gibi atar', 'Yankı artık görüyor: ön kameradan bebeğinin yüzünü bulur, gözleriyle onu izler, saklanır ve o bakarken fırlar. Yankı sayfasındaki telefon simgesinden ekranı karartabilirsin; istersen seçtiğin sürede kendiliğinden kararır. Ekran kapkarayken de görür, duyar ve karşılık verir. Oda karanlıksa evdeki Tapo\'nun gece görüşünden bakar. Yankı\'nın gördüğü kaydedilmez, telefondan çıkmaz', 'Yankı bebeğinin hâlini anlamaya çalışıyor: neşeli mi, sıkıldı mı, acıktı mı, uykusu mu geldi, gazı mı var, korktu mu? Sesine ve defterdeki saatlerine bakar, ona göre davranır. Yanılınca düzeltirsin; her cevabınla bebeğini biraz daha tanır. Tahmindir, sağlık ölçümü değildir', 'Yankı: Sohbet sayfasında artık bebeğinin sesini komik tonlarla geri söyleyen, ondan şarkı yapan, saklanan ve düşünen bir arkadaş var. Anne, baba ve ilk duaları söyler, gece pışpışlar, dışarıdaki havaya göre giyinir. Sık duyduğu sözleri sana sorarak öğrenir, kendi sesinle de öğretebilirsin', 'Yankı\'nın sesi yumuşadı: kalın, robot gibi ve boğuk tonlar kalktı, sözlerini artık yumuşak bir kadın sesiyle söylüyor', 'Yankı\'nın gerçek bir kulağı var: ağlamayı, gülmeyi ve ev gürültüsünü ayırır. Ağlamayı taklit etmez, hemen susup yerini sana bırakır', 'İkinize özel: parmak öpücüğü, kalp ritmi, iki dilde günün sorusu ve eve dönüş yolu. Ana sayfadaki dört minik düğmeden açılır', 'İzleme ekranındaki düğmeler yenilendi: her birinin rengi işini anlatır, dokununca hareket eder. Konuşma açıkken düğmesi yeşil yanıp dalgalanır', 'İzleme ekranında birkaç küçük sürpriz saklı', 'Görüntünün üstünde açılan menülerin saydamlığı ayarlanır: başlığın altındaki damla sürgüsü', 'Her gece otomatik yedek: defter, anılar, fotoğraflar ve sesler telefonun İndirilenler/Mishil klasörüne yazılır, son 7 yedek durur. Uygulama silinse ya da sıfırlansa da kalır', 'Yedek sayfasından istediğin gecenin yedeğini seçip geri yükle; Mishil sıfırlanırsa ilk açılışta kendisi önerir']],
   ['2.9.14', ['Ekran daha ferah: Daralt ve Alta al yazı kutusunun hemen üstünde, Oto çeviri ile aynı sırada; yatay ekranda üstteki her şey tek sırada', 'Görüntü sığdırılınca sohbetin arkası siyah değil: kameranın yumuşak bir yansıması görünür. Damla düğmesiyle şeffaf ya da koyu yaparsın', 'Fotoğraf, video ve sessiz simgeleri görüntünün üstünde; üst sıradaki simgeler küçüldü, bildirimler artık onları kapatmıyor', 'Dik ekranda da kamerayı çeviren mini kumanda: küçük düğmeye dokun, açılır; istediğin yere sürükle', 'Kalp çubuğu, yan kulakçıklar, alt yazı kulakçığı ve mini kumanda gizlenebilir; ✨ menüsündeki Ekrandaki düğmeler\'den geri gelir', 'Ekranı çevirince sayfa büyüyüp kenardan taşmıyor', 'Evde değilken ninni, beyaz gürültü ve Sakinleştir de kameradan çalar: ses internette duyulduğu denenen yoldan gider', 'Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa dokununca dikey ya da yatay yapabilir, gizleyebilirsin', 'Mikrofon açınca odanın sesi kapanmıyor: iki taraf aynı anda konuşup duyabilir. Eskiden Mishil kendi mikrofonunu başka bir telefon görüşmesi sanıp odayı susturuyordu', 'Kamera konuşma sırasında ses türünü değiştirirse "vuuu" uğultusu çıkmıyor, ses kendiliğinden doğru çözülüyor', 'Tapo sayfasında "İki yönlü konuş": bir kez dokun, sen kapatana kadar iki yön de açık kalır']],
@@ -11747,7 +11823,7 @@ function yankiGoz(kam, olay) {
     } catch (e) { if (n !== no) return; birak(); denT = Date.now() + (e.name === 'NotAllowedError' ? 1e9 : 20e3); if (gece) { gece = false; geceT = Date.now(); denT = Date.now() + 500; } else de(e.name === 'NotAllowedError' ? 'izin' : e.message === 'uzak' ? 'uzak' : 'yok'); } finally { is = false; }
   }
   function bak() {
-    if (!acik || is) return; if (!ekrandaMi()) { dinT = 0; araT = 0; if (YERLI && v) { birak(); denT = 0; gor = false; de('ariyor'); } return; } const s = Date.now(); if (!araT) { araT = s; araSn = DIN_ILK; } if (dinT) { if (sonDokunus > dinT || s - dinT > (son === 'tapo' ? 180e3 : 75e3)) uyan(); else return; } if (++tik % 2 && karanlikAcik) return; // ekran kararmışken yarı hızda bakar; telefon kilitlenince kamerayı bırakır, açılınca yeniden bağlanır
+    if (!acik || is) return; if (!ekrandaMi()) { dinT = 0; araT = 0; if (YERLI && v) { birak(); denT = 0; gor = false; de('ariyor'); } return; } const s = Date.now(); if (!araT) { araT = s; araSn = DIN_ILK; } if (serinBit > s) { if (v) birak(); dinT = s; gor = false; return de('dinlen'); } if (dinT) { if (sonDokunus > dinT || s - dinT > (son === 'tapo' ? 180e3 : 75e3)) uyan(); else return; } if (++tik % 2 && karanlikAcik) return; // ekran kararmışken yarı hızda bakar; telefon kilitlenince kamerayı bırakır, açılınca yeniden bağlanır
     if (!v) { if (s > denT) bagla(); return; }
     if (tur === 'oda' ? !oda() : tur === 'tapo' ? tapo.akis !== a : a.getVideoTracks().every((t) => t.readyState === 'ended')) return void bagla(); if (tur === 'tapo' ? !kam() && !gece : kam()) return void bagla();
     if (v.paused) v.play().catch(() => {}); if (v.readyState < 2 || !v.videoWidth) return; if (gor || b.yuz || s - araT < 15e3 ? tik % 2 : tik % 4) { if (tik % 2 === 0) b.olc(v); return; } b.olc(v);
@@ -12577,6 +12653,145 @@ function planKart(yeni) {
     h('div', { class: 'y-krs', role: 'group' }, Object.entries(YPHAL).map(([k, ad]) => h('button', { type: 'button', 'aria-pressed': String(r.h === k), onclick: () => { r.h = k; koy(); } }, ad))),
     h('div', { class: 'y-gun', role: 'group' }, YPGUN.map(([g, ad]) => h('button', { type: 'button', 'aria-pressed': String(r.g.includes(g)), onclick: () => { r.g = r.g.includes(g) ? r.g.filter((x) => x !== g) : [...r.g, g]; koy(); } }, ad))))),
   h('p', {}, 'Saati gelince başlar, bitince önceki hâline döner. Bunun için Mishil açık ya da arka planda çalışıyor olmalı.')];
+}
+
+/* ===== SERİNLET =====
+   Pilin ısısını ve boş RAM'i Android uygulaması okur (YERLI.isi). "Serinlet" yalnız Mishil'in kendi yükünü azaltır: belleğindeki artıkları boşaltır,
+   iki dakika boyunca çizimi seyreltir, Yankı'nın kamerasını dinlendirir. Sonra ısıyı yeniden ölçer ve gerçek farkı yazar. Başka uygulamalara dokunmaz.
+   Ağlama algısı, uyarılar, aramalar bu sırada da aynen çalışır. */
+const SERIN_ESIK = 38, SERIN_OLC = 120e3, SERIN_ARA = 600e3;
+const serinOku = () => { try { const j = JSON.parse(YERLI.isi()); return Number.isFinite(j.t) && j.t > 0 && j.t < 90 ? j : null; } catch { return null; } };
+const SERIN = !!(YERLI && serinOku()), isiD = { s: null, l: [], dinle: new Set() };
+const isiY = (n) => { const s = (Math.round(n * 10) / 10).toFixed(1); return ayar.dil === 'en' ? s : s.replace('.', ','); }, isiSicak = (s) => (s.d >= 2 || s.t >= 40 ? 2 : s.d >= 1 || s.t >= SERIN_ESIK ? 1 : 0);
+const isiRenk = (s) => ['#8ad8ff', '#ffb648', '#ff7a4d'][isiSicak(s)], isiSoz = (s) => ['Normal', 'Isınmış', 'Sıcak'][isiSicak(s)], ramY = (mb) => { const s = (mb / 1024).toFixed(2); return ayar.dil === 'en' ? s : s.replace('.', ','); };
+function isiBak() {
+  const j = serinOku(); if (!j) return isiD.s; const z = Date.now(), son = isiD.l[isiD.l.length - 1]; isiD.s = { ...j, z };
+  if (!son || z - son.z >= 20e3 || (son.t !== j.t && z - son.z >= 3000)) isiD.l.push({ z, t: j.t }); while (isiD.l.length && z - isiD.l[0].z > 20 * 60e3) isiD.l.shift();
+  for (const f of [...isiD.dinle]) f(); for (const f of [...pilDinle]) if (f.el) f(); return isiD.s;
+}
+// İki dakika önceki ölçüm (uygulama o sırada kapalıysa yok)
+const isiOnce = () => { const z = Date.now(), l = isiD.l.filter((x) => z - x.z >= 112e3 && z - x.z < 300e3); return l[l.length - 1] || null; };
+
+/* ---------- Pil simgesi ısıyı kendi gösterir: serinken buz tutmuş, ısınınca kor, çok ısınınca akkor bir boru gibi ısı yayar ----------
+   Kıpırtı saniyede birkaç adımdır (steps): ısınan telefona yeni yük bindirmez. */
+let isiPilNo = 0;
+function isiPil(k, yaprak) {
+  const g = 'ip' + (++isiPilNo), r = [['#f4fcff', '#a9e2ff', '#4aa8ea', '#2a78bd'], ['#ffe9a8', '#ffab3d', '#e4641a', '#a8430c'], ['#fff3b8', '#ff8a2a', '#d92a0e', '#8c1606']][k];
+  const dalga = k ? `<g class="ipd" fill="none" stroke="${['', '#f08a1d', '#ff4d17'][k]}" stroke-width="1.900" stroke-linecap="round">${(k === 2 ? [8, 14, 20] : [10.5, 17.5]).map((x) => `<path d="M${x} 10.200c-1.900-1.700-1.900-2.900 0-4.400s1.900-2.700 0-4.400"/>`).join('')}</g><ellipse class="iph" cx="14" cy="19.500" rx="${k === 2 ? 15 : 14}" ry="${k === 2 ? 11.5 : 10}" fill="url(#${g}h)"/>` : '';
+  const buz = k ? '' : '<path d="M5 25.300v3.200l1.300-3.200zM9.500 25.300l.9 4.300 1-4.300zM15 25.300l.8 2.800.9-2.800zM19.800 25.300l1 4 .9-4z" fill="#d9f3ff" stroke="#4aa8ea" stroke-width=".6" stroke-linejoin="round"/><path class="ipk" d="M13 14.800v8.400M9.400 16.900l7.200 4.200M16.600 16.900l-7.200 4.200" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/><path d="M4.200 9.800v3M2.700 11.300h3M22 7.600v3.400M20.300 9.300h3.400" stroke="#6cc2f5" stroke-width="1.200" stroke-linecap="round"/>';
+  return `<svg class="ip ip${k}" viewBox="-1 0 30 31" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${r[1]}"/><stop offset=".34" stop-color="${r[0]}"/><stop offset=".62" stop-color="${r[1]}"/><stop offset="1" stop-color="${r[2]}"/></linearGradient><radialGradient id="${g}h"><stop offset=".35" stop-color="${r[1]}" stop-opacity=".95"/><stop offset="1" stop-color="${r[2]}" stop-opacity="0"/></radialGradient></defs>${dalga}<path d="M24.500 16.600h1.200a1.400 1.400 0 0 1 1.400 1.400v2.200a1.400 1.400 0 0 1-1.400 1.400h-1.200z" fill="${r[2]}"/><rect x="2" y="12.700" width="22.300" height="12.800" rx="3.900" fill="url(#${g})" stroke="${r[3]}" stroke-width="1.300"/>${k === 2 ? '<path d="M6 17.300h14" stroke="#fffbe0" stroke-width="2.200" stroke-linecap="round" class="iph"/>' : ''}${buz}${yaprak ? '<path d="M19 30.500c-.6-5 2.600-8.400 9-8.400.3 5.900-3.300 9-8 7.600" fill="#2f9e64" stroke="#fff" stroke-width="1.100" stroke-linejoin="round"/>' : ''}</svg>`;
+}
+
+/* ---------- İşin kendisi ---------- */
+let serinOlcum = null, serinSon = Date.now() - SERIN_ARA + 90e3; // açılıştan bir buçuk dakika sonra ilk oto bakış
+const serinMesgul = () => bebekAgliyor() || gorus.hal !== 'yok' || !!cagrida || !!$('#ariyor');
+function serinYap(oto) {
+  const s = isiBak(); if (!s) return null; if (serinOlcum) zamanSil(serinOlcum.z_);
+  const o = serinOlcum = { oto, t: s.t, bos: s.bos, son: 0, z: Date.now(), bitti: false }; serinSon = Date.now(); serinBit = Date.now() + SERIN_OLC; pilUygula();
+  try { YERLI.bellek(); } catch { /* eski uygulama */ } zamanla(() => { const y = isiBak(); if (y) o.son = y.bos; }, 2600);
+  o.z_ = zamanla(() => { const y = isiBak(); if (serinOlcum !== o) return; serinOlcum = null; serinBit = 0; pilUygula(); if (!y) return; o.bitti = true; o.t2 = y.t; o.takili = y.takili; yaz('misil.serin', { z: Date.now(), a: o.t, b: o.t2, oto: !!oto }); for (const f of [...isiD.dinle]) f(); if (!$('.srns,.srnd')) serinHaber(...serinSonuc(o)); }, SERIN_OLC);
+  return o;
+}
+const serinFark = (o) => Math.round((o.t - o.t2) * 10) / 10, serinRam = (o) => Math.max(0, (o.son || o.bos) - o.bos);
+// Gerçek ölçüm ne diyorsa o yazar
+function serinSonuc(o) {
+  const f = serinFark(o), ip = T(o.takili ? 'Şarjdayken telefon zor serinler.' : 'Kılıfı çıkarmak ve parlaklığı kısmak yardımcı olur.');
+  return f >= .1 ? [T('{n}° serinledi', { n: isiY(f) }), T('{a}° idi, şimdi {b}°', { a: isiY(o.t), b: isiY(o.t2) })] : f > -.1 ? [T('Isı aynı kaldı: {n}°', { n: isiY(o.t2) }), ip] : [T('Isı {n}° arttı', { n: isiY(-f) }), ip];
+}
+let serinHabZ = 0;
+function serinHaber(bas, alt) {
+  if (!ekrandaMi() || karanlikAcik || serinMesgul() || document.body.matches('.pip')) return; document.querySelectorAll('.srnh').forEach((x) => x.remove());
+  const e = h('div', { class: 'srnh', role: 'status' }, h('i', { svg: KARTANE }), h('span', {}, h('b', {}, ham(bas)), h('small', {}, ham(alt)))); e.addEventListener('click', () => e.remove()); document.body.append(e); clearTimeout(serinHabZ); serinHabZ = setTimeout(() => e.remove(), 6000);
+}
+const KARTANE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.800 12 6l2.500-2.200M9.500 20.200 12 18l2.500 2.200M3.600 10.200l3.200-1-.7-3.300M20.400 13.800l-3.200 1 .7 3.300M20.400 10.200l-3.200-1 .7-3.300M3.600 13.800l3.200 1-.7 3.300"/></svg>';
+// Oto serinlet: 10 dakikada bir bakar, telefon ısınmışsa çalışır. Ekranı kaplamaz, ses çıkarmaz: simge buzlanır, kısa bir bildirim geçer
+function serinOto() {
+  if (ayar.serinOto === false || serinOlcum || Date.now() - serinSon < SERIN_ARA || serinMesgul() || $('.srnd,.srns')) return; const s = isiBak(); if (!s || !isiSicak(s)) return;
+  const o = serinYap(true); if (!o) return; if (ekrandaMi() && !karanlikAcik) for (const b of document.querySelectorAll('.pile,.cip.pilk')) { const i = h('i', { class: 'srnm', svg: KARTANE }); b.append(i); setTimeout(() => i.remove(), 2800); }
+  zamanla(() => { if (serinOlcum === o) serinHaber(T('Kendiliğinden serinletildi'), serinRam(o) >= 5 ? T('{n} MB RAM boşaldı, ısı ölçülüyor', { n: serinRam(o) }) : T('Yük azaltıldı, ısı ölçülüyor')); }, 3000);
+}
+if (SERIN) {
+  isiBak(); tekrarla(serinOto, 20e3);
+  tekrarla(() => { if (!ekrandaMi()) return; const yas = Date.now() - (isiD.s ? isiD.s.z : 0); if (yas >= ($('.srnk,.srns') ? 2500 : 20e3)) isiBak(); }, 3000);
+}
+
+/* ---------- Ses ve titreşim: üfleyen soğutucu, buz çıtırtısı, cam gibi kristaller, Yankı'nın "brrr"ı, bitişte çın. Bebek uyurken yalnız titreşim ---------- */
+const SERIN_TITRE = [35, 215, 10, 130, 12, 90, 8, 160, 12, 80, 10, 120, 9, 119, ...Array(9).fill([16, 24]).flat(), 25, 580, 10, 200, 8, 100, ...Array(12).fill([18, 24]).flat(), 20, 720, 12, 60, 45];
+function serinSes(c, hedef, sure) {
+  const t0 = c.currentTime + .04, son = t0 + sure, ana = c.createGain(), kapat = [], ek = (x) => (kapat.push(x), x); ana.gain.value = 1.9; ana.connect(hedef);
+  const gurultu = (sn) => { const b = c.createBuffer(1, Math.ceil(c.sampleRate * sn), c.sampleRate), d = b.getChannelData(0); let p = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; p = p * .97 + w * .03; d[i] = w * .35 + p * 3; } return b; };
+  // 1. Üfleme: yumuşak başlar, açılır, sonda söner
+  const f = ek(c.createBufferSource()), bp = c.createBiquadFilter(), lp = c.createBiquadFilter(), fg = c.createGain(); f.buffer = gurultu(2); f.loop = true; bp.type = 'bandpass'; bp.Q.value = .7; bp.frequency.setValueAtTime(260, t0); bp.frequency.exponentialRampToValueAtTime(1150, t0 + 1.1); bp.frequency.setValueAtTime(1150, son - 1); bp.frequency.exponentialRampToValueAtTime(320, son); lp.type = 'lowpass'; lp.frequency.value = 2600;
+  fg.gain.setValueAtTime(.0001, t0); fg.gain.exponentialRampToValueAtTime(.2, t0 + .9); fg.gain.setValueAtTime(.2, son - 1); fg.gain.exponentialRampToValueAtTime(.0001, son); f.connect(bp).connect(lp).connect(fg).connect(ana); f.start(t0); f.stop(son + .1);
+  // Pervanenin hafif dalgası
+  const l = ek(c.createOscillator()), lg = c.createGain(); l.frequency.setValueAtTime(3, t0); l.frequency.linearRampToValueAtTime(9, t0 + 1); lg.gain.value = .05; l.connect(lg).connect(fg.gain); l.start(t0 + .9); l.stop(son - 1);
+  // 2. Kristaller: ince, pentatonik, giderek yukarı
+  const nota = [1319, 1568, 1760, 2093, 2349, 2637, 3136], cin = (f_, t, v, u) => { for (const [k, y] of [[1, 1], [2.76, .28]]) { const o = ek(c.createOscillator()), g = c.createGain(); o.frequency.value = f_ * k; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * y, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + u / k); o.connect(g).connect(ana); o.start(t); o.stop(t + u + .05); } };
+  for (let i = 0; i < 11; i++) cin(nota[Math.min(6, Math.floor(i / 2 + Math.random() * 2))], t0 + .35 + i * .27 + Math.random() * .08, .035 + Math.random() * .025, .7);
+  // 3. Çıtırtı: buz kenardan yürürken
+  for (let i = 0; i < 26; i++) { const s = ek(c.createBufferSource()), h = c.createBiquadFilter(), g = c.createGain(), t = t0 + .25 + Math.random() ** 1.3 * (sure - 2); s.buffer = gurultu(.02); h.type = 'highpass'; h.frequency.value = 2600 + Math.random() * 2600; g.gain.setValueAtTime(.05 + Math.random() * .1, t); g.gain.exponentialRampToValueAtTime(.0001, t + .018); s.connect(h).connect(g).connect(ana); s.start(t); }
+  // 4. Yankı titrer: ince sesle "brrr"; kalın ve boğuk değil, ürkütmez
+  const br = (t, u, hz) => { const o = ek(c.createOscillator()), g = c.createGain(), a = c.createGain(), m = ek(c.createOscillator()), mg = c.createGain(), v1 = c.createBiquadFilter(), v2 = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(hz, t); o.frequency.linearRampToValueAtTime(hz * 1.12, t + u * .4); o.frequency.linearRampToValueAtTime(hz * .92, t + u); v1.type = 'bandpass'; v1.frequency.value = 620; v1.Q.value = 2.2; v2.type = 'lowpass'; v2.frequency.value = 2100; a.gain.value = .55; m.type = 'triangle'; m.frequency.value = 24; mg.gain.value = .45; m.connect(mg).connect(a.gain); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.34, t + .07); g.gain.setValueAtTime(.34, t + u - .16); g.gain.exponentialRampToValueAtTime(.0001, t + u); o.connect(v1).connect(v2).connect(a).connect(g).connect(ana); o.start(t); m.start(t); o.stop(t + u + .05); m.stop(t + u + .05); };
+  br(t0 + 1.15, .75, 430); br(t0 + 2.5, 1.05, 470);
+  // 5. Bitti: iki notalık temiz çın
+  cin(1568, son - .55, .09, 1.1); cin(2093, son - .38, .1, 1.4);
+  return () => { ana.gain.setTargetAtTime(0, c.currentTime, .05); setTimeout(() => { for (const x of kapat) try { x.stop(); } catch { /* bitmiş */ } ana.disconnect(); }, 300); };
+}
+const serinSessiz = () => ayar.serinSes === false || !!acikUyku() || nobetAcik() || ynkGeceMi() || serinMesgul() || hoparlor.kaynak.has('mik');
+
+/* ---------- Donma: buz kenarlardan yürür, Yankı buz kalıbında titrer; dokununca atlanır ---------- */
+function serinBuz(c, hemen) {
+  const g = c.getContext('2d'), W = c.width, H = c.height, k0 = Math.min(W, H) / 768, par = []; let raf = 0, i = 0;
+  const dal = (x, y, a, u, t, k) => { const n = 7, ad = u / n; for (let j = 0; j < n; j++) { const x2 = x + Math.cos(a) * ad, y2 = y + Math.sin(a) * ad; par.push([t + j * 45, x, y, x2, y2, Math.max(1, k * (1 - j / n) + 1)]); x = x2; y = y2; if (k > 1.6 && j > 0) for (const s of [-1, 1]) dal(x, y, a + s * Math.PI / 3, u * (.44 - j * .045), t + j * 45 + 60, k * .55); } };
+  for (let j = 0; j < 44; j++) { const y = j % 4, p = (Math.floor(j / 4) + Math.random()) / 11, sap = (Math.random() - .5) * .8, u = (70 + Math.random() * 150) * k0, t = Math.random() * 900; dal(...(y === 0 ? [p * W, 0, Math.PI / 2 + sap, u] : y === 1 ? [p * W, H, -Math.PI / 2 + sap, u * 1.15] : y === 2 ? [0, p * H, sap, u * .8] : [W, p * H, Math.PI + sap, u * .8]), t, 5); }
+  par.sort((a, b) => a[0] - b[0]); g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.82)';
+  const ciz_ = (son) => { for (; i < par.length && par[i][0] <= son; i++) { const [, x, y, x2, y2, k] = par[i]; g.lineWidth = k * k0; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke(); } };
+  if (hemen) { ciz_(1e9); return () => {}; } const t0 = performance.now(), don = () => { ciz_((performance.now() - t0) * .75); if (i < par.length) raf = requestAnimationFrame(don); }; don(); return () => cancelAnimationFrame(raf);
+}
+const SERIN_KAKTUS = '<svg viewBox="0 0 300 400" aria-hidden="true"><defs><radialGradient id="srg1" cx=".36" cy=".24" r=".9"><stop stop-color="#c4f2e0"/><stop offset=".55" stop-color="#58bfa5"/><stop offset="1" stop-color="#1f6f7d"/></radialGradient><radialGradient id="srg2" cx=".36" cy=".24" r=".9"><stop stop-color="#ffb68a"/><stop offset=".55" stop-color="#dd7450"/><stop offset="1" stop-color="#9c4336"/></radialGradient></defs><path d="M88 250C46 250 62 222 104 226" fill="none" stroke="#45ab93" stroke-width="32" stroke-linecap="round"/><path d="M212 250C254 250 238 222 196 226" fill="none" stroke="#379782" stroke-width="32" stroke-linecap="round"/><path d="M150 62C210 62 226 112 226 178V318H74V178C74 112 90 62 150 62Z" fill="url(#srg1)"/><path d="M74 252C116 274 184 274 226 252V288C184 306 116 306 74 288Z" fill="#e2556d"/><path d="M184 274l30 4-4 58-32-4Z" fill="#c93f58"/><path d="M92 262v30M118 268v30M150 270v30" stroke="#ffc2cb" stroke-width="7"/><circle cx="114" cy="160" r="13" fill="#20143f"/><circle cx="186" cy="160" r="13" fill="#20143f"/><circle cx="118" cy="155" r="4.500" fill="#fff"/><circle cx="190" cy="155" r="4.500" fill="#fff"/><path d="M96 134l26 8M204 134l-26 8" stroke="#20143f" stroke-width="6" stroke-linecap="round"/><ellipse cx="88" cy="196" rx="15" ry="9" fill="#ff7f8f" opacity=".75"/><ellipse cx="212" cy="196" rx="15" ry="9" fill="#ff7f8f" opacity=".75"/><rect x="124" y="194" width="52" height="20" rx="8" fill="#fff" stroke="#20143f" stroke-width="5"/><path d="M137 195v18M150 195v18M163 195v18" stroke="#20143f" stroke-width="3.500"/><path d="M66 312h168l-16 66a14 14 0 0 1-14 11H96a14 14 0 0 1-14-11z" fill="url(#srg2)"/><rect x="56" y="300" width="188" height="28" rx="13" fill="#f0936a"/><path d="M84 118Q88 42 160 22 234 8 266 86 240 64 218 82 210 94 216 118Z" fill="#5a6be0"/><path d="M80 114Q150 84 220 114L222 132Q150 104 78 132Z" fill="#fff"/><circle cx="268" cy="98" r="15" fill="#fff"/><path d="M96 326l5 22 6-22M150 328l5 28 6-28M198 326l5 20 6-20" fill="#eafaff"/></svg>';
+const SERIN_KALIP = '<svg viewBox="0 0 206 226" aria-hidden="true"><path d="M26 10h150q22 0 22 22v164q0 22-22 22H30q-22 0-22-22V32q0-22 18-22Z" fill="#dff5ff" fill-opacity=".34" stroke="#fff" stroke-opacity=".95" stroke-width="3"/><path d="M24 40q0-14 14-14h44M24 60v26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M184 120v66q0 14-14 14h-32M150 60l22 26M164 52l14 17M34 160l20 26" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+let serinAcik = null;
+// devral: açık olan karttan geri tuşu kaydını alır, böylece geri tuşu bu ekranı kapatır
+function serinDon(devral) {
+  if (serinAcik) return; const o = serinYap(false); if (!o) return void bildir('Telefonun ısısı okunamadı.'); let gecmis = true, sus = null, buz = () => {}, kapandi = false; const zs = [], sonra_ = (f, ms) => zs.push(setTimeout(f, ms)); if (devral) history.replaceState({ srn: 1 }, '', location.href); else history.pushState({ srn: 1 }, '', location.href);
+  const adim = ['RAM boşaltılıyor', 'Kamera ve çizimler dinleniyor', 'Isı ölçülüyor'].map((m) => h('li', {}, h('i'), h('span', {}, m))), kv = h('canvas', { 'aria-hidden': 'true' }), oran = Math.min(2, devicePixelRatio || 1); kv.width = innerWidth * oran; kv.height = innerHeight * oran;
+  const kar = hareketli() ? [[5, 22, 5, 0], [21, 14, 6.5, -2], [36, 18, 5.6, -4], [53, 12, 7, -1], [68, 20, 6, -3], [86, 16, 5.2, -5], [92, 24, 7.4, -2.5], [12, 12, 7.8, -6]].map(([x, b, s, g]) => { const i = h('i', { class: 'srnkr', svg: KARTANE }); i.style.cssText = `left:${x}%;width:${b}px;height:${b}px;animation-duration:${s}s;animation-delay:${g}s`; return i; }) : [];
+  const kar2 = ynkSt.yas <= 3 ? ynkYum : ynkSt.tur === 'kaktus' ? SERIN_KAKTUS : ynkMinik(ynkSt.tur, { r: ynkSt.r, s: ynkSt.s, hal: 'ogren' });
+  const el = h('div', { class: 'srnd', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Serinletiliyor' }, kv, ...kar, h('div', { class: 'srno' }, h('div', { class: 'srnb' + (hareketli() ? ' titre' : '') }, h('i', { class: 'srny', svg: kar2 }), h('i', { svg: SERIN_KALIP })), h('h2', {}, 'Donuyoruz, brrr'), h('ul', {}, adim)));
+  const isaret = (n) => adim.forEach((x, i) => { x.className = i < n ? 'bit' : i === n ? 'sur' : ''; }), pop = () => { gecmis = false; kapat(); };
+  const donBitir = () => { for (const z of zs) clearTimeout(z); buz(); if (sus) sus(); sus = null; if (!el.parentNode) return; el.remove(); if (!kapandi && !serinMesgul()) sonucAc(); else kapat(); };
+  let kart = null, sz = 0; const kapat = () => { if (kapandi) return; kapandi = true; serinAcik = null; for (const z of zs) clearTimeout(z); clearInterval(sz); buz(); if (sus) sus(); el.remove(); if (kart) { isiD.dinle.delete(kart.ciz); kart.remove(); } removeEventListener('popstate', pop); removeEventListener('keydown', tus); if (gecmis) history.back(); }, tus = (e) => { if (e.key === 'Escape') kapat(); };
+  const sonucAc = () => {
+    const bas = h('h2'), a = h('b', { class: 'srna' }), b = h('b', { class: 'srnz' }), m = h('span'), k = h('span', { class: 'say' }), cub = h('i'), ram = h('span'), art = h('b'); a.textContent = isiY(o.t) + '°';
+    kart = h('section', { class: 'srns', role: 'dialog', 'aria-label': 'Serinletme sonucu' }, h('header', {}, bas, h('button', { type: 'button', class: 'srnx', 'aria-label': 'Kapat', svg: IKON.kapat, onclick: () => kapat() })), h('div', { class: 'srnf' }, h('span', {}, h('small', {}, 'Basınca'), a), h('i', { svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>' }), h('span', {}, h('small', {}, 'Şimdi, anlık'), b)), h('div', { class: 'srnt' }, h('p', { role: 'status' }, m, k), h('div', { class: 'srnc' }, cub)), h('p', { class: 'srnr' }, ram, art), h('p', { class: 'srnn' }, 'Kapatsan da ölçüm sürer. Ağlama uyarısı ve aramalar bu sırada da çalışır.'));
+    const yz = (e, v) => { if (e.textContent !== v) e.textContent = v; };
+    kart.ciz = () => {
+      const s = isiD.s || { t: o.t }, kal = Math.max(0, Math.ceil((o.z + SERIN_OLC - Date.now()) / 1000)), r = serinSonuc(o.bitti ? o : { ...o, t2: s.t }); yz(b, isiY(o.bitti ? o.t2 : s.t) + '°'); yz(bas, o.bitti ? r[0] : T('Mishil hafifledi')); yz(m, o.bitti ? (serinFark(o) >= .1 ? T('2 dakikalık ölçüm bitti') : r[1]) : T('Fark 2 dakikada belli olur')); yz(k, o.bitti ? '' : `${Math.floor(kal / 60)}:${String(kal % 60).padStart(2, '0')}`); cub.style.width = `${o.bitti ? 100 : Math.round((1 - kal * 1000 / SERIN_OLC) * 100)}%`;
+      const n = serinRam(o); yz(ram, T('Boş RAM {a} GB, şimdi {b} GB', { a: ramY(o.bos), b: ramY(o.son || o.bos) })); yz(art, n >= 5 ? `+${n} MB` : T('Boşaltacak artık yoktu'));
+      if (o.bitti) clearInterval(sz);
+    };
+    isiD.dinle.add(kart.ciz); kart.ciz(); document.body.append(kart); sz = setInterval(kart.ciz, 1000); kart.querySelector('button').focus({ preventScroll: true });
+  };
+  document.querySelectorAll('.srnh').forEach((x) => x.remove()); $('#bildiri').hidden = true; serinAcik = kapat; document.body.append(el); addEventListener('popstate', pop); addEventListener('keydown', tus); isaret(0); buz = serinBuz(kv, !hareketli()); el.addEventListener('click', donBitir);
+  if (!serinSessiz()) try { const c = sesiAc(); sonKonusma = Date.now() + 5200; sus = serinSes(c, c.destination, 5.2); } catch { /* ses yok */ } titret(SERIN_TITRE);
+  const bekci = setInterval(() => { if (!el.isConnected) return clearInterval(bekci); if (serinMesgul()) { clearInterval(bekci); kapat(); } }, 300);
+  sonra_(() => { isaret(1); const n = serinRam(o); if (n >= 5) adim[0].lastChild.textContent = T('{n} MB RAM boşaldı', { n }); }, 2700); sonra_(() => isaret(2), 3700); sonra_(() => el.classList.add('erit'), 4900); sonra_(() => { sus = null; donBitir(); }, 5700);
+}
+
+/* ---------- Pil kartının üst yarısı ---------- */
+const serinAnahtar = (ad, alt, k, f) => { const b = h('button', { type: 'button', role: 'switch', class: 'srnw', 'aria-label': ad }), a = h('small'), ciz_ = () => { b.setAttribute('aria-checked', String(ayar[k] !== false)); a.textContent = T(alt(ayar[k] !== false)); }; b.onclick = () => { ayar[k] = ayar[k] === false; ayarKaydet(); ciz_(); if (f) f(); }; ciz_(); return h('div', { class: 'srnl' }, h('span', {}, h('b', {}, ad), a), b); };
+const serinOtoSatir = () => serinAnahtar('Oto serinlet', (v) => (v ? '10 dakikada bir, ısındıysa' : 'Kapalı, yalnız sen basınca'), 'serinOto');
+function serinBlok(baslat) {
+  const d = h('b', { class: 'srnd1' }), sz = h('b'), fk = h('b'), once = h('span'), kap = h('div', { class: 'srnk' }), tel = h('i', { class: 'srnp' }), ck = h('i', { class: 'srnq', svg: '<svg viewBox="0 0 248 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 37h248" stroke="#ffffff26"/><polyline fill="none" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>' });
+  kap.append(h('div', { class: 'srng' }, tel, h('span', {}, h('span', { class: 'srnu' }, d, sz), h('small', {}, h('i', { class: 'srnv' }), 'Pilin ısısı, anlık'))), h('div', { class: 'srne' }, h('p', {}, once, fk), ck), h('button', { type: 'button', class: 'srnbas', svg: KARTANE, onclick: baslat }, h('span', {}, 'Serinlet ve RAM boşalt')), serinOtoSatir());
+  const yz = (e, v) => { if (e.textContent !== v) e.textContent = v; };
+  const ciz_ = () => {
+    if (!kap.isConnected && kap.vardi) return isiD.dinle.delete(ciz_); const s = isiD.s; if (!s) return; kap.vardi = kap.isConnected; kap.style.setProperty('--ir', isiRenk(s)); yz(d, isiY(s.t) + '°'); yz(sz, T(isiSoz(s)));
+    const k = isiSicak(s); if (tel.k !== k) { tel.k = k; tel.innerHTML = isiPil(k); } const o = isiOnce(), f = o ? Math.round((s.t - o.t) * 10) / 10 : 0;
+    yz(once, o ? T('2 dk önce {a}°, şimdi {b}°', { a: isiY(o.t), b: isiY(s.t) }) : T('2 dakika sonra farkı da yazar')); yz(fk, o ? (f > 0 ? '+' : f < 0 ? '−' : '') + isiY(Math.abs(f)) + '°' : ''); fk.className = f > 0 ? 'art' : f < 0 ? 'dus' : '';
+    const l = [...isiD.l, { z: s.z, t: s.t }], z0 = Math.min(l[0].z, s.z - 120e3), en = Math.min(...l.map((x) => x.t)) - .3, cok = Math.max(...l.map((x) => x.t)) + .3; ck.querySelector('polyline').setAttribute('points', l.map((x) => `${(4 + (x.z - z0) / (s.z - z0) * 240).toFixed(1)},${(34 - (x.t - en) / (cok - en) * 28).toFixed(1)}`).join(' '));
+  };
+  isiBak(); ciz_(); isiD.dinle.add(ciz_); return kap;
 }
 
 /* ===== DIŞARIDAN İZLEME =====
