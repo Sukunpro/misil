@@ -1,3 +1,4 @@
 Bu klasordeki dosyalar MediaPipe projesindendir (Copyright The MediaPipe Authors, Apache License 2.0, bkz. LICENSE).
 yuz.tflite: BlazeFace short range, kisi.tflite: Selfie Segmenter.
 kulak.bin: YAMNet ses siniflandiricisi (Copyright Google / The TensorFlow Authors, Apache License 2.0). Agirliklar degistirilmeden yeni bir bicime konuldu, 521 siniftan 89'u birakildi.
+insan.tflite: SSD MobileNet v2 (float16) nesne bulucu, goz.tflite: MobileNet v3 small goruntu ozeti (MediaPipe model listesinden, Apache License 2.0). Aglama sirasinda goruntude bir buyuk olup olmadigina bakmak icin; goruntu cihazdan cikmaz.
