@@ -1311,6 +1311,21 @@ body[data-sayfa=ev] .ev .ust:has(>.pile .isi) h1{white-space:nowrap} @media (max
 .billis{border-radius:20px;background:var(--kutu);overflow:hidden} .bilsr{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;cursor:pointer} .bilsr+.bilsr{border-top:1px solid color-mix(in oklab,var(--soluk) 18%,transparent)} .bilsr>span{flex:1;min-width:0} .bilsr b{display:block;font-size:.94rem;font-weight:600;line-height:1.25} .bilsr small{display:block;color:var(--soluk);font-size:.78rem;line-height:1.3} .bilsr.dikkat small{color:var(--vurgu);font-weight:600}
 .bilsr input{appearance:none;flex:none;position:relative;width:42px;height:25px;margin:0;border-radius:13px;background:color-mix(in oklab,var(--soluk) 45%,transparent);cursor:pointer;transition:background .18s} .bilsr input::after{content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .18s} .bilsr input:checked{background:var(--ana)} .bilsr input:checked::after{transform:translateX(17px)}
 :root[data-gece] .bilsr.dikkat small{color:#f2a3b4}
+/* ===== Odaya kim girdi: Yankı'nın tanıdıkları ===== */
+.oda .cip.tncip{max-width:min(100%,230px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cip.tncip[hidden],.tnhab[hidden]{display:none}
+.tnhab{position:absolute;z-index:6;left:50%;top:calc(var(--bild,96px) + 6px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:8px;padding:5px 13px 5px 6px;border-radius:18px;background:#fff;color:#1b1145;font-size:13px;font-weight:700;line-height:1.25;box-shadow:0 4px 14px #0006;cursor:pointer;animation:tngir .3s ease-out} .tnhab i{flex:none;width:22px;height:22px;color:#6b48dc} .tnhab svg{display:block;width:22px;height:22px} @keyframes tngir{from{opacity:0}}
+.ynd.tn{background:#17103c} .tn h3{font:700 15px/1.3 inherit;font-family:inherit;margin:4px 4px 0} .tn .tnp,.tn .tnn{margin:0 4px;color:#d9d0f2;font-size:14px} .tn .tnn{font-size:13px} .tn .tnhal{margin:0;text-align:center;font-size:13.500px;color:#efe9ff}
+.tnl{border-radius:22px;background:#2a2160;overflow:hidden} .tnl.ic{padding:4px 14px} .tnl.ic .yndo{min-height:54px} .tnl.ic .yndo+.yndo{border-top:1px solid #ffffff1f}
+.tns{display:flex;align-items:center;gap:6px;min-height:62px;padding:0 12px 0 0} .tns+.tns{border-top:1px solid #ffffff1f} .tnk{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:62px;padding:6px 4px 6px 12px;border-radius:0;background:none;color:#fff;text-align:left} .tnk>span:last-child{min-width:0} .tnk b,.tnq b{display:block;font-size:15px;font-weight:700;overflow-wrap:anywhere} .tnk small,.tnq small{display:block;font-size:13px;line-height:1.3;color:#d9d0f2;font-weight:500}
+.tnr{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#4a3e90;color:#fff;display:grid;place-items:center;font-size:19px;font-weight:700} .tnr img{display:block;width:100%;height:100%;object-fit:cover}
+.tn input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:44px;height:26px;min-width:0;min-height:0;margin:0;border:0;border-radius:13px;background:#ffffff33;cursor:pointer;transition:background .2s} .tn input[type=checkbox]::before{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s} .tn input[type=checkbox]::after{content:'';position:absolute;inset:-9px -6px;width:auto;height:auto;background:none;transform:none;box-shadow:none} .tn input[type=checkbox]:checked{background:#8f72f0} .tn input[type=checkbox]:checked::before{transform:translateX(18px)}
+.tnb{width:100%;min-height:48px;padding:6px 16px;border-radius:24px;background:#fff;color:#1b1145;font-size:15px;font-weight:700;text-align:center} .tnb.iki{background:#2a2160;color:#fff} .tnb:disabled{opacity:.5}
+.tnq{display:grid;gap:11px;padding:13px 14px;border-radius:22px;background:#ffe08a;color:#2b1c05} .tnq>div:first-child{display:flex;align-items:center;gap:12px} .tnq small{color:#5a4208} .tnqb{display:flex;flex-wrap:wrap;gap:7px} .tnqb button{min-height:40px;padding:0 14px;border-radius:20px;background:#2a2160;color:#fff;font-size:14px;font-weight:700} .tnq .tnqb button{background:#2b1c05;color:#ffe9b0} .tnq .tnqb .son{background:#2b1c0524;color:#2b1c05}
+.tnt{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;text-align:center} .tnt>*{width:100%} .tnh{position:relative;width:min(236px,52vh);aspect-ratio:1;border-radius:50%;background:#2a2160} .tnh video,.tnh img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:50%;object-fit:cover} .tnh video.ayna{transform:scaleX(-1)} .tnhl,.tnhl svg{position:absolute;inset:0;width:100%;height:100%} .tny b{display:block;font-size:18px} .tny span{display:block;margin-top:3px;color:#d9d0f2;font-size:14px;min-height:40px} .tnt .tnqb{justify-content:center} .tnd{display:grid;gap:9px}
+.tna{display:block;text-align:left;font-size:13px;color:#d9d0f2} .tna input{display:block;width:100%;height:48px;margin-top:6px;border:0;border-radius:16px;padding:0 16px;background:#2a2160;color:#fff;font-size:16px;font-weight:600} .tna input::placeholder{color:#ffffff80}
+.tnoz{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:20px;background:#2a2160} .tnoz>svg{flex:none;width:46px;height:61px} .tnoz p{margin:0;font-size:14px} .tnse{display:grid;gap:7px} .tnse.uc{grid-template-columns:repeat(3,minmax(0,1fr))} .tnse button{min-height:44px;padding:4px 6px;border-radius:22px;background:#2a2160;color:#fff;font-size:13.500px;font-weight:600;text-align:center} .tnse [aria-pressed=true]{background:#fff;color:#1b1145}
+.ynmt{width:100%;min-height:38px;background:none;color:#d9d0f2;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:center} .y-tnb{width:100%;padding:8px 12px;border-radius:16px;background:#ffffff1f;color:#fff;text-align:left} .y-tnb b,.y-tnb small{display:block} .y-tnb small{color:#cfc6ee;font-size:12.500px}
+.ynk .y-orn .y-tnb{display:block;height:auto;min-height:48px;padding:7px 12px;text-align:center;border-radius:18px} .ynk .y-orn .y-tnb::before{content:none}
 </style>
 </head>
 <body>
@@ -4424,6 +4439,125 @@ const SOZLUK = {
   'Tek tek ayarla': 'Choose one by one',
   'Ağlama uyarısı kapalı': 'Crying alert is off',
   'Bildirimler artık tek tek açılıp kapanıyor: Ayarlar, Bildirim ayarları': 'Notifications can now be turned on and off one by one: Settings, Notification settings',
+  'Yankı odaya kimin girdiğini söylüyor: tanıttığın kişileri adıyla bilir, tanımadığını sana sorar. Yankı > saat simgesi > Öğrenme ve haber': "Yankı tells you who came into the room: it knows the people you introduce by name and asks you about the ones it doesn't know. Yankı > clock icon > Learning and news",
+  'Bebek odada yokken öğrenme pasif olur, sesini duyunca ya da onu görünce açılır. Süresi ve neyle açılacağı ayarlanır': 'Learning goes passive while your baby is not in the room and comes back on when it hears or sees them. You choose how long and what turns it on',
+  'Kameraya baksın': 'Look at the camera',
+  'Biraz sola dönsün': 'Turn a little to the left',
+  'Biraz sağa dönsün': 'Turn a little to the right',
+  'Gülümsesin': 'Smile',
+  'Biraz uzaklaşsın': 'Step back a little',
+  'Annesi': 'Mum',
+  'Babası': 'Dad',
+  'Bakıcısı': 'Nanny',
+  'tanımadığım biri': "someone I don't know",
+  'Tanımadığım biri': "Someone I don't know",
+  'bir yetişkin': 'an adult',
+  'Bir yetişkin': 'An adult',
+  've': 'and',
+  '{kim} odaya girdi': '{kim} came into the room',
+  'Kim olduğunu bana söyler misin?': 'Can you tell me who it is?',
+  'Yüzü görünmedi, kim olduğunu bilemedim': "I couldn't see the face, so I don't know who it was",
+  'Yankı öğreniyor': 'Yankı is learning',
+  '{ad} görünmüyor, öğrenme pasif': '{ad} is not in view, learning is passive',
+  '{ad} yanında görünmüyor': '{ad} is not in view',
+  'Tanıt': 'Introduce',
+  'Odada: {kim}': 'In the room: {kim}',
+  'Odaya biri girince': 'When someone comes in',
+  'Yankı kimin girdiğini söyler': 'Yankı says who came in',
+  'Öğrenme pasif, {ad} gelince sürer': 'Learning is passive until {ad} is back',
+  'Öğrenme pasif, {ad} ses çıkarınca sürer': 'Learning is passive until {ad} makes a sound',
+  "Öğrenme pasif. Öğreniyor'a dokununca sürer": 'Learning is passive. Tap Learning to carry on',
+  'Öğrenme ve haber': 'Learning and news',
+  'Öğrenme pasif olmaz': 'Learning never goes passive',
+  '{n} dk bebek yoksa pasif olur': 'Goes passive after {n} min without baby',
+  'Tanıdıkları ve öğrenme ayarı': 'People it knows, learning settings',
+  'Yankı evdeki telefonda çalışıyor. Kişileri o telefondan tanıt.': 'Yankı runs on the phone at home. Introduce people from that phone.',
+  'Yankı kapalı, şu an bakmıyor.': 'Yankı is off, so it is not looking.',
+  'Kameraya bakması kapalı.': 'Looking at the camera is off.',
+  'Tanıma açılamadı. İnternet gelince yeniden dener.': "Recognition couldn't start. It will try again when the internet is back.",
+  'Kamera gizlilikte, bakamıyor.': "The camera is in privacy mode, so it can't look.",
+  'Kameradan görüntü alamıyor.': "It can't get a picture from the camera.",
+  'Bakıyor, odada kimseyi görmüyor.': 'Looking, no one is in view.',
+  'Pil için yalnızca oda açıkken bakıyor.': 'To save battery, it only looks while the room is open.',
+  'Yalnızca oda açıkken bakıyor.': 'It only looks while the room is open.',
+  'Son bakış {z}': 'Last look {z}',
+  'Birazdan ilk kez bakacak.': 'It will take its first look soon.',
+  "Yankı'nın tanıdıkları": 'People Yankı knows',
+  'Bu sayfa yalnızca aile için.': 'This page is for the family only.',
+  'Anahtar açıksa o kişi odaya girince haber gelir.': 'When the switch is on, you hear about it when that person comes in.',
+  'Bebek: boyu, yüzü ve sesi': 'Baby: size, face and voice',
+  'Bebek: boyu ve sesi. Yüzünü de tanıtabilirsin': 'Baby: size and voice. You can add the face too',
+  '{n} görüntü': '{n} pictures',
+  'biraz daha tanıtabilirsin': 'a few more would help',
+  'Tanımadıkları': "People it doesn't know",
+  'Yüzü tanıdık gelmeyen biri girince': 'When an unfamiliar face comes in',
+  'Birini tanıt': 'Introduce someone',
+  'Öğrenme ve haber ayarları': 'Learning and news settings',
+  'Yüzler yalnızca bu telefonda durur, internete ve yedeğe gitmez. Adını vermediğin kişinin görüntüsü 24 saat sonra silinir.': "Faces stay on this phone only and never go to the internet or into backups. Pictures of people you don't name are deleted after 24 hours.",
+  'Yankı yanılabilir: yüz uzakta, karanlıkta ya da dönükse ad söylemez. Güvenlik alarmı yerine geçmez.': 'Yankı can be wrong: it gives no name if the face is far away, in the dark or turned away. It does not replace a security alarm.',
+  'Tamam, artık {kim} olarak tanıyor.': 'Done, it now knows them as {kim}.',
+  'Bu kim?': 'Who is this?',
+  'Odaya girdi: {z}': 'Came in {z}',
+  'Yeni kişi': 'New person',
+  'Sorma': "Don't ask",
+  '{n} görüntüyle tanıyor.': 'Knows them from {n} pictures.',
+  'Farklı açılardan birkaç görüntü daha eklersen şaşırmaz.': 'A few more from different angles will help it get it right.',
+  'Bu kadarı yeter, istersen ekleyebilirsin.': 'That is enough, but you can add more.',
+  'Şimdi boyundan ve sesinden biliyor. Yüzünü tanıtırsan yatarken de bulur.': 'It goes by size and voice now. Add the face and it can also find them lying down.',
+  'Yankı ona ne desin?': 'What should Yankı call them?',
+  'Biraz daha tanıt': 'Add more pictures',
+  'Yüzünü tanıt': 'Add the face',
+  'Emin misin? Dokun, unutsun': 'Sure? Tap to forget',
+  'Unuttu. Görüntüleri silindi.': 'Forgotten. The pictures are deleted.',
+  'Unut': 'Forget',
+  'Örneğin Teyze': 'For example Auntie',
+  'Galeriden fotoğraf seç': 'Choose photos from the gallery',
+  'Tamam, tanı': 'Done, remember them',
+  'Hangi kamera?': 'Which camera?',
+  'Oda kamerası': 'Room camera',
+  'Artık tanıyorum': 'Now I know them',
+  'Görüntü al': 'Take a picture',
+  'Bir tane daha al': 'Take one more',
+  'Kamera açılıyor…': 'Opening the camera…',
+  'Oda kamerasının önünde dursun': 'Stand in front of the room camera',
+  'Ekrana baksın': 'Look at the screen',
+  'Oda kamerasına ulaşılamadı. Bu telefonu ya da galeriyi kullanabilirsin.': "Couldn't reach the room camera. You can use this phone or the gallery.",
+  'Kamera açılamadı. Galeriden fotoğraf seçebilirsin.': "The camera couldn't open. You can choose photos from the gallery.",
+  'Yüzünü göremedim. Biraz yaklaşsın, ışık yüzüne gelsin.': "I couldn't see the face. Come a little closer, with light on the face.",
+  'Yüzü çok küçük kaldı. Biraz yaklaşsın.': 'The face is too small. Come a little closer.',
+  'Görüntü bulanık çıktı. Bir an kıpırdamasın.': 'The picture is blurry. Hold still for a moment.',
+  'Bu öncekine benzemiyor, başka biri olabilir.': "This doesn't look like the earlier one, it may be someone else.",
+  'Tanıma hazırlanıyor, ilk seferde biraz sürer…': 'Getting recognition ready, the first time takes a little longer…',
+  'Tanıma açılamadı. İnterneti denetleyip yeniden dene.': "Recognition couldn't start. Check the internet and try again.",
+  'Görüntü henüz gelmedi. Biraz bekle.': 'No picture yet. Wait a moment.',
+  '{n} / 5 görüntü alındı': '{n} / 5 pictures taken',
+  'Bir daha girince adıyla haber veririm': 'Next time I will tell you by name',
+  'Olmadı, bir daha dene.': "That didn't work, try again.",
+  '{t} fotoğrafın {n} tanesinde yüzü buldum': 'Found the face in {n} of {t} photos',
+  'Evdeki kişilerin izniyle tanıt. İstediğin an tek dokunuşla unutturabilirsin.': 'Introduce people with their permission. You can make it forget them at any time.',
+  '{ad} {n} dakika yoksa öğrenme pasif olur.': 'Learning goes passive when {ad} is away for {n} minutes.',
+  'Sesini duyunca ya da onu görünce kendiliğinden açılır.': 'It comes back on by itself when it hears or sees them.',
+  'Sesini duyunca kendiliğinden açılır.': 'It comes back on by itself when it hears them.',
+  "Sen Öğreniyor'a dokunana kadar açılmaz.": 'It stays passive until you tap Learning.',
+  'Öğrenme pasif olmaz, sen kapatana kadar sürer.': 'Learning never goes passive, it runs until you turn it off.',
+  'Öğrenme neyle açılsın?': 'What turns learning back on?',
+  'Sesi ya da görüntüsü': 'Voice or picture',
+  'Yalnızca sesi': 'Voice only',
+  'Kendiliğinden açılmasın': "Don't turn on by itself",
+  'Bebek yokken ne kadar sonra pasif olsun?': 'How long without baby before it goes passive?',
+  'Bildirim gönder': 'Send a notification',
+  'Bana ve eşime, kişi başına 10 dakikada en çok bir': 'To me and my partner, at most one per person every 10 minutes',
+  'Ekranda minik haber': 'Small message on screen',
+  'Mishil açıkken birkaç saniye görünür': 'Shows for a few seconds while Mishil is open',
+  'Geceleri sessiz': 'Quiet at night',
+  '22.00 ile 07.00 arasında bildirim gelmez': 'No notifications between 22:00 and 07:00',
+  'Kameraya ne sıklıkla baksın?': 'How often should it look?',
+  'Ara sıra': 'Now and then',
+  'Oda açıkken hep bakar. Kapalıyken iki dakikada bir ve ses duyunca birkaç saniye bakar, dışarıdayken beş dakikada bir. Pili az yorar, giren kişiyi biraz geç fark edebilir.': 'Always looks while the room is open. Otherwise it looks for a few seconds every two minutes and when it hears something, or every five minutes when you are out. Easy on the battery, but it may notice someone a little late.',
+  'Giren kişiyi hemen fark eder ama kameradan sürekli görüntü alır: pil ve internet daha çok harcanır, telefon ısınabilir.': 'Notices people right away, but takes video from the camera all the time: it uses more battery and internet, and the phone may get warm.',
+  'Kimin girdiğini bilmez. Öğrenme yalnızca sesle açılır.': "It won't know who came in. Only sound turns learning back on.",
+  'Pil modu Tasarruf: yalnızca oda açıkken bakar.': 'Battery mode is Saver: it only looks while the room is open.',
+  'Pasif olmasın': 'Never', 'Bakmasın': 'Never',
   'Yakın hattan yaz': 'Write on the nearby line', 'Yakın hat kilidi görünsün': 'Show the nearby line lock',
   '{kim} yakında': '{kim} is nearby', 'Yakın hat bağlandı': 'Nearby line connected', 'bağlı': 'connected',
   'Yakın hat bağlanınca, hangi sayfada olursan ol, iki kalp birleşip kilitlenir. Yazış\'taki Yakın hat simgesi de hat açıkken kenetlenmiş bir kalp gibi atar': 'When the nearby line connects, two hearts join and lock, whichever page you are on. The Nearby line icon in Messages also beats like a joined heart while the line is open',
@@ -5235,7 +5369,7 @@ function sayGuncelle() { const n = [...esler.values()].filter((e) => e.k && e.k.
 // Bir şey çalarken, izlenirken ya da karın üstü sürerken ekran kilitlenmesin (kilitlenirse tarayıcı sesi ve kamerayı keser)
 let kilitMesgul = false;
 async function kilitAyarla() {
-  const gerek = !!((ayar.ekranAcik && pilNo() < 2 && ayar.kuruldu && !(nobetAcik() && !odaSayfasi())) || oy.el || hat || (aktif && (aktif.tur !== 'sohbet' || gorunum === 'sohbet')) || (yankiSayfa && yankiSayfa.bekler()) || karinDurumu || caliyor || (izleyici && (!GECE || odaSayfasi() || gorunum === 'izle')) || [...tapo.kim].some((x) => !['nobet', 'cal', 'yanki', 'uyan'].includes(x))); servisAyarla();
+  const gerek = !!((ayar.ekranAcik && pilNo() < 2 && ayar.kuruldu && !(nobetAcik() && !odaSayfasi())) || oy.el || hat || (aktif && (aktif.tur !== 'sohbet' || gorunum === 'sohbet')) || (yankiSayfa && yankiSayfa.bekler()) || karinDurumu || caliyor || (izleyici && (!GECE || odaSayfasi() || gorunum === 'izle')) || [...tapo.kim].some((x) => !['nobet', 'cal', 'yanki', 'uyan', 'kisi'].includes(x))); servisAyarla();
   if (YERLI) { if (gerek !== !!kilit) { kilit = gerek; YERLI.ekran(gerek); } return; }
   if (kilitMesgul || !navigator.wakeLock || gerek === !!kilit || document.visibilityState !== 'visible') return;
   kilitMesgul = true;
@@ -5290,7 +5424,7 @@ async function esKur(h, kim, deneme, tam) {
   es.teklif = pc.localDescription.toJSON(); if (tam) sesHakki(pc); if (akis && akis.tapo) zamanla(() => tapoOlcekle(pc), 300); h.yolla('teklif', { deneme, sdp: es.teklif }, kim);
 }
 // Yetkili bilgisayara defter, fotoğraflar ve davet kodları inmez
-const esYolla = (es, tip, veri) => { if (tip === 'haber' && es.h && es.h.misafir && veri && ['esit', 'dosya', 'plan', 'ruh', 'ruhGel', ...(yetVar(es.h, 'yanki') ? [] : ['ynk'])].includes(veri.is)) return; if (es.h && misKis(es.h)) { veri = misSuz(es, tip, veri); if (veri === undefined) return; } else if (tip === 'oda' && es.h && es.h.misafir) veri = { ...veri, yonet: 1 }; if (es.k && es.k.readyState === 'open') es.k.send(JSON.stringify({ tip, veri })); };
+const esYolla = (es, tip, veri) => { if (tip === 'haber' && es.h && es.h.misafir && veri && ['esit', 'dosya', 'plan', 'ruh', 'ruhGel', ...(yetVar(es.h, 'yanki') ? [] : ['ynk', 'odaKim'])].includes(veri.is)) return; if (es.h && misKis(es.h)) { veri = misSuz(es, tip, veri); if (veri === undefined) return; } else if (tip === 'oda' && es.h && es.h.misafir) veri = { ...veri, yonet: 1 }; if (es.k && es.k.readyState === 'open') es.k.send(JSON.stringify({ tip, veri })); };
 const ebeveynlere = (tip, veri) => esler.forEach((e) => esYolla(e, tip, veri));
 const odadaKonusan = () => [...esler.values()].some((e) => e.konusan);
 const kisSes = () => { if (ctx && aktif) aktif.cikis.gain.setTargetAtTime(!odadaKonusan() ? 1 : [...esler.values()].some((e) => e.konusan && !e.surekli) ? .12 : .45, ctx.currentTime, .15); };
@@ -7152,7 +7286,7 @@ function odaKur({ video, orta, cipler, kumanda, uyari, geriF, mik, ekler = [], k
   const sT = ['sohbet', 'kumanda'].map((k, i) => h('button', { type: 'button', onclick: () => { sekme = k; yerles(); } }, ['Sohbet', 'Kumanda'][i], i === 0 && rozet[0])), akanK = h('div', { class: 'akank' }, akan, h('div', { class: 'akand' }, h('button', { type: 'button', class: 'aa', 'aria-label': 'Yazı boyutu', onclick: () => { const b = [80, 100, 120]; ayar.odaYazi = b.find((x) => x > ayar.odaYazi) || b[0]; ayarKaydet(); yaziBoyu(); akan.scrollTop = akan.scrollHeight; } }, ham('Aa')), dar, h('button', { type: 'button', svg: IKON.panel, onclick: () => mod('alt', 'sohbet') }, h('span', {}, 'Alta al')), arkaB));
   const telB = h('button', { type: 'button', class: 'ikon telb', 'aria-label': 'Sesli görüşme', svg: IKON.tel, onclick: gorusSec });
   const calanK = h('div', { class: 'odacal', hidden: true });
-  const ekran = h('div', { class: 'ekran' }, video, orta, calanK, h('div', { class: 'cipler' }, geriF && h('button', { type: 'button', class: 'geri', 'aria-label': 'Geri', svg: IKON.geri, onclick: geriF }), cipler, sig, kalite, pilDugme('cip pilk')), kimler, h('div', { class: 'ekler' }, telB, h('button', { type: 'button', class: 'ikon eglb', 'aria-label': 'Oyun, çizim ve efektler', 'aria-haspopup': 'menu', svg: IKON.parla, onclick: (e) => eglenceAc(e.currentTarget, [['oyun', 'Oyunlar', oyunAc], ['kalem', 'Ekrana çiz', () => { fk.kapat(); bk.ac(); }], ['parla', 'Efektler', () => { bk.kapat(); fk.ac(); }], ['kalp', 'İkinize özel', () => git('ikimiz')], ['ayar', 'Ekrandaki düğmeler', () => ekranDugmeleri(ekran)]]) }), ekler), akanK, kulak('sol', 'yon', 'Kumandayı aç', () => mod('alt', 'kumanda')), kulak('sag ac', 'kalp', 'Kalpleri ve sohbeti aç', () => mod('ust')), kulak('sag kapa', 'kapat', 'Hepsini gizle', () => mod('sade')), kulak('dip', 'yaz', 'Sohbeti aç', () => mod('alt', 'sohbet'), h('span', {}, 'Sohbet'), rozet[1]));
+  const ekran = h('div', { class: 'ekran' }, video, orta, calanK, h('div', { class: 'cipler' }, geriF && h('button', { type: 'button', class: 'geri', 'aria-label': 'Geri', svg: IKON.geri, onclick: geriF }), cipler, sig, kalite, pilDugme('cip pilk'), tanCip()), kimler, h('div', { class: 'ekler' }, telB, h('button', { type: 'button', class: 'ikon eglb', 'aria-label': 'Oyun, çizim ve efektler', 'aria-haspopup': 'menu', svg: IKON.parla, onclick: (e) => eglenceAc(e.currentTarget, [['oyun', 'Oyunlar', oyunAc], ['kalem', 'Ekrana çiz', () => { fk.kapat(); bk.ac(); }], ['parla', 'Efektler', () => { bk.kapat(); fk.ac(); }], ['kalp', 'İkinize özel', () => git('ikimiz')], ['ayar', 'Ekrandaki düğmeler', () => ekranDugmeleri(ekran)]]) }), ekler), akanK, kulak('sol', 'yon', 'Kumandayı aç', () => mod('alt', 'kumanda')), kulak('sag ac', 'kalp', 'Kalpleri ve sohbeti aç', () => mod('ust')), kulak('sag kapa', 'kapat', 'Hepsini gizle', () => mod('sade')), kulak('dip', 'yaz', 'Sohbeti aç', () => mod('alt', 'sohbet'), h('span', {}, 'Sohbet'), rozet[1]));
   const sohbetB = h('section', { class: 'sohbetb' }, liste, !izleyici && !evde() && !otoOda() && adres === 'tapo' && h('button', { type: 'button', class: 'dugme ikinci', style: 'margin:0 16px 6px', svg: IKON.goz, onclick: () => { ayar.kaynak = 'tapo'; ayarKaydet(); git('kamera'); } }, 'Dışarıdan da izle')), kumB = h('section', { class: 'kumandab' }, kumanda), panel_ = h('div', { class: 'odap' }, kulak('ust', 'asagi', 'Gizle, görüntüyü büyüt', () => mod('sade')), h('header', {}, h('div', { class: 'ikimod', role: 'group', 'aria-label': 'Bölüm' }, sT), h('button', { type: 'button', class: 'ikon', 'aria-label': 'Sohbeti görüntünün üstüne al', svg: IKON.panel, onclick: () => mod('ust') })), sohbetB, kumB);
   el.append(ekran, panel_, uyari); { const p = ekran.querySelector('.pilk'), c = ekran.querySelector('.cipler'); simgeTasi(ekran, p, 'pilYer', { yuva: () => ({ kap: c }) }); } yagmurKur(ekran); yhKisa('oda', ekran); ynmKur(ekran); const yonBirak = yon ? miniYonKur(ekran, yon.gonder, yon.varMi) : () => {}; const sigd = () => ayar.odaSigdir || !!odaV.cizSig || cizAcik, modu = () => (cizAcik ? 'sade' : ayar.odaMod); let cizAcik = false; const yk = yakinKur(ekran, video), kip = (a) => { cizAcik = a; el.classList.toggle('ciziliyor', a); yerles(); }, fk = efektKur(ekran, video, { kip }), bk = boyaKur(ekran, video, { sig: () => yerles(), kip }); ekran.addEventListener('yerdegis', () => bk.koy()); const yansiCiz = yansimaKur(ekran, video, el), arkaCiz = () => { arkaB.setAttribute('aria-pressed', String(ayar.sohArka !== 'koyu')); yansiCiz(); }; el.addEventListener('arka', arkaCiz); arkaCiz(); kumB.append(saydamAlani(el), arkaAlani(), yaziAlani(), ceviriAlani(() => odaDegis('tik'))); kutu.addEventListener('focusin', () => boy()); kutu.addEventListener('focusout', () => zamanla(() => boy(), 60));
   // Üst sıra: solda etiketler, sağda simgeler. Yan yana sığmazsa simgeler alt satıra iner; bildirim ikisinin de altında çıkar
@@ -7192,7 +7326,7 @@ function odaKur({ video, orta, cipler, kumanda, uyari, geriF, mik, ekler = [], k
   const tamBoy = {}, boy = () => { const g = window.visualViewport ? visualViewport.height : innerHeight, yon = innerWidth; tamBoy[yon] = Math.max(tamBoy[yon] || Math.min(screen.height, yon > 500 ? Math.min(screen.width, screen.height) : screen.height) * .86, g); document.documentElement.style.setProperty('--gy', g + 'px'); el.classList.toggle('klavye', !!document.activeElement && document.activeElement.closest && !!document.activeElement.closest('.yazcubuk') && g < tamBoy[yon] * .8); yerVer(); if (liste.isConnected) liste.scrollTop = liste.scrollHeight; akan.scrollTop = akan.scrollHeight; }; if (window.visualViewport) visualViewport.addEventListener('resize', boy); boy();
   odaV.gorunur = () => acik && !hp && (ayar.odaMod === 'ust' || (ayar.odaMod === 'alt' && sekme === 'sohbet')); odaV.hediyeAc = (k) => { if (!misVar('kalp')) return; odaV.hKime = k; git(adres + '/hediye'); };
   const rota = (ad) => { if (hp) { hp.remove(); hp = null; } if (ad === 'hediye') { hp = hediyePaneli(() => git(adres), odaV.hKime); odaV.hKime = null; el.append(hp); } else if (ad === 'ben') { hp = h('div', { class: 'hediyep' }, kimsin(() => { if (izleyici) izleyici.kimimYolla(); else if (evde()) odayaGir(odaBen()); git(adres); }, true)); el.append(hp); } else tikBak(); };
-  const dinle = (tur, m) => { if (tur === 'calan') return calanCiz(calanK); if (tur === 'mesaj' && m && !['girdi', 'cikti', 'bebek', 'arama', 'oyun', 'konus'].includes(m.tur) && m.kim !== ayar.cihaz && !odaV.gorunur()) yeni++; ciz_(); }; odaDinle.add(dinle); calanCiz(calanK); const ustG = window.ResizeObserver ? new ResizeObserver(() => requestAnimationFrame(ustYer)) : null; if (ustG) for (const x of [ekran, kimler, ...ekran.querySelectorAll('.cipler,.cipler>*,.ekler'), kutu, dar]) ustG.observe(x); document.body.classList.add('odali'); yerles(); requestAnimationFrame(() => { liste.scrollTop = liste.scrollHeight; }); sesTemizle(); canliDugme(el); const surprizBirak = odaSurpriz(ekran, el), yolBirak = yolHap(ekran);
+  const dinle = (tur, m) => { if (tur === 'calan') return calanCiz(calanK); if (tur === 'mesaj' && m && !['girdi', 'cikti', 'bebek', 'arama', 'oyun', 'konus'].includes(m.tur) && m.kim !== ayar.cihaz && !odaV.gorunur()) yeni++; ciz_(); }; odaDinle.add(dinle); calanCiz(calanK); const ustG = window.ResizeObserver ? new ResizeObserver(() => requestAnimationFrame(ustYer)) : null; if (ustG) for (const x of [ekran, kimler, ...ekran.querySelectorAll('.cipler,.cipler>*,.ekler'), kutu, dar]) ustG.observe(x); document.body.classList.add('odali'); yerles(); requestAnimationFrame(() => { liste.scrollTop = liste.scrollHeight; }); sesTemizle(); canliDugme(el); const surprizBirak = odaSurpriz(ekran, el), yolBirak = yolHap(ekran); tanHaberKur(ekran);
   return { el, ekran, rota, sekmeSec: (s) => mod('alt', s), kapat: () => { acik = false; yonBirak(); surprizBirak(); yolBirak(); if (ustG) ustG.disconnect(); document.documentElement.style.removeProperty('--bild'); bk.birak(); fk.birak(); kutu.kapat(); notCal.oge.pause(); odaV.duzenle = null; odaDinle.delete(dinle); odaV.gorunur = () => false; odaV.hediyeAc = null; document.body.classList.remove('odali'); if (window.visualViewport) visualViewport.removeEventListener('resize', boy); document.documentElement.style.removeProperty('--gy'); } };
 }
 
@@ -7924,7 +8058,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
-  ['2.9.17', ['Bildirimler artık tek tek açılıp kapanıyor: Ayarlar, Bildirim ayarları', '"Bebek ağlıyor" çubuğu küçüldü, üstüne dokununca saydamlığı ayarlanıyor', 'Yol sayfasında "İşe" de var: işe giderken eşin kalan süreyi görür, varınca haber alır, sana dua ya da kalp gönderebilir', 'Bilgisayarda Yankı artık yanlışlıkla kapalı görünmez: "Bebeği bekliyor" öğrenmenin açık olduğunu, "Haber yok" telefona ulaşılamadığını söyler', 'Eve 5 dakika kala eşine "geliyor" bildirimi gider. Oradan kalp, dua, beğeni, çay ya da sarılma gönderir; görünce ve karşılık verince sana bildirim gelir', 'Dışarıdayken bilgisayara giden görüntü sen odadan çıkınca kesilmiyor. Bağlantı koparsa kendisi geri gelir, ekranda nedeni yazar', 'Yankı’nın nasıl çalıştığı, Yankı sayfasındaki soru işaretinde anlatılıyor', 'Yankı öğrenirken bebekten 10 dakika ses gelmezse bekler, sesi gelince kendisi sürer. Süresi Yankı sayfasındaki saat simgesinde', 'Ağlama uyarısı artık mızmızlanmada çalmaz. Sustur 10 dakika geçerli, bebeğin yanında bir büyük görünüyorsa kendiliğinden susar', 'Alt yazı simgesi ve odadaki pil parmakla taşınır, kenara itince park eder. Pilin derecesi pilin içinde yazar', 'Pil simgesi telefonun ısısını gösterir: serinken buz tutar, ısındıkça kordan aleve döner. Dokununca derece, beş dakikalık fark ve Serinlet düğmesi açılır.', 'Serinlet: Mishil kendi yükünü azaltır, RAM boşaltır, sonra gerçek farkı yazar. Oto serinlet 10 dakikada bir bakar, istersen kapat.', 'Serinlet odada küçük çalışır: Yankı minik bir buz kalıbına girer, görüntü kapanmaz. Büyük donma ana sayfada.', 'Isı ölçümü ve Serinlet için yeni APK gerekir (2.9.17).']],
+  ['2.9.17', ['Yankı odaya kimin girdiğini söylüyor: tanıttığın kişileri adıyla bilir, tanımadığını sana sorar. Yankı > saat simgesi > Öğrenme ve haber', 'Bebek odada yokken öğrenme pasif olur, sesini duyunca ya da onu görünce açılır. Süresi ve neyle açılacağı ayarlanır', 'Bildirimler artık tek tek açılıp kapanıyor: Ayarlar, Bildirim ayarları', '"Bebek ağlıyor" çubuğu küçüldü, üstüne dokununca saydamlığı ayarlanıyor', 'Yol sayfasında "İşe" de var: işe giderken eşin kalan süreyi görür, varınca haber alır, sana dua ya da kalp gönderebilir', 'Bilgisayarda Yankı artık yanlışlıkla kapalı görünmez: "Bebeği bekliyor" öğrenmenin açık olduğunu, "Haber yok" telefona ulaşılamadığını söyler', 'Eve 5 dakika kala eşine "geliyor" bildirimi gider. Oradan kalp, dua, beğeni, çay ya da sarılma gönderir; görünce ve karşılık verince sana bildirim gelir', 'Dışarıdayken bilgisayara giden görüntü sen odadan çıkınca kesilmiyor. Bağlantı koparsa kendisi geri gelir, ekranda nedeni yazar', 'Yankı’nın nasıl çalıştığı, Yankı sayfasındaki soru işaretinde anlatılıyor', 'Yankı öğrenirken bebekten 10 dakika ses gelmezse bekler, sesi gelince kendisi sürer. Süresi Yankı sayfasındaki saat simgesinde', 'Ağlama uyarısı artık mızmızlanmada çalmaz. Sustur 10 dakika geçerli, bebeğin yanında bir büyük görünüyorsa kendiliğinden susar', 'Alt yazı simgesi ve odadaki pil parmakla taşınır, kenara itince park eder. Pilin derecesi pilin içinde yazar', 'Pil simgesi telefonun ısısını gösterir: serinken buz tutar, ısındıkça kordan aleve döner. Dokununca derece, beş dakikalık fark ve Serinlet düğmesi açılır.', 'Serinlet: Mishil kendi yükünü azaltır, RAM boşaltır, sonra gerçek farkı yazar. Oto serinlet 10 dakikada bir bakar, istersen kapat.', 'Serinlet odada küçük çalışır: Yankı minik bir buz kalıbına girer, görüntü kapanmaz. Büyük donma ana sayfada.', 'Isı ölçümü ve Serinlet için yeni APK gerekir (2.9.17).']],
   ['2.9.16', ['Telefon daha az ısınır: Yankı oda sessizken söz tanımayı bırakır, kimse yokken kamerayı dinlendirir, süsler dokunulmayınca durur.', 'Odadaki yazı kutusu, hoparlör ve mikrofon düğmeleri küçüldü, üstteki simgelerle aynı boyda.', 'Pil modu: Tam, Dengeli ya da Tasarruf. Ana sayfadaki ve odadaki pil simgesine dokunup seçersin. Ağlama uyarısı üçünde de aynı çalışır.', 'Yankı sesle açılıp kapanır: “Yankı aktifleş”, “Yankı dinle”, “Yankı pasifleş”, İngilizcesi de olur. Yankı sayfasındaki ? düğmesi bütün komutları gösterir.', 'Yankı artık kendiliğinden kapanmıyor: kamera ya da internet kopunca bekler, gelince sürer. Mishil yeniden açılınca da kaldığı hâlden devam eder.', 'Görüntünün üstündeki sohbette fotoğraflar küçük resim olarak görünür. Dokununca büyür, oradan galeriye kaydedilir. Dosya ve konuma da dokunulur.', 'Kodlar sayfası: kod üretirken izinleri tek tek işaretlersin. Kendine tam yetkili, başkasına sınırlı kod. İzinleri sonradan değiştirince kod aynı kalır.', 'Kendi bilgisayarından bakarken Yankı uyuyor görünmüyor: evdeki gerçek hâli ve yaptıkları orada da görünür.', 'Odadaki ses kartında oda ve mikrofon için ayrı "Sustur" düğmesi var.', 'Odadaki ses çubuğunu sıfıra çekip yeniden açınca odanın sesi ya da mikrofonun neredeyse duyulmaz kalıyordu; düzeltildi.']],
   ['2.9.15', ['Odadaki ses simgesine dokununca odanın sesi ve mikrofonun kısılır, yükselir ya da kapanır. Uzun basınca oda doğrudan susar.', 'Bilgisayarda bazen açılışta boş kalan ekran düzeltildi.', 'Yankı artık odada: minik hâli gezer, öğrenirken büyüteçle bakar, kapalıyken uyur. Dokununca kartı açılır; boyutu, görünürlüğü ve hayalet modu orada.', 'Yankı\'nın dünyası: yeni karakterler, renkler, şapkalar, temalar ve künyesi. Sevgi verdikçe büyür, kutularından sürpriz çıkar.', 'Söyledikleri odada balonda belirir, sonra ana sayfadaki günlükte durur. Her telefon kendi dilinde görür.', '“Yankı, fotoğraf çek” deyince iki kare çeker. İstersen kapatırsın.', 'Yankı artık siz kapatana kadar çalışır: başka sayfaya geçince ve telefon kilitliyken de sürer. Saat simgesinden süre seçilir ya da gün ve saat programı kurulur', 'Yankı\'nın üç hâli var: Aktif dinler ve konuşur, Öğreniyor hiç ses çıkarmadan dinler, Kapalı durur. Hâli değişince kameradan söyler; bebek uyurken fısıldar ya da yalnızca yazar', 'Öpücük ve Ritim sayfaları, titreşmeyen bilgisayar ve tablette en iyi telefonda çalıştığını küçük bir notla söyler', 'Ayarlar\'da yeni İnternet kullanımı sayfası: Mishil\'in hangi özelliği bugün, son 7 ya da 30 günde ne kadar harcadı, mobil ve Wi-Fi ayrı ayrı görünür. Ayarlar düğmesi artık bir çark', 'Yankı evden uzaktayken de Tapo kameradan dinleyip öğrenir, telefon kilitliyken de: Yankı\'da kamera düğmesine, sonra mikrofona dokun. Bu sırada odada ses çıkarmaz, ağlama duyarsa haber verir. İzleme sayfasının açık kalması gerekmez. Mobil verin bitmesin diye günlük MB sınırı koyabilir, kullanımı görebilir, kota dostu dinlemeyi açabilir ya da dışarıdan dinlemeyi tümden kapatabilirsin', 'Yankı telefon kilitliyken de çalışır: mikrofonunu aç, telefonu kilitle. Bebeğini duyar ve karşılık verir; görmesi ekran açılınca geri gelir. Pil için kapatabilirsin: Yankı > ekranı karart simgesi', 'Yakın hat artık ana sayfada (Öpücük ile Ritim arasında) ve oda ekranında da var: hat açıkken küçük kalp kilit kenetlenir. Dokununca sesli ara, görüntülü ara ve yaz düğmeleri açılır. Odadaki kilidi parmağınla istediğin yere taşı', 'Yakın hat bağlanınca, hangi sayfada olursan ol, iki kalp birleşip kilitlenir. Yazış\'taki Yakın hat simgesi de hat açıkken kenetlenmiş bir kalp gibi atar', 'Yankı artık görüyor: ön kameradan bebeğinin yüzünü bulur, gözleriyle onu izler, saklanır ve o bakarken fırlar. Yankı sayfasındaki telefon simgesinden ekranı karartabilirsin; istersen seçtiğin sürede kendiliğinden kararır. Ekran kapkarayken de görür, duyar ve karşılık verir. Oda karanlıksa evdeki Tapo\'nun gece görüşünden bakar. Yankı\'nın gördüğü kaydedilmez, telefondan çıkmaz', 'Yankı bebeğinin hâlini anlamaya çalışıyor: neşeli mi, sıkıldı mı, acıktı mı, uykusu mu geldi, gazı mı var, korktu mu? Sesine ve defterdeki saatlerine bakar, ona göre davranır. Yanılınca düzeltirsin; her cevabınla bebeğini biraz daha tanır. Tahmindir, sağlık ölçümü değildir', 'Yankı: Sohbet sayfasında artık bebeğinin sesini komik tonlarla geri söyleyen, ondan şarkı yapan, saklanan ve düşünen bir arkadaş var. Anne, baba ve ilk duaları söyler, gece pışpışlar, dışarıdaki havaya göre giyinir. Sık duyduğu sözleri sana sorarak öğrenir, kendi sesinle de öğretebilirsin', 'Yankı\'nın sesi yumuşadı: kalın, robot gibi ve boğuk tonlar kalktı, sözlerini artık yumuşak bir kadın sesiyle söylüyor', 'Yankı\'nın gerçek bir kulağı var: ağlamayı, gülmeyi ve ev gürültüsünü ayırır. Ağlamayı taklit etmez, hemen susup yerini sana bırakır', 'İkinize özel: parmak öpücüğü, kalp ritmi, iki dilde günün sorusu ve eve dönüş yolu. Ana sayfadaki dört minik düğmeden açılır', 'İzleme ekranındaki düğmeler yenilendi: her birinin rengi işini anlatır, dokununca hareket eder. Konuşma açıkken düğmesi yeşil yanıp dalgalanır', 'İzleme ekranında birkaç küçük sürpriz saklı', 'Görüntünün üstünde açılan menülerin saydamlığı ayarlanır: başlığın altındaki damla sürgüsü', 'Her gece otomatik yedek: defter, anılar, fotoğraflar ve sesler telefonun İndirilenler/Mishil klasörüne yazılır, son 7 yedek durur. Uygulama silinse ya da sıfırlansa da kalır', 'Yedek sayfasından istediğin gecenin yedeğini seçip geri yükle; Mishil sıfırlanırsa ilk açılışta kendisi önerir']],
   ['2.9.14', ['Ekran daha ferah: Daralt ve Alta al yazı kutusunun hemen üstünde, Oto çeviri ile aynı sırada; yatay ekranda üstteki her şey tek sırada', 'Görüntü sığdırılınca sohbetin arkası siyah değil: kameranın yumuşak bir yansıması görünür. Damla düğmesiyle şeffaf ya da koyu yaparsın', 'Fotoğraf, video ve sessiz simgeleri görüntünün üstünde; üst sıradaki simgeler küçüldü, bildirimler artık onları kapatmıyor', 'Dik ekranda da kamerayı çeviren mini kumanda: küçük düğmeye dokun, açılır; istediğin yere sürükle', 'Kalp çubuğu, yan kulakçıklar, alt yazı kulakçığı ve mini kumanda gizlenebilir; ✨ menüsündeki Ekrandaki düğmeler\'den geri gelir', 'Ekranı çevirince sayfa büyüyüp kenardan taşmıyor', 'Evde değilken ninni, beyaz gürültü ve Sakinleştir de kameradan çalar: ses internette duyulduğu denenen yoldan gider', 'Kalp, gül ve gülücük çubuğunu parmağınla istediğin yere sürükle; dik ve yatay ekranda ayrı yer tutar. Noktalı tutamağa dokununca dikey ya da yatay yapabilir, gizleyebilirsin', 'Mikrofon açınca odanın sesi kapanmıyor: iki taraf aynı anda konuşup duyabilir. Eskiden Mishil kendi mikrofonunu başka bir telefon görüşmesi sanıp odayı susturuyordu', 'Kamera konuşma sırasında ses türünü değiştirirse "vuuu" uğultusu çıkmıyor, ses kendiliğinden doğru çözülüyor', 'Tapo sayfasında "İki yönlü konuş": bir kez dokun, sen kapatana kadar iki yön de açık kalır']],
@@ -8472,7 +8606,7 @@ function gecikme() {
 function bakiyorum() { const b = odaBen(); if (olay) { olay.bakan = b; olay.bakT = Date.now(); } haberYolla({ is: 'bakiyorum' }); araDur(); }
 
 /* ---------- Bebeğin arıyor ---------- */
-const BILNO = { 1: 'arama', 2: 'agla', 3: 'uyku', 4: 'nobet', 5: 'yanki', 6: 'sabah', 7: 'hediye', 8: 'hediye', 9: 'nobet', 11: 'uyku', 16: 'ruh' };
+const BILNO = { 1: 'arama', 2: 'agla', 3: 'uyku', 4: 'nobet', 5: 'yanki', 6: 'sabah', 7: 'hediye', 8: 'hediye', 9: 'nobet', 11: 'uyku', 16: 'ruh', 18: 'oda' };
 const bildirimYolla = ({ tur, ...v }) => { tur = tur || BILNO[v.no] || 'diger'; if (bilKapali(tur)) return; if (v.kanal === 'uyari' && !v.dugmeler && ![2, 4].includes(v.no)) v.dugmeler = [{ is: 'sustur', ad: T('1 saat sustur') }]; if (GECE) YERLI.bildir(JSON.stringify(v)); else yerliUyar(v.baslik, v.metin, v.kanal !== 'uyari', tur); }, bebekAra = () => T('{ad} arıyor', { ad: ayar.ad || T('Bebeğin') });
 function araBildirim(foto) { bildirimYolla({ no: 2, kanal: 'arama', tam: true, sessiz: !!foto, foto, baslik: T('{ad} ağlıyor olabilir', { ad: ayar.ad || T('Bebeğin') }), metin: plan.kendi.agla ? T('Kamera beşiğe döndü, ninni çaldı. Hâlâ ses geliyor.') : agSure(), git: 'ara', dugmeler: [{ is: 'ninni', ad: T('Ninni çal') }, { is: 'bakiyorum', ad: T('Ben bakıyorum') }, { is: 'izle', ad: T('İzle'), ac: true }] }); }
 function araBaslat(deneme = false) {
@@ -8500,7 +8634,7 @@ function araYap(is) {
   if (is === 'ninni') { bakiyorum(); return kamCal('ezgi', plan.kendi.ninni, 20); } if (is === 'bakiyorum') return bakiyorum(); if (is === 'izle') { bakiyorum(); if (gorunum !== 'tapo') git('tapo'); }
 }
 // Bildirimdeki düğmeler
-window.misilDugme = (is) => { if (is === 'sustur') return bilKur(Date.now() + 36e5); if (is === 'ruhgel') return ruhGeliyorum(); if (/^yol[A-Z]/.test(is)) return yolTepki(is.slice(3).toLowerCase()); /* telefon düğme adında yalnızca harf kabul eder */ if (is === 'ac') { if (gorus.hal === 'caliyor') gorusAc(); } else if (is === 'reddet') { if (gorus.hal === 'caliyor') gorusBitir('', 'red'); } else if (is === 'gorusKapat') { if (gorus.hal !== 'yok') gorusBitir(); } else if (is === 'calanDur') elleDurdur(); else if (is === 'aktarDur') telDur(); else if (is === 'oda') { if (!odaSayfasi() || mini.el) git('tapo'); } else if (['sabah', 'kavanoz', 'aile', 'denetim', 'yakin', 'ikimiz'].includes(is)) git(is); else if (is !== 'ara' || caliyor) araYap(is); };
+window.misilDugme = (is) => { if (is === 'sustur') return bilKur(Date.now() + 36e5); if (is === 'ruhgel') return ruhGeliyorum(); if (/^yol[A-Z]/.test(is)) return yolTepki(is.slice(3).toLowerCase()); /* telefon düğme adında yalnızca harf kabul eder */ if (is === 'ac') { if (gorus.hal === 'caliyor') gorusAc(); } else if (is === 'reddet') { if (gorus.hal === 'caliyor') gorusBitir('', 'red'); } else if (is === 'gorusKapat') { if (gorus.hal !== 'yok') gorusBitir(); } else if (is === 'calanDur') elleDurdur(); else if (is === 'aktarDur') telDur(); else if (is === 'oda') { if (!odaSayfasi() || mini.el) git('tapo'); } else if (['sabah', 'kavanoz', 'aile', 'denetim', 'yakin', 'ikimiz', 'tanidik'].includes(is)) git(is); else if (is !== 'ara' || caliyor) araYap(is); };
 
 /* ---------- Kendi kendine: işi telefonlardan yalnız biri yapar ---------- */
 const yapilan = new Map(); haberIs.yaptim = (v) => { yapilan.set(String(v.ne).slice(0, 20), Date.now()); };
@@ -9744,7 +9878,7 @@ function sesKaydet({ baslik, not, adlar = [], adAlan = 'Adı', yer = '', enCok =
 const bilDurum = () => ayar.bilSus || { bit: 0, agla: false }; // bit: ne zamana kadar, -1: elle açılana kadar; agla: ağlarsa yine de çalsın
 /* Tek tek seçim: her bildirimin kendi anahtarı var, yalnız bu cihazda geçerli (ayar.bilTur[k] === 0 kapalı).
    Son alan: "ağlarsa yine de çalsın" seçiliyken topluca susturmada da gelenler */
-const BILTUR = [['Bebek', [['agla', 'Ağlama uyarısı', 'Zil, titreşim ve gece nöbeti araması', 1], ['sustu', 'Sustu, biri bakıyor', 'Ağlama uyarısından sonra gelen kısa haber', 1], ['ruh', 'Ne istiyor tahmini', 'Acıktı, uykusu geldi, kucak istiyor gibi'], ['uyku', 'Uyku haberleri', 'Uykusu yaklaştı, uyku saati, uyanmış olabilir'], ['sabah', 'Sabah özeti', 'Gece ne kadar uyudu'], ['saglik', 'Aşı ve randevu', 'Sağlık sayfasındaki hatırlatmalar']]],
+const BILTUR = [['Bebek', [['agla', 'Ağlama uyarısı', 'Zil, titreşim ve gece nöbeti araması', 1], ['sustu', 'Sustu, biri bakıyor', 'Ağlama uyarısından sonra gelen kısa haber', 1], ['ruh', 'Ne istiyor tahmini', 'Acıktı, uykusu geldi, kucak istiyor gibi'], ['oda', 'Odaya biri girince', 'Yankı kimin girdiğini söyler'], ['uyku', 'Uyku haberleri', 'Uykusu yaklaştı, uyku saati, uyanmış olabilir'], ['sabah', 'Sabah özeti', 'Gece ne kadar uyudu'], ['saglik', 'Aşı ve randevu', 'Sağlık sayfasındaki hatırlatmalar']]],
   ['Kamera ve nöbet', [['kopma', 'Bağlantı koptu', 'Kamera ya da bebek telefonu ulaşılamaz olunca', 1], ['nobet', 'Gece nöbeti', 'Nöbet öncesi denetim, mola, öteki telefonun susması', 1]]],
   ['Aile', [['arama', 'Sesli arama', 'Biri seni arayınca'], ['mesaj', 'Mesajlar', 'Yazı, ses, fotoğraf, dosya'], ['hediye', 'Kalp ve hediye', 'Dürtme, dev kalp ve ninni de'], ['ikimiz', 'Öpücük, ritim, soru', 'İkinize özel davetler'], ['yol', 'Yol haberleri', 'Yola çıktı, varmak üzere, işe vardı, karşılıklar'], ['oyun', 'Oyun daveti', 'Biri seni oyuna çağırınca']]],
   ['Yankı', [['yanki', 'Yankı\'nın hâli', 'Açıldı, durdu, saati geldi, mobil sınırı'], ['foto', 'Yankı\'nın fotoğrafları', 'Sözle çekilen fotoğraf']]]];
@@ -10249,7 +10383,7 @@ let uykuSoy = 0; tekrarla(() => { if (ayar.uykuHaber === false || !bilAcik('uyku
 /* ===== KAMERA KOPTU UYARISI ===== izlerken ya da nöbetteyken kamera seçilen süre boyunca geri gelmezse */
 const kopma = { t: 0, soy: false }, KOPMA = [[0, 'Kapalı'], [2, '2 dk'], [5, '5 dk'], [10, '10 dk']];
 tekrarla(() => {
-  const ist = !nobetAcik() && tapo.kim.size && !(tapo.kim.size === 1 && ['anicek', 'kare', 'yanki', 'uyan'].some((x) => tapo.kim.has(x))), kop = ist && tapo.hal !== 'canli' && !tapo.durum.gizli && !(plan.mola && plan.mola.bit > Date.now()); if (!kop) { if (kopma.soy && tapo.hal === 'canli') { const dk = Math.round((Date.now() - kopma.t) / 60e3); if (GECE) YERLI.bildirimSil(12); const m = T('Kamera geri geldi. {n} dakika yoktu.', { n: dk }); if (ekrandaMi()) bildir(ham(m)); else bildirimYolla({ no: 12, tur: 'kopma', kanal: 'uyari', sessiz: true, baslik: 'Mishil', metin: m, git: 'oda' }); } kopma.t = 0; kopma.soy = false; return; }
+  const ist = !nobetAcik() && [...tapo.kim].some((x) => x !== 'kisi') && !([...tapo.kim].filter((x) => x !== 'kisi').length === 1 && ['anicek', 'kare', 'yanki', 'uyan'].some((x) => tapo.kim.has(x))), kop = ist && tapo.hal !== 'canli' && !tapo.durum.gizli && !(plan.mola && plan.mola.bit > Date.now()); if (!kop) { if (kopma.soy && tapo.hal === 'canli') { const dk = Math.round((Date.now() - kopma.t) / 60e3); if (GECE) YERLI.bildirimSil(12); const m = T('Kamera geri geldi. {n} dakika yoktu.', { n: dk }); if (ekrandaMi()) bildir(ham(m)); else bildirimYolla({ no: 12, tur: 'kopma', kanal: 'uyari', sessiz: true, baslik: 'Mishil', metin: m, git: 'oda' }); } kopma.t = 0; kopma.soy = false; return; }
   kopma.t = kopma.t || Date.now(); const dk = ayar.kopma ?? 5; if (!dk || kopma.soy || Date.now() - kopma.t < dk * 60e3) return; kopma.soy = true; const m = T('Kamera {n} dakikadır bağlanmıyor. Odaya bak, kameranın fişini ve interneti kontrol et.', { n: dk }); alarmCal('kopuk', true); if (ekrandaMi()) bildir(ham(m)); else bildirimYolla({ no: 12, tur: 'kopma', kanal: 'acil', baslik: T('Kamera bağlantısı koptu'), metin: m, git: 'oda' });
 }, 5000);
 const kopmaSec = () => h('div', {}, h('p', { style: 'font-weight:600;margin-bottom:8px' }, 'Kamera koparsa haber ver'), secenekler(KOPMA, ayar.kopma ?? 5, (v) => { ayar.kopma = v; ayarKaydet(); }), h('p', { class: 'soluk kucuk' }, 'Kamerayı izlerken görüntü bu kadar süre geri gelmezse telefon seslenir. Nöbette bir buçuk dakikada haber verir.'));
@@ -11014,7 +11148,7 @@ let linkForm = null; aktarBolum.form = (yenile) => {
    Şifre konursa her parça AES ile kapatılır. Şifresiz yedeğe oda ve davet kodları girmez. Kamera ve TP-Link şifreleri hiçbir yedeğe girmez. */
 const YBAS = 'MISHIL1\n', YTUZ = 310000, YKOD = ['kod', 'esKod', 'odaKod'];
 const yedekAnahtar = async (sif, tuz) => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: tuz, iterations: YTUZ }, await crypto.subtle.importKey('raw', new TextEncoder().encode(sif.normalize('NFC')), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-const YDISI = /^misil\.(gunc|aniSira|aracOda|ayar|yedekT|yedekSor|otoY|denetT|denetGun)$/;
+const YDISI = /^misil\.(gunc|aniSira|aracOda|ayar|yedekT|yedekSor|otoY|denetT|denetGun|odaKisi|odaYab)$/;
 // Fotoğraf ve seslerin listesi: [ambar, kimlik]
 async function yedekListe() {
   await dosyaHazir; const l = [...dosyaVar].filter((x) => !/^(kuran-|gecekaresi|zeka-|ruhb-)/.test(x)).map((x) => ['dosya', x]); for (const x of await sesIslem('readonly', (s) => s.getAllKeys()).catch(() => [])) l.push(['ses', x]); for (const x of await klipIslem('readonly', (s) => s.getAllKeys()).catch(() => [])) l.push(['klip', x]); return l;
@@ -12527,7 +12661,7 @@ function yankiKur() {
   let olcZ=null;async function olc(){
    const o=kulOlcu();if(o&&Date.now()-o.t<30*GUN_MS||!uzakMi()||tapo.kim.has('yankiolc'))return;const al=async()=>{let n=0;if(tapo.pc)for(const x of(await tapo.pc.getStats()).values())if(x.type==='inbound-rtp')n+=(x.bytesReceived||0)+(x.headerBytesReceived||0);return n},bek_=(ms)=>new Promise((f)=>zamanla(f,ms));
    try{await tapoIste('yankiolc');await bek_(4000);const pc=tapo.pc,a=await al(),t=Date.now();await bek_(15000);const n=await al()-a,k=Math.round(n*8/(Date.now()-t)*1.08);if(pc===tapo.pc&&pc&&!tapo.sesli&&k>30)yaz('misil.tapoKbps',{k,t:Date.now()})}catch{}finally{tapoBirak('yankiolc');if(!kapali&&sek==='uzak')sekCiz()}}
-  const kapDe=()=>de('Dışarıdan dinleme kapalı','Ekranı karart simgesinden açabilirsin'),dinDe=()=>yazi_(T('Bebeği bekliyor'),T('Öğrenme açık. {ad} ses çıkarınca sürer',{ad:bebekIsim()})),uzDe=()=>(mik&&mik.din?dinDe():!uzakMi()?de('Sessizce dinliyor','Öğreniyor, odada ses çıkarmıyor'):mobil?yazi_(T('Uzaktan dinliyor'),T('Mobil veri, saatte yaklaşık {n} MB',{n:saatMB()})):de('Uzaktan dinliyor','Öğreniyor, odada ses çıkarmıyor'));
+  const kapDe=()=>de('Dışarıdan dinleme kapalı','Ekranı karart simgesinden açabilirsin'),dinDe=()=>yazi_(T('Bebeği bekliyor'),T(tanAyar().ac==='elle'?'Öğrenme pasif. Öğreniyor\'a dokununca sürer':tanAyar().ac==='ses'?'Öğrenme pasif, {ad} ses çıkarınca sürer':'Öğrenme pasif, {ad} gelince sürer',{ad:bebekIsim()})),uzDe=()=>(mik&&mik.din?dinDe():!uzakMi()?de('Sessizce dinliyor','Öğreniyor, odada ses çıkarmıyor'):mobil?yazi_(T('Uzaktan dinliyor'),T('Mobil veri, saatte yaklaşık {n} MB',{n:saatMB()})):de('Uzaktan dinliyor','Öğreniyor, odada ses çıkarmıyor'));
   // Bunlar beklemekle düzelmez; ötekilerde Yankı kapanmaz, bağlantıyı bekler
   const KALICI=['sifre','ayarsiz','sessiz','yok'];
   async function kamAc(){
@@ -12543,7 +12677,7 @@ function yankiKur() {
    // Kulak her çeyrek saniyede son bir saniyeye bakar. Yankı konuşurken duyduğu kendi sesidir, ağlama kanıtı sayılmaz
    const dny=isitAkis(ctx.sampleRate);let pen=[],kanit=0,kanS=0,bakT=0,sesT=0; // kanS: sahne sürerken ayrı ve daha katı sayılır
    m.bebT=Date.now();const dinZ=tekrarla(()=>{if(mik!==m||!m.kes)return;if(!ogr||!isit.hazir||m.kop||ekoAra||mesgul)m.bebT=Date.now();else if(!m.din&&dinSure()&&Date.now()-m.bebT>=dinSure())dinKoy(m,true);else if(m.din&&!dinSure())dinKoy(m,false)},5000);
-   const kulakTik=(q)=>{const t=Date.now();if(q>Math.max(.0025,Math.min(zem*1.5,.012))||l)sesT=t;if(m.din&&t-sesT>1500&&kanit<.2&&kanS<.2)return;if(t-bakT<(t-sesT>1500&&kanit<.2&&kanS<.2?900:pilKulak())||!isit.hazir)return;bakT=t;const kendi=mesgul||t-son<(kam?2600:100)+975;isitBak(dny.al()).then((r)=>{if(!r||mik!==m)return;if(!kendi&&Math.max(r.agu,r.cocuk,r.gul,r.inle,r.agla)>=.5*r.konus+.15){m.bebT=Date.now();if(m.din)dinKoy(m,false)}kulakPay.t=Date.now();(!kam||akis&&akis.tapo?algi:tapoAlgi).kulakVer(kendi?{agla:0,inle:0,gul:0,konus:0}:r,kulakPay.t);pen.push({t,r});while(t-pen[0].t>4000)pen.shift();if(!kendi){kanS=0;kanit=isitKanit(kanit,r);if(Math.max(r.carp,r.kapi)>=.3&&r.agla<.3){gurT=t;gurKapi=r.kapi>=r.carp}}else if(hal==='sahne'&&!(simdi&&simdi.k==='neseli'))kanS=r.agla>.4?isitKanit(kanS,r):kanS*.93;if(kanit>1.4||kanS>2.4){kanit=kanS=0;aglama(enCok(pen.slice(-8).map((w)=>w.r)))}})};
+   const kulakTik=(q)=>{const t=Date.now();if(q>Math.max(.0025,Math.min(zem*1.5,.012))||l)sesT=t;if(m.din&&t-sesT>1500&&kanit<.2&&kanS<.2)return;if(t-bakT<(t-sesT>1500&&kanit<.2&&kanS<.2?900:pilKulak())||!isit.hazir)return;bakT=t;const kendi=mesgul||t-son<(kam?2600:100)+975;isitBak(dny.al()).then((r)=>{if(!r||mik!==m)return;if(!kendi&&Math.max(r.agu,r.cocuk,r.gul,r.inle,r.agla)>=.5*r.konus+.15){m.bebT=Date.now();if(m.din&&tanAyar().ac!=='elle')dinKoy(m,false)}if(!kendi)tanDuy(r);kulakPay.t=Date.now();(!kam||akis&&akis.tapo?algi:tapoAlgi).kulakVer(kendi?{agla:0,inle:0,gul:0,konus:0}:r,kulakPay.t);pen.push({t,r});while(t-pen[0].t>4000)pen.shift();if(!kendi){kanS=0;kanit=isitKanit(kanit,r);if(Math.max(r.carp,r.kapi)>=.3&&r.agla<.3){gurT=t;gurKapi=r.kapi>=r.carp}}else if(hal==='sahne'&&!(simdi&&simdi.k==='neseli'))kanS=r.agla>.4?isitKanit(kanS,r):kanS*.93;if(kanit>1.4||kanS>2.4){kanit=kanS=0;aglama(enCok(pen.slice(-8).map((w)=>w.r)))}})};
    const enCok=(l)=>Object.fromEntries(Object.keys(ISIT_G).map((q)=>[q,Math.max(0,...l.map((w)=>w[q]))]));
    // Parça bitti: ağlama taklit edilmez, kapı ve süpürge sesi duymazdan gelinir
    async function tart(b,t0){
@@ -12608,7 +12742,7 @@ const kopuk=['koptu','baglaniyor'].includes(tapo.hal)&&!tapo.akis;if(kopuk){if(!
    return h('div',{class:'y-kr'},h('div',{class:'y-kbas'},h('b',{},'Süre ve program'),kapB()),h('p',{},'Ne kadar açık kalsın?'),h('div',{class:'y-krs',role:'group'},hazir.map((v)=>h('button',{type:'button','aria-pressed':String(v===dk),onclick:()=>koy(v)},!v?'Kapatana kadar':v<60?ham(T('{n} dk',{n:v})):ham(T('{n} sa',{n:v/60}))))),
     h('div',{class:'y-ozel'},h('span',{},'Kendin seç'),sec('saat',13,1,Math.floor(dk/60),(v)=>koy(v*60+dk%60)),sec('dakika',12,5,dk%60,(v)=>koy(Math.floor(dk/60)*60+v))),
     h('p',{},ham(bitis&&acik?T('Saat {s} olunca kapanır.',{s:tarih(bitis)}):dk?T('Açtıktan sonra bu süre dolunca kapanır.'):T('Sen kapatana kadar açık kalır, pil %15\'in altına inerse dinlenir.'))),
-    h('p',{},ham(T('Öğrenirken {ad} ses çıkarmıyorsa dinlensin',{ad:bebekIsim()}))),h('div',{class:'y-krs',role:'group'},[5,10,30,0].map((v)=>h('button',{type:'button','aria-pressed':String(v===(ayar.yankiDin??10)),onclick:()=>{ayar.yankiDin=v;ayarKaydet();if(mik&&mik.din&&!v)dinKoy(mik,false);sekCiz()}},v?ham(T('{n} dk',{n:v})):'Dinlenmesin'))),
+    h('button',{type:'button',class:'y-tnb',onclick:()=>git('tanidik/ogrenme')},h('b',{},'Öğrenme ve haber'),h('small',{},ham(ayar.yankiDin===0?T('Öğrenme pasif olmaz'):T('{n} dk bebek yoksa pasif olur',{n:ayar.yankiDin||10})))),
     h('div',{class:'y-plb'},h('b',{},'Program'),h('button',{type:'button',onclick:()=>{const l=yankiPlan();l.push({id:Date.now().toString(36),h:'ogren',b:'20:00',s:'07:00',g:[0,1,2,3,4,5,6],ac:true});yankiPlanYaz(l);sekCiz()}},'Ekle')),...planKart(()=>sekCiz()))}
   function anonsKart(){
    const s=ayar.yankiAnons!==false,u=ayar.yankiUykuAnons==='yazi',yz=(k)=>(v)=>{ayar[k]=v;ayarKaydet();sekCiz()};
@@ -12668,7 +12802,7 @@ const kopuk=['koptu','baglaniyor'].includes(tapo.hal)&&!tapo.akis;if(kopuk){if(!
   const yazG=new MutationObserver(()=>{if(!kapali)ynkAksiyon($('.y-not b').textContent,$('.y-not span').textContent)});yazG.observe($('.y-not'),{childList:true,characterData:true,subtree:true});ynkDinle.add(susle);susle();
   // Yeniden açılışta sessizce sürer; anons yapmaz
   const surdur=(y,bit)=>{ayar.yankiHal=y;ayarKaydet();bitis=bit>0?bit:0;ogr=y==='ogren';return dene()};
-  const ben={el,dinlenir:()=>!!(mik&&mik.din&&ogr),kamMi:()=>kam,surdur,bekliyor,uyur:()=>halNe()==='kapali'&&!anonsta&&!mik,komutAc:()=>{ynkYrd='komut';sek='komut';sekCiz()},fotoDe,yumurta,ogret:()=>ogret(),dilAc:()=>dilAc(),dil:ayar.dil,mikAc,halSec,halNe,gizle,goster,arka:()=>{arkaplan=true},sessizMi:()=>ogr&&!!mik,gece:()=>zm==='gece',geri:()=>karaBak(),karanlik,aydinlik,bekler:()=>karanlikAcik&&Date.now()<donBit,kapat:kapat_,haber:(m)=>yazi_(T('Haber ulaştı'),m),_:{halNe,anons,uykuda,sahne:(k,b,p=.7)=>is(()=>sahne(k,b||ctx.createBuffer(1,4800,48000),{k,p,t:ruhTahmin({}),r:{},gidis:{dk:4,tekduze:.7,seyrek:.7}},{})),aglama:(r)=>aglama(r||{agla:.9}),goz,uz:()=>[ogr,duyN,ogrN,mobil],geri:karaBak,cee:()=>[ceeT,ceeN],isik:()=>isikKal,soru:()=>soru,ruh:()=>[sonR,simdi,oturum.length,poz,dev,esya],duydu:(b)=>duydu(b),hal:()=>[hal,mesgul,yas,zm,$('.y-not').innerText,+cikSev().toFixed(2),sayi,sonK],st}};halCiz();return ben;
+  const ben={el,bebekVar:()=>{if(!mik||!ogr)return;if(!mik.din)mik.bebT=Date.now();else if(tanAyar().ac==='ikisi')dinKoy(mik,false)},dinlenir:()=>!!(mik&&mik.din&&ogr),kamMi:()=>kam,surdur,bekliyor,uyur:()=>halNe()==='kapali'&&!anonsta&&!mik,komutAc:()=>{ynkYrd='komut';sek='komut';sekCiz()},fotoDe,yumurta,ogret:()=>ogret(),dilAc:()=>dilAc(),dil:ayar.dil,mikAc,halSec,halNe,gizle,goster,arka:()=>{arkaplan=true},sessizMi:()=>ogr&&!!mik,gece:()=>zm==='gece',geri:()=>karaBak(),karanlik,aydinlik,bekler:()=>karanlikAcik&&Date.now()<donBit,kapat:kapat_,haber:(m)=>yazi_(T('Haber ulaştı'),m),_:{halNe,anons,uykuda,sahne:(k,b,p=.7)=>is(()=>sahne(k,b||ctx.createBuffer(1,4800,48000),{k,p,t:ruhTahmin({}),r:{},gidis:{dk:4,tekduze:.7,seyrek:.7}},{})),aglama:(r)=>aglama(r||{agla:.9}),goz,uz:()=>[ogr,duyN,ogrN,mobil],geri:karaBak,cee:()=>[ceeT,ceeN],isik:()=>isikKal,soru:()=>soru,ruh:()=>[sonR,simdi,oturum.length,poz,dev,esya],duydu:(b)=>duydu(b),hal:()=>[hal,mesgul,yas,zm,$('.y-not').innerText,+cikSev().toFixed(2),sayi,sonK],st}};halCiz();return ben;
 }
 // Yankı tek kopyadır: sayfadan çıkınca açıksa sürer, dönünce aynı Yankı görünür
 sayfalar.sohbet = () => {
@@ -12728,7 +12862,7 @@ const ynkYay = (a = '', b = '') => { if (!ynkGonderir()) return; ynkYolT = Date.
 // Kendiliğinden durduysa nedeni: izleyen telefon ve bilgisayar "Kapalı" yerine bunu yazar
 const ynkNedenAl = () => ((yankiSayfa && yankiSayfa.halNe() !== 'kapali') ? '' : ynkNeden || (YERLI && oku('misil.yankiIstek', null) ? 'bekle' : '')); let ynkNeden = '', ynkNedenT = 0; const ynkNedenKoy = (k) => { ynkNeden = k; ynkNedenT = Date.now(); }, YNKNEDEN = { pil: ['Pili azaldı', 'Telefonun pili azalınca durdu'], sure: ['Süresi doldu', 'Seçtiğin süre dolunca durdu'], kilit: ['Arkada durdu', 'Telefonda Mishil ekrandan çıkınca durur. Yankı > Ekranı karart > Arka planda da dinlesin ile sürer'], kota: ['Mobil sınırı doldu', 'Günlük mobil veri sınırı doldu, Wi-Fi\'de sürer'], uzak: ['Dışarıda kapalı', 'Dışarıdan dinleme kapalı, evdeyken sürer'], bekle: ['Telefonu bekliyor', 'Durdu. Telefonda Mishil açılınca sürer'] };
 // Yankı'nın hâlinin kısa adı. Beklemek kapalı olmak değildir: öğrenme açıktır, çizimi de öğrenen hâlindedir
-const ynmYazi = (d) => (d.bek ? 'Bağlanıyor' : d.kop ? 'Haber yok' : d.uyan ? 'Adını bekliyor' : d.din ? 'Bebeği bekliyor' : d.h === 'kapali' && YNKNEDEN[d.n] ? YNKNEDEN[d.n][0] : YNMHAL[d.h][0]), ynmAlt = (d) => (d.kop ? 'Telefona ulaşılamıyor, öğrenip öğrenmediği bilinmiyor' : d.din ? 'Öğrenme açık. {ad} ses çıkarınca sürer' : d.h === 'kapali' && YNKNEDEN[d.n] ? YNKNEDEN[d.n][1] : d.uzak ? 'Evdeki telefonda çalışıyor' : d.uyan ? 'Uyuyor, adını bekliyor' : YNMHAL[d.h][1]);
+const ynmYazi = (d) => (d.bek ? 'Bağlanıyor' : d.kop ? 'Haber yok' : d.uyan ? 'Adını bekliyor' : d.din ? 'Bebeği bekliyor' : d.h === 'kapali' && YNKNEDEN[d.n] ? YNKNEDEN[d.n][0] : YNMHAL[d.h][0]), ynmAlt = (d) => (d.kop ? 'Telefona ulaşılamıyor, öğrenip öğrenmediği bilinmiyor' : d.din ? 'Öğrenme pasif, {ad} gelince sürer' : d.h === 'kapali' && YNKNEDEN[d.n] ? YNKNEDEN[d.n][1] : d.uzak ? 'Evdeki telefonda çalışıyor' : d.uyan ? 'Uyuyor, adını bekliyor' : YNMHAL[d.h][1]);
 // Evdeki telefonun Yankı'sı, izleyen telefonda da görünür
 let ynkUzak = (() => { const u = oku('misil.yankiUzak', null); return u && typeof u === 'object' && Object.hasOwn(YNMHAL, String(u.h)) && Object.hasOwn(TUR, String(u.t)) && +u.son > Date.now() - 12 * 36e5 && +u.son <= Date.now() ? { h: u.h, t: u.t, r: YNKRNK.includes(u.r) ? u.r : 0, s: Object.hasOwn(YNKSAP, String(u.s)) ? u.s : 'yok', ad: metinSuz(u.ad || '', 14).trim(), z: 0, son: +u.son } : null; })();
 // Odadan çıkınca da evdeki Yankı'nın hâli ve yaptıkları gelsin: görüntüsüz, yalnızca haber taşıyan hafif bağlantı.
@@ -12783,7 +12917,7 @@ function ynmKur(ekran) {
     const d = ynmDurum(), an = (ad, v, f) => h('label', { class: 'ynmo' }, h('span', {}, ad), h('input', { type: 'checkbox', checked: v, onchange: (e) => { f(e.target.checked); ynkStYaz(); } })), kay = (ad, en, boy_, v, f) => h('label', { class: 'ynmy' }, h('span', {}, ad), h('input', { type: 'range', min: en, max: boy_, step: 1, value: Math.round(v * 100), oninput: (e) => { f(e.target.value / 100); boy(); }, onchange: () => { ynkStYaz(); t.yerles(); pay(); } }));
     const bas = h('div', { class: 'ynmh' }, h('div', {}, h('b', {}, ham(`${d.ad}: ${T(ynmYazi(d))}`)), h('small', {}, ham(T(ynmAlt(d), { ad: bebekAdi() })))), h('button', { type: 'button', class: 'ynmx', 'aria-label': 'Kapat', svg: IKON.kapat, onclick: kapat }));
     if (adim === 'hay') kart.replaceChildren(bas, h('p', {}, 'Görünmez olur, dinlemeyi sürdürür. Ne zaman dönsün?'), h('div', { class: 'ynmr' }, [[0, 'Ben çağırınca'], [10, T('{n} dk', { n: 10 })], [30, T('{n} dk', { n: 30 })], [60, T('{n} sa', { n: 1 })]].map(([v, ad]) => h('button', { type: 'button', 'data-dk': v, onclick: () => ynkHayaletKoy(true, v) }, v ? ham(ad) : ad))), an('Hayalet simgesi görünsün', ynkSt.hs !== false, (v) => { ynkSt.hs = v; }), h('p', {}, 'Simgeyi kapatırsan Yankı sayfasından geri çağırırsın.'));
-    else kart.replaceChildren(...[bas, !d.uzak && h('div', { class: 'ynmm', role: 'group', 'aria-label': 'Yankı ne yapsın?' }, Object.entries(YNMHAL).map(([k, [ad]]) => h('button', { type: 'button', 'aria-pressed': String(k === d.h), onclick: () => ynmHal(k) }, ad))), kay('Boyut', 60, 170, ynkSt.by || 1, (v) => { ynkSt.by = v; }), kay('Görünürlük', 20, 100, ynkSt.sy || 1, (v) => { ynkSt.sy = v; }), an('Yaptıklarını balonda göster', ynkSt.bl !== false, (v) => { ynkSt.bl = v; }), an('Çekimde saklansın', ynkSt.cs !== false, (v) => { ynkSt.cs = v; }), h('div', { class: 'ynmu' }, h('button', { type: 'button', class: 'ynmg', svg: YNMHYL, onclick: () => { adim = 'hay'; kartCiz(); } }, h('span', {}, 'Hayalet')), h('button', { type: 'button', class: 'ynma', onclick: () => gitK('sohbet') }, 'Yanına git'))].filter(Boolean));
+    else kart.replaceChildren(...[bas, !d.uzak && h('div', { class: 'ynmm', role: 'group', 'aria-label': 'Yankı ne yapsın?' }, Object.entries(YNMHAL).map(([k, [ad]]) => h('button', { type: 'button', 'aria-pressed': String(k === d.h), onclick: () => ynmHal(k) }, ad))), kay('Boyut', 60, 170, ynkSt.by || 1, (v) => { ynkSt.by = v; }), kay('Görünürlük', 20, 100, ynkSt.sy || 1, (v) => { ynkSt.sy = v; }), an('Yaptıklarını balonda göster', ynkSt.bl !== false, (v) => { ynkSt.bl = v; }), an('Çekimde saklansın', ynkSt.cs !== false, (v) => { ynkSt.cs = v; }), h('div', { class: 'ynmu' }, h('button', { type: 'button', class: 'ynmg', svg: YNMHYL, onclick: () => { adim = 'hay'; kartCiz(); } }, h('span', {}, 'Hayalet')), h('button', { type: 'button', class: 'ynma', onclick: () => gitK('sohbet') }, 'Yanına git')), !d.uzak && h('button', { type: 'button', class: 'ynmt', onclick: () => gitK('tanidik') }, 'Tanıdıkları ve öğrenme ayarı')].filter(Boolean));
     kartYer();
   }
   const m = { ciz: ciz_, soz }, dokunus = () => { if (ynkHayalet() && sim.classList.contains('sil')) simge(); }; ekran.append(g, bal, sim); ekran.addEventListener('pointerdown', dokunus, true); ynmler.add(m); boy(); ciz_();
@@ -12876,7 +13010,8 @@ let ynkYrd = 'nasil';
 const ynkNasil = (b) => { const dk = ayar.yankiDin ?? 10; return [
   ['#6ff0a8', ['Aktif', 'Active'], [`${b} ses çıkarınca dinler, ne olduğunu anlamaya çalışır, sonra karşılık verir. Kendisi konuşurken birkaç saniye duyduklarını saymaz.`, `Listens when ${b} makes a sound, works out what it is, then answers. While it is talking, it ignores what it hears for a few seconds.`]],
   ['#ffd978', ['Öğreniyor', 'Learning'], ['Aynı şekilde dinler ve öğrenir ama odada hiç ses çıkarmaz.', 'Listens and learns the same way, but never makes a sound in the room.']],
-  ['#b9a6ff', ['Bebeği bekliyor', 'Waiting for baby'], dk ? [`Öğrenirken ${b} ${dk} dakika ses çıkarmazsa bekler. Öğrenme açık kalır, sesini duyunca kendisi sürer.`, `Waits if ${b} is quiet for ${dk} minutes while it is learning. Learning stays on and carries on when it hears your baby.`] : ['Bekleme kapalı. Saat simgesinden açabilirsin.', 'Waiting is off. You can turn it on from the clock icon.']],
+  ['#b9a6ff', ['Bebeği bekliyor', 'Waiting for baby'], dk ? [`Öğrenirken ${b} ${dk} dakika ses çıkarmaz ve görünmezse öğrenme pasif olur. ${{ ikisi: 'Sesini duyunca ya da onu görünce kendisi sürer.', ses: 'Sesini duyunca kendisi sürer.', elle: 'Öğreniyor\'a dokununca sürer.' }[tanAyar().ac]} Süresi ve neyle açılacağı saat simgesinde.`, `If ${b} is not heard or seen for ${dk} minutes, learning goes passive. ${{ ikisi: 'It carries on when it hears or sees your baby.', ses: 'It carries on when it hears your baby.', elle: 'Tap Learning to carry on.' }[tanAyar().ac]} You can change this from the clock icon.`] : ['Pasif olma kapalı. Saat simgesinden açabilirsin.', 'Going passive is off. You can turn it on from the clock icon.']],
+  ['#f2c46d', ['Odaya biri girince', 'When someone comes in'], ['Ara sıra kameraya bakar. Tanıttığın kişiyi adıyla söyler, tanımadığını sana sorar, yüzünü göremezse “bir yetişkin” der.', 'It looks at the camera now and then. It names people you introduced, asks you about the ones it doesn\'t know, and says “an adult” if it can\'t see the face.']],
   ['#ff8fa6', ['Kapalı', 'Off'], ayar.yankiUyan === true ? ['Konuşmaz, öğrenmez, yalnızca adını bekler.', 'Doesn\'t talk or learn, it only waits for its name.'] : ['Dinlemez, konuşmaz, öğrenmez.', 'Doesn\'t listen, talk or learn.']],
   ['#8fd6e8', ['Neler öğrenir?', 'What does it learn?'], [`${b} hangi sesleri çıkarıyor ve evde hangi sözler sık geçiyor. Yeni bir sözü sen onaylamadan söylemez.`, `The sounds ${b} makes and the words you often say at home. It never says a new word until you approve it.`]],
   ['#ffb48a', ['Hâlini nasıl anlar?', 'How does it guess the mood?'], ['Sesi, Defter\'deki saatleri ve senin “Evet” ya da “Değil” yanıtlarını birleştirir. Bu bir tahmindir, emin değilse susar.', 'It combines the sound, the times in the Diary and your “Yes” or “No” answers. It is a guess, and it stays quiet when unsure.']],
@@ -13214,13 +13349,17 @@ function yanAc() {
     yanG.w = Int8Array.from(atob(YAN_W), (c) => c.charCodeAt(0)); const c = (w, h_) => Object.assign(document.createElement('canvas'), { width: w, height: h_ }); yanG.k = c(960, 540); yanG.kes = c(224, 224); yanG.iz = c(40, 24); return yanG.hazir = true;
   })().catch((e) => { console.warn('yanındaki', e.message); yanG.is = null; yanG.den = Date.now(); return false; });
 }
+// Karedeki insanlar: yeri, boyu ve büyük mü bebek mi puanı (s). Konumlar o kadar küçültülmüş karededir
 // Bir kare: 2 kesin bir büyük var, 1 olabilir (konuşma da duyulduysa sayılır), 0 yok
-function yanKare(kaynak, W, H) {
+function yanListe(kaynak, W, H) {
   const o = Math.min(1, 960 / W), w = Math.round(W * o), h_ = Math.round(H * o), k = yanG.k; k.width = w; k.height = h_; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(kaynak, 0, 0, w, h_);
   const kg = yanG.kes.getContext('2d', { willReadFrequently: true }), l = yanG.bul.detect(k).detections.slice(0, 4).map(({ boundingBox: b }) => {
     const m = .06, x = Math.max(0, b.originX - b.width * m), y = Math.max(0, b.originY - b.height * m), bw = Math.min(w - x, b.width * (1 + 2 * m)), bh = Math.min(h_ - y, b.height * (1 + 2 * m)); if (bw < 12 || bh < 16) return null;
     kg.drawImage(k, x, y, bw, bh, 0, 0, 224, 224); const v = yanG.oz.embed(yanG.kes).embeddings[0].floatEmbedding; let s = YAN_B; for (let i = 0; i < v.length; i++) s += v[i] * yanG.w[i] * YAN_O; return { x: b.originX, y: b.originY, w: b.width, h: b.height, s };
-  }).filter(Boolean);
+  }).filter(Boolean); return { l, o };
+}
+function yanKare(kaynak, W, H) {
+  const { l } = yanListe(kaynak, W, H);
   const ort = (a, b) => { const q = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)); return q / (a.w * a.h + b.w * b.h - q); };
   const enB = Math.max(-9, ...l.map((x) => x.s)), iki = l.some((a) => a.s > -.2 && l.some((b) => a !== b && ort(a, b) < .55 && a.w * a.h > b.w * b.h * 1.32 && Math.max(a.x, b.x) - Math.min(a.x + a.w, b.x + b.w) < a.h * .4));
   return enB > .4 || iki ? 2 : enB > -.1 ? 1 : 0;
@@ -13272,6 +13411,256 @@ function halCip(ag) { const b = h('button', { type: 'button', class: 'cip halc',
 function halYaz(b, hal, a) {
   const k = HALK[hal], e = !k ? '' : agSusuk() ? 'sus' : a && a.var_() && hal !== 'sakin' ? 'yan' : '', im = hal + e + ayar.dil; if (b.dataset.im === im) return; b.dataset.im = im; b.dataset.h = hal || ''; b.dataset.e = e; if (!k) return b.replaceChildren();
   b.replaceChildren(h('i', {}), h('span', {}, k[0])); if (e) b.insertAdjacentHTML('beforeend', HALIK[e]); b.setAttribute('aria-label', T(k[1]) + (e === 'sus' ? '. ' + T('Uyarı susturuldu, açmak için dokun.') : e ? '. ' + T('Yanında biri görünüyor, uyarı çalmıyor.') : ''));
+}
+
+/* ===== ODAYA KİM GİRDİ? =====
+   Yankı açıkken kameradan bakar: bebek odada mı, yanında kim var. Yüzler yalnız bu telefonda tutulur (localStorage; yedeğe ve öteki telefonlara gitmez), eşe yalnız adlar gider.
+   Büyük mü bebek mi: uyari.js (yanListe). Kimin yüzü: dlib yüz özeti (128 sayı, zeka/yuztani.tflite). Ölçüm (LFW, 3 kişilik aile, 5 kayıt, 3 kare): 48 noktalık yüzde 60'ta 60 doğru,
+   32 noktalık gece yüzünde %67, 24 noktalıkta %50; 600 yabancıda ve 180 denemede yanlış ad yok. Emin değilse ad söylemez, "bir yetişkin" der. Güvenlik alarmı değildir. */
+const TAN_ESIK = .5, TAN_ARA = .05, TAN_YUZ = 24, TAN_GIT = 90e3, TAN_TEK = 600e3, TAN_YAB = 24 * 36e5, TAN_POZ = ['Kameraya baksın', 'Biraz sola dönsün', 'Biraz sağa dönsün', 'Gülümsesin', 'Biraz uzaklaşsın'], TANROL = ['Annesi', 'Babası', 'Anneanne', 'Babaanne', 'Dede', 'Teyze', 'Hala', 'Bakıcısı'];
+const tanAyar = () => ({ ac: 'ikisi', ne: 'ara', bil: true, minik: true, gece: true, beb: true, yab: true, ...(ayar.tan || {}) }), tanDinle = new Set(), tanDegisti = () => { for (const f of [...tanDinle]) f(); };
+const tanKoy = (k, v) => { ayar.tan = { ...ayar.tan, [k]: v }; ayarKaydet(); tanDegisti(); }, tanAdi = (a) => (TANROL.includes(a) ? T(a) : a);
+/* ---------- Tanıdıklar: { id, ad, v: anne babanın tanıttığı özetler, o: emin olunca kendiliğinden eklenenler, im, ac: haber gelsin mi, son } ---------- */
+const tanOku = (k) => { const l = oku(k, []); return Array.isArray(l) ? l.filter((x) => x && typeof x.id === 'string' && Array.isArray(x.v)) : []; };
+let tanL = tanOku('misil.odaKisi'), tanY = tanOku('misil.odaYab').filter((x) => Date.now() - x.t < TAN_YAB); const tanCoz = new Map();
+const tanYaz = () => { yaz('misil.odaKisi', tanL); yaz('misil.odaYab', tanY); tanDegisti(); }, tanB64 = (e) => { const b = new Uint8Array(Int16Array.from(e, (x) => Math.max(-4, Math.min(3.99, x)) * 8192).buffer); return btoa(String.fromCharCode(...b)); };
+const tanAc64 = (s) => { let v = tanCoz.get(s); if (!v) { const b = Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); v = Float32Array.from(new Int16Array(b.buffer), (x) => x / 8192); tanCoz.set(s, v); } return v; }, tanUz = (a, b) => { let s = 0; for (let i = 0; i < 128; i++) s += (a[i] - b[i]) ** 2; return Math.sqrt(s); };
+const tanYakin = (e, x) => Math.min(9, ...x.v.concat(x.o || []).map((s) => tanUz(e, tanAc64(s))));
+// En yakın tanıdık; ikinciye çok benziyorsa kimse sayılmaz
+function tanKim(e) { const l = tanL.map((x) => [tanYakin(e, x), x]).sort((a, b) => a[0] - b[0]); if (!l.length) return { d: 9, x: null }; const [d, x] = l[0], ara = l[1] ? l[1][0] - d : 9; return { d, ara, x: d < TAN_ESIK && ara > TAN_ARA ? x : null }; }
+/* ---------- Yüz özeti ---------- */
+const tanG = { is: null, hazir: false, den: 0, hata: '' };
+function tanAcil() {
+  return tanG.is = tanG.is || (async () => {
+    if (!(await yanAc())) throw new Error('kişi bulucu'); const b = await yanDosya('zeka-yuztani1', 'yuztani.tflite', 5e6);
+    tanG.oz = await efS.M.ImageEmbedder.createFromOptions(efS.wf, { baseOptions: { modelAssetBuffer: b, delegate: 'CPU' }, runningMode: 'IMAGE', l2Normalize: false, quantize: false });
+    const c = (w, h_) => Object.assign(document.createElement('canvas'), { width: w, height: h_ }); tanG.k = c(150, 150); tanG.kare = c(16, 9); tanG.iz = c(40, 24); tanG.hata = ''; return tanG.hazir = true;
+  })().catch((e) => { console.warn('tanıma', e.message); tanG.is = null; tanG.den = Date.now(); tanG.hata = 'yuk'; return false; });
+}
+// Yüz, gözler düz ve ağız altta olacak biçimde 150 noktalık kareye konur (dlib'in beklediği yerleşim)
+function tanOzet(kare, q) {
+  const W = kare.width, k = q.k.map((p) => [p[0] * W, p[1] * W]), gx = (k[0][0] + k[1][0]) / 2, gy = (k[0][1] + k[1][1]) / 2, ax = k[3][0] - gx, ay = k[3][1] - gy, s = Math.max(Math.hypot(ax, ay) / .44, Math.hypot(k[1][0] - k[0][0], k[1][1] - k[0][1]) / .4), g = tanG.k.getContext('2d', { willReadFrequently: true });
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#777'; g.fillRect(0, 0, 150, 150); g.imageSmoothingQuality = 'high'; g.translate(75, 75); g.scale(150 / s, 150 / s); g.rotate(-Math.atan2(k[1][1] - k[0][1], k[1][0] - k[0][0])); g.translate(-gx - ax * .45, -gy - ay * .45); g.drawImage(kare, 0, 0);
+  return Float32Array.from(tanG.oz.embed(tanG.k).embeddings[0].floatEmbedding);
+}
+// Karenin bir yerinde yüz arar, bulunca yakından bir daha bakar. Konumlar kare genişliğine oranlıdır
+function tanYuzBak(kare, x, y, b, a = 0) {
+  const W = kare.width, d = yuzBak(kare, x, y, b, a).filter((z) => z.p > .55).sort((p, q) => q.p * q.w - p.p * p.w)[0]; if (!d) return null;
+  const q = yuzBak(kare, d.m[0] * W, d.m[1] * W, d.w * W * 3.2, yuzAci(d)).filter((z) => z.p > .7 && Math.hypot(z.m[0] - d.m[0], z.m[1] - d.m[1]) < d.w).sort((p, z) => z.p - p.p)[0]; return q ? { ...yuzOlc(q, kare), k: q.k, px: q.w * W } : null;
+}
+function tanYuzum(kare, q) { const c = document.createElement('canvas'), b = q.px * 1.7; c.width = c.height = 96; const g = c.getContext('2d'); g.fillStyle = '#3a2f78'; g.fillRect(0, 0, 96, 96); g.translate(48, 48); g.rotate(-q.a); g.scale(96 / b, 96 / b); g.drawImage(kare, -q.m[0] * kare.width, -q.m[1] * kare.width); return c.toDataURL('image/jpeg', .72); }
+// Fotoğrafta ya da tanıtma karesinde en büyük yüz
+function tanYuzAra(kare) {
+  const W = kare.width, H = kare.height; let en = null; for (const [x, y, b, a] of gozListe(W, H, true).filter((q) => q[2] > Math.min(W, H) * .25)) { if (en && a) break; const q = yuzBak(kare, x, y, b, a).filter((z) => z.p > .6).sort((p, z) => z.w - p.w)[0]; if (q && (!en || q.w > en.w * 1.15)) en = q; }
+  return en && tanYuzBak(kare, en.m[0] * W, en.m[1] * W, en.w * W * 3, yuzAci(en));
+}
+// Kucaktaki bebek: yetişkinin kutusunda onunkinden belirgin küçük ikinci bir yüz
+function tanKucak(kare, x, y, w, h_, y0) {
+  const b = Math.min(Math.max(w, h_ * .5), h_) * .62; for (const [fx, fy] of [[.3, .45], [.7, .45], [.5, .62]]) { const q = tanYuzBak(kare, x + w * fx, y + h_ * fy, b); if (q && q.w < y0.w * .8 && q.m[1] > y0.m[1] && Math.hypot(q.m[0] - y0.m[0], q.m[1] - y0.m[1]) > y0.w * .7) return true; } return false;
+}
+/* ---------- Bir kareye bakış ---------- */
+const tanKip = { iz: null, t: 0 }; // bebek kutusunda en son ne zaman kıpırtı görüldü: yastık ve oyuncak bebek kıpırdamaz
+function tanBak(kare) {
+  const W = kare.width, H = kare.height, { l, o } = yanListe(kare, W, H), r = { yet: 0, bebek: false, yuz: [] }, kes = tanG.iz.getContext('2d', { willReadFrequently: true });
+  const buyuk = (a) => a.s > .4 || (a.s > -.1 && l.some((b) => b !== a && a.w * a.h > b.w * b.h * 1.32));
+  for (const p of l.sort((a, b) => b.w * b.h - a.w * a.h)) {
+    const x = p.x / o, y = p.y / o, w = p.w / o, h_ = p.h / o, by = buyuk(p), be = !by && p.s < -.1, cx = x + w / 2, ic = (q) => q.m[0] * W > x - w * .1 && q.m[0] * W < x + w * 1.1 && q.m[1] * W > y - h_ * .1 && q.m[1] * W < y + h_ * 1.05;
+    let q = null; for (const [px, py, b, a] of be ? [[cx, y + h_ / 2, Math.max(w, h_) * 1.05, 0], [cx, y + h_ / 2, Math.max(w, h_) * 1.05, Math.PI / 2], [cx, y + h_ / 2, Math.max(w, h_) * 1.05, -Math.PI / 2]] : [[cx, y + h_ * .16, Math.max(w * .8, h_ * .3), 0], [cx, y + h_ * .3, Math.max(w * 1.2, h_ * .55), 0]]) { const z = tanYuzBak(kare, px, py, b, a); if (z && ic(z)) { q = z; break; } }
+    const ol = q && q.px >= TAN_YUZ && q.yan < .5 && !r.yuz.some((z) => Math.hypot(z.q.m[0] - q.m[0], z.q.m[1] - q.m[1]) < q.w * .6) ? { q, e: tanOzet(kare, q) } : null; if (ol) Object.assign(ol, tanKim(ol.e));
+    const bebekMi = ol && ol.x && ol.x.id === 'bebek' && ol.d < .45; if (bebekMi) r.bebek = true;
+    else if (by) { r.yet++; if (q && !r.bebek) r.bebek = tanKucak(kare, x, y, w, h_, q); if (ol) { if (ol.x && ol.x.id === 'bebek') ol.x = null; r.yuz.push(ol); } }
+    else if (be) { // yüzü görünen ya da son on dakikada kıpırdayan bebektir
+      kes.drawImage(kare, x, y, w, h_, 0, 0, 40, 24); const d = kes.getImageData(0, 0, 40, 24).data; if (tanKip.iz) { let f = 0; for (let i = 0; i < d.length; i += 4) f += Math.abs(d[i] - tanKip.iz[i]); if (f / 960 > 7) tanKip.t = Date.now(); } tanKip.iz = d; if ((q && q.p > .8) || Date.now() - tanKip.t < 600e3) r.bebek = true;
+    }
+  }
+  return r;
+}
+/* ---------- Odada kim var? Anahtarlar: 'b' bebek, 'k:<id>' tanıdık, 'y' tanımadığı, '?' yüzü görünmeyen yetişkin ---------- */
+const tanO = { var: new Map(), oy: new Map(), yab: [], bebS: [], ek: 0, bek: new Map(), haber: new Map(), n: 0, ilk: 0, son: 0, bir: 0 };
+const tanSifir = () => { tanO.var.clear(); tanO.oy.clear(); tanO.yab = []; tanO.bebS = []; tanO.ek = 0; tanO.bek.clear(); tanO.ilk = 0; };
+function tanGir(k, t) { const v = tanO.var.get(k); if (v) { v.t = t; v.n = tanO.n; return; } tanO.var.set(k, { t, n: tanO.n, ilk: t }); if (tanO.n - tanO.ilk > 3) tanO.bek.set(k, t); }
+function tanIsle(r, t) {
+  if (!tanO.ilk || t - tanO.son > 900e3) { tanSifir(); tanO.ilk = tanO.n + 1; } tanO.son = t; tanO.n++; const V = tanO.var;
+  tanO.bebS = [...tanO.bebS.slice(-3), r.bebek]; if (tanO.bebS.filter(Boolean).length > 1 || (r.bebek && V.has('b'))) { tanGir('b', t); if (yankiSayfa && yankiSayfa.bebekVar) yankiSayfa.bebekVar(); }
+  const ad = new Set(); for (const y of r.yuz) if (y.x) { const k = 'k:' + y.x.id; tanO.oy.set(k, (tanO.oy.get(k) || 0) + (y.d < .42 ? 2 : 1)); if (tanO.oy.get(k) > 1 || V.has(k)) ad.add(k); if (y.d < .38 && y.ara > .12 && y.d > .25) tanEkle(y.x, y.e, true); y.x.son = t; }
+  // Yüzü tanınan yeni biri ve odada tek yetişkin varsa ötekiler çıkmıştır
+  for (const k of ad) {
+    if (V.has(k)) { tanGir(k, t); continue; } let once = 0, eski = false, bek = 0;
+    if (V.size - (V.has('b') ? 1 : 0) >= Math.max(1, r.yet)) for (const e of [...V.keys()]) { if (e === 'b' || ad.has(e)) continue; const v = V.get(e), sorulu = e === '?' || e === 'y'; if (!sorulu && t - v.t < 20e3) continue; if (sorulu) { if (tanO.bek.has(e)) bek = tanO.bek.get(e); else if (t - (tanO.haber.get(e) || 0) < 180e3) once = 1; else eski = true; } V.delete(e); tanO.bek.delete(e); if (sorulu) break; }
+    // Yüzü şimdi görünen kişi zaten odadaysa "girdi" denmez; az önce "bir yetişkin" dendiyse adı düzeltilir
+    tanGir(k, t); if (eski) { tanO.bek.delete(k); tanO.haber.set(k, t); } else if (bek) tanO.bek.set(k, bek); else if (once) tanO.duz = '?';
+  }
+  // Yüzünü çeviren tanıdık odada sayılır
+  let kal = r.yet - ad.size; for (const [k, v] of [...V].filter(([k]) => k !== 'b' && !ad.has(k)).sort((a, b) => b[1].t - a[1].t)) if (kal > 0 && t - v.t < TAN_GIT) { v.t = t; v.n = tanO.n; kal--; }
+  tanO.ek = kal > 0 ? tanO.ek + 1 : 0; if (tanO.ek > 1) { tanGir('?', t); tanO.ek = 0; }
+  // Yabancı: net ve kimseye benzemeyen yüz, üç kez
+  for (const y of r.yuz) if (!y.x && y.d > .6 && y.q.px > 38 && y.q.net > 5 && y.q.yan < .35) tanO.yab.push({ ...y, t }); tanO.yab = tanO.yab.filter((y) => t - y.t < 120e3).slice(-6);
+  if (tanO.yab.length > 2 && V.has('?')) { const e = tanO.yab[tanO.yab.length - 1], ayni = tanO.yab.filter((y) => tanUz(y.e, e.e) < .55); if (ayni.length > 2) { const h_ = tanO.haber.get('?'); if (h_ && t - h_ < 180e3) tanO.duz = '?'; const v = V.get('?'); V.delete('?'); if (tanO.bek.has('?')) { tanO.bek.set('y', tanO.bek.get('?')); tanO.bek.delete('?'); } else if (tanO.duz) tanO.bek.set('y', t); V.set('y', { ...v, t, n: tanO.n }); if (!tanYabKoy(ayni)) tanO.bek.delete('y'); tanO.yab = []; } }
+  for (const [k, v] of [...V]) if (t - v.t > (k === 'b' ? 180e3 : TAN_GIT) && tanO.n - v.n > 3) { V.delete(k); tanO.bek.delete(k); tanO.oy.delete(k); }
+  tanHaberBak(t); tanYay(); tanDegisti();
+}
+// Tanıdığa yeni özet: tanıtılanlar 12, kendiliğinden eklenenler 6 tane kalır
+function tanEkle(x, e, oto) { const s = tanB64(e); if (oto) { if (x.oT && Date.now() - x.oT < 600e3) return; x.oT = Date.now(); x.o = [...(x.o || []), s].slice(-6); } else x.v = [...x.v, s].slice(-12); yaz('misil.odaKisi', tanL); }
+// Yabancının görüntüsü 24 saat durur, "Bu kim?" diye sorulur. "Sorma" denmişse haber verilmez
+function tanYabKoy(l) { const e = l[l.length - 1], var_ = tanY.find((x) => tanYakin(e.e, x) < .5); if (var_) { var_.son = Date.now(); yaz('misil.odaYab', tanY); return !var_.sus; } const en = l.reduce((a, b) => (b.q.net * b.q.px > a.q.net * a.q.px ? b : a)); tanY = [...tanY, { id: Date.now().toString(36), t: Date.now(), v: l.slice(-3).map((y) => tanB64(y.e)), im: en.im }].slice(-6); yaz('misil.odaYab', tanY); return true; }
+/* ---------- Haber ---------- */
+const tanSessizSaat = () => { const s = new Date().getHours(); return tanAyar().gece && (s >= 22 || s < 7); }, tanAnahtar = (k) => { const a = tanAyar(); if (k === 'b') return a.beb; if (k === 'y' || k === '?') return a.yab; const x = tanL.find((y) => 'k:' + y.id === k); return !!x && x.ac !== false; };
+const tanPaket = (kl) => ({ b: kl.includes('b') ? 1 : 0, k: kl.filter((k) => k.startsWith('k:')).map((k) => (tanL.find((x) => 'k:' + x.id === k) || {}).ad).filter(Boolean), y: kl.includes('y') ? 1 : 0, s: kl.includes('?') ? 1 : 0 });
+function tanHaberBak(t) {
+  const B = tanO.bek; if (!B.size) return; const yas = t - Math.min(...B.values()), bulanik = B.has('?') || (B.size === 1 && B.has('b')); if (yas < (tanO.duz ? 0 : bulanik ? 11e3 : 4e3)) return;
+  const kl = [...B.keys()], duz = tanO.duz; tanO.duz = ''; B.clear(); const l = kl.filter((k) => tanAnahtar(k) && (duz || t - (tanO.haber.get(k) || 0) > TAN_TEK)); for (const k of kl) tanO.haber.set(k, t); if (!l.length) return;
+  const h_ = { ...tanPaket(l), p: yankiSayfa && yankiSayfa.dinlenir() ? 1 : 0, o: yankiSayfa && yankiSayfa.halNe() === 'ogren' ? 1 : 0, v: tanO.var.has('b') ? 1 : 0, d: duz ? 1 : 0 }; tanGoster(h_, false); if (tanAyar().bil) tanYay(h_);
+}
+// Tek kişi: "Ela odaya girdi", iki kişi: "Ela ve annesi odaya girdi". Akrabalık sözleri cümle içinde küçük yazılır
+function tanAdlar(d) { const k = (a) => (TANROL.includes(a) ? T(a).toLocaleLowerCase(ayar.dil === 'en' ? 'en' : 'tr') : a), l = [...(d.b ? [bebekAdi()] : []), ...d.k.map((a, i) => (i || d.b ? k(a) : tanAdi(a))), ...(d.y ? [T(d.b || d.k.length ? 'tanımadığım biri' : 'Tanımadığım biri')] : []), ...(d.s ? [T(d.b || d.k.length ? 'bir yetişkin' : 'Bir yetişkin')] : [])]; return l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + ' ' + T('ve') + ' ' + l[l.length - 1]; }
+const tanMetin = (d) => [T('{kim} odaya girdi', { kim: tanAdlar(d) }), d.y ? T('Kim olduğunu bana söyler misin?') : d.s ? T('Yüzü görünmedi, kim olduğunu bilemedim') : d.v ? (d.o && !d.p ? T('Yankı öğreniyor') : '') : T(d.p ? '{ad} görünmüyor, öğrenme pasif' : '{ad} yanında görünmüyor', { ad: bebekAdi() })];
+function tanGoster(d, uzak) {
+  const [a, b] = tanMetin(d), A = tanAyar(); if (!uzak && !d.d) ynkLogla(a, b, null, true);
+  if (ekrandaMi()) { if (A.minik) { let g = 0; for (const f of [...tanEkran]) g += f(a) ? 1 : 0; if (!g) bildir(ham(a)); } return; }
+  if (A.bil && !tanSessizSaat()) bildirimYolla({ no: 18, tur: 'oda', kanal: 'uyari', sessiz: !!d.d, baslik: a, metin: b, git: d.y && !uzak ? 'tanidik' : 'oda', ...(d.y && !uzak ? { dugmeler: [{ is: 'tanidik', ad: T('Tanıt'), ac: true }] } : {}) });
+}
+/* ---------- Öteki telefonlar ve bilgisayar: yalnız adlar gider ---------- */
+let tanYayS = '', tanYayT = 0, tanUzak = null;
+function tanYay(h_) { if (!ynkGonderir()) return; const o = tanPaket([...tanO.var.keys()]), i = JSON.stringify(o); if (!h_ && i === tanYayS && Date.now() - tanYayT < 60e3) return; tanYayS = i; tanYayT = Date.now(); haberYolla({ is: 'odaKim', ...o, h: h_ }); }
+const tanSuz = (v) => ({ b: v.b ? 1 : 0, k: (Array.isArray(v.k) ? v.k : []).slice(0, 6).map((x) => metinSuz(x, 20).trim()).filter(Boolean), y: v.y ? 1 : 0, s: v.s ? 1 : 0, p: v.p ? 1 : 0, o: v.o ? 1 : 0, v: v.v ? 1 : 0, d: v.d ? 1 : 0 });
+haberIs.odaKim = (v, k) => { if (k.mis || ynkMis()) return; tanUzak = { ...tanSuz(v), t: Date.now() }; if (v.h && typeof v.h === 'object') tanGoster(tanSuz(v.h), true); tanDegisti(); };
+// Bu telefon bakıyorsa kendi gördüğü, yoksa evdekinden gelen
+const tanOda = () => (tanO.son && Date.now() - tanO.son < 420e3 && tanO.var.size ? tanPaket([...tanO.var.keys()]) : tanUzak && Date.now() - tanUzak.t < 420e3 ? tanUzak : null);
+const tanEkran = new Set();
+// Görüntünün üstündeki "Odada: …" yazısı ve kısa haber
+function tanCip() { const c = h('button', { type: 'button', class: 'cip tncip', hidden: true, onclick: (e) => { e.stopPropagation(); if (tanYeri()) git('tanidik'); } }), z = () => { const d = tanOda(), m = d && !ynkMis() ? tanAdlar(d) : ''; c.hidden = !m; if (m) c.replaceChildren(ham(T('Odada: {kim}', { kim: m }))); }; tanDinle.add(z); z(); bagliyken(c, z, 5000, () => tanDinle.delete(z)); return c; }
+function tanHaberKur(ekran) {
+  const e = h('div', { class: 'tnhab', role: 'status', hidden: true }); let z = null; ekran.append(e); const f = (m) => { if (!ekran.isConnected || !ekran.clientHeight) return false; e.replaceChildren(h('i', { svg: TNKAPI }), h('span', {}, ham(m))); e.hidden = false; zamanSil(z); z = zamanla(() => { e.hidden = true; }, 5000); return true; };
+  e.addEventListener('click', (x) => { x.stopPropagation(); e.hidden = true; }); tanEkran.add(f); bagliyken(ekran, () => {}, 5000, () => { tanEkran.delete(f); zamanSil(z); });
+}
+const TNKAPI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h5v16h-5M4 12h10M10.500 8.500 14 12l-3.500 3.500"/></svg>';
+/* ---------- Kare nereden gelir? Oda açıksa ya da biri izliyorsa akan görüntüden bedavaya. Yoksa ara sıra birkaç saniyeliğine görüntü istenir ---------- */
+const tanYeri = () => KOPRU || evde(), tanS = { iz: null, ok: null, v: null, bitis: 0, bak: 0, sonA: 0, is: false, tut: false, bas: 0, ses: 0, kor: 0, den: 0, n0: 0 };
+const tanAkis = () => { const a = tapo.akis && tapo.hal === 'canli' && !tapo.sesli ? tapo.akis : akis; const t = a && a.getVideoTracks().find((x) => x.readyState === 'live'); return t && !(a.tapo || a === tapo.akis ? tapo.durum.gizli : false) ? t : null; };
+function tanKaynakKapat() { const { ok, v, kop } = tanS; tanS.iz = tanS.ok = tanS.v = tanS.kop = null; if (ok) ok.cancel().catch(() => {}); if (kop) kop.stop(); if (v) { v.srcObject = null; v.remove(); } }
+// Telefon kilitliyken sayfadaki video çizilmeyebilir; bu yüzden önce kareler doğrudan izden okunur
+async function tanKareAl(iz) {
+  if (tanS.iz !== iz) { tanKaynakKapat(); tanS.iz = iz; if (window.MediaStreamTrackProcessor && !tanS.izYok) try { tanS.kop = iz.clone(); tanS.ok = new MediaStreamTrackProcessor({ track: tanS.kop, maxBufferSize: 1 }).readable.getReader(); } catch { tanS.ok = null; tanS.izYok = true; } }
+  const k = tanG.kare, koy = (x, w, h_) => { const o = Math.min(1, 1920 / w); k.width = Math.round(w * o); k.height = Math.round(h_ * o); k.getContext('2d', { willReadFrequently: true }).drawImage(x, 0, 0, k.width, k.height); };
+  if (tanS.ok) { const ok = tanS.ok, r = await Promise.race([ok.read().catch(() => null), new Promise((f) => zamanla(() => f(0), 4000))]); if (tanS.ok !== ok) return null; if (r && r.value) { try { koy(r.value, r.value.displayWidth, r.value.displayHeight); return k; } catch { tanS.izYok = true; } finally { r.value.close(); } } if (r === 0) { tanKaynakKapat(); return null; } tanKaynakKapat(); tanS.izYok = true; return null; }
+  if (!tanS.v) { const v = tanS.v = h('video', { muted: true, autoplay: true, style: 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none' }); v.playsInline = true; document.body.append(v); v.srcObject = new MediaStream([iz]); v.play().catch(() => {}); await new Promise((f) => zamanla(f, 900)); if (tanS.v !== v) return null; }
+  const v = tanS.v; if (!v.videoWidth || v.readyState < 2) return null; koy(v, v.videoWidth, v.videoHeight); const d = tanG.iz.getContext('2d', { willReadFrequently: true }); d.drawImage(k, 0, 0, 40, 24); const x = d.getImageData(0, 0, 40, 24).data, ayni = tanS.eski && x.every((q, i) => q === tanS.eski[i]); tanS.eski = x; return ayni ? null : k; // donmuş kareye bakılmaz
+}
+const tanIster = () => !!yankiSayfa && yankiSayfa.halNe() !== 'kapali' && tanAyar().ne !== 'yok' && gorus.hal === 'yok' && !caliyor;
+// Kendi başına görüntü isteyebilir mi: pil Tasarruf'ta, Serinlet'te, gizlilikte ve sınırlı mobil veride istemez
+const tanIsteyebilir = () => KOPRU && !!tapoBilgi() && yankiSayfa.kamMi() && !tapo.durum.gizli && pilNo() < 2 && serinBit < Date.now() && !(tapo.yol === 'bulut' && telDenetim().wifi === false && !(ayar.yankiMobil < 0));
+const tanAra = () => (tapo.yol === 'bulut' ? 300e3 : 120e3) * (pilNo() ? 2 : 1);
+function tanBirak() { if (!tanS.tut) return; tanS.tut = false; tanS.sonA = Date.now(); tanKaynakKapat(); tapoBirak('kisi'); }
+// Yankı'nın kulağı kapı ya da konuşma duyunca sırası gelmeden bakılır
+function tanDuy(r) { if (Math.max(r.kapi || 0, r.konus || 0) > .4) tanS.ses = Date.now(); }
+async function tanTik() {
+  if (tanS.is) return; const t = Date.now(); if (tanY.some((x) => t - x.t > TAN_YAB)) { tanY = tanY.filter((x) => t - x.t < TAN_YAB); tanYaz(); }
+  if (!tanIster()) { tanBirak(); if (tanS.iz) tanKaynakKapat(); if (tanO.var.size && t - tanO.son > 420e3) { tanSifir(); tanYay(); tanDegisti(); } return; }
+  tanS.is = true; try {
+    if (!tanG.hazir) { if (t - tanG.den > 120e3) await tanAcil(); return; }
+    let iz = tanAkis(); const hep = tanAyar().ne === 'hep';
+    if (tanS.tut && !tanIsteyebilir()) tanBirak();
+    if (!tanS.tut && !iz && tanIsteyebilir() && t > tanS.den && (hep || t - tanS.sonA > tanAra() || (tanS.ses > tanS.sonA && t - tanS.sonA > (tapo.yol === 'bulut' ? 90e3 : 40e3)))) {
+      tanS.tut = true; tanS.bas = t; tanS.n0 = tanO.n; try { await Promise.race([tapoIste('kisi'), new Promise((_, r) => zamanla(() => r(new Error('sure')), 30e3))]); } catch { tanBirak(); tanS.den = t + 180e3; return; } tanS.bas = Date.now(); iz = tanAkis();
+    }
+    if (!iz) { if (tanS.iz) tanKaynakKapat(); if (tanS.tut && t - tanS.bas > 12e3) { tanBirak(); tanS.den = t + 60e3; } return; }
+    const hizli = tanS.tut && !hep || tanO.bek.size || tanO.ek; if (t - tanS.bak < (hizli ? 1200 : [4000, 7000, 10000][pilNo()])) return; tanS.bak = t;
+    const k = await tanKareAl(iz); if (!k) { tanS.kor++; if (tanS.tut && !hep && Date.now() - tanS.bas > 16e3) tanBirak(); return; } tanS.kor = 0; if (!ekrandaMi()) tanS.kilit = t;
+    const r = tanBak(k); for (const y of r.yuz) if (!y.x && y.d > .6) y.im = tanYuzum(k, y.q); tanIsle(r, Date.now());
+    // Ara sıra bakış: dört kare yeter; biri yeni girdiyse kim olduğu anlaşılana kadar uzar, en çok 25 saniye
+    if (tanS.tut && !hep && ((tanO.n - tanS.n0 >= 4 && !tanO.bek.size) || Date.now() - tanS.bas > 25e3)) tanBirak();
+  } catch (e) { console.warn('tanıma', e.message); tanS.den = Date.now() + 60e3; tanBirak(); } finally { tanS.is = false; }
+}
+tekrarla(tanTik, 600);
+
+/* ===== YANKI'NIN TANIDIKLARI: liste (#tanidik), birini tanıtma (#tanidik/tanit/<id>) ve öğrenme ayarı (#tanidik/ogrenme) ===== */
+const tanResim = (x) => (x && x.im && /^data:image\/jpeg;base64,/.test(x.im) ? h('span', { class: 'tnr' }, h('img', { src: x.im, alt: '' })) : h('span', { class: 'tnr' }, x ? ham((tanAdi(x.ad || '') || '?').slice(0, 1).toLocaleUpperCase('tr')) : ham('?')));
+// Bebeğin kaydı yüzü tanıtılınca oluşur; tanıtılmasa da boyundan ve sesinden bilinir
+const tanBebek = () => tanL.find((x) => x.id === 'bebek'), tanSay = (x) => x.v.length;
+function tanDurum() {
+  if (!tanYeri()) return 'Yankı evdeki telefonda çalışıyor. Kişileri o telefondan tanıt.'; if (!yankiSayfa || yankiSayfa.halNe() === 'kapali') return 'Yankı kapalı, şu an bakmıyor.'; if (tanAyar().ne === 'yok') return 'Kameraya bakması kapalı.';
+  if (tanG.hata) return 'Tanıma açılamadı. İnternet gelince yeniden dener.'; if (tapo.durum.gizli) return 'Kamera gizlilikte, bakamıyor.'; const d = tanOda(), m = d && tanAdlar(d); if (m) return ham(T('Odada: {kim}', { kim: m }));
+  if (tanS.kor > 4) return 'Kameradan görüntü alamıyor.'; if (tanS.iz) return 'Bakıyor, odada kimseyi görmüyor.'; if (!tanIsteyebilir() && !tanAkis()) return pilNo() > 1 || serinBit > Date.now() ? 'Pil için yalnızca oda açıkken bakıyor.' : 'Yalnızca oda açıkken bakıyor.'; return tanO.son ? ham(T('Son bakış {z}', { z: onceYaz(tanO.son) })) : 'Birazdan ilk kez bakacak.';
+}
+function tanSayfa(baslik, ...ic) {
+  const el = h('div', { class: 'ynd tn' });
+  el.append(h('header', {}, h('button', { type: 'button', class: 'ikgeri', 'aria-label': 'Geri', svg: IKON.geri, onclick: () => (history.length > 1 ? history.back() : git('sohbet')) }), h('b', { class: 'yndb' }, baslik)), ...ic); return el;
+}
+const tanAnah = (ad, v, f) => { const e = h('input', { type: 'checkbox', role: 'switch', checked: v, onchange: () => f(e.checked) }); if (ad) e.setAttribute('aria-label', ad); return e; };
+sayfalar.tanidik = (p, id) => {
+  if (ynkMis()) return tanSayfa('Yankı\'nın tanıdıkları', h('p', {}, 'Bu sayfa yalnızca aile için.')); if (p === 'ogrenme') return tanOgrenme(); if (p === 'tanit' && tanYeri()) return tanTanit(id);
+  const ic = h('div', { class: 'yndi' }), hal = h('p', { class: 'tnhal', role: 'status' }), el = tanSayfa('Yankı\'nın tanıdıkları', hal, ic); let im = '';
+  const satir = (r, ad, alt, acik, f, ac) => h('div', { class: 'tns' }, h(ac ? 'button' : 'div', { ...(ac ? { type: 'button', onclick: ac } : {}), class: 'tnk' }, r, h('span', {}, h('b', {}, ham(ad)), h('small', {}, alt))), tanAnah(ad, acik, f));
+  const ciz_ = (zor) => {
+    const d = tanDurum(); hal.replaceChildren(d instanceof Node ? d : ham(T(d))); const A = tanAyar(), yab = tanY.filter((x) => !x.sus).slice(-1)[0], yeni = JSON.stringify([tanL.map((x) => [x.id, x.ad, x.ac, tanSay(x), x.son && onceYaz(x.son)]), yab && yab.id, A]); if (yeni === im && zor !== true) return; im = yeni; const b = tanBebek();
+    const kisi = tanL.filter((x) => x.id !== 'bebek');
+    ic.replaceChildren(...[h('p', { class: 'tnp' }, 'Anahtar açıksa o kişi odaya girince haber gelir.'),
+      h('div', { class: 'tnl' }, satir(tanResim(b || { ad: bebekIsim() }), bebekIsim(), b ? 'Bebek: boyu, yüzü ve sesi' : 'Bebek: boyu ve sesi. Yüzünü de tanıtabilirsin', A.beb, (v) => tanKoy('beb', v), tanYeri() && (() => tanKart(b || { id: 'bebek' }))),
+        ...kisi.map((x) => { const n = tanSay(x); return satir(tanResim(x), tanAdi(x.ad), ham([T('{n} görüntü', { n }), n < 5 ? T('biraz daha tanıtabilirsin') : x.son ? onceYaz(x.son) : ''].filter(Boolean).join(', ')), x.ac !== false, (v) => { x.ac = v; tanYaz(); }, () => tanKart(x)); }),
+        satir(tanResim(null), T('Tanımadıkları'), 'Yüzü tanıdık gelmeyen biri girince', A.yab, (v) => tanKoy('yab', v))),
+      yab && tanSoru(yab), tanYeri() && h('button', { type: 'button', class: 'tnb', onclick: () => git('tanidik/tanit') }, 'Birini tanıt'), h('button', { type: 'button', class: 'tnb iki', onclick: () => git('tanidik/ogrenme') }, 'Öğrenme ve haber ayarları'),
+      h('p', { class: 'tnn' }, 'Yüzler yalnızca bu telefonda durur, internete ve yedeğe gitmez. Adını vermediğin kişinin görüntüsü 24 saat sonra silinir.'), h('p', { class: 'tnn' }, 'Yankı yanılabilir: yüz uzakta, karanlıkta ya da dönükse ad söylemez. Güvenlik alarmı yerine geçmez.')].filter(Boolean));
+  };
+  ciz_(); const f = () => ciz_(); tanDinle.add(f); const z = tekrarla(f, 4000); ayril = () => { tanDinle.delete(f); zamanSil(z); }; return el;
+};
+// "Bu kim?": tanıdıklardan biri, yeni biri ya da sorma
+function tanSoru(y) {
+  const bitir = (x) => { x.v = [...x.v, ...y.v].slice(-12); if (!x.im) x.im = y.im; x.son = y.son || y.t; tanY = tanY.filter((q) => q !== y); tanYaz(); bildir(ham(T('Tamam, artık {kim} olarak tanıyor.', { kim: tanAdi(x.ad) }))); };
+  return h('div', { class: 'tnq' }, h('div', {}, tanResim(y), h('span', {}, h('b', {}, 'Bu kim?'), h('small', {}, ham(T('Odaya girdi: {z}', { z: onceYaz(y.son || y.t) }))))), h('div', { class: 'tnqb' }, tanL.filter((x) => x.id !== 'bebek').map((x) => h('button', { type: 'button', onclick: () => bitir(x) }, ham(tanAdi(x.ad)))), h('button', { type: 'button', onclick: () => git('tanidik/tanit/' + y.id) }, 'Yeni kişi'), h('button', { type: 'button', class: 'son', onclick: () => { y.sus = 1; tanYaz(); } }, 'Sorma')));
+}
+// Kişinin kartı: ad, daha çok tanıtma, unutturma
+function tanKart(x) {
+  const beb = x.id === 'bebek', kay = tanL.includes(x), g = h('input', { type: 'text', maxlength: 20, value: beb ? '' : tanAdi(x.ad), 'aria-label': 'Adı' }); let sil = false;
+  const p = altPanel(ham(beb ? bebekIsim() : tanAdi(x.ad)), h('p', {}, ham(kay ? T('{n} görüntüyle tanıyor.', { n: tanSay(x) + (x.o || []).length }) + ' ' + T(tanSay(x) < 5 ? 'Farklı açılardan birkaç görüntü daha eklersen şaşırmaz.' : 'Bu kadarı yeter, istersen ekleyebilirsin.') : T('Şimdi boyundan ve sesinden biliyor. Yüzünü tanıtırsan yatarken de bulur.'))),
+    !beb && h('label', { class: 'alan' }, h('span', {}, 'Yankı ona ne desin?'), g), h('button', { type: 'button', class: 'dugme vurgu tam', onclick: () => { p.kapat(); git('tanidik/tanit/' + x.id); } }, kay ? 'Biraz daha tanıt' : 'Yüzünü tanıt'),
+    kay && h('button', { type: 'button', class: 'dugme ikinci tam', onclick: (e) => { if (!sil) { sil = true; e.target.textContent = T('Emin misin? Dokun, unutsun'); return; } tanL = tanL.filter((q) => q !== x); tanSifir(); tanYaz(); p.kapat(); bildir('Unuttu. Görüntüleri silindi.'); } }, 'Unut'));
+  p.el.bitince = () => { const v = g.value.trim(); if (!beb && v && v !== tanAdi(x.ad) && tanL.includes(x)) { x.ad = v; tanYaz(); } };
+}
+/* ---------- Tanıtma ---------- */
+function tanTanit(id) {
+  const y = tanY.find((x) => x.id === id), x0 = tanL.find((x) => x.id === id), beb = id === 'bebek'; let oz = [], im = y ? y.im : '', n = 0, is = false, acik = true, kay = tapoBilgi() || akis ? 'oda' : 'tel', kendi = null; if (y) oz = [...y.v];
+  const v = h('video', { muted: true, autoplay: true }); v.playsInline = true; const hl = h('span', { class: 'tnhl' }), bas = h('b', {}), alt = h('span', { role: 'status' }), g = h('input', { type: 'text', maxlength: 20, value: x0 && !beb ? tanAdi(x0.ad) : '', placeholder: 'Örneğin Teyze', 'aria-label': 'Yankı ona ne desin?', oninput: () => ciz_() });
+  hl.innerHTML = '<svg viewBox="0 0 236 236" aria-hidden="true"><circle cx="118" cy="118" r="112" fill="none" stroke="#ffffff2e" stroke-width="7"/><circle class="d" cx="118" cy="118" r="112" fill="none" stroke="#7ee0b0" stroke-width="7" stroke-linecap="round" transform="rotate(-90 118 118)"/></svg>';
+  const cek = h('button', { type: 'button', class: 'tnb', onclick: () => al() }), gal = h('button', { type: 'button', class: 'tnb iki', onclick: () => sec() }, 'Galeriden fotoğraf seç'), bit = h('button', { type: 'button', class: 'tnb', onclick: () => sakla() }, 'Tamam, tanı');
+  const sb = h('div', { class: 'ynds', role: 'group', 'aria-label': 'Hangi kamera?' }, [['oda', 'Oda kamerası'], ['tel', 'Bu telefon']].map(([k, ad]) => h('button', { type: 'button', 'data-k': k, onclick: () => { if (k !== kay) { kay = k; ac(); } } }, ad)));
+  const cips = h('div', { class: 'tnqb' }, TANROL.filter((a) => !tanL.some((x) => x.ad === a)).slice(0, 6).map((a) => h('button', { type: 'button', onclick: () => { g.value = T(a); ciz_(); } }, a)));
+  const say = (m) => { alt.replaceChildren(typeof m === 'string' ? ham(T(m)) : m); }, ciz_ = () => { hl.querySelector('.d').setAttribute('stroke-dasharray', `${Math.round(704 * Math.min(1, n / 5))} 710`); bas.replaceChildren(ham(T(n < 5 ? TAN_POZ[n] : 'Artık tanıyorum'))); cek.textContent = T(n < 5 ? 'Görüntü al' : 'Bir tane daha al'); cek.classList.toggle('iki', n >= 5); bit.hidden = !oz.length; bit.disabled = !beb && !g.value.trim(); for (const b of sb.children) b.setAttribute('aria-pressed', String(b.dataset.k === kay)); };
+  const birak = () => { v.srcObject = null; if (kendi === 'tapo') tapoBirak('tanit'); else if (kendi) kendi.getTracks().forEach((t) => t.stop()); kendi = null; };
+  async function ac() {
+    birak(); ciz_(); say(kay === 'oda' ? 'Kameraya bağlanıyor…' : 'Kamera açılıyor…'); const k0 = kay;
+    try { let a; if (kay === 'oda') { if (akis && !akis.tapo && akis.getVideoTracks().length) a = akis; else { kendi = 'tapo'; a = await tapoIste('tanit'); } } else { if (gozTut) gozTut(); a = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } } }); if (!acik || kay !== k0) return a.getTracks().forEach((t) => t.stop()); kendi = a; } if (!acik) return birak(); if (kay !== k0) return; v.srcObject = new MediaStream(a.getVideoTracks()); v.play().catch(() => {}); v.classList.toggle('ayna', kay === 'tel'); say(kay === 'oda' ? 'Oda kamerasının önünde dursun' : 'Ekrana baksın'); tanAcil(); }
+    catch (e) { if (acik && kay === k0) say(kay === 'oda' ? 'Oda kamerasına ulaşılamadı. Bu telefonu ya da galeriyi kullanabilirsin.' : 'Kamera açılamadı. Galeriden fotoğraf seçebilirsin.'); }
+  }
+  // Bir kare: yüz net, yakın ve öncekilerle aynı kişi mi
+  function bakK(k) { const q = tanYuzAra(k); if (!q) return 'Yüzünü göremedim. Biraz yaklaşsın, ışık yüzüne gelsin.'; if (q.px < 40) return 'Yüzü çok küçük kaldı. Biraz yaklaşsın.'; if (q.net < 3) return 'Görüntü bulanık çıktı. Bir an kıpırdamasın.'; const e = tanOzet(k, q), on = oz.concat(x0 ? x0.v : []); if (on.length && Math.min(...on.map((s) => tanUz(e, tanAc64(s)))) > .68) return 'Bu öncekine benzemiyor, başka biri olabilir.'; oz.push(tanB64(e)); if (!im) im = tanYuzum(k, q); return ''; }
+  const hazir = async () => { if (tanG.hazir) return true; say('Tanıma hazırlanıyor, ilk seferde biraz sürer…'); if (await tanAcil()) return true; say('Tanıma açılamadı. İnterneti denetleyip yeniden dene.'); return false; };
+  const cizK = (x, w, h_) => { const c = document.createElement('canvas'), o = Math.min(1, 1920 / Math.max(w, h_)); c.width = Math.round(w * o); c.height = Math.round(h_ * o); c.getContext('2d', { willReadFrequently: true }).drawImage(x, 0, 0, c.width, c.height); return c; };
+  async function al() { if (is) return; is = true; cek.disabled = true; try { if (!(await hazir())) return; if (!v.videoWidth) return say('Görüntü henüz gelmedi. Biraz bekle.'); let m = ''; for (let i = 0; i < 4 && acik; i++) { m = bakK(cizK(v, v.videoWidth, v.videoHeight)); if (!m) break; await new Promise((f) => zamanla(f, 450)); } if (!acik) return; if (m) return say(m); n++; titret([18]); say(n < 5 ? ham(T('{n} / 5 görüntü alındı', { n })) : 'Bir daha girince adıyla haber veririm'); ciz_(); } catch (e) { console.warn('tanıt', e.message); say('Olmadı, bir daha dene.'); } finally { is = false; cek.disabled = false; } }
+  function sec() {
+    if (!DOSYA_SEC) return bildir('Telefondan fotoğraf eklemek için Mishil uygulamasının yeni sürümünü kur.'); const i = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true }); document.body.append(i);
+    i.onchange = async () => { const l = [...i.files].slice(0, 8); i.remove(); if (!l.length || is) return; is = true; try { if (!(await hazir())) return; let ok = 0, m = ''; for (const f of l) { const u = URL.createObjectURL(f); try { const r = new Image(); r.src = u; await r.decode(); m = bakK(cizK(r, r.naturalWidth, r.naturalHeight)) || m; if (oz.length > n + (y ? y.v.length : 0)) { n++; ok++; } } catch { m = 'Bu fotoğraf açılamadı.'; } finally { URL.revokeObjectURL(u); } await new Promise((f_) => zamanla(f_, 0)); } if (acik) { say(ok ? ham(T('{t} fotoğrafın {n} tanesinde yüzü buldum', { n: ok, t: l.length })) : m); ciz_(); } } finally { is = false; } }; i.click();
+  }
+  function sakla() {
+    const ham_ = g.value.trim(), ad = TANROL.find((a) => T(a).toLowerCase() === ham_.toLowerCase()) || ham_; if (!oz.length || (!beb && !ad)) return; let x = x0 || (!beb && tanL.find((q) => q.ad.toLowerCase() === ad.toLowerCase())); if (!x) { x = { id: beb ? 'bebek' : 'k' + Date.now().toString(36), ad: beb ? '' : ad, v: [], o: [], ac: true, im }; tanL.push(x); }
+    x.v = [...x.v, ...oz].slice(-12); if (!x.im) x.im = im; if (!beb) x.ad = ad; if (y) tanY = tanY.filter((q) => q !== y); tanSifir(); tanYaz(); bildir(ham(T('Tamam, artık {kim} olarak tanıyor.', { kim: beb ? bebekIsim() : tanAdi(ad) }))); history.length > 1 ? history.back() : git('tanidik');
+  }
+  const el = tanSayfa(x0 || beb ? ham(beb ? bebekIsim() : tanAdi(x0.ad)) : 'Birini tanıt', h('div', { class: 'tnt' }, h('div', { class: 'tnh' }, y && h('img', { src: y.im, alt: '' }), v, hl), h('div', { class: 'tny' }, bas, alt), sb, h('div', { class: 'tnd' }, cek, gal), !beb && h('label', { class: 'tna' }, 'Yankı ona ne desin?', g), !beb && !x0 && cips, bit, h('p', { class: 'tnn' }, 'Evdeki kişilerin izniyle tanıt. İstediğin an tek dokunuşla unutturabilirsin.')));
+  ciz_(); ac(); ayril = () => { acik = false; birak(); }; return el;
+}
+/* ---------- Öğrenme ve haber ---------- */
+function tanOgrenme() {
+  const ic = h('div', { class: 'yndi' }), el = tanSayfa('Öğrenme ve haber', ic), b = bebekIsim();
+  const ciz_ = () => {
+    const A = tanAyar(), dk = ayar.yankiDin ?? 10, koy = (k, v) => { tanKoy(k, v); ciz_(); }, sira = (l, d, f, c = '') => h('div', { class: 'tnse ' + c, role: 'group' }, l.map(([k, ad]) => h('button', { type: 'button', 'aria-pressed': String(k === d), onclick: () => f(k) }, ad))), an = (ad, alt, v, f) => h('label', { class: 'yndo' }, h('span', {}, h('b', {}, ad), alt && h('small', {}, alt)), tanAnah('', v, f));
+    const oz = dk ? T('{ad} {n} dakika yoksa öğrenme pasif olur.', { ad: b, n: dk }) + ' ' + T({ ikisi: 'Sesini duyunca ya da onu görünce kendiliğinden açılır.', ses: 'Sesini duyunca kendiliğinden açılır.', elle: 'Sen Öğreniyor\'a dokunana kadar açılmaz.' }[A.ac]) : T('Öğrenme pasif olmaz, sen kapatana kadar sürer.');
+    ic.replaceChildren(h('div', { class: 'tnoz', svg: ynkKendi({ hal: 'ogren' }) }, h('p', {}, ham(oz))),
+      h('h3', {}, 'Öğrenme neyle açılsın?'), sira([['ikisi', 'Sesi ya da görüntüsü'], ['ses', 'Yalnızca sesi'], ['elle', 'Kendiliğinden açılmasın']], A.ac, (k) => koy('ac', k), 'dik'),
+      h('h3', {}, 'Bebek yokken ne kadar sonra pasif olsun?'), sira([3, 5, 10, 20, 30, 0].map((v) => [v, v ? ham(T('{n} dk', { n: v })) : 'Pasif olmasın']), dk, (v) => { ayar.yankiDin = v; ayarKaydet(); ynkDegisti(); ciz_(); }, 'uc'),
+      h('h3', {}, 'Odaya biri girince'), h('div', { class: 'tnl ic' }, an('Bildirim gönder', 'Bana ve eşime, kişi başına 10 dakikada en çok bir', A.bil, (v) => koy('bil', v)), an('Ekranda minik haber', 'Mishil açıkken birkaç saniye görünür', A.minik, (v) => koy('minik', v)), an('Geceleri sessiz', '22.00 ile 07.00 arasında bildirim gelmez', A.gece, (v) => koy('gece', v))),
+      h('h3', {}, 'Kameraya ne sıklıkla baksın?'), sira([['ara', 'Ara sıra'], ['hep', 'Sürekli'], ['yok', 'Bakmasın']], A.ne, (k) => koy('ne', k), 'uc'),
+      h('p', { class: 'tnn' }, { ara: 'Oda açıkken hep bakar. Kapalıyken iki dakikada bir ve ses duyunca birkaç saniye bakar, dışarıdayken beş dakikada bir. Pili az yorar, giren kişiyi biraz geç fark edebilir.', hep: 'Giren kişiyi hemen fark eder ama kameradan sürekli görüntü alır: pil ve internet daha çok harcanır, telefon ısınabilir.', yok: 'Kimin girdiğini bilmez. Öğrenme yalnızca sesle açılır.' }[A.ne]), pilNo() > 1 && h('p', { class: 'tnn' }, 'Pil modu Tasarruf: yalnızca oda açıkken bakar.'), h('button', { type: 'button', class: 'tnb iki', onclick: () => git('tanidik') }, 'Yankı\'nın tanıdıkları'));
+  };
+  ciz_(); return el;
 }
 
 /* ===== TAŞINAN SİMGELER: alt yazı düğmesi ve odadaki pil =====
