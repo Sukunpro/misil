@@ -2824,6 +2824,7 @@ const SOZLUK = {
   'Yankı sohbetinde mesaja dokun: sil ya da düzelt. Düzeltince Yankı yeniden cevaplar': 'Tap a message in the Yankı chat to delete or edit it. After an edit Yankı answers again',
   '“Temizle” düğmesi sohbetin üstünde hep görünür': 'The “Clear” button always stays at the top of the chat',
   'Bu mesajla bir iş yapılmış olabilir. Yeniden yapılmasın diye düzeltilmiyor, yenisini yaz.': 'This message may have done something already. It is not edited so it does not happen twice, write a new one.',
+  'Yankı “güzel”, “gün”, “göz” gibi sözleri doğru söylüyor, önlerine “gram” eklemiyor': 'Yankı says Turkish words like “güzel”, “gün” and “göz” correctly, without adding “gram” in front',
   'Birlikte': 'Together',
   '{kim} seni ortak sohbete çağırıyor': '{kim} invites you to the shared chat',
   'Yankı da orada': 'Yankı is there too',
@@ -5569,7 +5570,7 @@ function pilDugme(sinif) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.51'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
+const SURUM_NO = '2.9.52'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
 const SURUM = 'telefon'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -9494,6 +9495,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.52', ['Yankı “güzel”, “gün”, “göz” gibi sözleri doğru söylüyor, önlerine “gram” eklemiyor']],
   ['2.9.51', ['Yankı sohbetinde mesaja dokun: sil ya da düzelt. Düzeltince Yankı yeniden cevaplar', '“Temizle” düğmesi sohbetin üstünde hep görünür']],
   ['2.9.50', ['Eşin günün sorusunu cevaplayınca gelen bildirim artık kaybolmuyor, sen bakana kadar bekliyor', 'Bildirime dokununca doğru sayfa açılıyor: defter, anılar, Yankı ve ortak sohbet']],
   ['2.9.49', ['Eve ya da işe vardığını eşin görünce sana bildirim gelir']],
@@ -15712,12 +15714,13 @@ function knsSayEn(n) {
   return n < 1e6 ? `${knsSayEn(n / 1000 | 0)} thousand${n % 1000 ? ' ' + knsSayEn(n % 1000) : ''}` : `${knsSayEn(n / 1e6 | 0)} million${n % 1e6 ? ' ' + knsSayEn(n % 1e6) : ''}`;
 }
 const KNSSIRA = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' }, knsSiraEn = (n) => knsSayEn(n).replace(/[a-z]+$/, (w) => KNSSIRA[w] || (w.endsWith('y') ? w.slice(0, -1) + 'ieth' : w + 'th')), knsSiraTr = (n) => { const s = knsSayTr(n); return s.replace(/\S+$/, (w) => ({ bir: 'birinci', iki: 'ikinci', üç: 'üçüncü', dört: 'dördüncü', beş: 'beşinci', altı: 'altıncı', yedi: 'yedinci', sekiz: 'sekizinci', dokuz: 'dokuzuncu', on: 'onuncu', yirmi: 'yirminci', otuz: 'otuzuncu', kırk: 'kırkıncı', elli: 'ellinci', altmış: 'altmışıncı', yetmiş: 'yetmişinci', seksen: 'sekseninci', doksan: 'doksanıncı', yüz: 'yüzüncü', bin: 'bininci' }[w] || w)); };
-const KNSBR = [[/\bml\b/gi, 'mililitre', 'milliliters'], [/\bkg\b/gi, 'kilo', 'kilos'], [/\b(gr|g)\b/g, 'gram', 'grams'], [/\bcm\b/gi, 'santim', 'centimeters'], [/\bdk\b(\.(?=\s+[a-zçğıöşü]))?/g, 'dakika', 'minutes'], [/\bmin\b(\.(?=\s+[a-z]))?/g, 'dakika', 'minutes'], [/\bsn\b(\.(?=\s+[a-zçğıöşü]))?/g, 'saniye', 'seconds'], [/\bkm\b/gi, 'kilometre', 'kilometers'], [/°\s?C\b|°/g, ' derece', ' degrees'], [/\bMB\b/g, 'megabayt', 'megabytes']];
+// \b yalnız İngilizce harf bilir: "güzel"in g'sini tek başına sanıp "gram" okuyordu. Sınır, harf olup olmadığına bakar
+const KNSBR = [[/(?<!\p{L})ml(?!\p{L})/giu, 'mililitre', 'milliliters'], [/(?<!\p{L})kg(?!\p{L})/giu, 'kilo', 'kilos'], [/(?<!\p{L})gr(?!\p{L})|(?<=\d\s?)g(?!\p{L})/gu, 'gram', 'grams'], [/(?<!\p{L})cm(?!\p{L})/giu, 'santim', 'centimeters'], [/(?<!\p{L})dk(?!\p{L})(\.(?=\s+[a-zçğıöşü]))?/gu, 'dakika', 'minutes'], [/(?<!\p{L})min(?!\p{L})(\.(?=\s+[a-z]))?/gu, 'dakika', 'minutes'], [/(?<!\p{L})sn(?!\p{L})(\.(?=\s+[a-zçğıöşü]))?/gu, 'saniye', 'seconds'], [/(?<!\p{L})km(?!\p{L})/giu, 'kilometre', 'kilometers'], [/°\s?C(?!\p{L})|°/gu, ' derece', ' degrees'], [/(?<!\p{L})MB(?!\p{L})/gu, 'megabayt', 'megabytes']];
 function knsOku(m, d) {
   const en = d === 'en', say = en ? knsSayEn : knsSayTr; let s = knsParantez(m).normalize('NFC').replace(/[‘’ʼ´`]/g, '\'').replace(/[“”„«»"]/g, '').replace(/…/g, '. ').replace(/\s[–—-]\s/g, ', ').replace(/[–—]/g, '-').replace(/[\p{Extended_Pictographic}\u200d\ufe0f\u20e3]/gu, ' ');
   // saat: 07:10 ya da 07.10; İngilizcede on ikilik düzende okunur
   s = s.replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b|\b([01]\d|2[0-3])\.([0-5]\d)\b(?!\s*(ml|kg|cm|gr|derece|degrees|°|%|\d))/g, (_, a, b, c, e) => { const h_ = +(a ?? c), k = +(b ?? e); return en ? (k ? `${knsSayEn(h_ % 12 || 12)} ${k < 10 ? 'oh ' : ''}${knsSayEn(k)}` : knsSayEn(h_ % 12 || 12)) + (h_ < 12 ? ' AM' : ' PM') : knsSayTr(h_) + (k ? ` ${k < 10 ? 'sıfır ' : ''}${knsSayTr(k)}` : ''); });
-  s = en ? s.replace(/(\d)\s?%/g, '$1 percent').replace(/(\d),(\d{3})\b/g, '$1$2') : s.replace(/%\s?(\d)/g, 'yüzde $1').replace(/(\d)\.(\d{3})\b/g, '$1$2'); for (const [r, a, b] of KNSBR) s = s.replace(r, en ? b : a); if (en) s = s.replace(/\bone (minute|second|hour|kilo|gram|degree|milliliter|centimeter)s\b/g, 'one $1').replace(/\b1 (minute|second|kilo|gram|degree|milliliter|centimeter)s\b/g, '1 $1');
+  s = en ? s.replace(/(\d)\s?%/g, '$1 percent').replace(/(\d),(\d{3})\b/g, '$1$2') : s.replace(/%\s?(\d)/g, 'yüzde $1').replace(/(\d)\.(\d{3})\b/g, '$1$2'); s = s.replace(/(\d)(?=(ml|kg|gr|g|cm|dk|min|sn|km|MB)(?!\p{L}))/gu, '$1 '); for (const [r, a, b] of KNSBR) s = s.replace(r, en ? b : a); if (en) s = s.replace(/\bone (minute|second|hour|kilo|gram|degree|milliliter|centimeter)s\b/g, 'one $1').replace(/\b1 (minute|second|kilo|gram|degree|milliliter|centimeter)s\b/g, '1 $1');
   s = s.replace(/(\d)\s?[x×*]\s?(?=\d)/g, en ? '$1 times ' : '$1 çarpı ').replace(/(\d)\s?[÷/]\s?(?=\d)/g, en ? '$1 divided by ' : '$1 bölü ').replace(/(\d)\s?\+\s?(?=\d)/g, en ? '$1 plus ' : '$1 artı ').replace(/\s=\s/g, en ? ' equals ' : ' eşittir ').replace(/&/g, en ? ' and ' : ' ve ').replace(/(\d)-(?=\d)/g, en ? '$1 to ' : '$1 ');
   s = s.replace(/(\d+)[.,](\d{1,2})\b/g, (_, a, b) => (en ? `${say(+a)} point ${[...b].map((x) => YNKNUM[+x]).join(' ')}` : b === '5' ? `${+a ? say(+a) + ' ' : ''}${+a ? 'buçuk' : 'yarım'}` : `${say(+a)} virgül ${b[0] === '0' ? 'sıfır ' : ''}${say(+b)}`));
   s = en ? s.replace(/\b(\d+)(st|nd|rd|th)\b/g, (_, n) => knsSiraEn(+n)) : s.replace(/\b(\d+)\.(?=\s+[a-zçğıöşü])/g, (_, n) => knsSiraTr(+n)); s = s.replace(/\d+/g, (n) => say(+n));
