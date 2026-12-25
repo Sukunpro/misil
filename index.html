@@ -1358,6 +1358,7 @@ body[data-sayfa=ev] .ev .ust:has(>.pile .isi) h1{white-space:nowrap} @media (max
 .bilsr input{appearance:none;flex:none;position:relative;width:42px;height:25px;margin:0;border-radius:13px;background:color-mix(in oklab,var(--soluk) 45%,transparent);cursor:pointer;transition:background .18s} .bilsr input::after{content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .18s} .bilsr input:checked{background:var(--ana)} .bilsr input:checked::after{transform:translateX(17px)}
 :root[data-gece] .bilsr.dikkat small{color:#f2a3b4}
 /* ===== Odaya kim girdi: Yankı'nın tanıdıkları ===== */
+.tnkim{display:grid;gap:10px} .tnks{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px} .tnks b{font-weight:600;overflow-wrap:anywhere} .tnkb{flex:none;min-height:40px;padding:0 14px;border-radius:20px;background:#ffffff21;color:inherit;font:600 14px/1 inherit;font-family:inherit} .tnkg{font-size:14px}
 .oda .cip.tncip{max-width:min(100%,230px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cip.tncip[hidden],.tnhab[hidden]{display:none}
 .tnhab{position:absolute;z-index:6;left:50%;top:calc(var(--bild,96px) + 6px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:8px;padding:5px 13px 5px 6px;border-radius:18px;background:#fff;color:#1b1145;font-size:13px;font-weight:700;line-height:1.25;box-shadow:0 4px 14px #0006;cursor:pointer;animation:tngir .3s ease-out} .tnhab i{flex:none;width:22px;height:22px;color:#6b48dc} .tnhab svg{display:block;width:22px;height:22px} @keyframes tngir{from{opacity:0}}
 .ynd.tn{background:#17103c} .tn h3{font:700 15px/1.3 inherit;font-family:inherit;margin:4px 4px 0} .tn .tnp,.tn .tnn{margin:0 4px;color:#d9d0f2;font-size:14px} .tn .tnn{font-size:13px} .tn .tnhal{margin:0;text-align:center;font-size:13.500px;color:#efe9ff}
@@ -2666,6 +2667,7 @@ const SOZLUK = {
   'Odada söyle': 'Say in the room',
   'Fotoğraf geliyor…': 'The photo is on its way…', 'Fotoğraf silinmiş': 'Photo deleted', 'Fotoğrafı büyüt': 'Open the photo', 'Odanın fotoğrafı': 'Photo of the room',
   'Yankı\'yla yazışırken “odanın fotoğrafını çek” yaz ya da “Odada fotoğraf çek” önerisine dokun: fotoğraf sohbete gelir, Anılar\'a da konur. Odada ses çıkmaz': 'In the chat with Yankı, write “take a photo of the room” or tap that suggestion: the photo arrives in the chat and goes into Memories. No sound is made in the room', 'Dışarıdaki telefondan ya da işteki bilgisayardan yazınca fotoğrafı evdeki telefon çeker, sana yollar': 'Write it from a phone outside or your computer at work and the phone at home takes the photo and sends it to you',
+  'Odada kim var?': 'Who is in the room?', 'Yankı odada kimseyi görmüyor.': 'Yankı does not see anyone in the room.', 'Düzeltildi: {ad} odada değil': 'Corrected: {ad} is not in the room', 'Yankı orada gördüğü şeyi aklında tutar, aynı yeri bir daha kişi sanmaz. Yüzünü görürse yeniden ekler.': 'Yankı remembers what it saw there and will not take the same spot for a person again. If it sees the face, it adds them back.', 'Evdeki telefona ulaşılamadı. Biraz sonra yeniden dene.': 'Could not reach the phone at home. Try again in a moment.', 'Görüntünün üstündeki “Odada: …” yazısına dokun: Yankı kimi görüyorsa listelenir. Yanlışsa “Odada değil”e dokun, istersen geri al': 'Tap “In the room: …” on top of the picture to see who Yankı thinks is there. If it is wrong, tap “Not in the room”; you can undo it', 'Yankı yanıldığı yeri aklında tutar, aynı yorganı ya da oyuncağı yeniden bebek sanmaz': 'Yankı remembers the spot it got wrong and does not take the same blanket or toy for the baby again',
   'Uyanık': 'Awake', 'Yankı kısık konuşurken nedenini doğru söyler: Defter\'de uyuyor yazıyor, gece nöbeti açık ya da gece saati. Bebek uyanıksa “Uyanık”a dokun ya da “uyandı” de: kaydı düzeltir, aynı sözü olağan sesle yeniden okur': 'When Yankı speaks quietly it gives the real reason: the diary says asleep, the night watch is on, or it is night. If the baby is awake, tap “Awake” or say “baby awake”: it corrects the record and reads the same words again at normal volume', 'Gündüz bebeğin sesi ya da kıpırtısı sürüyorsa Yankı onu uyanık sayar': 'During the day, if the baby keeps making sounds or moving, Yankı takes it as awake',
   'Odaya gönder': 'Send to the room', 'Odaya İngilizce gönder': 'Send in English', 'Odaya Türkçe gönder': 'Send in Turkish', 'Odada İngilizce söyle': 'Say it in English in the room', 'Odada Türkçe söyle': 'Say it in Turkish in the room',
   'Yankı İngilizce konuşulunca İngilizce cevap verir: telefon sözü Türkçe harflerle bozuk yazsa bile İngilizcesini çıkarıp anlar': 'Yankı answers in English when you speak English, even if the phone writes your words down in Turkish letters', 'Yankı\'yla yazışırken kutuya bir şey yazınca iki düğme çıkar: “Odaya gönder” ve “Odaya İngilizce gönder”. İkincisi yazdığını çevirir, Yankı odada söyler': 'When you type something to Yankı, two buttons appear: “Send to the room” and “Send in Turkish”. The second one translates it and Yankı says it in the room', 'Yankı\'nın cevaplarının altındaki “EN” düğmesi o cevabı odada İngilizce okur': 'The “TR” button under an answer reads that answer in the room in Turkish', 'Sohbetin mikrofonu iki dili birden dinler': 'The microphone in the chat listens in both languages', '“İngilizce söyle” dersen Yankı son sözünü İngilizce tekrarlar': 'Say “in English” and Yankı repeats its last words in English',
@@ -5369,7 +5371,7 @@ function pilDugme(sinif) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.35'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
+const SURUM_NO = '2.9.36'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
 const SURUM = 'telefon'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -9293,6 +9295,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.36', ['Görüntünün üstündeki “Odada: …” yazısına dokun: Yankı kimi görüyorsa listelenir. Yanlışsa “Odada değil”e dokun, istersen geri al', 'Yankı yanıldığı yeri aklında tutar, aynı yorganı ya da oyuncağı yeniden bebek sanmaz']],
   ['2.9.35', ['Yankı\'yla yazışırken “odanın fotoğrafını çek” yaz ya da “Odada fotoğraf çek” önerisine dokun: fotoğraf sohbete gelir, Anılar\'a da konur. Odada ses çıkmaz', 'Yankı kısık konuşurken nedenini doğru söyler: Defter\'de uyuyor yazıyor, gece nöbeti açık ya da gece saati. Bebek uyanıksa “Uyanık”a dokun ya da “uyandı” de: kaydı düzeltir, aynı sözü olağan sesle yeniden okur', 'Gündüz bebeğin sesi ya da kıpırtısı sürüyorsa Yankı onu uyanık sayar', 'Dışarıdaki telefondan ya da işteki bilgisayardan yazınca fotoğrafı evdeki telefon çeker, sana yollar']],
   ['2.9.34', ['Yankı İngilizce konuşulunca İngilizce cevap verir: telefon sözü Türkçe harflerle bozuk yazsa bile İngilizcesini çıkarıp anlar', 'Yankı\'yla yazışırken kutuya bir şey yazınca iki düğme çıkar: “Odaya gönder” ve “Odaya İngilizce gönder”. İkincisi yazdığını çevirir, Yankı odada söyler', 'Yankı\'nın cevaplarının altındaki “EN” düğmesi o cevabı odada İngilizce okur', 'Sohbetin mikrofonu iki dili birden dinler', '“İngilizce söyle” dersen Yankı son sözünü İngilizce tekrarlar']],
   ['2.9.33', ['Yankı artık kadın sesiyle konuşuyor. Önceki sürümlerde yanlışlıkla erkek sesiyle konuşuyordu', 'Yankı’nın sesini sen seçersin: beş kadın, beş erkek sesi. İki sesi karıştırabilir, sesi inceltip kalınlaştırabilirsin. Ayarlar > Yankı’nın sesi', 'Sohbette “bunu odadan çal” yaz ya da cevabın altındaki ev düğmesine dokun: Yankı onu odada sesli okur. Kendi sözün için “odada söyle: yemek hazır” yaz']],
@@ -16466,7 +16469,7 @@ function bilSozOda(q) {
 const bilI = (ad) => (/^(annesi|babası|teyzesi|halası|dedesi|bakıcısı|anneannesi|babaannesi)$/.test(ad) ? `${ad}n${/ı$/.test(ad) ? 'ı' : 'i'}` : bilEk(ad, 'i'));
 function bilSozDe(s) {
   const ad = bebekAdi(), d = bilGor(), var_ = (p) => (p === 'B' ? !!d && !!d.b : bilVar(p, d)), A = (p) => (p === 'B' ? { tr: ad, en: ad } : { tr: p.rol ? bilTr(p.tr) : p.tr, en: p.en }), fazla = s.bos ? !!d : s.yok.some(var_), eksik = s.var.filter((p) => !var_(p)); if (!d && !tanBos()) return aklC('Tamam. Şu an odayı göremiyorum, görünce kendim de bakarım.', 'Okay. I cannot see the room right now. I will look for myself when I can.');
-  if (fazla && tanO.var.size) { const rol = (p, a) => p.l.includes(a) || (p.r && BILROL.find((x) => x[0] === p.r)[1].test(ynkDuz(a)[0] || '')); for (const k of [...tanO.var.keys()]) { const x = k[0] === 'k' && tanL.find((y) => 'k:' + y.id === k); if (s.bos || s.yok.some((p) => (p === 'B' ? k === 'b' : x && x.ad && rol(p, x.ad)))) { tanO.var.delete(k); tanO.bek.delete(k); } } tanDegisti(); tanYay(true); } else if (fazla && tanUzak) { tanUzak = s.bos ? { ...tanUzak, b: 0, k: [], y: 0, s: 0 } : { ...tanUzak, b: s.yok.includes('B') ? 0 : tanUzak.b, k: tanUzak.k.filter((a) => !s.yok.some((p) => p !== 'B' && bilVar(p, { k: [a] }))) }; tanDegisti(); }
+  if (fazla && tanO.var.size) { const rol = (p, a) => p.l.includes(a) || (p.r && BILROL.find((x) => x[0] === p.r)[1].test(ynkDuz(a)[0] || '')); for (const k of [...tanO.var.keys()]) { const x = k[0] === 'k' && tanL.find((y) => 'k:' + y.id === k); if (s.bos || s.yok.some((p) => (p === 'B' ? k === 'b' : x && x.ad && rol(p, x.ad)))) tanYokDe(k); } tanDegisti(); tanYay(true); } else if (fazla && tanUzak) { tanUzak = s.bos ? { ...tanUzak, b: 0, k: [], y: 0, s: 0 } : { ...tanUzak, b: s.yok.includes('B') ? 0 : tanUzak.b, k: tanUzak.k.filter((a) => !s.yok.some((p) => p !== 'B' && bilVar(p, { k: [a] }))) }; tanDegisti(); }
   const [tr, en] = fazla ? ['Sağ ol, düzelttim.', 'Thanks, I corrected it.'] : ['Tamam.', 'Okay.'], b = s.yok.map(A), e = eksik.map(A)[0], v = s.var.filter(var_).map(A), ilk = (x) => x.charAt(0).toLocaleUpperCase('tr') + x.slice(1);
   const g = s.bos ? ['Oda boş, birini görürsem söylerim.', 'The room is empty. I will tell you if I see someone.'] : b.length && fazla ? [`${ilk(b[0].tr)} odada değil, kamerada görürsem yeniden eklerim.`, `${b[0].en} is not in the room. I will add them again if I see them.`] : b.length ? [`Ben de ${bilI(b[0].tr)} odada görmüyorum.`, `I do not see ${b[0].en} in the room either.`] : ['', ''];
   return aklC([tr, g[0], v.length ? `${ilk(v[0].tr)} odada, onu görüyorum.` : e ? `${ilk(bilI(e.tr))} henüz seçemedim.` : ''].filter(Boolean).join(' '), [en, g[1], v.length ? `I can see ${v[0].en} in the room.` : e ? `I have not made out ${e.en} yet.` : ''].filter(Boolean).join(' '));
@@ -17358,6 +17361,41 @@ const uyuDe = (n) => (n === 'defter' ? ['Odada kısık sesle söylüyorum, Defte
 // Kısık okunan son söz, "uyandı" denince olağan sesle bir kez daha okunur
 let uyuSon = null; async function uyuYine() { const s = uyuSon; uyuSon = null; if (!s || Date.now() - s.t > 18e4) return; await ynbBek(900); for (let i = 0; i < 60 && yankiSayfa && yankiSayfa.sozde(); i++) await ynbBek(300); yzOdaDe(s.m, s.d, s.masal).catch(() => {}); }
 
+/* ===== "ODADA DEĞİL" =====
+   Görüntünün üstündeki "Odada: …" yazısına dokununca Yankı'nın kimi gördüğü açılır, yanlışsa düzeltilir.
+   Bebek ya da yetişkin sanılan yerin küçük izi saklanır: orası değişmedikçe bir daha kişi sayılmaz (yorgan, oyuncak, giysi). İz bu telefonda kalır, bir gün sonra silinir.
+   Yanlış ad verilen yüzün özeti o kişinin "o değil" listesine yazılır. Düzeltmeden sonra çeyrek saat, geri eklemek için yüz görünmesi beklenir */
+const TYOK_GUN = 864e5, TYOK_KAT = 15 * 60e3; let tanYok = oku('misil.odaYok', []).filter((x) => x && Array.isArray(x.iz) && x.iz.length === 960 && Date.now() - x.t < TYOK_GUN), tanYokGer = null;
+const tanRed = new Map(), tanSonE = new Map(), tanYokYaz = () => yaz('misil.odaYok', tanYok), tanKati = (k, t = Date.now()) => t - (tanRed.get(k) || 0) < TYOK_KAT;
+// Işık değişse de benzerlik: iki izin bağıntısı
+function tanBenzer(a, b) { let s = 0, p = 0, q = 0; for (let i = 0; i < 960; i++) { s += a[i] * b[i]; p += a[i] * a[i]; q += b[i] * b[i]; } return p < 960 || q < 960 ? (tanFark(a, b) < TAN_KIP ? 1 : 0) : s / Math.sqrt(p * q); }
+const tanKes = (a, b) => { const k = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)); return k / (a.w * a.h + b.w * b.h - k); };
+// Bu kutu daha önce "o değil" denmiş yer mi, görüntüsü hâlâ aynı mı
+function tanYokMu(kare, x, y, w, h_, tip, t) { const kt = { x, y, w, h: h_ }; return tanYok.some((e) => e.tip === tip && e.W === kare.width && t - e.t < TYOK_GUN && tanKes(e, kt) > .4 && tanBenzer(tanIzAl(kare, e), e.iz) > .82); }
+// k: 'b' bebek, 'k:<id>' tanıdık, 'y' yabancı, '?' yüzü görünmeyen. Dönen işlev geri alır
+function tanYokDe(k) {
+  const t = Date.now(), V = tanO.var, v = V.get(k); if (!v) return null; const y0 = tanYok, r0 = tanRed.get(k), h0 = tanO.hic, x = k[0] === 'k' ? tanL.find((q) => 'k:' + q.id === k) : null, x0 = x && { v: x.v, o: x.o, r: x.r }, yer0 = tanYer.map((e) => [e, e.b]);
+  V.delete(k); for (const m of [tanO.bek, tanO.oy, tanO.haber]) m.delete(k); if (k === 'b') tanO.bebS = []; else tanO.ek = 0; if (k === '?' || k === 'y') tanO.yab = []; tanO.cik = null; tanO.yn = 0; tanO.bc = 0; tanRed.set(k, t); if (!V.size) { tanO.hic = Math.max(tanO.hic || 0, 4); tanO.hicT = t; }
+  const tip = k === 'b' ? 'b' : 'y'; if (tip === 'b' || k === '?') { const l = tanYer.filter((e) => t - e.son < 420e3 && (tip === 'b' ? e.b && t - e.b < 36e5 : e.by && t - e.by < 420e3)); for (const e of l) { tanYok = [...tanYok.filter((q) => !(q.tip === tip && q.W === e.W && tanKes(q, e) > .6)), { tip, W: e.W, x: e.x, y: e.y, w: e.w, h: e.h, iz: Array.from(e.iz, (n) => Math.round(n)), t }].slice(-10); if (tip === 'b') e.b = 0; } tanYokYaz(); }
+  if (x) { const e = tanSonE.get(k); if (e && t - e.t < 420e3) { x.r = [...(x.r || []), tanB64(e.e)].slice(-6); if (x.oT && t - x.oT < 36e5) x.o = (x.o || []).slice(0, -1); yaz('misil.odaKisi', tanL); } }
+  tanDegisti(); tanYay(true); return tanYokGer = () => { tanYok = y0; tanYokYaz(); r0 ? tanRed.set(k, r0) : tanRed.delete(k); if (x) { Object.assign(x, x0); yaz('misil.odaKisi', tanL); } for (const [e, b] of yer0) e.b = b; tanO.hic = h0; V.set(k, { ...v, t: Date.now(), n: tanO.n }); tanYokGer = null; tanDegisti(); tanYay(true); };
+}
+/* ---------- Kart: Yankı kimi görüyor ---------- */
+const tanSira = (d) => (d ? [...(d.b ? [['b', bebekAdi()]] : []), ...d.k.map((a) => ['k:' + a, tanAdi(a)]), ...(d.y ? [['y', T('Tanımadığım biri')]] : []), ...(d.s ? [['?', T('Bir yetişkin')]] : [])] : []);
+// Kartta kişi adıyla gelir, öteki telefon numarayı bilmez
+const tanYokKey = (k) => { if (k[0] !== 'k') return k; const x = tanL.find((q) => q.ad === k.slice(2)); return x ? 'k:' + x.id : ''; };
+const tanBuradan = () => tanO.son && Date.now() - tanO.son < 420e3 && tanO.var.size > 0;
+function tanYokBas(k) {
+  if (tanBuradan()) return tanYokDe(tanYokKey(k)); if (!tanUzak || !haberYolla({ is: 'odaYok', k })) { bildir('Evdeki telefona ulaşılamadı. Biraz sonra yeniden dene.'); return null; } const u = tanUzak; tanUzak = { ...u, b: k === 'b' ? 0 : u.b, k: u.k.filter((a) => 'k:' + a !== k), y: k === 'y' ? 0 : u.y, s: k === '?' ? 0 : u.s }; const q = tanUzak; if (!(q.b || q.k.length || q.y || q.s)) q.bos = 1; tanDegisti();
+  return () => { haberYolla({ is: 'odaYok', geri: 1 }); tanUzak = { ...u, t: Date.now() }; tanDegisti(); };
+}
+haberIs.odaYok = (v, k) => { if (k.mis || odaV.misafir || ynkMis()) return; if (v.geri) { if (tanYokGer) tanYokGer(); return; } const x = metinSuz(v.k, 24); if (/^(b|y|\?|k:.+)$/.test(x) && tanBuradan()) tanYokDe(tanYokKey(x)); };
+function tanKimPanel() {
+  const ic = h('div', { class: 'tnkim' }); let ger = null, ad = '';
+  const ciz_ = () => { const l = tanSira(tanOda()); ic.replaceChildren(...[...l.map(([k, m]) => h('div', { class: 'tnks' }, h('b', {}, ham(m)), h('button', { type: 'button', class: 'tnkb', onclick: () => { const g = tanYokBas(k); if (g) { ger = g; ad = m; titret([8]); } ciz_(); } }, 'Odada değil'))), !l.length && h('p', { class: 'soluk' }, 'Yankı odada kimseyi görmüyor.'), ger && h('div', { class: 'tnks tnkg', role: 'status' }, h('span', {}, ham(T('Düzeltildi: {ad} odada değil', { ad }))), h('button', { type: 'button', class: 'tnkb', onclick: () => { const g = ger; ger = null; g(); ciz_(); } }, 'Geri al')), h('p', { class: 'soluk kucuk' }, 'Yankı orada gördüğü şeyi aklında tutar, aynı yeri bir daha kişi sanmaz. Yüzünü görürse yeniden ekler.'), tanYeri() && h('button', { type: 'button', class: 'dugme ikinci', onclick: () => git('tanidik') }, 'Yankı\'nın tanıdıkları')].filter(Boolean)); };
+  ciz_(); tanDinle.add(ciz_); bagliyken(ic, () => {}, 3000, () => tanDinle.delete(ciz_)); altPanel('Odada kim var?', ic);
+}
+
 /* ===== YANKI VE SAĞLIK =====
    Yankı ateş, ilaç, öksürük gibi soruları cevaplamaz ve "bana öğret" demez: doktora yönlendirir. */
 const ZKSAG = /\b(ates(i|li|ler|lendi|lenmis)|ateslen\w*|ilac\w*|dozu?|hasta(yim|landi|lanmis|lik|ligi)?|hastane\w*|oksur\w*|ishal\w*|kabiz\w*|kus(tu|uyor|mus|muk|masi|unca)|dokuntu\w*|alerji\w*|asi(si|sini|lari)?|nefes(i|ini)? (al\w*|dar\w*|kes\w*)|morar\w*|bayil\w*|havale\w*|agri(yor|si|sini)?|kanama\w*|kaniyor|zehirlen\w*|yuttu|yutmus|bogul\w*|bogazi (agri\w*|sis\w*|kizar\w*)|antibiyotik\w*|parasetamol|ibuprofen|sarilik|reflu|pisik|enfeksiyon\w*|gaz sancisi|kolik|hap(i|lar)?|surup\w*|vitamin (kac|ne kadar)|kac (ml|mililitre|gram) (mama|sut|ver\w*|yemeli|icmeli)|ne kadar (mama|sut) (ver\w*|yemeli|icmeli)|fever\w*|medicine\w*|medication\w*|dose|dosage|sick|cough\w*|diarrh\w*|constipat\w*|vomit\w*|threw up|rash|allerg\w*|vaccin\w*|breathing|chok(e|ing|ed)|swallowed|painful|pain|bleeding|poison\w*|seizure\w*|hospital|paracetamol|ibuprofen|antibiotic\w*|colic|jaundice|reflux|infection\w*|pills?|how (much|many ml of) (milk|formula) should)\b/;
@@ -18028,7 +18066,7 @@ const tanYaz = () => { yaz('misil.odaKisi', tanL); yaz('misil.odaYab', tanY); ta
 const tanAc64 = (s) => { let v = tanCoz.get(s); if (!v) { const b = Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); v = Float32Array.from(new Int16Array(b.buffer), (x) => x / 8192); tanCoz.set(s, v); } return v; }, tanUz = (a, b) => { let s = 0; for (let i = 0; i < 128; i++) s += (a[i] - b[i]) ** 2; return Math.sqrt(s); };
 const tanYakin = (e, x) => Math.min(9, ...x.v.concat(x.o || []).map((s) => tanUz(e, tanAc64(s))));
 // En yakın tanıdık; ikinciye çok benziyorsa kimse sayılmaz
-function tanKim(e) { const l = tanL.map((x) => [tanYakin(e, x), x]).sort((a, b) => a[0] - b[0]); if (!l.length) return { d: 9, x: null }; const [d, x] = l[0], ara = l[1] ? l[1][0] - d : 9; return { d, ara, x: d < TAN_ESIK && ara > TAN_ARA ? x : null }; }
+function tanKim(e) { const l = tanL.filter((x) => !(x.r && x.r.length && Math.min(...x.r.map((s) => tanUz(e, tanAc64(s)))) < Math.min(.42, tanYakin(e, x)))).map((x) => [tanYakin(e, x), x]).sort((a, b) => a[0] - b[0]); if (!l.length) return { d: 9, x: null }; const [d, x] = l[0], ara = l[1] ? l[1][0] - d : 9; return { d, ara, x: d < TAN_ESIK && ara > TAN_ARA ? x : null }; }
 /* ---------- Yüz özeti ---------- */
 const tanG = { is: null, hazir: false, den: 0, hata: '' };
 function tanAcil() {
@@ -18091,11 +18129,11 @@ function tanBak(kare) {
     }
     if (by && kuc && !q) { const u = kuc.m[1] * W - y, z = u > kuc.w * W && tanYuzBak(kare, kuc.m[0] * W, y + u * .4, Math.max(u * 1.1, kuc.w * W * 2.2)); if (z && ic(z) && !tanAyni(z, kuc)) q = z; }
     const ol = ozle(q); if (!by && ol && ol.x && ol.x.id !== 'bebek') { by = true; zay = false; }
-    const yer = tanYerBak(kare, x, y, w, h_, t); if (q || kuc) yer.yz = t; else if (by && tanEsya(yer, t)) { if (yer.yz) r.uyur = true; continue; }
+    const tnd = ol && ol.x; if (!tnd && tanYokMu(kare, x, y, w, h_, by ? 'y' : 'b', t)) continue; const yer = tanYerBak(kare, x, y, w, h_, t); if (by) yer.by = t; if (q || kuc) yer.yz = t; else if (by && tanEsya(yer, t)) { if (yer.yz) r.uyur = true; continue; }
     if (!by && bebekMi(ol)) { r.bebek = true; yer.b = t; if (yer.kt === t) uyuIz(t); }
     else if (by) { r.yet++; if (!zay) r.zay = false; if (kuc) r.bebek = true; else if (q && !r.bebek) r.bebek = tanKucak(kare, x, y, w, h_, q); if (ol) { if (ol.x && ol.x.id === 'bebek') ol.x = null; r.yuz.push(ol); } }
     else if (be) { // yüzü görünen ya da son on dakikada kıpırdayan bebektir
-      if ((q && q.p > .8) || t - yer.kt < 600e3) { r.bebek = true; yer.b = t; if (yer.kt === t) uyuIz(t); }
+      if ((q && q.p > .8) || (t - yer.kt < 600e3 && !tanKati('b', t))) { r.bebek = true; yer.b = t; if (yer.kt === t) uyuIz(t); }
     }
   }
   // Bebeğin son görüldüğü yer hiç değişmediyse bebek oradadır (örtünün altında, yüzü dönük): "çıktı" denmez
@@ -18109,7 +18147,7 @@ function tanGir(k, t) { const v = tanO.var.get(k); if (v) { v.t = t; v.n = tanO.
 function tanIsle(r, t) {
   if (!tanO.ilk || t - tanO.son > 900e3) { tanSifir(); tanO.ilk = tanO.n + 1; } tanO.son = t; tanO.n++; tanO.guc = r.yet > 0 && r.zay !== true; const V = tanO.var;
   tanO.bebS = [...tanO.bebS.slice(-3), r.bebek]; if (tanO.bebS.filter(Boolean).length > 1 || (r.bebek && V.has('b'))) { tanGir('b', t); if (yankiSayfa && yankiSayfa.bebekVar) yankiSayfa.bebekVar(); }
-  const ad = new Set(); for (const y of r.yuz) if (y.x) { const k = 'k:' + y.x.id; tanO.oy.set(k, (tanO.oy.get(k) || 0) + (y.d < .42 ? 2 : 1)); if (tanO.oy.get(k) > 2 || V.has(k)) ad.add(k); /* ad için en az iki ayrı bakış */ if (y.d < .38 && y.ara > .12 && y.d > .25) tanEkle(y.x, y.e, true); y.x.son = t; }
+  const ad = new Set(); for (const y of r.yuz) if (y.x) { const k = 'k:' + y.x.id; tanSonE.set(k, { e: y.e, t }); tanO.oy.set(k, (tanO.oy.get(k) || 0) + (y.d < .42 ? 2 : 1)); if (tanO.oy.get(k) > 2 || V.has(k)) ad.add(k); /* ad için en az iki ayrı bakış */ if (y.d < .38 && y.ara > .12 && y.d > .25) tanEkle(y.x, y.e, true); y.x.son = t; }
   // Yüzü tanınan yeni biri ve odada tek yetişkin varsa ötekiler çıkmıştır
   for (const k of ad) {
     if (V.has(k)) { tanGir(k, t); continue; } let once = 0, eski = false, bek = 0;
@@ -18175,7 +18213,7 @@ const tanOda = () => (tanBos() && tanO.hic > 3 ? null : tanO.son && Date.now() -
 const tanBos = () => (tanO.son && Date.now() - tanO.son < 420e3 ? !tanO.var.size && tanO.hic > 3 : !!tanUzak && tanUzak.bos && Date.now() - tanUzak.t < 420e3);
 const tanEkran = new Set();
 // Görüntünün üstündeki "Odada: …" yazısı ve kısa haber
-function tanCip() { const c = h('button', { type: 'button', class: 'cip tncip', hidden: true, onclick: (e) => { e.stopPropagation(); if (tanYeri()) git('tanidik'); } }), z = () => { const d = tanOda(), m = d && !ynkMis() ? tanAdlar(d) : '', bos = !m && !ynkMis() && tanBos(); c.hidden = !m && !bos; if (m || bos) c.replaceChildren(ham(m ? T('Odada: {kim}', { kim: m }) : T('Oda boş görünüyor'))); if (bos) c.dataset.kisa = T('Oda boş'); else delete c.dataset.kisa; }; tanDinle.add(z); z(); bagliyken(c, z, 5000, () => tanDinle.delete(z)); return c; }
+function tanCip() { const c = h('button', { type: 'button', class: 'cip tncip', hidden: true, onclick: (e) => { e.stopPropagation(); tanKimPanel(); } }), z = () => { const d = tanOda(), m = d && !ynkMis() ? tanAdlar(d) : '', bos = !m && !ynkMis() && tanBos(); c.hidden = !m && !bos; if (m || bos) c.replaceChildren(ham(m ? T('Odada: {kim}', { kim: m }) : T('Oda boş görünüyor'))); if (bos) c.dataset.kisa = T('Oda boş'); else delete c.dataset.kisa; }; tanDinle.add(z); z(); bagliyken(c, z, 5000, () => tanDinle.delete(z)); return c; }
 function tanHaberKur(ekran) {
   const e = h('div', { class: 'tnhab', role: 'status', hidden: true }); let z = null; ekran.append(e); const f = (m) => { if (!ekran.isConnected || !ekran.clientHeight) return false; e.replaceChildren(h('i', { svg: TNKAPI }), h('span', {}, ham(m))); e.hidden = false; zamanSil(z); z = zamanla(() => { e.hidden = true; }, 5000); return true; };
   e.addEventListener('click', (x) => { x.stopPropagation(); e.hidden = true; }); tanEkran.add(f); bagliyken(ekran, () => {}, 5000, () => { tanEkran.delete(f); zamanSil(z); });
@@ -19215,7 +19253,7 @@ yrdKoy('yan', {
 });
 yrdKoy('tan', {
   tanidik: { ad: ["Yankı'nın tanıdıkları", "People Yankı knows"], k: ["Odaya kim girdi, Yankı yüzünden tanır ve sana söyler.", "Yankı recognises who came into the room by their face and tells you."],
-    n: [["“Birini tanıt” ile evdekileri ekle.", "Add your family with “Introduce someone”."], ["Anahtarı açık olan kişi odaya girince haber gelir.", "You get a message when someone whose switch is on comes in."], ["“Tanımadıkları” açıksa yabancı biri girince de haber verir.", "With “People it doesn't know” on, it also tells you about strangers."], ["İstediğin kişiyi tek dokunuşla unutturabilirsin.", "You can make it forget anyone with one tap."]],
+    n: [["“Birini tanıt” ile evdekileri ekle.", "Add your family with “Introduce someone”."], ["Anahtarı açık olan kişi odaya girince haber gelir.", "You get a message when someone whose switch is on comes in."], ["“Tanımadıkları” açıksa yabancı biri girince de haber verir.", "With “People it doesn't know” on, it also tells you about strangers."], ["Yanılırsa görüntünün üstündeki “Odada: …” yazısına, sonra “Odada değil”e dokun. Aynı yorganı ya da oyuncağı yeniden kişi sanmaz.", "If it is wrong, tap “In the room: …” on top of the picture, then “Not in the room”. It will not take the same blanket or toy for a person again."], ["İstediğin kişiyi tek dokunuşla unutturabilirsin.", "You can make it forget anyone with one tap."]],
     d: ["Apartman görevlisi gibi: tanıdıklarını adıyla söyler, tanımadığını sorar. Yüzler yalnızca bu telefonda durur. Yanılabilir, güvenlik alarmı yerine geçmez.", "Like a doorman: names the people it knows, asks about the others. Faces stay on this phone only. It can be wrong and is not a security alarm."],
     s: 'tani', y: "tanidik header b", il: "tanit tanhaber tanogren" },
   tanit: { ad: ["Birini tanıt", "Introduce someone"], k: ["Yüzünü birkaç açıdan gösterirsin, Yankı o kişiyi adıyla tanır.", "Show the face from a few angles and Yankı will know that person by name."],
