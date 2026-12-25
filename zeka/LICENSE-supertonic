@@ -3,7 +3,7 @@ Bu klasordeki ses1a.bin, ses1b.bin, ses1c.bin ve ses1d.bin, Supertonic 3 konusma
 Model: Supertone/supertonic-3, Copyright (c) 2025 Supertone Inc.
 Model agirliklarinin lisansi: BigScience Open RAIL-M License (asagida). Ornek kod lisansi: MIT.
 Degisiklik (Changes): the weights were converted from the int8 release of the sherpa-onnx project, re-quantized to 7 bits,
-put in a new file format and limited to one built-in voice (F5). The engine that runs them (ses1.wasm, ses10.wasm) is our own code.
+and put in a new file format. sesler1.bin holds the style values of the ten built-in voices (F1-F5, M1-M5; default F5). The engine that runs them (ses1.wasm, ses10.wasm) is our own code.
 The use-based restrictions in Attachment A apply to every use of these files. The voice is synthetic.
 
 -------------------------------------------------------------------------------
