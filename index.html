@@ -2792,6 +2792,16 @@ const SOZLUK = {
   'Uykuda ve fısıldayınca kısık konuşsun': 'Speak softly during sleep and when you whisper',
   'Yankı kamerayı sözle yönetiyor: “kamerayı sağa çevir”, “biraz daha”, “bu yönü kapı diye kaydet”, “kapıya bak”, “gece görüşünü aç”, “görüntüyü netleştir”, “hareketi takip et”': 'Yankı controls the camera by voice: “turn the camera right”, “a bit more”, “save this view as door”, “look at the door”, “turn on night vision”, “make the picture clearer”, “follow the movement”',
   'Yankı\'nın fısıldamasını kapatabilirsin: “fısıldama” de ya da Sesli komutlar\'ın Ayarlar bölümünden kapat': 'You can turn off Yankı\'s whispering: say “stop whispering” or switch it off in the Settings part of Voice commands',
+  "Tek sözle": "One phrase",
+  "Uyarı": "Alert",
+  "Ara": "Call",
+  "Susturmak için dokun": "Tap to silence",
+  "Buldum": "Found it",
+  "Aşı hatırlatması": "Vaccine reminder",
+  "Bir gün önce": "The day before",
+  "Yankı tek sözle iş yapıyor: “bebeği bul”, “eşimi ara”, “telefonumu çaldır”, “bugünü özetle”, “yarım saat ninni çal”, “uyarıyı 10 dakika sustur”": "Yankı does jobs in one phrase: “find the baby”, “call my partner”, “ring my phone”, “summarize today”, “play a lullaby for half an hour”, “snooze the alert for 10 minutes”",
+  "“Emzirme başladı” ve “emzirme bitti” de, süreyi Defter'e yazsın; “aşıyı hatırlat” de, bir gün önce söylesin": "Say “breastfeeding started” and “breastfeeding finished” to log the time in the Diary; say “remind me about the vaccine” to hear about it the day before",
+  "“Misafir var” deyince Yankı hiç ses çıkarmaz, “misafir gitti” deyince yeniden konuşur": "Say “we have guests” and Yankı stays silent until you say “the guests left”",
   'Birlikte': 'Together',
   '{kim} seni ortak sohbete çağırıyor': '{kim} invites you to the shared chat',
   'Yankı da orada': 'Yankı is there too',
@@ -5528,7 +5538,7 @@ function pilDugme(sinif) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.46'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
+const SURUM_NO = '2.9.47'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
 const SURUM = 'telefon'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -7691,6 +7701,7 @@ function tapoIzlemeyeVer() {
 }
 async function tapoDurumAl() { const b = tapoBilgi(); if (!b) return; if (tapo.yerler === null) kopru('yerler').then((l) => { tapo.yerler = l; tapo.ptz = true; tapoDegis(); durumYolla(); }).catch((e) => { if (e.kod === 'yonyok') { tapo.ptz = false; tapo.yerler = []; tapoDegis(); } }); if (b.bulut || uzakta()) { if (hat && !tapo.sesA) kopru('sesAyar').then((a) => { tapo.sesA = a; durumYolla(); }, () => {}); try { tapo.durum = await kopru('durum'); } catch (e) { tapo.durum = { hata: e }; } tapoDegis(); durumYolla(); } }
 async function tapoKomut(d) {
+  if (kmtB.is && !kmtB.ben && d && ['yon', 'yer'].includes(d.is)) kmtB.dur = true; // elle çevrildi: arama bırakılır
   if (d && d.is === 'kalite' && KALITE.some(([k]) => k === d.k)) return kaliteSec(d.k); if (d && ['mik', 'hop'].includes(d.is) && d.v >= 0 && d.v <= 100) { await kopru('sesAyarla', { [d.is]: Math.round(d.v) }); if (tapo.sesA) tapo.sesA[d.is] = Math.round(d.v); return; }
   if (d && d.is === 'gece') { if (!GECEMOD.some(([k]) => k === d.k)) return; await kopru('geceAyar', { ad: d.k }); tapo.durum = { ...tapo.durum, gece: d.k }; tapoDegis(); durumYolla(); return; }
   if (!d || !['yon', 'yonDur', 'yer', 'gizli', 'alarm'].includes(d.is)) return;
@@ -9452,6 +9463,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.47', ['Yankı tek sözle iş yapıyor: “bebeği bul”, “eşimi ara”, “telefonumu çaldır”, “bugünü özetle”, “yarım saat ninni çal”, “uyarıyı 10 dakika sustur”', '“Emzirme başladı” ve “emzirme bitti” de, süreyi Defter\'e yazsın; “aşıyı hatırlat” de, bir gün önce söylesin', '“Misafir var” deyince Yankı hiç ses çıkarmaz, “misafir gitti” deyince yeniden konuşur']],
   ['2.9.46', ['Yankı kamerayı sözle yönetiyor: “kamerayı sağa çevir”, “biraz daha”, “bu yönü kapı diye kaydet”, “kapıya bak”, “gece görüşünü aç”, “görüntüyü netleştir”, “hareketi takip et”', 'Yankı\'nın fısıldamasını kapatabilirsin: “fısıldama” de ya da Sesli komutlar\'ın Ayarlar bölümünden kapat']],
   ['2.9.45', ['Yapay zekânın inmesi takılırsa ne yapacağını, telefonun verdiği kodu ve Yeniden dene düğmesini gösterir']],
   ['2.9.44', ['Birlikte sohbette eşin daha katılmadıysa sorduğunu Yankı kendiliğinden cevaplar; cevapsız kalan sorunun altında “Yankı cevaplasın” durur', 'Yankı\'yla telefonla konuşur gibi konuş: Yankı\'yla konuş sayfasında sağ üstteki ahizeye dokun. Sen susunca cevap verir, ses elindeki telefondan çıkar, odaya gitmez', 'Bebek ağlarsa görüşme kendiliğinden biter, uyarı her zamanki gibi gelir']],
@@ -15224,11 +15236,14 @@ const YNKYARDIM = [
   ['konus', '#6ff0a8', 'Sesli', 'sesli konuş', 'speak out loud', 'y'], ['sus', '#ffd978', 'Sessiz', 'sus', 'be quiet', 'y'], ['oyna', '#ff9dbb', 'Oyun', 'oyna', 'let\'s play', 'y'], ['saat', '#b9a6ff', 'Saat', 'saat kaç?', 'what time is it?', 'y'], ['aktif', '#6ff0a8', 'Aktif', 'aktifleş', 'wake up', 'y'], ['ogren', '#ffd978', 'Öğreniyor', 'dinle', 'listen', 'y'], ['kapali', '#ff8fa6', 'Kapalı', 'pasifleş', 'go to sleep', 'y'], ['yardim', '#d9d3f5', 'Yardım', 'ne yapabilirsin?', 'what can you do?', 'y'],
   ['durum', '#9be6ff', 'Nasıl', 'bebek nasıl?', 'how is the baby?', 'b'], ['neden', '#ffb48a', 'Neden', 'neden ağlıyor?', 'why is the baby crying?', 'b'], ['kimvar', '#c5f2a8', 'Odada', 'odada kim var?', 'who is in the room?', 'b'], ['ninni', '#ffc2dc', 'Ninni', 'ninni çal', 'play a lullaby', 'b'], ['sakin', '#9fd8ff', 'Sakinleştir', 'sakinleştir', 'soothe the baby', 'b'], ['dur', '#d9d3f5', 'Durdur', 'dur', 'stop', 'b'],
   ['sesart', '#8fd6e8', 'Ses', 'kamera sesini arttır', 'turn up the camera volume', 's'], ['sesaz', '#8fd6e8', 'Ses', 'kamera sesini azalt', 'turn down the camera volume', 's'], ['mikart', '#f2c46d', 'Mikrofon', 'kamera mikrofon sesini arttır', 'turn up the camera microphone', 's'], ['mikaz', '#f2c46d', 'Mikrofon', 'kamera mikrofon sesini azalt', 'turn down the camera microphone', 's'], ['opt', '#6ff0a8', 'En iyi ses', 'kamera sesi ve mikrofon sesini optimize et', 'optimize the camera sound and microphone', 's'], ['foto', '#8fd6e8', 'Fotoğraf', 'fotoğraf çek', 'take a picture', 's'], ['besik', '#ffcf97', 'Beşik', 'beşiğe dön', 'go to the crib', 's'],
-  ['mama', '#ffd978', 'Mama', 'mama yedi', 'the baby ate', 'g'], ['bez', '#ffcf97', 'Bez', 'bezi değişti', 'diaper changed', 'g'], ['uyudu', '#b9a6ff', 'Uyku', 'bebek uyudu', 'the baby fell asleep', 'g'], ['uyandi', '#ffc2dc', 'Uyku', 'bebek uyandı', 'the baby woke up', 'g'], ['gece', '#9fd8ff', 'Gece', 'iyi geceler', 'good night', 'g'], ['sabah', '#f2c46d', 'Sabah', 'günaydın', 'good morning', 'g'], ['cagir', '#ff8fa6', 'Çağır', 'eşimi çağır', 'call my partner', 'g'], ['geri', '#d9d3f5', 'Vazgeç', 'geri al', 'undo', 'g']];
+  ['mama', '#ffd978', 'Mama', 'mama yedi', 'the baby ate', 'g'], ['bez', '#ffcf97', 'Bez', 'bezi değişti', 'diaper changed', 'g'], ['uyudu', '#b9a6ff', 'Uyku', 'bebek uyudu', 'the baby fell asleep', 'g'], ['uyandi', '#ffc2dc', 'Uyku', 'bebek uyandı', 'the baby woke up', 'g'], ['gece', '#9fd8ff', 'Gece', 'iyi geceler', 'good night', 'g'], ['sabah', '#f2c46d', 'Sabah', 'günaydın', 'good morning', 'g'], ['cagir', '#ff8fa6', 'Çağır', 'eşimi çağır', 'tell my partner to come', 'g'], ['geri', '#d9d3f5', 'Vazgeç', 'geri al', 'undo', 'g']];
 let ynkGrpAc = 'y';
 // Serbest cümle örnekleri (yankisohbet.js, yankiogret.js): [küme, renk, kısa ad, Türkçe, İngilizce]
-const AKLGRP = [['c', 'Kamerayı yönet'], ['d', 'Defteri sor'], ['h', 'Hatırlat ve not al'], ['k', 'Sohbet ve sözlük'], ['o', 'Yankı\'ya öğret']];
+const AKLGRP = [['e', 'Tek sözle'], ['c', 'Kamerayı yönet'], ['d', 'Defteri sor'], ['h', 'Hatırlat ve not al'], ['k', 'Sohbet ve sözlük'], ['o', 'Yankı\'ya öğret']];
 const AKLORNEK = [
+  ['e', '#ff8fa6', 'Ara', 'eşimi ara', 'call my partner'], ['e', '#8fd6e8', 'Bul', 'bebeği bul', 'find the baby'], ['e', '#9fd8ff', 'Telefon', 'telefonumu çaldır', 'ring my phone'], ['e', '#b9a6ff', 'Ninni', 'yarım saat ninni çal', 'play a lullaby for half an hour'], ['e', '#ffd978', 'Özet', 'bugünü özetle', 'summarize today'],
+  ['e', '#ffc2dc', 'Emzirme', 'emzirme başladı', 'breastfeeding started'], ['e', '#ffc2dc', 'Emzirme', 'emzirme bitti', 'breastfeeding finished'], ['e', '#6ff0a8', 'Aşı', 'sıradaki aşı ne zaman?', 'when is the next vaccine?'], ['e', '#6ff0a8', 'Aşı', 'aşıyı hatırlat', 'remind me about the vaccine'], ['e', '#ffb48a', 'Uyarı', 'uyarıyı 10 dakika sustur', 'snooze the alert for 10 minutes'],
+  ['e', '#9fd8ff', 'Gece', 'geceyi başlat', 'start the night'], ['e', '#d9d3f5', 'Ekran', 'ekranı karart', 'dim the screen'], ['e', '#c5f2a8', 'Misafir', 'misafir var', 'we have guests'], ['e', '#c5f2a8', 'Misafir', 'misafir gitti', 'the guests left'],
   ['c', '#8fd6e8', 'Çevir', 'kamerayı sağa çevir', 'turn the camera right'], ['c', '#8fd6e8', 'Çok çevir', 'kamerayı iyice sola çevir', 'turn the camera all the way left'], ['c', '#8fd6e8', 'Sürdür', 'biraz daha', 'a bit more'], ['c', '#ffcf97', 'Yön kaydet', 'bu yönü kapı diye kaydet', 'save this view as door'], ['c', '#ffcf97', 'Yöne dön', 'kapıya bak', 'look at the door'], ['c', '#ffcf97', 'Yönler', 'hangi yönler kayıtlı?', 'which views are saved?'], ['c', '#b9a6ff', 'Gece görüşü', 'gece görüşünü aç', 'turn on night vision'], ['c', '#b9a6ff', 'Gece görüşü', 'gece görüşünü otomatik yap', 'set night vision to auto'], ['c', '#6ff0a8', 'Netlik', 'görüntüyü netleştir', 'make the picture clearer'], ['c', '#6ff0a8', 'Takip', 'hareketi takip et', 'follow the movement'], ['c', '#6ff0a8', 'Takip', 'takibi kapat', 'stop tracking'], ['c', '#d9d3f5', 'Bağlantı', 'kamerayı yeniden bağla', 'reconnect the camera'], ['c', '#d9d3f5', 'Gizlilik', 'gizliliği kapat', 'turn off privacy mode'],
   ['d', '#ffd978', 'Mama', 'bugün kaç kez yedi?', 'how many times did the baby eat today?'], ['d', '#ffd978', 'Acıkma', 'ne zaman acıkır?', 'when will the baby be hungry?'], ['d', '#b9a6ff', 'Gece', 'dün geceye göre nasıl uyudu?', 'did the baby sleep better than last night?'], ['d', '#b9a6ff', 'Uyku', 'ne zaman uyur?', 'when is the next nap?'], ['d', '#ffcf97', 'Bez', 'bezi en son ne zaman değişti?', 'when was the last diaper change?'], ['d', '#9be6ff', 'Kilo, boy', 'kaç kilo?', 'how much does the baby weigh?'], ['d', '#c5f2a8', 'Aşı', 'sıradaki aşı ne zaman?', 'when is the next vaccine?'], ['d', '#ffc2dc', 'Özet', 'bugün nasıl geçti?', 'how was the day?'], ['d', '#d9d3f5', 'Ardından', 'peki dün?', 'what about yesterday?'],
   ['h', '#ffd978', 'Saatli kayıt', 'yarım saat önce 120 ml yedi', 'the baby had 120 ml half an hour ago'], ['h', '#b9a6ff', 'Uyku', 'birden üçe kadar uyudu', 'the baby slept from one to three'], ['h', '#ff9dbb', 'Hatırlatma', 'yarın dokuzda ilacı ver diye hatırlat', 'remind me tomorrow at nine to give the medicine'], ['h', '#8fd6e8', 'Sayaç', 'on dakika sonra haber ver', 'tell me in ten minutes'], ['h', '#6ff0a8', 'Not', 'unutma, bez çantası arabada', 'remember that the diaper bag is in the car'], ['h', '#6ff0a8', 'Bul', 'bez çantası nerede?', 'where is the diaper bag?'], ['h', '#ff8fa6', 'İlet', 'eşime söyle, süt bitti', 'tell my partner we are out of milk'],
@@ -15777,7 +15792,7 @@ const YNBSOZ = {
   uyandi: ['bebek uyanık|uyanık|bebek uyumuyor|uyumuyor|bebek uyumuyor ki|uyumuyor ki|bebek uyanık şu an|bebek şu an uyanık|bebek uyandı|uyandı|yeni uyandı|bebek yeni uyandı|daha yeni uyandı|bebek uykudan uyandı|uykudan uyandı|bebek uykudan kalktı|uykudan kalktı|bebek kalktı|gözlerini açtı|bebek gözlerini açtı|uyandı yaz|uyku bitti|uykuyu bitir', 'the baby woke up|baby woke up|the baby is awake|the baby is not asleep|the baby is not sleeping|the baby isn\'t asleep|not asleep|he is awake|she is awake|the baby is up|the baby just woke up|the baby awoke|the baby has woken up|log wake up|log a wake up|stop sleep|end sleep|baby awake'],
   gece: ['iyi geceler|hayırlı geceler|allah rahatlık versin|geceyi başlat|gece başlasın|gece modu|gece modunu başlat|gece modunu aç|geceyi aç|gece nöbetini başlat|nöbeti başlat|yatıyoruz|biz yatıyoruz', 'good night|have a good night|start the night|start night|night mode|start night mode|turn on night mode|begin the night|start the night watch|start night watch|we are going to bed'],
   sabah: ['günaydın|hayırlı sabahlar|sabah oldu|geceyi bitir|gece bitti|gece modunu kapat|gece modunu bitir|geceyi kapat|nöbeti bitir|gece nöbetini bitir', 'good morning|morning|end the night|end night|stop the night|the night is over|night is over|turn off night mode|stop night mode|end night mode|end the night watch|stop the night watch'],
-  cagir: ['eşimi çağır|eşimi ara|eşime haber ver|eşimi buraya çağır|eşimi odaya çağır|eşime söyle gelsin|annesini çağır|babasını çağır|annesine haber ver|babasına haber ver|yardım çağır|birini çağır|yardım lazım|yardım gerek|yardıma ihtiyacım var', 'call my partner|call my wife|call my husband|call mom|call dad|tell my partner|tell my partner to come|tell my husband to come|tell my wife to come|get my wife|get my husband|call for help|I need help|I need a hand|ask my partner to come|call someone|call my partner to the room'],
+  cagir: ['eşimi çağır|eşime haber ver|eşimi buraya çağır|eşimi odaya çağır|eşime söyle gelsin|annesini çağır|babasını çağır|annesine haber ver|babasına haber ver|yardım çağır|birini çağır|yardım lazım|yardım gerek|yardıma ihtiyacım var', 'tell my partner to come|call my partner to the room|tell my partner|tell my husband to come|tell my wife to come|get my wife|get my husband|call for help|I need help|I need a hand|ask my partner to come|call someone'],
   yardim: ['ne yapabilirsin|neler yapabilirsin|neler biliyorsun|ne biliyorsun|komutları söyle|komutlar neler|yardım|yardım et|sana ne söyleyebilirim|hangi komutları biliyorsun|neler söyleyebilirim', 'what can you do|help|help me|what do you know|show commands|show me the commands|what can I say|what are your commands|list the commands|what are the commands'],
   tekrar: ['tekrar et|tekrar söyle|tekrarla|tekrarlar mısın|söyle|tekrar|ne dedin|ne söyledin|ne diyorsun|duyamadım|duymadım|anlamadım|efendim', 'say that again|say it again|say again|repeat|repeat that|repeat it|what did you say|pardon|sorry what|I did not hear you|I didn\'t hear you|I do not understand|I don\'t understand|I did not understand|I didn\'t understand|once more|one more time'],
   geri: ['geri al|geri alır mısın|onu geri al|bunu geri al|yanlış|yanlış oldu|yanlış anladın|iptal|iptal et|vazgeç|vazgeçtim|sil onu|onu sil|bunu sil|eski haline getir', 'undo|undo that|undo it|cancel|cancel that|take it back|take that back|that\'s wrong|that is wrong|wrong|never mind|revert|put it back|delete that'],
@@ -15980,7 +15995,7 @@ async function ynbOpt(dil, kul) {
 /* ---------- "Eşimi çağır" ---------- */
 let ynbCagT = 0, ynbCagD = 'tr';
 async function ynbCagir(dil) {
-  const t = Date.now(), y = yankiSayfa; if (t - ynbCagT < 15e3) return ynbDe(['k_cagir'], 'Tamam, haber verdim.', 'Okay, I let them know.', dil); const g = ynkGonderir() || (!!ynbYaz && !!izleyici && izleyici.bagli), kam = y && y.kamMi(); if (!g && !kam) return ynbDe(['k_ulas'], 'Şu an ulaşamadım, bağlı başka telefon yok.', 'I cannot reach them right now, no other phone is connected.', dil);
+  if (gorus.hal !== 'yok') return; const t = Date.now(), y = yankiSayfa; if (t - ynbCagT < 15e3) return ynbDe(['k_cagir'], 'Tamam, haber verdim.', 'Okay, I let them know.', dil); const g = ynkGonderir() || (!!ynbYaz && !!izleyici && izleyici.bagli), kam = y && y.kamMi(); if (!g && !kam) return ynbDe(['k_ulas'], 'Şu an ulaşamadım, bağlı başka telefon yok.', 'I cannot reach them right now, no other phone is connected.', dil);
   ynbCagT = t; ynbCagD = dil; const ad = ynbIsteyen(); if (g) haberYolla({ is: 'ynkCagir', ad }); if (kam) ynbCagri(ad, ''); return ynbDe(['k_cagir'], 'Tamam, haber verdim.', 'Okay, I let them know.', dil);
 }
 haberIs.ynkCagir = (v, k) => { if (k.mis || odaV.misafir || ynkMis()) return; ynbCagri(metinSuz(v.ad || '', 20).trim(), k.id); };
@@ -16511,7 +16526,7 @@ const aklSohbet = (x) => { const s = AKSOH.find(([r]) => r.test(x)); return s ? 
 
 /* ---------- Anlama sırası ---------- */
 let aklBek = null, aklSon = null; // aklBek: "ne zaman?" diye sordu, yanıt bekliyor; aklSon: son defter sorusu ("peki dün?")
-const AKENG = new Set('who whos what whats when where how which why did does do is was were are am has have had will would can could should the he she him her his it its they them my your our us you i we tell remind read remember teach say said many much last night today yesterday tomorrow morning evening to for of and not dont long ago since please start stop cancel make take give show translate mean means word words story joke riddle timer reminder notes note minutes minute hours hour days day week weeks month months old weigh tall ate eat fed slept sleep fell asleep woke wake diaper nappy changed poop bottle milk baby husband wife next tired up from'.split(' ')), AKTUR = new Set('odada odadan oda iceride cikti var yok degil kimse ne kac kim nasil neden niye nerede zaman mi mu bir bu ve ile icin once sonra dun bugun yarin gece sabah aksam saat dakika gun gunu hafta bebek kez kere bana beni bize hatirlat unutma soyle anlat oku kur sil iptal demek denir ingilizce ingilizcede turkce turkcede yedi uyudu uyandi yapti degisti verdi kadar sayac cok var yok esime ogret haber ver'.split(' '));
+const AKENG = new Set('breastfeeding breast feeding nursing started starting finished done guests guest visitors arrived left snooze mute unmute alert find ring call phone phones summarize summary recap found lost bit again who whos what whats when where how which why did does do is was were are am has have had will would can could should the he she him her his it its they them my your our us you i we tell remind read remember teach say said many much last night today yesterday tomorrow morning evening to for of and not dont long ago since please start stop cancel make take give show translate mean means word words story joke riddle timer reminder notes note minutes minute hours hour days day week weeks month months old weigh tall ate eat fed slept sleep fell asleep woke wake diaper nappy changed poop bottle milk baby husband wife next tired up from'.split(' ')), AKTUR = new Set('odada emzirme emzirmeyi misafir misafirler basladi bitti gitti ara cagir bul caldir telefonumu telefonunu ozetle ninni takip et hatirlat sustur odadan oda iceride cikti var yok degil kimse ne kac kim nasil neden niye nerede zaman mi mu bir bu ve ile icin once sonra dun bugun yarin gece sabah aksam saat dakika gun gunu hafta bebek kez kere bana beni bize hatirlat unutma soyle anlat oku kur sil iptal demek denir ingilizce ingilizcede turkce turkcede yedi uyudu uyandi yapti degisti verdi kadar sayac cok var yok esime ogret haber ver'.split(' '));
 // Sorunun dili: önce işlev sözcükleri ("what does çiçek mean" İngilizcedir), eşitse harfler
 const aklEnMi = (m, d) => { let e = 0, t = 0; for (const { w } of aklBol(m)) { if (AKENG.has(w)) e++; if (AKTUR.has(w)) t++; } return e !== t ? e > t : dilBul(m, d || (ayar.dil === 'en' ? 'en' : 'tr')) === 'en'; };
 function aklCoz(m, { ad = true, d } = {}) {
@@ -16645,6 +16660,156 @@ const KAMBIL = [
   // Fısıltı
   [/^(?:artik |bir daha |hic )?(?:fisildama|fisildayarak konusma|icinden konusma)$|^(?:olagan|normal) (?:sesle|ses tonuyla|sesinle) (?:konus|soyle|cevap ver)$|^(?:sesli|duyulur|acik acik) soyle$|^(?:stop|no|do not|dont) (?:more )?whisper(?:ing)?$|^(?:speak|talk) (?:normally|in (?:a|your) normal voice)$|^use (?:a|your) normal voice$/, () => fisKoy(false), { izin: 1 }],
   [/^(?:fisilda|fisildayarak konus|kisik sesle konus|fisildayabilirsin)$|^(?:whisper|you can whisper|whisper (?:please|again)|speak (?:softly|quietly)|talk quietly)$/, () => fisKoy(true), { izin: 1 }],
+];
+
+/* ===== TEK SÖZLE İŞLER =====
+   Uyarıyı sustur, şu kadar ninni çal, günü özetle, telefonumu çaldır, aşıyı hatırlat, bebeği bul, emzirme başladı/bitti, eşimi ara, misafir var.
+   Kişiler hiçbir yerde adıyla yazılı değildir: "eşimi", "annesini" ya da ailenin uygulamaya girdiği ad (bilKisi). */
+// Cümledeki süre, dakika olarak; yoksa 0
+function kmtDk(q, en) { const L = aklBol(q); for (let i = 0; i < L.length; i++) { const s = aklSure(L, i, en); if (s && s.ms >= 6e4) return Math.round(s.ms / 6e4); } return 0; }
+const kmtSure = (n) => ynbSureYaz(n * 6e4);
+
+/* ---------- Ağlama uyarısı: en çok 10 dakika susar, sonra kendisi açılır ---------- */
+function kmtSus(c) {
+  const ist = kmtDk(c.q, c.en) || 10, n = Math.min(10, ist), [s, e] = kmtSure(n), once = agS.bit; agSusKoy(n * 6e4);
+  return { ...aklC(`${ist > 10 ? 'En çok on dakika susturabilirim. ' : ''}Ağlama uyarısı ${s} susacak, sonra kendisi açılır.`, `${ist > 10 ? 'Ten minutes is the longest I can mute it. ' : ''}The cry alert is muted for ${e}, then it turns back on by itself.`), geri: () => agSusKoy(Math.max(0, once - Date.now())) };
+}
+function kmtSusAc() { if (!agSusuk()) return aklC('Ağlama uyarısı zaten açık.', 'The cry alert is already on.'); agSusKoy(0); return aklC('Ağlama uyarısı yeniden açık.', 'The cry alert is on again.'); }
+
+/* ---------- Süreli ninni ---------- */
+async function kmtNinni(c) {
+  if (cagrida || gorus.hal !== 'yok') return aklC('Görüşme sürerken çalmam.', 'I do not play during a call.'); const kam = !!yankiSayfa && yankiSayfa.kamMi() && kamSesVar(); if (kam && hopYasak()) return aklC('Dışarıdayken kameradan çalmıyorum, kamera kopmasın.', 'I do not play through the camera while you are away, so it stays connected.');
+  const ist = kmtDk(c.q, c.en), dk = Math.max(1, Math.min(60, ist)), [s, e] = kmtSure(dk), ez = ezBul(plan.kendi.ninni) || EZGILER[0]; let g = aktif && aktif.tur === 'ezgi' ? aktif : null;
+  if (g) g.sureKoy(dk); else { if (kam) await kamSesCal('ezgi', ez.id, dk); else { g = cal('ezgi', ez.id); if (g) g.sureKoy(dk); } } if (!ynkCalan()) return aklC('Ninniyi çalamadım.', 'I could not play the lullaby.');
+  ynkIsDe(T('Ninni çalıyor'), T('{ad}, {n} dakika', { ad: T(ez.ad), n: dk })); return null;
+}
+
+/* ---------- Günün özeti: mama, bez, uyku, ağlama tek cümlede ---------- */
+function kmtOzet(dun) {
+  const a = gunBas(dun ? Date.now() - GUN_MS : Date.now()), b = dun ? gunBas() : Date.now(), ic = (r) => r.z >= a && r.z < b, M = defter.liste((r) => r.tur === 'mama' && ic(r)), Z = defter.liste((r) => r.tur === 'bez' && ic(r)), u = toplam(birlesik(uykular(a, b))), ag = bilAglar().filter((x) => x[0] >= a && x[0] < b).length, o = aklMamaO(M), tr = [], en = [], yt = [], ye = [];
+  if (M.length) { const k = [o.ml && [`${o.ml} mililitre içti`, `${o.ml} milliliters`], o.em && [`${o.em} dakika emdi`, `${aklCok(o.em, 'minute')} of breastfeeding`]].filter(Boolean); tr.push(`${M.length} kez beslendi${k.length ? `, ${k.map((x) => x[0]).join(', ')}` : ''}`); en.push(`${aklCok(M.length, 'feed')}${k.length ? ` (${k.map((x) => x[1]).join(', ')})` : ''}`); } else { yt.push('mama'); ye.push('feeds'); }
+  if (Z.length) { const k = Z.filter((r) => r.a === 'kaka' || r.a === 'iki').length; tr.push(`${Z.length} kez bezi değişti${k ? `, ${k} tanesi kakalı` : ''}`); en.push(`${aklCok(Z.length, 'nappy change')}${k ? `, ${k} dirty` : ''}`); } else { yt.push('bez'); ye.push('nappies'); }
+  if (u > 6e4) { const [s, e] = ynbSureYaz(u); tr.push(`toplam ${s} uyudu`); en.push(`${e} of sleep`); } else { yt.push('uyku'); ye.push('sleep'); } if (ag) { tr.push(`${ag} kez ağladı`); en.push(`crying ${ag === 1 ? 'once' : `${ag} times`}`); }
+  const [g, h_] = dun ? ['Dün', 'Yesterday'] : ['Bugün', 'Today']; if (!tr.length) return aklC(`${g} için deftere bir şey yazılmamış.`, `Nothing is written in the diary for ${h_.toLowerCase()}.`);
+  return aklC(`${g} ${bebekAdi()}: ${tr.join('. ')}.${yt.length ? ` ${aklBuyuk(aklVe(yt, 've'))} yazılmamış.` : ''}`, `${h_} for ${bebekAdi()}: ${en.join('; ')}.${ye.length ? ` No ${aklVe(ye, 'or')} written down.` : ''}`);
+}
+
+/* ---------- Telefonu çaldırma ---------- */
+const kmtZ = { is: false, z: null, u: 0, kime: '' };
+function kmtZilDur() { if (!kmtZ.is) return; kmtZ.is = false; zamanSil(kmtZ.z); zamanSil(kmtZ.u); removeEventListener('pointerdown', kmtZilDur, true); if (GECE) { YERLI.zil(''); YERLI.uyandir(false); } titret([1]); ynbKutuKapa(); }
+function kmtZil() {
+  if (kmtZ.is || gorus.hal !== 'yok' || caliyor) return; kmtZ.is = true; alarmHazirla(); if (GECE) { YERLI.zil('arama'); YERLI.uyandir(true); }
+  const bir = () => { titret([500, 200, 500]); if (GECE || !alarmCtx) return; const t = alarmCtx.currentTime; [784, 1047, 784, 1047].forEach((f, i) => { const o = alarmCtx.createOscillator(), g = alarmCtx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t + i * .2); g.gain.linearRampToValueAtTime(.4, t + i * .2 + .02); g.gain.exponentialRampToValueAtTime(.001, t + i * .2 + .18); o.connect(g).connect(alarmCtx.destination); o.start(t + i * .2); o.stop(t + i * .2 + .2); }); };
+  bir(); kmtZ.z = tekrarla(bir, 1500); kmtZ.u = zamanla(kmtZilDur, 45e3); zamanla(() => { if (kmtZ.is) addEventListener('pointerdown', kmtZilDur, true); }, 600);
+  if (ekrandaMi() && !karanlikAcik) ynbKutuAc({ a: T('Buradayım!'), b: T('Susturmak için dokun'), d: [[T('Buldum'), kmtZilDur, 1]], sure: 45e3, kapat: kmtZilDur }); else bildirimYolla({ no: 27, tur: 'cagir', kanal: 'arama', tam: true, baslik: T('Buradayım!'), metin: T('Susturmak için dokun'), git: 'oda' });
+}
+haberIs.ynkZil = (v, k) => { if (k.mis || odaV.misafir || ynkMis()) return; if (v.dur) kmtZilDur(); else kmtZil(); };
+const kmtKisi = (w) => { for (const x of [w, w.replace(/(?:nin|nun|yi|yu|ni|nu)$/, ''), w.replace(/(?:in|un|i|u)$/, '')]) { const k = x.length > 1 && bilKisi(x); if (k) return { ...k, es: BILES.test(x) }; } return null; };
+// Söylenen kişinin şu an ulaşılan telefonu
+const kmtTel = (k, l) => (k.es ? l.find((x) => esler2().some((e) => e.id === x.id)) : l.find((x) => x.id === k.id)) || null;
+function kmtCaldir(w) {
+  const l = esler2(), yaz_ = !!ynbYaz, dur = () => { kmtZilDur(); for (const x of l) haberYolla({ is: 'ynkZil', dur: 1, yalniz: x.id }); };
+  if (w && w !== '*') { const k = kmtKisi(w), x = k && kmtTel(k, l); if (!x) return aklC(`${k && k.tr || 'Onun'} telefonuna şu an ulaşamıyorum. Mishil orada açık olmalı.`, `I cannot reach ${k && k.en && k.en !== 'Your partner' ? `${k.en}'s` : 'your partner’s'} phone right now. Mishil has to be running on it.`); haberYolla({ is: 'ynkZil', yalniz: x.id }); return { ...aklC(`${bilEk(kisiAdi(x), 'in')} telefonunu çaldırıyorum.`, `Ringing ${kisiAdi(x)}'s phone.`), geri: dur }; }
+  if (w === '*' || yaz_) { if (!l.length && yaz_) return aklC('Çaldırabileceğim başka telefon bağlı değil.', 'No other phone is connected that I can ring.'); for (const x of l) haberYolla({ is: 'ynkZil', yalniz: x.id }); if (!yaz_) zamanla(kmtZil, 2500); return { ...aklC(yaz_ ? 'Öteki telefonu çaldırıyorum.' : 'Bağlı bütün telefonları çaldırıyorum.', yaz_ ? 'Ringing the other phone.' : 'Ringing all connected phones.'), geri: dur }; }
+  zamanla(kmtZil, 2500); return { ...aklC(`Evdeki telefonu çaldırıyorum.${l.length ? ' Eşininki için “eşimin telefonunu çaldır” de.' : ''}`, `Ringing the phone at home.${l.length ? ' For your partner’s, say “ring my partner’s phone”.' : ''}`), geri: dur };
+}
+
+/* ---------- Aşıyı hatırlat: tarih aşı kaydından gelir ---------- */
+function kmtAsi() {
+  if (!ayar.dogum) return aklAsi(); const b = asiBekleyen().find((x) => aklGunF(x.z) >= 0); if (!b) return aklAsi(); const f = aklGunF(b.z), q = aklTar(b.z), lt = aklVe(b.l.map((x) => x[1]), 've'), le = aklVe(b.l.map((x) => ikiDil(T(x[1]))[1]), 'and'); if (f === 0) return aklC(`Aşı günü bugün: ${lt}.`, `The vaccines are due today: ${le}.`);
+  const d = new Date(b.z); d.setDate(d.getDate() - 1); d.setHours(19, 0, 0, 0); if (+d < Date.now() + 6e4) return aklC(`Aşı günü yarın: ${lt}. Sabah bildirim gelecek.`, `The vaccines are due tomorrow: ${le}. You will get a notification in the morning.`);
+  const m = ayar.dil === 'en' ? `about the vaccines tomorrow: ${le}` : `yarınki aşılar: ${lt}`, var_ = aklHatL().find((r) => r.b === +d && r.m === m), son = ayar.saglikHaber === false ? ['', ''] : [' Üç gün önce ve o sabah da bildirim gelir.', ' You will also get a notification three days before and that morning.'];
+  if (var_) return aklC(`Zaten kurulu. Aşılar ${q.tr}'${q.de}, bir gün önce akşam yedide hatırlatırım.`, `Already set. The vaccines are on ${q.en}, I will remind you at seven the evening before.`); const r = aklD.yaz({ id: 'h' + kendiNo(), z: Date.now(), tur: 'hat', m, d: ayar.dil === 'en' ? 'en' : 'tr', b: +d, kim: benKim() }); if (!r) return aklC('Bunu kuramadım.', 'I could not set that.'); zamanla(hatirlatKur, 300);
+  return { ...aklC(`Sıradaki aşılar ${q.tr}'${q.de}: ${lt}. Bir gün önce akşam yedide hatırlatırım.${son[0]}`, `The next vaccines are on ${q.en}: ${le}. I will remind you at seven the evening before.${son[1]}`), a: T('Aşı hatırlatması'), b: `${T('Bir gün önce')} 19:00`, geri: () => { aklD.sil(r.id); zamanla(hatirlatKur, 300); } };
+}
+
+/* ---------- Bebeği bul ----------
+   Önce şu anki görüntüye, sonra kayıtlı yönlere bakar (önce beşik). Kayıtlı yön azsa kamerayı iki yana birer kez, dura dura çevirir.
+   Motor yorulmasın diye en çok altı yöne gidilir ve her durakta beklenir; elle çevrilirse ya da "dur" denirse bırakır. */
+const kmtB = { is: false, ben: false, dur: false };
+async function kmtGor() { let n = 0; for (let i = 0; i < 3 && !kmtB.dur; i++) { const iz = tanAkis(), k = iz && await tanKareAl(iz).catch(() => null); if (k && tanBak(k).bebek && ++n > 1) return true; await ynbBek(450); } return false; }
+async function kmtGit(d) { if (kmtB.dur) return false; kmtB.ben = true; try { await tapoKomut(d); return true; } finally { kmtB.ben = false; } }
+const kmtKay = async (s, ms) => { if (!await kmtGit({ is: 'yon', x: s, y: 0 })) return; await ynbBek(ms); await tapoKomut({ is: 'yonDur' }); };
+async function kmtAraSira() {
+  const l = await kamYerler(1).catch(() => []), b = besik(l), Y = l.length > 1 ? [b, ...l.filter((y) => y !== b)].slice(0, 6) : [];
+  for (const y of Y) { if (!await kmtGit({ is: 'yer', id: y.id })) return null; tanYer = []; await ynbBek(3200); if (await kmtGor()) return { ad: y.ad }; }
+  if (Y.length) { if (!kmtB.dur) await kmtGit({ is: 'yer', id: b.id }); return null; }
+  for (const s of [1, -1]) { let k = 0; for (; k < 3; k++) { await kmtKay(s, 450); if (kmtB.dur) return null; tanYer = []; await ynbBek(1700); if (await kmtGor()) return { ad: '' }; } await kmtKay(-s, 450 * k); await ynbBek(1500); if (kmtB.dur) return null; } return null;
+}
+async function kmtBul(c) {
+  const e = kamEngel(1); if (e) return e; if (kmtB.is) return aklC('Zaten arıyorum.', 'I am already looking.'); if (!tanAkis()) return aklC('Odayı şu an görmüyorum. Görüntü gelince yeniden söyle.', 'I cannot see the room right now. Ask me again when the picture is back.');
+  if (!tanG.hazir && !await tanAcil()) return aklC('Gözüm açılamadı, internete bakıp yeniden dene.', 'I could not open my eyes. Check the internet and try again.'); for (let i = 0; i < 20 && tanS.is; i++) await ynbBek(150);
+  const yz = !!ynbYaz, dil = c.en ? 'en' : 'tr', yer = tanYer; Object.assign(kmtB, { is: true, dur: false }); tanS.is = true; const bit = () => { kmtB.is = false; tanS.is = false; }; let ilk; try { ilk = await kmtGor(); } catch (h_) { bit(); throw h_; } const ad = bebekAdi();
+  if (ilk) { bit(); return aklC(`${ad} burada, kamera onu görüyor.`, `${ad} is right here, the camera can see your baby.`); }
+  (async () => {
+    let r = null, hata = null; try { await ynbBek(yz ? 0 : 3500); r = await kmtAraSira(); } catch (h_) { hata = h_; } finally { if (!r) tanYer = yer; bit(); } if (kmtB.dur) return; kamSon.t = 0;
+    const s = hata ? kamHata(hata, 'Kamera dönemedi.', 'The camera could not turn.') : r ? aklC(`${bilEk(ad, 'i')} buldum${r.ad ? `, kamera “${r.ad}” yönünde` : ''}.`, `I found ${ad}${r.ad ? `, the camera is at “${r.ad}”` : ''}.`) : aklC(`${bilEk(ad, 'i')} göremedim. Yüzü dönük ya da örtü altında olabilir, sen de bir bak.`, `I could not see ${ad}. The face may be turned away or covered, please check too.`);
+    if (yz) { ogtHaber(ayar.dil === 'en' ? s.en : s.tr); haberYolla({ is: 'ynkHab', m: s.tr.slice(0, 120), e: s.en.slice(0, 120) }); } else await ynbDe(null, s.tr, s.en, dil);
+  })().catch((h_) => console.warn('bebeği bul', h_ && h_.message || h_));
+  return { ...aklC('Burada göremiyorum. Kamerayı yavaşça çevirip arıyorum.', 'Not in view here. I am turning the camera slowly to look.'), geri: () => { kmtB.dur = true; } };
+}
+
+/* ---------- Emzirme süresi ---------- */
+const kmtEmz = () => { const r = oku('misil.emz', null); return r && r.t > 0 && Date.now() - r.t < 12 * 36e5 ? r : null; };
+function kmtEmBas() { const r = kmtEmz(); if (r && Date.now() - r.t < 90 * 6e4) { const [s, e] = bilKisa(Date.now() - r.t); return aklC(`Süre zaten işliyor, ${s} oldu.`, `The timer is already running, ${e} so far.`); } yaz('misil.emz', { t: Date.now() }); return { ...aklC('Emzirme süresini başlattım. Bitince “emzirme bitti” de.', 'Breastfeeding timer started. Say “breastfeeding finished” when you are done.'), geri: () => yaz('misil.emz', null) }; }
+function kmtEmBit() {
+  const r = kmtEmz(); if (!r) return aklC('Başladığını duymamıştım, süreyi bilmiyorum. Defter’den elle yazabilirsin.', 'I did not hear it start, so I do not know how long it took. You can add it in the diary.'); const n = Math.round((Date.now() - r.t) / 6e4), don = () => yaz('misil.emz', r); yaz('misil.emz', null);
+  if (n < 1) return { ...aklC('Bir dakika bile olmadı, deftere yazmadım.', 'That was under a minute, so I did not write it down.'), geri: don }; if (n > 90) { const [s, e] = kmtSure(n); return { ...aklC(`Başlayalı ${s} olmuş, bitişi unutulmuş olabilir. Deftere yazmadım, doğru süreyi sen yazabilirsin.`, `It started ${e} ago, so the end may have been missed. I did not write it down, you can add the right time in the diary.`), geri: don }; }
+  const k = defYaz({ tur: 'mama', a: 'em', n, z: r.t }), [s, e] = kmtSure(n); return { ...aklC(`${aklBuyuk(s)} emdi, deftere yazdım.`, `${aklBuyukE(e)} of breastfeeding, written in the diary.`), geri: () => { defter.sil(k.id); don(); } };
+}
+function kmtEmNe() { const [s, e] = bilKisa(Date.now() - kmtEmz().t); return aklC(`${aklBuyuk(s)} oldu.`, `${aklBuyukE(e)} so far.`); }
+function kmtEmSil() { const r = kmtEmz(); yaz('misil.emz', null); return { ...aklC('Tamam, emzirme süresini sildim, deftere yazmadım.', 'Okay, I cleared the breastfeeding timer without writing it down.'), geri: () => yaz('misil.emz', r) }; }
+
+/* ---------- Eşimi ara: telefonda sesli görüşme açar ("çağır" ise yalnız odaya çağırır) ---------- */
+function kmtAra(w) {
+  if (odaV.misafir || !misVar('arama')) return aklC('Buradan arama yapamıyorum.', 'I cannot make calls from here.'); if (gorus.hal !== 'yok' || cagrida) return aklC('Şu an zaten bir görüşme var.', 'There is already a call going on.'); const k = kmtKisi(w), x = kmtTel(k, aranabilir());
+  if (!x) return aklC(`${k.tr || 'Aradığın kişi'} şu an Mishil’de değil, arayamadım.`, `${k.en || 'That person'} is not on Mishil right now, so I could not call.`); const z = zamanla(() => gorusAra(x), ynbYaz ? 300 : 3200);
+  return { ...aklC(`${halde(x, 'i')} arıyorum. Görüşme telefonun hoparlöründen olacak.`, `Calling ${kisiAdi(x)}. The call will be on the phone’s speaker.`), geri: () => { zamanSil(z); if (gorus.arayan) gorusBitir(''); } };
+}
+
+/* ---------- Misafir var: Yankı hiç ses çıkarmaz (Öğreniyor hâli), komutları yine alır ---------- */
+const kmtHal = (k) => { if (yankiSayfa) yankiSayfa.halSec(k); };
+const kmtMis = () => (ayar.yankiMis && (yankiSayfa ? yankiSayfa.halNe() === 'ogren' : ayar.yankiHal === 'ogren') ? ayar.yankiMis : null);
+function kmtMisKoy(v, dil) {
+  const o = kmtMis();
+  if (v) { if (o) return aklC('Zaten susuyorum. Gidince “misafir gitti” de.', 'I am already quiet. Say “the guests left” when they go.'); const once = yankiSayfa && yankiSayfa.halNe() === 'ogren' ? 'ogren' : 'aktif', z = zamanla(() => { ayar.yankiMis = { h: once }; kmtHal('ogren'); }, ynbYaz || once === 'ogren' ? 0 : 5200); return { ...aklC('Tamam, misafir gidene kadar hiç ses çıkarmam. Gidince “misafir gitti” de.', 'Okay, I will stay completely quiet until they go. Say “the guests left” afterwards.'), geri: () => { zamanSil(z); return kmtMisKoy(false, dil); } }; }
+  if (!o) { ayar.yankiMis = undefined; ayarKaydet(); return aklC('Misafir için susmuyordum zaten.', 'I was not in guest mode.'); } ayar.yankiMis = undefined; ayarKaydet(); if (o.h === 'aktif') kmtHal('aktif'); return { ...aklC('Tamam, yeniden konuşuyorum.', 'Okay, I am talking again.'), geri: () => { ayar.yankiMis = o; kmtHal('ogren'); } };
+}
+
+// Bebeğin uygulamaya girilen adıyla: "Ela'yı bul"
+const kmtBebekMi = (w) => { const d = ynkDuz(bebekAdi())[0]; return !!d && d.length > 1 && (w === d || (d.length > 2 && w.startsWith(d) && w.length - d.length < 3)); };
+const KMTEV = { evde: 1, izin: 1 }, KMTIZ = { izin: 1 }, KMTDER = '(?: misin| misiniz|sana|sene)?';
+const KMTBIL = [
+  // Uyarı
+  [/^(?!.*\b(?:ac|iptal)\b)(?:(?:aglama )?(?:uyarisini|uyariyi|uyarilari|alarmi|uyari|alarm)) (?:.+ )?(?:sustur|kapat|ertele|sussun|beklet)(?:ur musun| misin|sana)?$|^(?:.+ )(?:uyariyi|uyarilari|alarmi|uyari) (?:sustur|ertele)$|^(?:snooze|mute|silence|pause) (?:the )?(?:cry |crying )?(?:alert|alerts|alarm|alarms)(?: for .+)?$/, (c) => kmtSus(c), KMTIZ],
+  [/^(?:aglama )?(?:uyarisini|uyariyi|uyarilari|alarmi) (?:geri |yeniden |tekrar )?ac(?:ar misin|sana)?$|^(?:unmute|resume) (?:the )?(?:cry )?(?:alert|alerts|alarm)$|^turn (?:the )?(?:cry )?(?:alert|alerts|alarm) (?:back )?on$/, () => kmtSusAc(), KMTIZ],
+  // Süreli ninni
+  [/^(?=.*\bninni\w*\b).*\b(?:cal|calsin|calar misin|calsana|ac|soyle)$|^play\b.*\blullab(?:y|ies)\b.*$/, (c) => kmtNinni(c), { ...KMTEV, sart: (q) => kmtDk(q, /^play/.test(q)) > 0 }],
+  // Özet
+  [/^(?:bana )?(?:bugunu|gunu|bugunku gunu|(?:bugunun|gunun|bugun un) ozetini?|bugun(?:ku)? ozetini?)(?: ozetle(?:r misin|sene)?| ver(?:ir misin)?| cikar| soyle| gec| anlat)?$|^bugun ozetle$|^gunun ozeti$|^(?:summarize|summarise|sum up|recap) (?:the day|today|our day)$|^(?:give me |tell me )?(?:a |the )?(?:summary|recap) (?:of |for )?(?:today|the day)$|^(?:give me )?today(?: ?s)? (?:summary|recap)$|^how was today$/, () => kmtOzet(false), { izin: 1, sart: (q) => !/^(gunu|bugunu) (ver|soyle|cikar|gec)|^(gunu|bugunu)$/.test(q) }],
+  [/^(?:bana )?(?:dunu ozetle(?:r misin|sene)?|dunun ozetini?(?: ver| cikar| soyle)?|dunu anlat)$|^(?:summarize|summarise|sum up|recap) yesterday$|^(?:give me |tell me )?(?:a |the )?(?:summary|recap) (?:of |for )?yesterday$|^how was yesterday$/, () => kmtOzet(true), { izin: 1 }],
+  // Telefon
+  [/^(?:buldum|telefonu buldum|telefonumu buldum)$|^(?:i )?(?:found it|found my phone)$/, () => { kmtZilDur(); for (const x of esler2()) haberYolla({ is: 'ynkZil', dur: 1, yalniz: x.id }); kmtZ.son = 0; return aklC('Güzel!', 'Great!'); }, { sart: () => Date.now() - (kmtZ.son || 0) < 12e4 }],
+  [new RegExp(`^(?:benim )?(?:telefonumu|cep telefonumu) (?:caldir|bul|cal)(?:ir misin|ar misin|ur musun|sana|dirsana)?$|^telefonumu (?:bulamiyorum|kaybettim)$|^(?:ring|find|call|locate) my (?:phone|cell|mobile)$|^i (?:cannot find|can not find|lost) my phone$`), () => { kmtZ.son = Date.now(); return kmtCaldir(''); }, KMTIZ],
+  [/^(?:butun |tum )?telefonlari caldir$|^ring (?:all )?(?:the |our )?phones$/, () => { kmtZ.son = Date.now(); return kmtCaldir('*'); }, KMTIZ],
+  [/^(\w+)(?: (?:in|un|nin|nun))? (?:telefonunu|telefonuna) (?:caldir|bul|cal)$|^(?:ring|find) (?:my )?(\w+?)(?: ?s)? phone$/, (c, m) => { kmtZ.son = Date.now(); return kmtCaldir(m[1] || m[2]); }, { izin: 1, sart: (q, m) => !!kmtKisi(m[1] || m[2]) }],
+  // Aşı
+  [/^(?:B (?:in|nin) |B )?(?:siradaki |bir sonraki |yaklasan )?asi(?:yi|lari|sini|larini|m|)(?: gunu| gununu| tarihini)? (?:bana |bize )?hatirlat(?:ir misin|sana)?$|^asi hatirlat(?:masi|icisi) (?:kur|ekle|koy)$|^remind me (?:about |of )?(?:the |B |B s )?(?:next )?(?:vaccine|vaccines|vaccination|vaccinations|shots?|jabs?)$|^set (?:a |the )?vaccine reminder$/, () => kmtAsi(), KMTEV],
+  // Bebeği bul
+  [/^(?:dur|birak|aramayi (?:birak|durdur|kes)|bosver|stop|stop looking|stop searching)$/, () => { kmtB.dur = true; tapoKomut({ is: 'yonDur' }).catch(() => {}); return aklC('Tamam, aramayı bıraktım.', 'Okay, I stopped looking.'); }, { evde: 1, sart: () => kmtB.is }],
+  [/^(?:kamerayla |kamera |odada )?B(?: ?(?:yi|yu|i|u))? (?:bul|bulsana|bulur musun|bulsun)$|^(?:find|look for|search for|locate) (?:the |my )?B(?: for me)?$/, (c) => kmtBul(c), KMTEV],
+  [/^(?:kamerayla |kamera |odada )?(\w+)(?: (?:yi|yu|i|u))? (?:bul|bulsana|bulur musun)$|^(?:find|look for|search for|locate) (\w+)$/, (c) => kmtBul(c), { ...KMTEV, sart: (q, m) => kmtBebekMi(m[1] || m[2]) }],
+  // Emzirme
+  [/^(?:B )?(?:emzirme|emzirmeye|emme|emmeye)(?:si|yi)? (?:basladi\w?|basliyor\w*|baslat|basla)$|^emziriyorum$|^(?:i )?(?:have |am |just |i am )*(?:started|starting|start|begin|began) (?:breast ?feeding|nursing)(?: B)?$|^(?:breast ?feeding|nursing) (?:has )?(?:started|starts|start)$|^i am (?:breast ?feeding|nursing)(?: B)?$/, () => kmtEmBas(), KMTEV],
+  [/^(?:B )?(?:emzirme|emzirmeyi|emme|emmeyi|emmesi) (?:bitti|bitirdim|bitirdik|bitir|bitirdi|durdur|tamam|tamamlandi)$|^emzirdim bitti$|^(?:i )?(?:have |am |i am )*(?:finished|done|stopped|stop|finish)(?: with)? (?:breast ?feeding|nursing)(?: B)?$|^(?:breast ?feeding|nursing) (?:has |is )?(?:finished|done|over|ended|stopped|complete)$/, () => kmtEmBit(), KMTEV],
+  [/^(?:bitti|bitirdim|bitirdik|(?:it is |i am |we are )?(?:done|finished))$/, () => kmtEmBit(), { ...KMTEV, sart: () => !!kmtEmz() }],
+  [/^(?:B )?(?:ne kadardir|kac dakikadir|ne kadar) (?:emiyor|emziriyorum|emdi|emzirdim|oldu)$|^how long (?:have i been|has B been|is B) (?:breast ?feeding|nursing)$/, () => kmtEmNe(), { evde: 1, sart: () => !!kmtEmz() }],
+  [/^emzirme(?:yi| suresini) (?:iptal(?: et)?|sil|vazgec)$|^cancel (?:the )?(?:breast ?feeding|nursing)(?: timer)?$/, () => kmtEmSil(), { ...KMTEV, sart: () => !!kmtEmz() }],
+  // Arama
+  [/^(\w+)(?: (?:yi|yu|i|u|ni|nu))? (?:ara|arar misin|arasana|telefonla ara|telefon et)$|^(?:call|phone|ring|dial) (?:my |B )?(\w+)$/, (c, m) => kmtAra(m[1] || m[2]), { izin: 1, sart: (q, m) => !!kmtKisi(m[1] || m[2]) }],
+  // Misafir
+  [/^(?:misafir|misafirler|misafirim|misafirimiz|konuk|konuklar)(?:imiz)? (?:var|geldi|geldiler|geliyor|burada)$|^(?:misafir|konuk) modu(?:nu)?(?: ac)?$|^(?:we have|i have|there are|there is a) (?:a )?(?:guest|guests|visitor|visitors|company)$|^(?:the |our )?(?:guests?|visitors?) (?:are|is|have|has) (?:here|arrived|coming)$|^(?:turn on )?guest mode(?: on)?$/, (c) => kmtMisKoy(true, c.en ? 'en' : 'tr'), KMTEV],
+  [/^(?:misafir|misafirler|misafirim|misafirimiz|konuk|konuklar)(?:imiz)? (?:gitti|gittiler|gidiyor|kalmadi)$|^(?:misafir|konuk) modu(?:nu)? kapat$|^(?:the |our )?(?:guests?|visitors?) (?:(?:are|is|have|has) )?(?:gone|left)$|^(?:turn off guest mode|guest mode off)$/, (c) => kmtMisKoy(false, c.en ? 'en' : 'tr'), KMTEV],
 ];
 
 /* ===== YANKI BİLİR =====
@@ -16919,7 +17084,7 @@ const BIL = [
   [/^(?:where is|is|when (?:is|will|does)|has|did) (?:the |my |B )?(\w+)(?: (?:be |coming |come |get |getting |arrive |arriving |back |at |on (?:the|B|their) way )*(?:home|back|arrive|work|way|left work|arrived|left))?$/, (c, m) => bilNerede(bilKisi(m[1]), /^when/.test(c.q) ? 'gelecek' : ''), { evde: 1, izin: 1, not: 1, sart: (q, m) => !!bilKisi(m[1]) && (/^where/.test(q) || q.split(' ').length > 2) }],
   [/^evde (kim|kimler|kimse|birisi|biri) var( m[iu])?$|^evde kimler$|^(who is|is (anyone|anybody|someone|somebody)) (at )?(home|in the house)$/, () => bilEvde(), { evde: 1, izin: 1 }],
   // Kamera (yankikam.js)
-  ...KAMBIL,
+  ...KMTBIL, ...KAMBIL,
   [new RegExp(`^${BILK} (neden|niye|nicin|ne diye) (koptu|kopuyor|kopup duruyor|gitti|yok|donuyor|dondu|kesildi|kesiliyor|gelmiyor|acilmiyor|calismiyor|baglanmiyor)$|^(neden|niye) (kamera|goruntu) (koptu|yok|gelmiyor|kopuyor|gitti)$|^why (is|did|does|has) ${BILKE} (keep )?(not )?(disconnect\\w*|drop\\w*|froze\\w*|freez\\w*|stop\\w*|gone|offline|off|working|connect\\w*|down|not working|not connecting)$`), () => bilKam('neden'), { evde: 1 }],
   [new RegExp(`^(bugun )?${BILK} (bugun )?(kac (kez|kere|defa)|ne zaman|en son ne zaman|hic) (koptu|kopmus|kesildi)( m[iu])?$|^(bugun )?${BILK} koptu m[iu]( bugun)?$|^(how many times |when )?did ${BILKE} (disconnect|drop|go off|go offline|cut out)( today)?$|^did ${BILKE} \\w+ today$`), () => bilKam('kac'), { evde: 1 }],
   [new RegExp(`^${BILK} (acik|bagli|calisiyor|cevrimici|kapali|gitti|iyi|geldi|duzeldi|aktif|devrede|online|baglandi|var|yerinde|kopuk)( m[iu])?$|^${BILK} (durumu |baglantisi )?(ne durumda|nasil|ne alemde)$|^kameraya (bagli|baglandi) m[iu](sin|yiz)?$|^is ${BILKE} (on|off|connected|working|online|offline|okay|ok|fine|alive|back|up|there|disconnected)$|^are you connected to ${BILKE}$|^how is ${BILKE}( doing)?$`), () => bilKam(), { evde: 1 }],
@@ -16989,7 +17154,7 @@ function bilCoz(L, x, en, m, peki) {
   if (L.length > 14) return null; const q = bilSade(x, en), t = Date.now(); if (!q) return null; if (peki && t - bilArd < 45e3 && !(aklSon && aklSon.t > bilArd) && aklAralik(L, x, en) && q.split(' ').every((w) => BILAGW.test(w))) return { once: 1, soruMu: 1, evde: 1, f: async () => { bilArd = Date.now(); return bilAgla(L, x, en, q); } };
   const q2 = q.replace(BILARA, ' ').trim(); for (const [r, f, o] of BIL) { const e = r.exec(q) || (o.ar && q2 && q2 !== q ? r.exec(q2) : null); if (!e || (o.sart && !o.sart(q, e))) continue; if (o.not) { const n = aklNotBul(e[1] || ''); if (n) return { ...aklNotDe(n), izin: 1, once: 1, soruMu: 1 }; } const c = { L, x, en, q, m }; return { once: 1, soruMu: 1, bil: 1, ...(o.evde ? { evde: 1 } : {}), ...(o.izin ? { izin: 1 } : {}), f: async () => f(c, e) }; }
   // "Ela'yı ara", "call Deniz": odaya çağırma
-  const a = q.match(/^(\w+)(?:'?\w{0,2})? (?:ara|cagir|arar misin|cagirir misin)$|^(?:call|ring|phone|get) (?:my |B )?(\w+)$/), w = a && (a[1] || a[2]), k = w && (bilKisi(w) || bilKisi(w.replace(/[yn]?[iu]$/, ''))); if (k && !BILES.test(w)) return { once: 1, izin: 1, f: async (dil) => { await ynbCagir(dil); } };
+  const a = q.match(/^(\w+)(?:'?\w{0,2})? (?:cagir|cagirir misin)$|^get (?:my |B )?(\w+)$/), w = a && (a[1] || a[2]), k = w && (bilKisi(w) || bilKisi(w.replace(/[yn]?[iu]$/, ''))); if (k && !BILES.test(w)) return { once: 1, izin: 1, f: async (dil) => { await ynbCagir(dil); } };
   return tarBirimC(q) || bgCoz(q);
 }
 const tarBirimC = (q) => { const c = tarBirim(q); return c && { once: 1, soruMu: 1, ...c }; };
@@ -19950,8 +20115,12 @@ yrdKoy('yan', {
     n: [["Mama: “mama yedi” ya da “120 mililitre mama yedi”.", "Feed: “the baby ate” or “the baby had 120 milliliters of milk”."], ["Bez: “bezi değişti”.", "Nappy: “diaper changed”."], ["Uyku: “bebek uyudu”, kalkınca “bebek uyandı”.", "Sleep: “the baby fell asleep”, then “the baby woke up”."], ["Yanlışsa “geri al” de. On dakika içinde aynı şeyi ikinci kez yazmaz.", "Wrong one? Say “undo”. It will not write the same thing twice within ten minutes."]],
     d: ["Yanında not tutan biri varmış gibi. Yazdığı kayıt Defter'e düşer, eşin de görür.", "Like having someone beside you taking notes. The entry lands in the Diary and your partner sees it too."],
     r: "ses:Söylersin|You say it > kalem:Yankı yazar|Yankı writes > tamam:Defter'de|In the Diary", y: "yanki .y-yrdB", il: "defter ynkkomut" },
-  ynkcagir: { ad: ["“Eşimi çağır”", "“Call my partner”"], k: ["Odadan kalkamıyorsan Yankı öteki telefona haber verir.", "Stuck in the baby's room? Yankı lets the other phone know."],
-    n: [["“Yankı, eşimi çağır” de.", "Say “Yankı, call my partner”."], ["Onun telefonu titrer, “seni odaya çağırıyor” yazar.", "Their phone buzzes and says you are calling them to the room."], ["“Geliyorum”a dokununca Yankı odada söyler.", "When they tap “On my way”, Yankı says so in the room."], ["Gelmesin istersen: Bildirim ayarları, “Odaya çağırma”.", "To mute it: Notification settings, “Call to the room”."]],
+  ynktek: { ad: ["Tek sözle işler", "One-phrase jobs"], k: ["Elin doluyken bir cümleyle hallolur: bebeği bul, eşini ara, günü özetle.", "One sentence when your hands are full: find the baby, call your partner, sum up the day."],
+    n: [["“Bebeği bul”: kamera kayıtlı yönlere yavaşça bakar, görünce durur. “Dur” dersen bırakır.", "“Find the baby”: the camera looks slowly at your saved views and stops when it sees your baby. “Stop” ends it."], ["“Emzirme başladı”, sonra “emzirme bitti”: süreyi Defter'e yazar.", "“Breastfeeding started”, then “breastfeeding finished”: the time goes in the Diary."], ["“Eşimi ara” sesli görüşme açar, “eşimi çağır” yalnızca odaya çağırır. Uygulamaya girdiğiniz adlar da olur.", "“Call my partner” starts a voice call, “tell my partner to come” only sends a note. Names you saved in the app work too."], ["“Telefonumu çaldır” evdeki telefonu, “eşimin telefonunu çaldır” onunkini çaldırır.", "“Ring my phone” rings the phone at home, “ring my partner's phone” rings theirs."], ["“Misafir var” deyince Yankı hiç ses çıkarmaz, “misafir gitti” deyince yeniden konuşur.", "Say “we have guests” and Yankı stays silent until you say “the guests left”."], ["Beğenmezsen “geri al” de.", "If you do not like it, say “undo”."]],
+    d: ["Evde bir yardımcıya seslenmek gibi: işi söylersin, nasıl yapılacağını o bilir.", "Like calling out to a helper at home: you name the job, they know how."],
+    r: "mik:Söylersin|You say it > ses:Yankı yapar|Yankı does it > tamam:Bitti|Done", y: "yanki .y-yrdB", il: "ynkkomut ynkkamera ynkdef" },
+  ynkcagir: { ad: ["“Eşimi çağır”", "“Tell my partner to come”"], k: ["Odadan kalkamıyorsan Yankı öteki telefona haber verir.", "Stuck in the baby's room? Yankı lets the other phone know."],
+    n: [["“Yankı, eşimi çağır” de.", "Say “Yankı, tell my partner to come”."], ["Onun telefonu titrer, “seni odaya çağırıyor” yazar.", "Their phone buzzes and says you are calling them to the room."], ["“Geliyorum”a dokununca Yankı odada söyler.", "When they tap “On my way”, Yankı says so in the room."], ["Gelmesin istersen: Bildirim ayarları, “Odaya çağırma”.", "To mute it: Notification settings, “Call to the room”."]],
     d: ["Restoranda masadaki çağırma zili gibi: bağırmadan, bebeği uyandırmadan.", "Like the call button on a restaurant table: no shouting, no waking the baby."],
     r: "ses:Çağır|Call > zil:Telefonu titrer|Phone buzzes > tamam:Geliyorum|On my way", y: "yanki .y-yrdB", il: "ynkkomut bildirim" },
   ynksoru: { ad: ["Yankı'ya soru sor", "Ask Yankı a question"], k: ["Defter'e bakıp cevap verir: “Yankı, bugün kaç kez yedi?”, “dün gece nasıl uyudu?”.", "It looks in the Diary and answers: “Yankı, how many times did the baby eat today?”, “how did the baby sleep last night?”."],
