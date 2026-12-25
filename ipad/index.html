@@ -1688,10 +1688,20 @@ const EZGILER_TR = [
 const SESLER_TR = [
   { id:'sss', ad:'Şşş', not:'Nefes ritminde, kucak sesi' },
   { id:'kalp', ad:'Kalp sesi', not:'Sakin, düzenli atış' },
-  { id:'yagmur', ad:'Yağmur', not:'Yumuşak ve sürekli' },
-  { id:'dalga', ad:'Dalga', not:'Ağır ağır gelip giden' },
+  { id:'yagmur', ad:'Yağmur', not:'Yumuşak ve sürekli', b:'doga' },
+  { id:'dalga', ad:'Dalga', not:'Ağır ağır gelip giden', b:'doga' },
   { id:'beyaz', ad:'Beyaz gürültü', not:'Düz, örtücü ses' },
   { id:'fon', ad:'Fön', not:'Alçak uğultu' },
+  { id:'karin', ad:'Anne karnı', not:'Boğuk uğultu ve kalp' },
+  { id:'kus', ad:'Kuş sesleri', not:'Sabah cıvıltısı', b:'doga' },
+  { id:'orman', ad:'Orman', not:'Kuşlar ve hafif rüzgâr', b:'doga' },
+  { id:'dere', ad:'Dere', not:'Sürekli akan su', b:'doga' },
+  { id:'yagorman', ad:'Yağmurlu orman', not:'Yağmur ve uzakta kuşlar', b:'doga' },
+  { id:'ruzgar', ad:'Rüzgâr', not:'Alçak ve düzenli', b:'doga' },
+  { id:'gece', ad:'Yaz gecesi', not:'Cırcır böcekleri', b:'doga' },
+  { id:'somine', ad:'Şömine', not:'Hafif çıtırtı', b:'amb' },
+  { id:'tekne', ad:'Tekne', not:'Suda sallanan tekne', b:'amb' },
+  { id:'tren', ad:'Tren', not:'Raylarda düzenli tıkırtı', b:'amb' },
 ];
 
 const OYUNLAR_TR = [
@@ -1765,7 +1775,7 @@ const EZGILER_EN = {
   sap: { ad:'Clap Clap Hands', not:'Clapping song', soz:['Clap clap hands now, clap clap clap', 'Tap tap feet now, tap tap tap', 'Where\'s your nose? It\'s right here, see!', 'Hop hop baby, hop with me!'] },
   banyo: { ad:'Bubble Bubble', not:'Bath time', soz:['Bubble bubble, here we go', 'Little duck says splash hello', 'One hand in it, splish splash splosh', 'Clean and cosy, what a wash'] },
 };
-const SESLER_EN = { sss:['Shh', 'In breathing rhythm, like being held'], kalp:['Heartbeat', 'Calm and steady'], yagmur:['Rain', 'Soft and constant'], dalga:['Waves', 'Slowly in and out'], beyaz:['White noise', 'Even, covers other sounds'], fon:['Hair dryer', 'A low hum'] };
+const SESLER_EN = { sss:['Shh', 'In breathing rhythm, like being held'], kalp:['Heartbeat', 'Calm and steady'], yagmur:['Rain', 'Soft and constant'], dalga:['Waves', 'Slowly in and out'], beyaz:['White noise', 'Even, covers other sounds'], fon:['Hair dryer', 'A low hum'], karin:['Womb', 'Muffled hum and heartbeat'], kus:['Birdsong', 'Morning chirping'], orman:['Forest', 'Birds and a light wind'], dere:['Stream', 'Steady running water'], yagorman:['Rainy forest', 'Rain with birds far away'], ruzgar:['Wind', 'Low and even'], gece:['Summer night', 'Crickets'], somine:['Fireplace', 'Soft crackle'], tekne:['Boat', 'Rocking on the water'], tren:['Train', 'Steady clatter on the rails'] };
 
 const OYUNLAR_EN = {
   yuz: { ad:'Look at my face', k:'Bonding', yap:'Bring your face 20-30 cm (8-12 in) from your baby\'s. While the phone talks, smile, stick out your tongue, raise your eyebrows, and wait for your baby to copy you.', s:[
@@ -2867,6 +2877,12 @@ const SOZLUK = {
   'Kaynak:': 'Source:',
   'Hayalet simgesi düğmelerin üstüne binmiyor, parmakla istediğin yere taşınıyor ve yerini hatırlıyor': 'The ghost icon no longer covers buttons, and you can drag it wherever you like. It remembers its place',
   'Hayalet simgesi': 'Ghost icon',
+  'Yankı doğa ve ambiyans sesleri çalıyor: kuş, orman, dere, deniz, yağmur, rüzgâr, yaz gecesi, şömine, tekne, tren, anne karnı. “Kuş sesi aç”, “yağmur ve kuş sesi çal”, “başka bir ses aç” diyebilirsin': 'Yankı plays nature and ambient sounds: birds, forest, stream, sea, rain, wind, summer night, fireplace, boat, train, womb. Say “play bird sounds”, “play rain and bird sounds” or “play a different sound”',
+  'Yağmur ve dalga sesi artık gerçek kayıt. Sesler Sakinleştir sayfasında ve Kameradan çal listesinde de var': 'Rain and waves are now real recordings. The sounds are also on the Soothe page and in Play from the camera',
+  'Yatıştıran sesler': 'Soothing sounds',
+  'Doğa sesleri': 'Nature sounds',
+  'Ambiyans sesleri': 'Ambient sounds',
+  'Bu ses inemedi. İlk çalışta internet gerekiyor.': 'This sound could not be downloaded. It needs the internet the first time.',
   'Birlikte': 'Together',
   '{kim} seni ortak sohbete çağırıyor': '{kim} invites you to the shared chat',
   'Yankı da orada': 'Yankı is there too',
@@ -5505,7 +5521,7 @@ function calanAdi(c) {
   const bul = (l) => (l.find((x) => x.id === c.id) || { ad: c.baslik }).ad;
   switch (c.tur) {
     case 'ezgi': { const e = ezBul(c.id); return [e ? e.ad : c.baslik, T(e && e.tur === 'sarki' ? 'Şarkı çalıyor' : 'Ninni söylüyor')]; }
-    case 'ses': return [bul(SESLER), T('Sakinleştirici ses')];
+    case 'ses': return [ambAd(c.id) || c.baslik, T('Sakinleştirici ses')];
     case 'hikaye': return [bul(HIKAYELER), T('Hikâye okuyor')];
     case 'oyun': return [bul(OYUNLAR), T('Oyun oynuyor')];
     case 'klip': return [c.baslik, T('Senin sesin')];
@@ -5612,7 +5628,7 @@ function pilDugme(sinif) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.55'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
+const SURUM_NO = '2.9.56'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
 const SURUM = 'ipad'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -5882,7 +5898,8 @@ function gurultuTampon(tur) {
   return tampon[tur] = b;
 }
 // Sürekli ses kurar; g.bekle ile yaşayan döngüler görev durunca biter
-function surekliSes(g, id, cikis) {
+const surekliSes = (g, id, cikis) => (ambParca(id).some((x) => AMB[x]) || id.includes('+') ? ambCal(g, id, cikis) : surekliUret(g, id, cikis));
+function surekliUret(g, id, cikis) {
   const t0 = ctx.currentTime + .05;
   const kaynak = (tur) => { const b = gurultuTampon(tur), s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = b.ek; s.start(t0); g.temizle(() => { try { s.stop(ctx.currentTime + .6); } catch {} }); return s; };
   const suz = (tip, f, q = .7) => { const b = ctx.createBiquadFilter(); b.type = tip; b.frequency.value = f; b.Q.value = q; return b; };
@@ -5892,6 +5909,7 @@ function surekliSes(g, id, cikis) {
   if (id === 'yagmur') { const x = kaz(.75); kaynak('pembe').connect(suz('highpass', 350)).connect(x).connect(cikis); osil(.11, .12, x.gain);
     const dam = async () => { for (;;) { await g.bekle(120 + Math.random() * 500); efekt('damla', cikis, .05 + Math.random() * .05); } }; g.yan(dam); }
   if (id === 'dalga') { const x = kaz(.5), l = suz('lowpass', 700); kaynak('pembe').connect(l).connect(x).connect(cikis); osil(.09, .34, x.gain); osil(.09, 420, l.frequency); }
+  if (id === 'karin') { const x = kaz(.45), kp = kaz(.4); kaynak('pembe').connect(suz('lowpass', 420)).connect(x).connect(cikis); osil(.22, .08, x.gain); kp.connect(cikis); surekliUret(g, 'kalp', kp); }
   if (id === 'fon') { const x = kaz(.6); kaynak('pembe').connect(suz('lowpass', 1400)).connect(x).connect(cikis); osil(118, .035, cikis); osil(236, .018, cikis); }
   if (id === 'sss') {
     const x = kaz(0); kaynak('beyaz').connect(suz('bandpass', 2600, .8)).connect(x).connect(cikis);
@@ -6017,7 +6035,7 @@ function cal(tur, id) {
     const g = gorev({ tur, id, baslik: e.ad }, async (g) => { g.metin = (e.satir || []).map((s) => s.soz).filter(Boolean); await ezgiCal(g, e, g.cikis, { tekrar: ninni ? Infinity : 3, sozlu: e.bes ? !!e.v : ayar.sozlu && !!(e.satir && e.satir[0].soz) }); });
     if (ninni) g.sureKoy(dongulu()); return g;
   }
-  if (tur === 'ses') { const s = SESLER.find((x) => x.id === id); if (!s) return; const g = gorev({ tur, id, baslik: s.ad }, async (g) => { surekliSes(g, id, g.cikis); for (;;) await g.bekle(60e3); }); g.sureKoy(dongulu()); return g; }
+  if (tur === 'ses') { const p = ambParca(id); if (!p.length) return; id = p.join('+'); const g = gorev({ tur, id, baslik: ambAd(id) }, async (g) => { surekliSes(g, id, g.cikis); for (;;) await g.bekle(60e3); }); g.sureKoy(dongulu()); return g; }
   if (tur === 'hikaye') {
     const h = tumHikayeler().find((x) => x.id === id); if (!h) return;
     return gorev({ tur, id, baslik: h.ad }, async (g) => { g.metin = h.s; await g.bekle(500); await satirlariOku(g, h.s, { hiz: .78, perde: 1.15 }, 1000); });
@@ -6057,6 +6075,70 @@ function sakinlestir(otomatik = false) {
   });
   if (!otomatik) g.sureKoy(dongulu() || 30);
   return g;
+}
+
+/* ===== DOĞA VE AMBİYANS SESLERİ =====
+   Gerçek kayıtlar (zeka/amb-*.mp3, açık lisanslı, kaynakları zeka/OKU.txt'de) ilk çalışta iner, telefonda saklanır, sonra internet istemez.
+   Bir ses birden çok kaydın karışımı olabilir; "yağmur+kus" gibi iki ses birlikte de istenebilir. Kayıt inemezse yağmur ve dalga eskisi gibi cihazda üretilir. */
+const AMB_NO = 'zeka-amb1-', AMBDOSYA = ['kus', 'dere', 'dalga', 'yagmur', 'ruzgar', 'gece', 'somine', 'tekne', 'tren'], AMBEK = 1.2;
+// ses: [[kayıt, düzey], ...]
+const AMB = { kus: [['kus', 1]], orman: [['kus', .8], ['ruzgar', .3]], dere: [['dere', 1]], dalga: [['dalga', 1]], yagmur: [['yagmur', 1]], yagorman: [['yagmur', .75], ['kus', .5]], ruzgar: [['ruzgar', .9]], gece: [['gece', .9]], somine: [['somine', .9]], tekne: [['tekne', .9]], tren: [['tren', .9]] };
+const ambParca = (id) => String(id).split('+').slice(0, 2).filter((x, i, l) => SESLER_TR.some((s) => s.id === x) && l.indexOf(x) === i), ambAd = (id) => ambParca(id).map((x) => SESLER.find((s) => s.id === x).ad).join(' + ');
+const ambTut = new Map(); let ambOnZ = null;
+async function ambVeri(k) {
+  const b = await dosyaAl(AMB_NO + k); if (b && b.size > 2e4) return b; const r = await fetch(`${ZEKA}amb-${k}.mp3?1`); if (!r.ok) throw new Error('ses ' + r.status); const v = await r.blob(); if (v.size < 2e4 || /html/.test(v.type)) throw new Error('ses bozuk'); const s = new Blob([await v.arrayBuffer()], { type: 'audio/mpeg' }); await dosyaYaz(AMB_NO + k, s).catch(() => {}); return s;
+}
+// Çözülmüş kayıt: baştaki ve sondaki boşluk atılır, sonu başına karıştırılır ki döngünün ek yeri duyulmasın. Bellek için en çok iki kayıt tutulur
+function ambAl(k) {
+  if (ambTut.has(k)) { const x = ambTut.get(k); ambTut.delete(k); ambTut.set(k, x); return x; }
+  const is = (async () => { const a = await ctx.decodeAudioData(await (await ambVeri(k)).arrayBuffer()), kir = a.sampleRate * .08 | 0, d = a.getChannelData(0).subarray(kir, a.length - kir), n = d.length, e = Math.min(a.sampleRate * AMBEK, n / 4) | 0, b = ctx.createBuffer(1, n - e, a.sampleRate), c = b.getChannelData(0); c.set(d.subarray(e)); for (let i = 0; i < e; i++) { const o = i / e; c[n - e - e + i] = d[n - e + i] * Math.sqrt(1 - o) + d[i] * Math.sqrt(o); } return b; })();
+  ambTut.set(k, is); is.catch(() => ambTut.delete(k)); while (ambTut.size > 2) ambTut.delete(ambTut.keys().next().value); return is;
+}
+const ambKayit = (id) => [...new Set(ambParca(id).flatMap((x) => (AMB[x] || []).map((y) => y[0])))];
+// Çalmadan önce: kayıtlar burada mı, değilse iner mi? Üretilebilen sesler (yağmur, dalga) için sonuç hep evet
+async function ambHazir(id) { sesiAc(); for (const x of ambParca(id)) if (AMB[x] && !['yagmur', 'dalga'].includes(x)) for (const [k] of AMB[x]) { try { await Promise.race([ambVeri(k), new Promise((_, r) => zamanla(() => r(new Error('uzun sürdü')), 20e3))]); } catch { return false; } } return true; }
+// Biri çalınca ötekiler de sırayla iner, yalnız Wi-Fi'de: internet kesilince de çalsınlar
+function ambOnden() { if (ambOnZ || !knsWifi() || navigator.onLine === false) return; ambOnZ = zamanla(async () => { for (const k of AMBDOSYA) { if (!knsWifi()) break; try { await ambVeri(k); } catch { break; } } ambOnZ = null; }, 15e3); }
+// g: görev. Sert başlamaz, iki saniyede açılır
+function ambCal(g, id, cikis) {
+  const p = ambParca(id), pay = p.length > 1 ? .75 : 1; for (const x of p) {
+    const a = ctx.createGain(); a.gain.value = pay; a.connect(cikis); if (!AMB[x]) { surekliUret(g, x, a); continue; }
+    g.yan(async () => {
+      let l; try { l = await Promise.all(AMB[x].map(async ([k, v]) => [await ambAl(k), v])); } catch (e) { if (!g.canli) return; if (x === 'yagmur' || x === 'dalga') return surekliUret(g, x, a); bildir('Bu ses inemedi. İlk çalışta internet gerekiyor.'); if (p.length === 1 && aktif === g) durdur(); return; }
+      if (!g.canli) return; const t = ctx.currentTime + .05, ac = ctx.createGain(); ac.gain.setValueAtTime(0, t); ac.gain.linearRampToValueAtTime(1, t + 2); ac.connect(a);
+      for (const [b, v] of l) { const s = ctx.createBufferSource(), k = ctx.createGain(); s.buffer = b; s.loop = true; k.gain.value = v * AMBGUC; s.connect(k).connect(ac); s.start(t, Math.random() * b.duration); g.temizle(() => { try { s.stop(ctx.currentTime + 2); } catch {} }); } ambOnden();
+    });
+  }
+}
+const AMBGUC = 1.6;
+
+/* ---------- Sözle ---------- */
+// [ses, söylenişi, Türkçe adı, İngilizce adı, "ses" demeden de anlaşılır mı]
+const AMBSOZ = [
+  ['yagorman', /\b(yagmur ormani|yagmurlu orman|rain ?forest|rainy forest)\b/, 'Yağmurlu orman', 'Rainy forest', 1], ['karin', /\b((anne|annesinin|annemin) karni|rahim|womb)\b/, 'Anne karnı sesi', 'Womb sounds'], ['kus', /\b(kus|kuslar|kuslarin|civil(ti|tisi)|birds?|birdsong)\b/, 'Kuş sesleri', 'Birdsong', 1], ['orman', /\b(orman|agaclik|forest|woods|jungle)\b/, 'Orman sesi', 'Forest sounds', 1],
+  ['dere', /\b(dere|irmak|nehir|akarsu|selale|su|stream|river|creek|brook|water|waterfall)\b/, 'Dere sesi', 'Stream sounds'], ['dalga', /\b(dalga|dalgalar|deniz|okyanus|sahil|ocean|sea|waves?|beach)\b/, 'Dalga sesi', 'Wave sounds'], ['yagmur', /\b(yagmur|rain|rainfall)\b/, 'Yağmur sesi', 'Rain sounds', 1], ['ruzgar', /\b(ruzgar|wind)\b/, 'Rüzgâr sesi', 'Wind sounds', 1],
+  ['gece', /\b(circir bocegi|cirit? bocegi|gece|crickets?|night)\b/, 'Gece sesi', 'Night sounds'], ['somine', /\b(somine|soba|kamp atesi|fireplace|campfire|camp fire)\b/, 'Şömine sesi', 'Fireplace sounds', 1], ['tekne', /\b(tekne|kayik|sandal|boat)\b/, 'Tekne sesi', 'Boat sounds'], ['tren', /\b(tren|train)\b/, 'Tren sesi', 'Train sounds'],
+  ['kalp', /\b(kalp( atisi)?|heart ?beats?|heart)\b/, 'Kalp sesi', 'Heartbeat sounds'], ['beyaz', /\b(beyaz gurultu(yu|su)?|white noise)\b/, 'Beyaz gürültü', 'White noise', 1], ['fon', /\b(fon|sac kurutma( makinesi)?|hair ?dryer|blow ?dryer)\b/, 'Fön sesi', 'Hair dryer sound'], ['sss', /\b(s{2,}h*|sis|pispis|shush\w*|shh+)\b/, 'Şşş sesi', 'Shushing'],
+];
+const AMBGENEL = /\b(doga|dogadan|rahatlatici|sakinlestirici|dinlendirici|huzurlu|huzur veren|yatistirici|ambiyans|ambians|ortam|fon|uyku|nature|natural|relaxing|soothing|calming|calm|ambient|ambience|ambiance|sleep|peaceful)\b/, AMBSES = /\b(ses|sesi|sesini|sesiyle|sesleriyle|sesler|sesleri|seslerini|seslerinden|seslerden|gurultu|gurultusu|ambiyans|ambiyansi|ambians|muzik|muzigi|sounds?|noises?|ambience|ambiance|music)\b/;
+const AMBAC = /\b(ac|acar|acsana|aciver|cal|calar|calsana|caliver|calsin|baslat|koy|koyar|dinlet|dinletir|play|start|put|turn on)\b/, AMBKAP = /\b(kapat|kapatir|durdur|durdurur|kes|sustur|dursun|stop|turn off)\b/, AMBBASKA = /\b(baska|baskasini|degistir|siradaki|sonraki|farkli|another|different|next|change|switch|something else)\b/;
+const AMBDOLGU = new Set('bir bi biraz bize bana ona B Bye Be icin hafif hafifce guzel cok sakin su simdi hadi tane tur ve ile birlikte beraber de da misin misiniz musun lutfen olsun arka planda fonda odada odaya kameradan and with a an the some of for me us him her please now on off to in B room softly quietly gentle nice can could you one from camera running flowing'.split(' ')), AMBGECE = ['yagmur', 'dalga', 'dere', 'gece', 'yagorman'], AMBGUN = ['kus', 'orman', 'dere', 'dalga', 'yagmur'], AMBSIRA = ['kus', 'orman', 'dere', 'dalga', 'yagmur', 'yagorman', 'ruzgar', 'gece', 'somine', 'tekne', 'tren', 'karin'];
+const AMBSURE = /\bhalf an hour\b|\b(\w+ )?(bucuk |yarim )?(dakika\w*|saat(lik|ligine)?|minutes?|mins?|hours?)( boyunca)?\b/g;
+// Söz bir ses isteği mi? { is: 'ac'|'kapat'|'baska'|'liste', id }
+function ambCoz(q) {
+  if (/^(hangi|ne|neler|nasil|hangileri)? ?(doga |rahatlatici |ambiyans |sakinlestirici )*(sesleri|seslerini|sesler|ses|seslerin|ambiyanslar)( neler)? ?(calabilir(sin)?|calabiliyorsun|calarsin|var|biliyorsun|acabilir(sin)?|acabiliyorsun|neler)( misin| mi)?$|^(what|which) (nature |relaxing |ambient |soothing |calming )*(sounds?|noises?)( can| do)?( you)?( (play|have|know|are there))?$/.test(q) && /\b(hangi|ne|neler|what|which)\b/.test(q)) return { is: 'liste' };
+  const kap = AMBKAP.test(q), baska = !kap && AMBBASKA.test(q); if (!kap && !baska && !AMBAC.test(q)) return null; let k = q.replace(AMBSURE, ' ').replace(kap ? AMBKAP : AMBAC, ' ').replace(AMBBASKA, ' '); const l = [], ses = AMBSES.test(k); let acik = false;
+  for (const [id, r, , , a] of AMBSOZ) if (r.test(k)) { if (id === 'fon' && /\bfon muzi/.test(k)) continue; l.push([k.search(r), id]); if (a) acik = true; k = k.replace(new RegExp(r.source, 'g'), (m) => ' '.repeat(m.length)); }
+  const genel = !l.length && AMBGENEL.test(k); if (!l.length && !genel && !baska) return null; if (!ses && !acik) return null; if (genel && /\b(muzi\w*|music)\b/.test(k) && !/\b(doga|ambiyans|ambians|nature|ambien\w*|ambian\w*)\b/.test(k)) return null;
+  const kal = k.replace(new RegExp(AMBGENEL.source, 'g'), ' ').replace(new RegExp(AMBSES.source, 'g'), ' ').split(' ').filter((w) => w && !AMBDOLGU.has(w)); if (kal.length) return null;
+  const id = l.sort((x, y) => x[0] - y[0]).slice(0, 2).map((x) => x[1]).join('+'); if (baska && !id && !(aktif && aktif.tur === 'ses') && !AMBAC.test(q)) return null; return { is: kap ? 'kapat' : baska && !id ? 'baska' : 'ac', id };
+}
+const ambSozAd = (id, i) => aklVe(id.split('+').map((x, n) => { const s = AMBSOZ.find((y) => y[0] === x)[i]; return n ? s.toLocaleLowerCase(i === 2 ? 'tr' : 'en') : s; }), i === 2 ? 've' : 'and');
+function ambYap(c, r) {
+  if (r.is === 'liste') return aklC('Kuş, orman, dere, deniz, yağmur, rüzgâr, gece, şömine, tekne, tren ve anne karnı sesi çalabilirim. İkisini birlikte de isteyebilirsin: “yağmur ve kuş sesi aç”.', 'I can play birds, forest, stream, sea, rain, wind, night, fireplace, boat, train and womb sounds. You can also ask for two at once: “play rain and bird sounds”.');
+  if (r.is === 'kapat') { const a = ynkCalan(); if (!a || a.tur !== 'ses') return aklC('Şu an böyle bir ses çalmıyor.', 'No such sound is playing right now.'); elleDurdur(); return aklC('Kapattım.', 'I turned it off.'); }
+  let id = r.id, dk = 0; for (let i = 0; i < c.L.length && !dk; i++) { const u = aklSure(c.L, i, c.en); if (u) dk = u.ms / 6e4; }
+  const su = aktif && aktif.tur === 'ses' ? aktif.id : ''; if (r.is === 'baska') { id = AMBSIRA[(AMBSIRA.indexOf(su) + 1) % AMBSIRA.length]; if (!dk && aktif && aktif.bitis) dk = Math.max(1, (aktif.bitis - Date.now()) / 6e4); } else if (!id) { const s = new Date().getHours(), l = (s >= 19 || s < 7 ? AMBGECE : AMBGUN).filter((x) => x !== su); id = l[Math.random() * l.length | 0]; } return bilSesAc(id, dk);
 }
 
 /* ===== DİNLEME: her şey bu cihazda hesaplanır, ses dışarı gönderilmez ===== */
@@ -7047,13 +7129,14 @@ const sureSec = () => h('div', {}, h('h3', {}, 'Kendiliğinden kapansın'), h('d
 const tiniSec = () => h('div', {}, h('h3', {}, 'Ezginin sesi'), h('div', { style: 'margin-top:8px' }, secenekler([['kutu', 'Müzik kutusu'], ['miril', 'Mırıltı'], ['arp', 'Arp']], ayar.tini, (v) => { ayar.tini = v; ayarKaydet(); })));
 const listeSayfa = (ad, baslik, ogeler, ...ek) => { sayfalar[ad] = () => { const l = ogeler(); sayfalar[ad].yenile = () => l.forEach((x) => x.yenile && x.yenile()); return h('div', { class: 'yigin' }, ust(baslik), h('ul', { class: 'liste' }, l), ...ek.map((f) => f())); }; };
 
+const SESBOL = [['', 'Yatıştıran sesler'], ['doga', 'Doğa sesleri'], ['amb', 'Ambiyans sesleri']];
 sayfalar.sakin = () => {
   const l = SESLER.map((x) => oge('ses', x, 'gul')), b = h('button', { class: 'dugme tam', onclick: () => (aktif && aktif.tur === 'sakin' ? durdur() : sakinlestir(false)) });
   sayfalar.sakin.yenile = () => { l.forEach((x) => x.yenile()); const a = aktif && aktif.tur === 'sakin'; b.textContent = T(a ? 'Durdur' : 'Sakinleştirmeyi başlat'); b.classList.toggle('dur', !!a); }; sayfalar.sakin.yenile();
   return h('div', { class: 'yigin' }, ust('Sakinleştir'),
     h('p', {}, klipler.length ? 'Önce senin kaydettiğin ses, sonra şşş, kalp sesi, ninni ve yağmur sırayla çalar.' : 'Şşş, kalp sesi, ninni ve yağmur sırayla çalar. Kendi sesini kaydedersen önce onu duyar.'), b,
     h('label', { class: 'onay' }, h('input', { type: 'checkbox', checked: ayar.oto, onchange: (e) => { ayar.oto = e.target.checked; ayarKaydet(); } }), h('span', {}, 'Dinleme açıkken ağlama sesi duyarsa kendiliğinden başlasın')),
-    h('ul', { class: 'liste genis' }, l), h('div', { class: 'genis' }, sureSec()),
+    ...SESBOL.flatMap(([b, ad]) => [h('h3', { class: 'genis' }, ad), h('ul', { class: 'liste genis' }, l.filter((x, i) => (SESLER[i].b || '') === b))]), h('div', { class: 'genis' }, sureSec()),
     h('p', { class: 'not genis' }, 'Önce karnı, altı, ateşi ve gazı kontrol et. Ses seviyesini kısık tut, telefonu beşikten en az 2 metre uzağa koy.'));
 };
 listeSayfa('ninni', 'Ninni', () => ezTur('ninni').map((x) => metinliOge('ezgi', x)), () => bsSayfaDugme());
@@ -9542,6 +9625,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.56', ['Yankı doğa ve ambiyans sesleri çalıyor: kuş, orman, dere, deniz, yağmur, rüzgâr, yaz gecesi, şömine, tekne, tren, anne karnı. “Kuş sesi aç”, “yağmur ve kuş sesi çal”, “başka bir ses aç” diyebilirsin', 'Yağmur ve dalga sesi artık gerçek kayıt. Sesler Sakinleştir sayfasında ve Kameradan çal listesinde de var']],
   ['2.9.55', ['Hayalet simgesi düğmelerin üstüne binmiyor, parmakla istediğin yere taşınıyor ve yerini hatırlıyor']],
   ['2.9.54', ['Yankı bebek bakımı ve çocuk gelişimi sorularını cevaplıyor: diş, uyku, ek gıda, ay ay gelişim, öfke nöbeti, korkular, iki dil. Kaynağını da yazıyor', 'Bebeğe zarar verebilecek bir şey söylersen Yankı açıkça uyarıyor ve ne yapacağını anlatıyor']],
   ['2.9.53', ['Yankı yazışırken daha doğal konuşuyor, gerektiğinde daha uzun cevap veriyor']],
@@ -12859,7 +12943,7 @@ function kamSesPanel() {
     const nt = odaMesajlar().filter((m) => m.tur === 'sesli' && !m.sil).slice(-8).reverse(), kl = izUzak() ? odaV.klipler || [] : klipler; ic.replaceChildren(...[o.hata && h('p', { class: 'uyari' }, ham(o.hata)), !o.kam && izUzak() && h('p', { class: 'soluk' }, 'Evde Tapo kamera bağlı değil. Ses, bebeğin yanındaki telefondan çıkar.'),
       ((o.cal && o.cal.t !== 'tel') || (o.bek && o.bek !== 'tel/ses')) && h('button', { type: 'button', class: 'dugme dur tam', svg: IKON.dur, onclick: () => kamSesYap({ is: 'dur' }) }, o.cal ? 'Sesi durdur' : 'Vazgeç'), h('div', { class: 'alan' }, h('span', {}, 'Ne kadar çalsın?'), secenekler(KSURE, dk, (v) => { dk = ayar.kamSure = v; ayarKaydet(); })), h('label', { class: 'alan' }, h('span', {}, 'Ses'), sl), ...aktarBolum(o, () => dk, s, () => { eski = ''; ciz_(); }),
       ...bol('Dua', Object.entries(KURAN).map(([k, x]) => s('kuran', k, T(x[0]), x[1]))), ...bol('Senin kayıtların', kl.map((k) => s('klip', k.id, k.ad)), !izUzak() ? h('button', { type: 'button', class: 'dugme ikinci tam', svg: IKON.mik, onclick: () => { p.kapat(); git('sesim'); } }, 'Yeni kayıt yap') : ''), ...bol('Odaya atılan sesli mesajlar', nt.map((m) => s('not', m.id, kisiAdi(m), `${gunu(m.t) === bugun() ? saatKisa(m.t) : gunAy(m.t)}, ${sureKisa(m.sn)}`))), ...((o.n || []).length ? bol('Aileden gelen ninniler', o.n.map(([id, ad]) => s('aile', id, ad))) : []),
-      ...bol('Ninniler', ezTur('ninni').map((e) => s('ezgi', e.id, e.bes ? e.ad : T(e.ad), T(e.not)))), ...bol('Sesler', SESLER.map((e) => s('ses', e.id, T(e.ad)))), ...((o.d || []).length || !izUzak() ? bol('Eklediğin sesler', (o.d || []).map(([id, ad]) => s('dosya', id, ad, '', null, izUzak() ? null : () => { sesDosya = sesDosya.filter((q) => q.id !== id); sesDosyaYaz(); dosyaSil(id); eski = ''; ciz_(); })), !izUzak() ? h('button', { type: 'button', class: 'dugme ikinci tam', onclick: () => dosyaEkle(() => { eski = ''; ciz_(); }) }, 'Telefondan ses dosyası ekle') : '') : []),
+      ...bol('Ninniler', ezTur('ninni').map((e) => s('ezgi', e.id, e.bes ? e.ad : T(e.ad), T(e.not)))), ...SESBOL.flatMap(([b, ad]) => bol(ad, SESLER.filter((e) => (e.b || '') === b).map((e) => s('ses', e.id, T(e.ad))))), ...((o.d || []).length || !izUzak() ? bol('Eklediğin sesler', (o.d || []).map(([id, ad]) => s('dosya', id, ad, '', null, izUzak() ? null : () => { sesDosya = sesDosya.filter((q) => q.id !== id); sesDosyaYaz(); dosyaSil(id); eski = ''; ciz_(); })), !izUzak() ? h('button', { type: 'button', class: 'dugme ikinci tam', onclick: () => dosyaEkle(() => { eski = ''; ciz_(); }) }, 'Telefondan ses dosyası ekle') : '') : []),
       h('p', { class: 'soluk kucuk' }, 'Ninni ve sesler Bir kez seçiliyken 15 dakika çalar. Kamera beşiğe yakınsa sesi kısık tut.')].filter(Boolean));
   };
   const p = altPanel('Kameradan çal', ic), z = tekrarla(ciz_, 500); kamHal.dinle.add(ciz_); ciz_(); p.el.bitince = () => { zamanSil(z); kamHal.dinle.delete(ciz_); }; return p;
@@ -17171,10 +17255,9 @@ function bilYolunda() {
 }
 
 /* ---------- İşler: ses, video, ekran ---------- */
-const BILSES = [['dalga', /\b(dalga|deniz|okyanus|ocean|sea|waves?)\b/, 'Dalga sesi', 'Wave sounds'], ['yagmur', /\b(yagmur|rain)\b/, 'Yağmur sesi', 'Rain sounds'], ['kalp', /\b(kalp|heart ?beats?|heart)\b/, 'Kalp sesi', 'Heartbeat sounds'], ['beyaz', /\b(beyaz gurultu|white noise)\b/, 'Beyaz gürültü', 'White noise'], ['fon', /\b(fon|sac kurutma|hair ?dryer|blow ?dryer)\b/, 'Fön sesi', 'Hair dryer sound'], ['sss', /\b(s{2,}h*|sis|pispis|shush\w*|shh+)\b/, 'Şşş sesi', 'Shushing']];
 async function bilSesAc(id, dk) {
-  const [, , a, b] = BILSES.find((s) => s[0] === id), y = yankiSayfa, kam = !!y && y.kamMi() && kamSesVar(); if (cagrida || gorus.hal !== 'yok' || benimMik.mod === 1) return aklC('Görüşme sürerken çalmam.', 'I will not play it during a call.'); if (kam && hopYasak()) return aklC('Dışarıdayken kameradan çalmıyorum, bağlantı kopmasın diye. İstersen Kumanda\'dan çal.', 'I do not play from the camera while you are away, so the connection does not drop. You can play it from the remote.');
-  const n = arasi(Math.round(dk) || 20, 1, 120); if (kam) await kamSesCal('ses', id, n); else { const g = cal('ses', id); if (g) g.sureKoy(n); } if (!ynkCalan()) return aklC('Sesi açamadım.', 'I could not start the sound.'); ynkIsDe(T('Çalıyor: {ad}, {n} dakika', { ad: T(a), n }), T('Durdurmak için “dur” de ya da çubuğa dokun')); return ynbYaz ? null : undefined;
+  const y = yankiSayfa, kam = !!y && y.kamMi() && kamSesVar(); if (cagrida || gorus.hal !== 'yok' || benimMik.mod === 1) return aklC('Görüşme sürerken çalmam.', 'I will not play it during a call.'); if (kam && hopYasak()) return aklC('Dışarıdayken kameradan çalmıyorum, bağlantı kopmasın diye. İstersen Kumanda\'dan çal.', 'I do not play from the camera while you are away, so the connection does not drop. You can play it from the remote.');
+  const n = arasi(Math.round(dk) || 20, 1, 120); if (!(await ambHazir(id))) return aklC('Bu sesi indiremedim. İlk çalışta internet gerekiyor.', 'I could not download that sound. It needs the internet the first time.'); if (kam) await kamSesCal('ses', id, n); else { const g = cal('ses', id); if (g) g.sureKoy(n); } if (!ynkCalan()) return aklC('Sesi açamadım.', 'I could not start the sound.'); ynkIsDe(T('Çalıyor: {ad}, {n} dakika', { ad: ayar.dil === 'en' ? ambSozAd(id, 3) : ambSozAd(id, 2), n }), T('Durdurmak için “dur” de ya da çubuğa dokun')); return ynbYaz ? null : undefined;
 }
 async function bilVideo(dur) {
   if (!KOPRU || tapo.hal !== 'canli') return aklC('Video için kameranın bağlı olması gerek.', 'The camera has to be connected to record a video.'); if (dur ? !tapoKayit.acik : tapoKayit.acik) return dur ? aklC('Şu an video çekmiyorum.', 'I am not recording right now.') : aklC('Zaten çekiyorum. “Videoyu bitir” dersen dururum.', 'I am already recording. Say “stop the video” to finish.');
@@ -17259,7 +17342,7 @@ const BIL = [
   [/^(?!.*\b(nedir|ne demek|neden|niye|nasil|what is a|why|who invented)\b)(?=.*\b(dolar|euro|avro|sterlin|altin|gram altin|ceyrek altin|bitcoin|borsa|benzin|motorin|mazot|doviz)\b)(?=.*\b(kac|ne kadar|fiyat\w*|kuru|yukseldi|dustu|ne oldu)\b)|\b(exchange rate|gold price|gas price|petrol price|stock (price|market))\b|^how (much|many) (\w+ )*(is|are) (a |an |one |\d+ )?(\w+ )?(dollars?|euros?|pounds? sterling|lira|bitcoin|gold)\b|^(mac|macin|maclar)\b.*\b(kac kac|skor\w*|sonuc\w*|bitti)\b|^what is the score\b|^who won the (game|match)\b|^(bugunun |bugunku |son )?(haberler(i|e)?|haberlerde|son dakika)( ne| neler| var mi| bak| nedir| oku| ac)*$|^(what is (in |on )?the news|(todays|latest|the) news|read (me )?the news)$|^trafik (nasil|var mi|durumu|ne durumda|yogun mu)\w*$|^how is (the )?traffic$/, () => aklC('Kur, fiyat, maç ve haber gibi her an değişen şeylere bakmıyorum, yanlış söylerim.', 'I do not look up things that change all the time, like prices, scores or news. I would get them wrong.'), {}],
   [/^(bize |bana )?(en )?yakin(daki|imdaki|larda|imizdaki)? (nobetci )?(\w+ )?\w+ (nerede|var m[iu]|neresi)$|^(yakinda|buralarda|civarda) (\w+ )?\w+ (var m[iu]|nerede)$|^where is the (nearest|closest) .+$|^is there an? .+ (nearby|near (me|here|us))$/, () => aklC('Haritaya bakamıyorum. Telefonunun harita uygulamasında ara. Acil bir durumsa 112\'yi ara.', 'I cannot look at maps. Search in your phone’s maps app. If it is an emergency, call 112.'), {}],
   // İşler
-  [/^(?:(?:bize |bana |B )?(?:\w+ (?:dakika|saat) )?)?(?:(?:dalga|deniz|okyanus|yagmur|kalp|fon|sac kurutma|s{2,}h*)(?: atisi)?(?: makinesi)? ses(?:i|ini|leri|lerini)?|beyaz gurultu(?:yu)?)(?: \w+ (?:dakika|saat))? (?:ac|cal|baslat|koy|dinlet|(?:ac|cal)\w* misin)$|^(?:play|start|put on|turn on)(?: me)?(?: the| some| a)? ?(?:sounds? of (?:the )?)?(?:ocean|sea|waves?|rain|heart ?beats?|heart|white|hair ?dryer|shush\w*|shh+)(?: sounds?| noise| waves?)*(?: for .+)?$/, (c) => { const s = BILSES.find((k) => k[1].test(c.q)); let dk = 0; for (let i = 0; i < c.L.length && !dk; i++) { const u = aklSure(c.L, i, c.en); if (u) dk = u.ms / 6e4; } return bilSesAc(s[0], dk); }, { evde: 1, izin: 1, sart: (q) => BILSES.some((k) => k[1].test(q)) }],
+  [/^/, (c) => ambYap(c, ambCoz(c.q)), { evde: 1, izin: 1, sart: (q) => !!ambCoz(q) }],
   [/^(video|film|kayit) (cek|kaydet|al|baslat|cekmeye basla|ceker misin|kaydini baslat|kaydi baslat|kaydi al)$|^(videoya|kayda|video kaydina|kayit) (al|basla|gec|baslat)$|^(videoyu|kaydi) (baslat|cek)$|^(bizi|B|bunu) (videoya al|kaydet|filme al)$|^(take|record|start|make|shoot) (a |the )?(video|recording|clip|filming)( of (B|us|the room|this))?$|^start (recording|filming)$|^record (B|this|us|the room|a video)$/, () => bilVideo(false), { evde: 1, izin: 1 }],
   [/^(videoyu|video|kaydi|kayit|video kaydini) (durdur|bitir|kapat|kes|sonlandir|tamam)$|^(stop|end|finish) (the )?(video|recording|filming|clip)$/, () => bilVideo(true), { evde: 1, izin: 1 }],
   [/^(telefonun |telefon )?ekran(i|ini)? (karart|kapat|sondur|kis|karartir misin)$|^(darken|dim|turn off|black out|switch off) (the |your |my )?(phone )?screen$|^turn the screen off$/, () => bilEkran(true, false), { evde: 1, izin: 1 }],
@@ -20451,7 +20534,7 @@ yrdKoy('yan', {
   ynkkomut: { ad: ["Sesli komutlar", "Voice commands"], k: ["Elin doluyken Yankı'ya seslenirsin: “Yankı, ninni çal”, “Yankı, bebek nasıl?”.", "When your hands are full, just call: “Yankı, play a lullaby”, “Yankı, how is the baby?”."],
     n: [["Önce adını, hemen ardından komutu söyle. Türkçe de İngilizce de olur, hangi dilde sorarsan o dilde cevap verir.", "Say its name, then the command right away. Turkish and English both work, and it answers in the language you speak."], ["Konuşsun ya da sussun: “sesli konuş”, “sus”, “oyna”, “pasifleş”.", "Let it talk or be quiet: “speak out loud”, “be quiet”, “let's play”, “go to sleep”."], ["Sor: “saat kaç?”, “bebek nasıl?”, “neden ağlıyor?”, “odada kim var?”", "Ask: “what time is it?”, “how is the baby?”, “why is the baby crying?”, “who is in the room?”"], ["İş yaptır: “ninni çal”, “sakinleştir”, “beşiğe dön”, “fotoğraf çek”. Ses çalarken “dur” de.", "Get things done: “play a lullaby”, “soothe the baby”, “go to the crib”, “take a picture”. While a sound plays, say “stop”."], ["Bebekle konuşurken üstüne alınmaz, adını bekler. Yanlış anlarsa “sana demedim” de, yaptığını geri alır.", "It does not answer while you talk to the baby; it waits for its name. If it gets it wrong, say “not you” and it undoes it."], ["Bütün sözler Yankı'nın soru işaretindeki kartta, dört başlık altında. Duymadıysa oradaki “Son duydukları”na bak.", "All the commands are on the card behind Yankı's question mark, under four headings. If it missed you, look there at what it last heard."]],
     d: ["Kalabalıkta birine seslenir gibi önce “Yankı” de. Komutu yalnızca tanıdıklarından alır, saati herkes sorabilir. Kamera kendi çalarken seni zor duyar, “dur” işe yaramazsa ekrandaki durdurma düğmesine dokun. Adını ve bu sözleri doğrudan sesinden tanır, ses telefondan çıkmaz.", "Say “Yankı” first, like calling someone in a crowd. It takes orders only from people it knows, but anyone may ask the time. The camera hears you poorly while it is playing, so if “stop” fails, tap the stop button on the screen. It knows its name and these commands straight from the sound, which never leaves the phone."],
-    s: 'komut', y: "yanki .y-yrdB", il: "ynkyaz ynkarama ynkek ynkortak ynkbeste ynksoru ynkbakim ynkzeka ynkhatir ynksozluk ynkmasal ynkogt ynksor ynksesay ynkdef ynkcagir ynkfoto syanki" },
+    s: 'komut', y: "yanki .y-yrdB", il: "ynkyaz ynkarama ynkek ynkortak ynkbeste ynksoru ynkbakim ynkamb ynkzeka ynkhatir ynksozluk ynkmasal ynkogt ynksor ynksesay ynkdef ynkcagir ynkfoto syanki" },
   ynksor: { ad: ["“… mı dedin?” diye sorması", "When it asks “Did you say …?”"], k: ["Yarım duyduğunu tahminle yapmaz, sorar. Yaptığını da geri alabilirsin.", "It does not guess from half a sentence, it asks. And you can undo what it did."],
     n: [["Soruyu görünce ya da duyunca “evet” ya da “hayır” de, istersen dokun.", "When it asks, say “yes” or “no”, or tap."], ["Sözü yeniden söylemen de yeter: ikinci kez duyunca sormadan yapar.", "Saying the command again is enough: the second time it just does it."], ["Komuttan sonra sekiz saniye adını beklemez: “Yankı, kamera sesini arttır” de, ardından yalnızca “biraz daha” ya da “mikrofonu da”. Neyi kastettiğini bilir.", "For eight seconds after a command it does not wait for its name: say “Yankı, turn up the camera volume”, then just “a bit more” or “the microphone too”. It knows what you mean."], ["Yanlış yaptıysa “geri al” de ya da kutudaki “Geri al”a dokun.", "If it got it wrong, say “undo” or tap “Undo” in the box."], ["“Evet” ya da “hayır” dedikçe sizin söyleyişinize alışır, zamanla daha az sorar.", "Each “yes” or “no” gets it used to the way you talk, so it asks less over time."], ["Sormasın ya da öğrendiğini unutsun istersen: Sesli komutlar kartı, Ayarlar başlığı.", "To turn this off or make it forget what it learned: Voice commands card, Settings heading."]],
     d: ["Mutfaktan seslenince “tuz mu dedin, buz mu?” diye soran biri gibi. Sormak, yanlışını getirmekten iyidir.", "Like someone in the next room asking “did you say salt or malt?”. Asking beats bringing the wrong one."],
@@ -20480,6 +20563,10 @@ yrdKoy('yan', {
     n: [["Önce adını söyle, sonra düz bir cümleyle sor.", "Say its name, then ask in a plain sentence."], ["Mama, bez, uyku, kilo, boy, aşı, randevu ve günün özeti sorulabilir. Gün de söyleyebilirsin: “dün”, “bu hafta”, “pazartesi”.", "Ask about feeds, nappies, sleep, weight, height, vaccines, appointments or the day. You can add a day: “yesterday”, “this week”, “on Monday”."], ["Ardından “peki dün?” demen yeter, konuyu hatırlar.", "Then just ask “what about yesterday?”. It remembers the topic."], ["“Ne zaman acıkır?”, “ne zaman uyur?” sorularına son haftalardaki aralıklara bakıp tahmin söyler.", "For “when will the baby be hungry?” or “when is the next nap?” it guesses from the gaps in recent weeks."], ["Gün, bayram, hesap ve ölçü de bilir: “bayrama kaç gün var?”, “200'ün yarısı kaç?”, “120 ml kaç ons?”.", "It also knows dates, holidays, sums and units: “how many days until New Year?”, “what is half of 200?”, “how many ounces is 120 ml?”."], ["Yanlış bildiyse düzelt: “odada yok, sadece annesi var”. Özür diler, bildiğini değiştirir.", "If it got something wrong, correct it: “the baby is not here, only mum is”. It says thanks and changes what it knows."], ["Bal, su, inek sütü ve ateş gibi sorularda bilinen genel kuralı söyler, ötesi için doktoruna yönlendirir. İlaç ve hastalık sorusuna cevap vermez.", "For honey, water, cow's milk or fever it gives the well-known general rule and sends you to your doctor for the rest. It does not answer questions about medicine or illness."]],
     d: ["Defteri tutan bir komşu gibi: sayfaları o çevirir, sen yalnız sorarsın. Deftere yazılmayanı bilemez. Uzun cümlede telefona ya da kameraya yakın konuşursan daha iyi anlar.", "Like a neighbour who keeps the notebook: it turns the pages, you just ask. It cannot know what was never written down. For long sentences, speak closer to the phone or camera."],
     r: "ses:Sorarsın|You ask > kitap:Defter'e bakar|Checks the Diary > yanit:Söyler|Answers", y: "yanki .y-yrdB", il: "defter ynkdef ynkhatir" },
+  ynkamb: { ad: ["Doğa ve ambiyans sesleri", "Nature and ambient sounds"], k: ["Yankı'ya söyle, bebeğe kuş, dere, yağmur gibi sakin sesler çalsın.", "Ask Yankı to play calm sounds for your baby, like birds, a stream or rain."],
+    n: [["“Yankı, kuş sesi aç” de. Süre de söyleyebilirsin: “yarım saat yağmur sesi çal”. Süre demezsen 20 dakika çalar.", "Say “Yankı, play bird sounds”. You can add a time: “play rain sounds for half an hour”. Without one it plays for 20 minutes."], ["İki sesi birlikte iste: “yağmur ve kuş sesi aç”.", "Ask for two together: “play rain and bird sounds”."], ["“Doğa sesi aç” dersen Yankı seçer, “başka bir ses aç” dersen sıradakine geçer, “dur” dersen susar.", "Say “play nature sounds” and Yankı picks one, “play a different sound” for the next, “stop” to end."], ["Sesi kısık tut, telefonu ya da kamerayı beşikten uzağa koy. Bebek uyanınca kapat.", "Keep the volume low and the phone or camera away from the crib. Turn it off when the baby wakes."], ["Kayıtlar: kvgarlic, gluckose, felix.blume, Falcet, Lisa Redfern, ezwa; yağmur alex36917, dalga Luftrum, tren SDLx (CC BY, kısaltıldı). Derleyen: Blanket.", "Recordings: kvgarlic, gluckose, felix.blume, Falcet, Lisa Redfern, ezwa; rain by alex36917, waves by Luftrum, train by SDLx (CC BY, shortened). Collected by Blanket."]],
+    d: ["Pencereyi ormana açmak gibi: oda aynı oda, içeri dolan ses değişir.", "Like opening a window onto a forest: same room, different sounds drifting in."],
+    s: 'sakin', y: "yanki .y-yrdB", il: "ynkkomut sakin" },
   ynkbakim: { ad: ["Bebek bakımı ve gelişimi", "Baby care and development"], k: ["Diş, uyku, ek gıda, gelişim ve davranış sorularını cevaplar, zararlı bir şey duyarsa uyarır.", "It answers questions on teeth, sleep, solids, development and behaviour, and warns you about anything harmful."],
     n: [["Sor: “Yankı, diş çıkarırken ne iyi gelir?”, “bu ay neler beklemeliyim?”, “öfke nöbetinde ne yapmalıyım?”. Yazarak da olur.", "Ask: “Yankı, what helps with teething?”, “what should I expect this month?”, “what do I do in a tantrum?”. You can write it too."], ["Daha fazlası için “devam et” de.", "Say “go on” to hear more."], ["Yazışırken cevabın altında kaynağı yazar: NHS, CDC, Dünya Sağlık Örgütü, UNICEF ya da Amerikan Pediatri Akademisi.", "In the chat, the source is written under the answer: NHS, CDC, the World Health Organization, UNICEF or the American Academy of Pediatrics."], ["“Bal verdim” ya da “çok sert salladım” gibi zararlı olabilecek bir şey söylersen açıkça uyarır ve ne yapacağını anlatır.", "If you mention something that could be harmful, like “I gave honey” or “I shook the baby”, it warns you clearly and says what to do."], ["Yalnız ona söylediğini bilir. Kameradan ne yaptığınızı izleyip uyarmaz.", "It only knows what you tell it. It does not watch what you do through the camera."]],
     d: ["Mutfakta duran güvenilir bir bebek kitabı gibi: sayfasını hemen bulur ama muayene edemez. Teşhis koymaz, ilaç ve doz söylemez. Hastalıkta doktorunuzu, acilde 112'yi arayın. İnternet gerekmez.", "Like a trusted baby book on the kitchen shelf: it finds the page at once but cannot examine your child. It gives no diagnosis, medicine or dose. When your child is ill call your doctor, in an emergency call 112. No internet needed."],
