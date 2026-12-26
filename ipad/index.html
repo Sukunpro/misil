@@ -2898,6 +2898,10 @@ const SOZLUK = {
   'Hangi konuda yardım etsin?': 'What do you need help with?',
   'Acil bir durumsa 112\'yi ara': 'In an emergency, call 112',
   'Devam': 'Carry on',
+  'Yankı komutları önce uygulamanın dilinde dinler, Türkçe sözü daha iyi anlar': 'Yankı listens for commands in the app’s language first and understands Turkish better',
+  'Yeni verdiğin ad yanlış yazılsa da tanır': 'It knows the name you gave it even when it is misheard',
+  'Son duydukları’nda hangi dilde duyduğu yazar': 'What it last heard now shows the language',
+  'Türkçe söz sandı': 'Took it as Turkish',
   'Birlikte': 'Together',
   '{kim} seni ortak sohbete çağırıyor': '{kim} invites you to the shared chat',
   'Yankı da orada': 'Yankı is there too',
@@ -5643,7 +5647,7 @@ function pilDugme(sinif) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.61'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
+const SURUM_NO = '2.9.62'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
 const SURUM = 'ipad'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -9642,6 +9646,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.62', ['Yankı komutları önce uygulamanın dilinde dinler, Türkçe sözü daha iyi anlar', 'Yeni verdiğin ad yanlış yazılsa da tanır', 'Son duydukları’nda hangi dilde duyduğu yazar']],
   ['2.9.61', ['Yankı’ya adıyla “kapat” ya da “sus” deyince öğrenmeye geçer, “devam” diyene kadar öyle kalır', '“Pasif” deyince tamamen kapanır, adını duyunca uyanır', '“Sesi nasıl kısarım?” diye sorunca söylenecek sözü sorduğun dilde söyler', '“Yardım et” deyince hangi konuda yardım istediğini sorar, cevabına göre söylenecek sözü söyler']],
   ['2.9.60', ['Yankı’nın mırıldanmaları ve konuşması artık net ve yüksek, telefonda da kamerada da; ninnilerin kısık düzeyine bağlı değil. Bebek uyurken yine kısık konuşur.']],
   ['2.9.59', ['Bebekle oyunlarda ve Karın üstünde konuşan ses artık yüksek ve net. Ninnilerin kısık düzeyine bağlı değil; oyun sürerken alttaki ses çubuğuyla ayarlanır, ayrı hatırlanır. Yankı’nın doğal sesi inmişse oyunda o konuşur.']],
@@ -12680,7 +12685,7 @@ const altD = { yerel: false, sonYazi: 0, ses: 0, tepe: 0, hata: '', hataT: 0, ko
 const ynkOdunc = new Map(), altKulak = { f: null };
 function ynkKulakAc(iz, ikinci) {
   sozAc('yanki', iz); ynkOdunc.clear(); if (ayar.yankiSozK === false) { sozKapat('yanki'); altKapat('yanki'); altKapat('yanki2'); return; } const bos = ['oda', 'oda2'].filter((k) => { const o = altOturum.get(k); return o && o.iz === iz; });
-  for (const [k, d] of [['yanki', altTekDil()], ...(ikinci ? [['yanki2', oteDil(altTekDil())]] : [])]) { const o = bos.find((x) => altOturum.get(x).dil === d); if (o) { ynkOdunc.set(o, k); altKapat(k); } else altAc(k, iz, d); }
+  for (const [k, d] of [['yanki', ynkDil1()], ...(ikinci ? [['yanki2', oteDil(ynkDil1())]] : [])]) { const o = bos.find((x) => altOturum.get(x).dil === d); if (o) { ynkOdunc.set(o, k); altKapat(k); } else altAc(k, iz, d); }
   if (!ikinci) altKapat('yanki2');
 }
 const altOturum = new Map(), altHata = new Map(), altUyari = new Map(); // kanal → { iz, dil, acik, hazir, kuy }
@@ -14343,8 +14348,8 @@ async function ynkDurBak() {
   if (!ynkDurGerek()) return ynkDurKapat(); if (ynkDurIs) return; const kam = yankiSayfa.kamMi(); if (ynkDurA && ynkDurA.kam !== kam) ynkDurKapat();
   let iz = kam ? tapo.hal === 'canli' && tapo.akis && tapo.akis.getAudioTracks()[0] : akis ? akis.getAudioTracks()[0] : ynkDurA && ynkDurA.akis && ynkDurA.akis.getAudioTracks()[0];
   if (!kam && !iz) { ynkDurIs = true; try { const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); if (!ynkDurGerek()) return void s.getTracks().forEach((t) => t.stop()); ynkDurA = { kam, akis: s }; iz = s.getAudioTracks()[0]; } catch { return; } finally { ynkDurIs = false; } }
-  if (!iz || iz.readyState !== 'live') return; ynkDurA = ynkDurA || { kam }; const d = altTekDil();
-  if (!altDinle.has('ynkdur')) altDinle.set('ynkdur', (v) => { ynkDuyNot(v); if (v.hata && v.hata !== 'model') { altHata.set('ynkdur', Date.now()); return altKapat('ynkdur'); } if (typeof v.m === 'string' && v.m && !ynbKomut(v.m, !v.son)) ynkIsKomut(v.m, !v.son); });
+  if (!iz || iz.readyState !== 'live') return; ynkDurA = ynkDurA || { kam }; const d = ynkDil1();
+  if (!altDinle.has('ynkdur')) altDinle.set('ynkdur', (v) => { ynkDuyNot(v); if (v.hata && v.hata !== 'model') { altHata.set('ynkdur', Date.now()); return altKapat('ynkdur'); } if (typeof v.m === 'string' && v.m) { if (v.son) duyGeldi(v, (m) => { if (!ynbKomut(m)) ynkIsKomut(m); }); else if (!ynbKomut(v.m, true)) ynkIsKomut(v.m, true); } });
   sozAc('ynkdur', iz); const o = ['oda', 'oda2'].find((k) => { const x = altOturum.get(k); return x && x.iz === iz && x.dil === d; }); if (o) { if (ynkOdunc.get(o) !== 'ynkdur') ynkOdunc.set(o, 'ynkdur'); altKapat('ynkdur'); } else altAc('ynkdur', iz, d);
 }
 tekrarla(() => { ynkDurBak().catch((e) => console.warn('dur kulağı', e)); }, 2500);
@@ -15105,8 +15110,8 @@ function yankiKur() {
     else{l.push(x);sus=q<es*.7?sus+blok:0;if(sus>.38||l.length*blok>2.6){const n=l.length*2048,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);l.forEach((w,i)=>d.set(w,i*2048));l=null;if(n/ctx.sampleRate>.52&&!bebekAgliyor())tart(b,t0);else if(!m.din)H('bekle');if(sus<=.38)zem=Math.min(.05,Math.max(zem,q*.5))}}};
    // Tanıyıcı hata verirse artan aralıklarla yeniden açılır. ML Kit varsa öteki dil de dinlenir: komutlar iki dilde de anlaşılsın
    let kulN=0,kul2=false;const kulAc=()=>ynkKulakAc(iz,(kul2||altD.motor==='ml')&&pilNo()<2&&Date.now()-ynkKul2Yok>180e3),kulHata=()=>{altKapat('yanki');altKapat('yanki2');if(kul2)ynkKul2Yok=Date.now();altHata.set('yanki',Date.now()+Math.min(5*60e3,60e3*2**kulN++)-60e3)};
-   altDinle.set('yanki',(v)=>{if(v.mlyok)return;ynkDuyNot(v);if(v.hata&&v.hata!=='model')return kulHata();if(v.motor)kul2=v.motor==='ml';if(v.son&&typeof v.m==='string'&&v.m){kulN=0;const ig=v.d==='en'?'':ingOku(v.m);if(ig){if(!ynbKomut(ig,false,false,'en')&&!ynkSesliHal(ig)&&!ynkKomut(ig))ynkAnlamadi(v.m)}else yankiDuy(v.m,dilTahmin(v.m,v.d==='en'?'en':'tr'),true)}else if(typeof v.m==='string'&&v.m)ynkKomut(v.m,true)});
-   altDinle.set('yanki2',(v)=>{ynkDuyNot(v);if(v.mlyok||v.hata&&v.hata!=='model'){ynkKul2Yok=Date.now();return altKapat('yanki2')}if(v.son&&typeof v.m==='string'&&v.m&&!ynbKomut(v.m,false,false,v.d==='en'?'en':'tr')&&!ynkSesliHal(v.m)){if(!ynkKomut(v.m))ynkAnlamadi(v.m)}else if(!v.son&&typeof v.m==='string'&&v.m)ynkKomut(v.m,true)});altKulak.f=()=>{if(mik===m)kulAc()};kulAc();const kulZ=tekrarla(()=>{if(mik===m)kulAc()},8000);
+   altDinle.set('yanki',(v)=>{if(v.mlyok)return;ynkDuyNot(v);if(v.hata&&v.hata!=='model')return kulHata();if(v.motor)kul2=v.motor==='ml';if(v.son&&typeof v.m==='string'&&v.m){kulN=0;duyGeldi(v,()=>{const ig=v.d==='en'?'':ingOku(v.m);if(ig){if(!ynbKomut(ig,false,false,'en')&&!ynkSesliHal(ig)&&!ynkKomut(ig))ynkAnlamadi(v.m)}else yankiDuy(v.m,dilTahmin(v.m,v.d==='en'?'en':'tr'),true)})}else if(typeof v.m==='string'&&v.m)ynkKomut(v.m,true)});
+   altDinle.set('yanki2',(v)=>{ynkDuyNot(v);if(v.mlyok||v.hata&&v.hata!=='model'){ynkKul2Yok=Date.now();return altKapat('yanki2')}if(v.son&&typeof v.m==='string'&&v.m)duyGeldi(v,()=>{if(!ynbKomut(v.m,false,false,v.d==='en'?'en':'tr')&&!ynkSesliHal(v.m)&&!ynkKomut(v.m))ynkAnlamadi(v.m)});else if(!v.son&&typeof v.m==='string'&&v.m)ynkKomut(v.m,true)});altKulak.f=()=>{if(mik===m)kulAc()};kulAc();const kulZ=tekrarla(()=>{if(mik===m)kulAc()},8000);
    // Kamera yeniden bağlanınca ses yeni bir izden gelir; eve dönünce ya da evden çıkınca kip değişir
    let kop=false,kopT=0,kopYaz=false,tikN=0,ekoAra=false,ekoT=Date.now();if(kam&&uzakMi())olcZ=zamanla(()=>{if(mik===m)olc()},5000);const izle_=kam?tekrarla(()=>{if(mik!==m)return;if(++tikN%15===0)mobil=uzakMi()&&mobilMi();
     // Kota dostu: mobil veride on dakikanın üçünde dinler, arada bağlantıyı kapatır
@@ -15427,7 +15432,7 @@ const YNKKOMUT = [
 // Yankı'nın adı: tanıyıcılar onu türlü yazar. [yer, kaç kelime, zayıf mı]; zayıf benzerlik yalnız hemen ardından tam komut gelirse sayılır
 const YNKAD1 = /^(yank(i|e|a|u|y|ie|ey|ee|o|iy|iye)?(ci|cim|m)?|yangi|yang(y|ie|ey)|yonk(i|y|ey|ee|ie)|yenk(i|y|ee|ey)|yunk(i|y|ey)|yank(ees|ees|s|ed|eh|uh)|yonk(a|o)|yunk(a|o)|yanqui)$/, YNKAD2 = /^(donkey|junkie|junky|jank(y|ie|i)|jenk(y|i)|hank(y|ie)|monkey|yakki|yanik|yanki\w{1,3}|yang|yan|anki|enki|lanky|yanqui)$/, YNKADI = /^(yanki|yangki|yangkey|youngkey|yankey|yonkey|yankee|yangi|yangkee|youngki|youngkid|youngk|youngkee|youngku|yangke|yangkuh|yankkey|yankkee|yankuh|yankie|yankeh|yankhe|yankhey|jankey|jankee)$/;
 function ynkAdYer(s) {
-  const oz = ynkDuz(adlaD.ben || adlaD.es)[0] || ''; let i = s.findIndex((x) => YNKAD1.test(x) || (oz.length > 1 && (x === oz || (oz.length > 2 && x.startsWith(oz))))); if (i >= 0) return [i, 1, false]; i = s.findIndex((x, n) => n + 1 < s.length && YNKADI.test(x + s[n + 1])); if (i >= 0) return [i, 2, false]; i = s.findIndex((x) => YNKAD2.test(x)); return i >= 0 ? [i, 1, true] : null;
+  const oz = ynkDuz(adlaD.ben || adlaD.es)[0] || ''; let i = s.findIndex((x) => YNKAD1.test(x) || (oz.length > 1 && (x === oz || (oz.length > 2 && x.startsWith(oz))))); if (i >= 0) return [i, 1, false]; i = s.findIndex((x, n) => n + 1 < s.length && YNKADI.test(x + s[n + 1])); if (i >= 0) return [i, 2, false]; i = s.findIndex((x) => YNKAD2.test(x)); return i >= 0 ? [i, 1, true] : duyAdYer(s, oz);
 }
 // Tam bir soru ya da fotoğraf isteği varsa ad daha çok bozulmuş olabilir: "yanki" ile en çok iki harf farkı (yani, yakın, yangın, tanki)
 const ynkHarfF = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[b.length]; };
@@ -15456,12 +15461,12 @@ async function uyanAc() {
   try {
     if (!uyanPil && navigator.getBattery) uyanPil = await navigator.getBattery().catch(() => null);
     const a = d.kam ? await tapoIste('uyan') : await navigator.mediaDevices.getUserMedia({ audio: true }); if (!d.kam) d.akis = a; if (uyanD !== d) { if (d.akis) d.akis.getTracks().forEach((t) => t.stop()); return; } d.iz = a.getAudioTracks()[0]; if (!d.iz) throw new Error('ses yok');
-    altDinle.set('uyan', (v) => { if (v.hata && v.hata !== 'model') { altHata.set('uyan', Date.now()); return altKapat('uyan'); } if (!v.son || typeof v.m !== 'string' || !v.m || !uyanGerek() || tutUyan(v.m, v.d)) return; const c = ynbCoz(v.m), x = c.l.length === 1 && c.l[0].p >= YNBYAP && (c.ad || (c.zayif && c.l[0].p === 1)) ? c.l[0] : null; if (x && YNBUYKU.test(x.k)) { if (!ynbIkinciMi(x.k, v.m, v.kul) && ynkIzinBak(v.m)) ynbYap(x.k, x.d ? 'en' : 'tr', { ...x, kul: v.kul ? 1 : 2 }).catch((e) => console.warn('yankı söz', e && e.kod || e)); return; } const w = ayar.yankiIsK !== false ? ynkIsMu(v.m) : {}; if (w.ad && w.is && (w.is[0] !== 'dur' || ynkCalan())) { if (Date.now() - ynkIsSon[1] < 7000 && ynkIsSon[0] === w.is[0]) return; ynkIsSon = [w.is[0], Date.now()]; if (ynkIzinBak(v.m)) ynkIsYap(w.is[0], w.is[1], uyanKam()).catch((e) => console.warn('yankı iş', e && e.kod || e)); return; } const k = tutSoz(v.m) === 'devam' ? 'aktif' : ynkHalSoyle(v.m); if (k !== 'aktif' && k !== 'ogren') return; uyanKapat(); ynkLogla(T('Adını duydu, uyandı'), T(YNMHAL[k][0]), null, true); ynmHal(k); });
+    altDinle.set('uyan', (v) => { duyDil = v.d === 'en' ? 'en' : 'tr'; if (v.hata && v.hata !== 'model') { altHata.set('uyan', Date.now()); return altKapat('uyan'); } if (!v.son || typeof v.m !== 'string' || !v.m || !uyanGerek() || tutUyan(v.m, v.d)) return; const c = ynbCoz(v.m), x = c.l.length === 1 && c.l[0].p >= YNBYAP && (c.ad || (c.zayif && c.l[0].p === 1)) ? c.l[0] : null; if (x && YNBUYKU.test(x.k)) { if (!ynbIkinciMi(x.k, v.m, v.kul) && ynkIzinBak(v.m)) ynbYap(x.k, x.d ? 'en' : 'tr', { ...x, kul: v.kul ? 1 : 2 }).catch((e) => console.warn('yankı söz', e && e.kod || e)); return; } const w = ayar.yankiIsK !== false ? ynkIsMu(v.m) : {}; if (w.ad && w.is && (w.is[0] !== 'dur' || ynkCalan())) { if (Date.now() - ynkIsSon[1] < 7000 && ynkIsSon[0] === w.is[0]) return; ynkIsSon = [w.is[0], Date.now()]; if (ynkIzinBak(v.m)) ynkIsYap(w.is[0], w.is[1], uyanKam()).catch((e) => console.warn('yankı iş', e && e.kod || e)); return; } const k = tutSoz(v.m) === 'devam' ? 'aktif' : ynkHalSoyle(v.m); if (k !== 'aktif' && k !== 'ogren') return; uyanKapat(); ynkLogla(T('Adını duydu, uyandı'), T(YNMHAL[k][0]), null, true); ynmHal(k); });
   } catch (e) { console.warn('uyan', e && e.kod || e); if (uyanD === d) uyanKapat(); uyanBek = Date.now() + 60e3; }
 }
 tekrarla(() => {
   if (!uyanGerek()) return uyanKapat(); if (!uyanD) { if (Date.now() >= uyanBek) uyanAc(); return; } if (!uyanD.iz) return;
-  if (uyanD.kam !== uyanKam()) return uyanKapat(); const t = uyanD.kam ? tapo.hal === 'canli' && tapo.akis && tapo.akis.getAudioTracks()[0] : uyanD.iz; if (!t) return; if (t.readyState !== 'live') { if (!uyanD.kam) uyanKapat(); return; } uyanD.iz = t; sozAc('uyan', t); altAc('uyan', t, altTekDil());
+  if (uyanD.kam !== uyanKam()) return uyanKapat(); const t = uyanD.kam ? tapo.hal === 'canli' && tapo.akis && tapo.akis.getAudioTracks()[0] : uyanD.iz; if (!t) return; if (t.readyState !== 'live') { if (!uyanD.kam) uyanKapat(); return; } uyanD.iz = t; sozAc('uyan', t); altAc('uyan', t, ynkDil1());
 }, 3000);
 /* ---------- Yardım kartı ---------- */
 // [anahtar, renk, kısa ad, Türkçe söz, İngilizce söz, başlık]. Kart açılır başlıklarda gösterir; söz kulağı da tanıdığı komutu buradaki sözle anlatır
@@ -15685,13 +15690,13 @@ function ynkIzinBak(m) {
 const ynkDuydu = { l: [], hata: '', kod: 0, t: 0 };
 function ynkDuyNot(v) {
   if (v.hata) { ynkDuydu.hata = String(v.hata); ynkDuydu.kod = +v.kod || 0; return; } ynkDuydu.hata = ''; if (v.motor) return; if (!v.son || !v.m) return;
-  ynkDuydu.l = [...ynkDuydu.l, { m: String(v.m).slice(0, 80), t: Date.now(), k: v.kul ? 1 : 0 }].slice(-5); ynkDuydu.t = Date.now();
+  ynkDuydu.l = [...ynkDuydu.l, { m: String(v.m).slice(0, 80), t: Date.now(), k: v.kul ? 1 : 0, d: v.d === 'en' ? 'EN' : 'TR' }].slice(-5); ynkDuydu.t = Date.now();
 }
 let ynkKulT = 0; // kulağı ne zamandır kapalı
 function ynkDuyKutu() {
   const p = h('div', { class: 'ynduy', role: 'status' }), dz = h('i', { class: 'yndz', 'aria-hidden': 'true' }, ...Array.from({ length: 5 }, () => h('u'))), dn = h('button', { type: 'button', class: 'yndc', 'aria-label': 'Yankı\'nın duyduğu son sesi dinle', svg: IKON.cal, onclick: () => { sozCal(() => { dn.innerHTML = IKON.cal; }); if (sozCalan) dn.innerHTML = IKON.dur; } }); let son = ''; const ciz_ = () => {
     const ac = yankiSayfa && yankiSayfa.halNe() !== 'kapali', soz_ = !!(soz.k && soz.k.kes), kul = soz_ || altOturum.has('yanki') || [...ynkOdunc.values()].includes('yanki'), m = (ac && !kul ? ynkKulT = ynkKulT || Date.now() : ynkKulT = 0, !ALT_VAR && !sozVar()) ? '' : !ac ? 'Şimdi dinlemiyor' : ynkCalan() ? 'Bir ses çalıyor, “dur” demeni bekliyor' : tapo.hal === 'koptu' && yankiSayfa.kamMi() ? 'Kamera bağlantısı koptu' : yankiSayfa.kamMi() && tapo.hal !== 'canli' ? 'Kameraya bağlanıyor' : !kul ? (ynkDuydu.hata ? 'Konuşma tanıma açılamadı, birkaç dakikada yeniden dener' : Date.now() - ynkKulT > 2e4 ? 'Kulağı açılamadı, yeniden deniyor' : 'Kulağı açılıyor') : soz_ && Date.now() - soz.sesT > 6000 ? 'Kulağı açık ama odadan ses gelmiyor' : 'Kulağı açık'; const k = JSON.stringify([m, ynkDuydu, soz_, !!soz.son]); if (k === son) return; son = k; p.hidden = !m;
-    p.replaceChildren(h('b', {}, m, soz_ ? dz : '', ac && soz.son ? dn : ''), !kul && ac && ynkDuydu.kod ? h('small', {}, ham(`(${ynkDuydu.kod})`)) : '', ...(ac ? [h('small', {}, ynkDuydu.l.length ? 'Son duydukları' : 'Henüz söz duymadı'), ...[...ynkDuydu.l].reverse().map((x) => h('span', { class: x.k ? 'ta' : '' }, ham(`${tarih(x.t)}  “${x.m}”`)))] : []));
+    p.replaceChildren(h('b', {}, m, soz_ ? dz : '', ac && soz.son ? dn : ''), !kul && ac && ynkDuydu.kod ? h('small', {}, ham(`(${ynkDuydu.kod})`)) : '', ...(ac ? [h('small', {}, ynkDuydu.l.length ? 'Son duydukları' : 'Henüz söz duymadı'), ...[...ynkDuydu.l].reverse().map((x) => h('span', { class: x.k ? 'ta' : '' }, ham(`${tarih(x.t)}  “${x.m}”${x.d ? ` ${x.d}` : ''}`)))] : []));
   }; ciz_(); let z_ = 0, n = 0; const z = setInterval(() => { if (!p.isConnected && z_) return clearInterval(z); z_ = 1; if (dz.isConnected) dz.dataset.d = [.0009, .0022, .006, .018, .05].filter((x) => soz.duzey > x).length; if (++n % 5 === 0) ciz_(); }, 200); return p;
 }
 let ynkAnlaT = 0, ynkIsAlT = 0; const ynkAnladi = () => { ynkIsAlT = Date.now(); ynbArdAc(9000); knsIsit(); };
@@ -16061,6 +16066,44 @@ function ynkEl() {
   sesiAc(); if (!ynkElD) { const s = ctx.createDynamicsCompressor(), t = ctx.createGain(); s.threshold.value = -14; s.knee.value = 8; s.ratio.value = 12; s.attack.value = .003; s.release.value = .15; t.gain.value = .8; ynkElD = ctx.createGain(); ynkElD.gain.value = 1.8; ynkElD.connect(s).connect(t).connect(cikisDugum); } return ynkElD;
 }
 
+/* ===== YANLIŞ DİLDE YAZILAN SÖZÜ TANIMA =====
+   Telefonun İngilizce tanıyıcısı Türkçe sözü İngilizce sözcüklere benzetir: "Lulu fotoğraf çek" → "Yellow photograph check", "Lulu yardım et" → "Lulu yarden".
+   Burada yazı okunuşuna indirgenir ve Türkçe komutların okunuşuyla karşılaştırılır. Yankı'ya verilen yeni ad da böyle aranır. (Tersi: yankiing.js) */
+const ynkDil1 = () => (ayar.dil === 'en' ? 'en' : 'tr'); // komutlar önce uygulamanın dilinde dinlenir; alt yazının dil seçimi buna karışmaz
+const duyOku = (w, en) => { let s = w; if (en) s = s.replace(/ph/g, 'f').replace(/ght/g, 't').replace(/tch/g, 'ç').replace(/th/g, 'd').replace(/sh/g, 's').replace(/ch/g, 'ç').replace(/ck/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/ç/g, 'c').replace(/q/g, 'k').replace(/x/g, 'ks').replace(/ee|ea/g, 'i').replace(/oo|ou/g, 'u').replace(/ow$/, 'o').replace(/([bcdfgklmnprstvz])e$/, (m, a) => (s.length > 3 ? a : m)).replace(/y$/, 'i'); return s.replace(/(.)\1+/g, '$1'); };
+const DUYGRP = [['mn', .3], ['td', .3], ['kg', .3], ['pb', .3], ['szcj', .3], ['vfbw', .4], ['ldnry', .5]], DUYU = 'aeiou';
+const duySub = (a, b) => { if (a === b) return 0; if (DUYU.includes(a) && DUYU.includes(b)) return .4; const g = DUYGRP.find(([x]) => x.includes(a) && x.includes(b)); return g ? g[1] : 1; }, duyEk = (a) => (DUYU.includes(a) ? .6 : 'hyvw'.includes(a) ? .5 : 1);
+// İki okunuş ne kadar yakın: 1 aynı
+function duyBenzer(a, b) {
+  if (!a || !b) return 0; let p = [0]; for (let j = 1; j <= b.length; j++) p[j] = p[j - 1] + duyEk(b[j - 1]);
+  for (let i = 1; i <= a.length; i++) { const q = [p[0] + duyEk(a[i - 1])]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + duyEk(a[i - 1]), q[j - 1] + duyEk(b[j - 1]), p[j - 1] + duySub(a[i - 1], b[j - 1])); p = q; }
+  return 1 - p[b.length] / Math.max(a.length, b.length);
+}
+let duyDil = ''; // işlenen yazıyı hangi dilin tanıyıcısı yazdı
+const DUYDEGIL = /^(hello|daddy|dada|dad|mommy|mama|mummy|baby|lady|later|today|really|ready|turn|play|take|tell|dolu|dedi|dede|nene|dur|deli|yeni|yani|one|no|not|now|do|to|the)$/;
+// Yankı'ya verilen adın yanlış yazılmışı cümlenin başında mı: [yer, kaç kelime, zayıf, benzerlik]
+function duyAdYer(s, oz) {
+  if (oz.length < 4 || YNKAD1.test(oz) || !s.length) return null; const i = s.length > 1 && YNKNAZ.includes(s[0]) ? 1 : 0, en = duyDil === 'en', ad = duyOku(oz), es = en ? .54 : .82; let e = null;
+  for (const n of [1, 2]) { if (s.length < i + n || (n === 1 && DUYDEGIL.test(s[i])) || (n === 2 && !en)) continue; const p = duyBenzer(s.slice(i, i + n).map((w) => duyOku(w, en)).join(''), ad); if (p >= es + (n === 2 && !/^(the|do|to|a|you|lu|loo|lou|la|low|new|blue)$/.test(s[i]) ? .15 : 0) && (!e || p > e[3])) e = [i, n, true, p]; }
+  return e;
+}
+let duyL = null;
+const duyListe = () => { if (duyL) return duyL; const m = new Map(), koy = (x) => { const k = ynkDuz(x).map((w) => duyOku(w)).join(''); if (k.length > 2 && !m.has(k)) m.set(k, x); }; for (const s of Object.values(YNBSOZ)) s[0].split('|').forEach(koy); for (const x of ['kapat', 'sus', 'devam', 'devam et', 'pasif', 'pasifleş', 'aktifleş', 'dinle', 'uyan', 'dur', 'yağmur sesi aç', 'sesi kıs', 'sesi arttır', 'sesi aç', 'sesi nasıl kısarım', 'sesi nasıl arttırırım', 'ninniyi kapat', 'masal anlat', 'bir masal anlat', 'hava nasıl', 'eşimi ara', 'eşimi çağır', 'bebeği bul', 'bugünü özetle', 'geceyi başlat', 'misafir var', 'misafir gitti']) koy(x); return duyL = [...m]; };
+const DUYYRD = ['ses', 'ninni', 'kamera', 'kayıtlar', 'hatırlatma', 'sesi kısmak istiyorum', 'sesi arttırmak istiyorum', 'sesi kapatmak istiyorum', 'sesi açmak istiyorum', 'kısmak', 'arttırmak', 'kapatmak', 'açmak', 'durdurmak', 'mama', 'uyku', 'çevirmek', 'vazgeç'];
+// İngilizce tanıyıcının yazdığı Türkçe komut: "Yankı, fotoğraf çek" ya da ''. Gerçek bir İngilizce sözse dokunmaz
+function duyTr(m) {
+  const s = ynkDuz(m), y = ynkAdYer(s), yrd = !!aklBek && /^yrd/.test(aklBek.k) && Date.now() < aklBek.b, l = y ? s.slice(y[0] + y[1]) : ynbArdMi() ? s : []; if (!l.length || l.length > 7) return '';
+  const c = ynbCoz('yanki ' + l.join(' ')); if ((c.l.length && c.l.every((x) => x.p === 1)) || tutSoz('Yankı ' + l.join(' '))) return ''; const k = aklAnla('Yankı ' + l.join(' '), { ad: true, d: 'en' }); if (k && !k.sohbet) return '';
+  const o = l.map((w) => duyOku(w, true)).join(''); let en = 0, x = ''; for (const [q, a] of [...(yrd ? DUYYRD.map((a) => [ynkDuz(a).map((w) => duyOku(w)).join(''), a]) : []), ...duyListe()]) { if (Math.abs(q.length - o.length) > 3) continue; const p = duyBenzer(o, q); if (p > en) { en = p; x = a; } }
+  return en >= (o.length < 6 ? .84 : .8) && o.length > 2 ? `${y ? 'Yankı, ' : ''}${x}` : '';
+}
+// Türkçe tanıyıcı da çalışıyorsa onun yazısı beklenir: aynı söz iki kez yapılmasın
+let duyTrT = 0;
+function duyGeldi(v, yap) {
+  duyDil = v.d === 'en' ? 'en' : 'tr'; if (duyDil === 'tr') { duyTrT = Date.now(); return yap(v.m); } const q = v.kul ? '' : duyTr(v.m); if (!q) return yap(v.m);
+  const t = Date.now(); zamanla(() => { if (duyTrT > t - 2500) return; duyDil = 'tr'; ynkLogla(T('Türkçe söz sandı'), `“${v.m}” → “${takma(q)}”`); if (!ynbKomut(q, false, false, 'tr') && !ynkSesliHal(q)) ynkKomut(q); }, t - duyTrT < 12e4 ? 1300 : 0);
+}
+
 /* ===== YANKI'YA "SUS", "DEVAM", "PASİF" =====
    "Yankı kapat" ya da "Yankı sus": Öğreniyor hâline geçer ve "Yankı devam" denene kadar (ya da elle Aktif'e dokunulana kadar) orada kalır.
    "Yankı pasif": tamamen kapanır, yalnızca adını bekler; adını duyunca uyanır.
@@ -16070,7 +16113,7 @@ const TUTSUS = /^(kapat|kapa|kapatsana|kapatir misin|kendini kapat|sus|sussana|s
   TUTPASIF = /^(pasif|pasifles|pasif les|pasif ol|pasif moda gec|pasiflesir misin|deaktif|deaktif ol|kapan|tamamen kapan|uyu|passive|go passive|be passive|passive mode|deactivate|go to sleep|sleep|gotu slip|go tu slip)$/;
 // 'sus' | 'devam' | 'pasif' | ''. Yalnız adı açıkça söylenince
 function tutSoz(m) {
-  if (ayar.yankiSesK === false || odaV.misafir) return ''; const s = ynkDuz(m), y = ynkAdYer(s); if (!y || y[2] || s.length > 9) return '';
+  if (ayar.yankiSesK === false || odaV.misafir) return ''; const s = ynkDuz(m), y = ynkAdYer(s); if (!y || (y[2] && YNBGERCEK.test(s[y[0]])) || s.length > 9) return '';
   const bak = (l) => { while (l.length > 1 && YNKNAZ.includes(l[0])) l = l.slice(1); while (l.length > 1 && YNKNAZ.includes(l.at(-1))) l = l.slice(0, -1); const x = l.join(' '); return TUTSUS.test(x) ? 'sus' : TUTDEVAM.test(x) ? 'devam' : TUTPASIF.test(x) ? 'pasif' : ''; }, l = s.slice(y[0] + y[1]);
   return bak(l.length ? l : s.slice(0, y[0]));
 }
@@ -16101,7 +16144,7 @@ function tutDuydu(m) {
 // "Pasif" denmişken adı duyuldu: uyanır; adıyla birlikte bir şey istendiyse uyanınca onu da yapar. Kendi "pasifleştirildi" sözüne uyanmaz
 const TUTKENDI = /\b(pasif\w*|passive\w*|deaktif\w*|deactivat\w*|kapandi|kapatildi|is off)\b/;
 function tutUyan(m, d) {
-  if (ayar.yankiTut !== 'pasif') return false; const s = ynkDuz(m), y = ynkAdYer(s), k = tutSoz(m); if (!y || y[2] || k === 'pasif' || TUTKENDI.test(s.join(' '))) return true;
+  if (ayar.yankiTut !== 'pasif') return false; const s = ynkDuz(m), y = ynkAdYer(s), k = tutSoz(m); if (!y || (y[2] && !(y[3] > .64 && s.length === y[1]) && !(y[3] && k)) || k === 'pasif' || TUTKENDI.test(s.join(' '))) return true;
   uyanKapat(); if (k === 'sus') { tutYap('sus'); return true; } const h_ = ynkHalKomutu(m), l = [...s.slice(0, y[0]), ...s.slice(y[0] + y[1])].filter((w) => !YNKNAZ.includes(w)); ynkLogla(T('Adını duydu, uyandı'), T(YNMHAL[h_ === 'ogren' ? 'ogren' : 'aktif'][0]), null, true); ynmHal(h_ === 'ogren' ? 'ogren' : 'aktif'); tutSon = ['devam', Date.now()];
   if (!h_ && k !== 'devam') (async () => { for (let i = 0; i < 60 && !(yankiSayfa && yankiSayfa.halNe() === 'aktif' && aktif && aktif.tur === 'sohbet'); i++) await ynbBek(250); if (!l.length) return ynbArdAc(); if (!ynbKomut(m, false, false, d)) ynkKomut(m); })().catch((e) => console.warn('uyanınca', e && e.message || e));
   return true;
