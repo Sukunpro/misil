@@ -2887,6 +2887,7 @@ const SOZLUK = {
   'Oyun sesleri artık çok daha yüksek ve telefon hoparlöründe net. Oyunun üstündeki hoparlör simgesine dokundukça yüksek, kısık ve kapalı olur.': 'Game sounds are now much louder and clear on the phone speaker. Tap the speaker icon at the top of the game for loud, quiet or off.',
   'Oyun sesi yüksek': 'Game sound: loud', 'Oyun sesi kısık': 'Game sound: quiet', 'Oyun sesi kapalı': 'Game sound off',
   'Bebekle oyunlarda ve Karın üstünde konuşan ses artık yüksek ve net. Ninnilerin kısık düzeyine bağlı değil; oyun sürerken alttaki ses çubuğuyla ayarlanır, ayrı hatırlanır. Yankı’nın doğal sesi inmişse oyunda o konuşur.': 'The voice in games with your baby and in tummy time is now loud and clear. It no longer follows the quiet lullaby level; set it with the bottom volume bar while a game is running, and it is remembered separately. If Yankı’s natural voice is downloaded, it does the talking.',
+  'Yankı’nın mırıldanmaları ve konuşması artık net ve yüksek, telefonda da kamerada da; ninnilerin kısık düzeyine bağlı değil. Bebek uyurken yine kısık konuşur.': 'Yankı’s babbling and talking are now loud and clear, from the phone and from the camera; they no longer follow the quiet lullaby level. It still speaks softly while your baby sleeps.',
   'Birlikte': 'Together',
   '{kim} seni ortak sohbete çağırıyor': '{kim} invites you to the shared chat',
   'Yankı da orada': 'Yankı is there too',
@@ -5632,7 +5633,7 @@ function pilDugme(sinif) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.59'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
+const SURUM_NO = '2.9.60'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
 const SURUM = 'ipad'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -9631,6 +9632,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.60', ['Yankı’nın mırıldanmaları ve konuşması artık net ve yüksek, telefonda da kamerada da; ninnilerin kısık düzeyine bağlı değil. Bebek uyurken yine kısık konuşur.']],
   ['2.9.59', ['Bebekle oyunlarda ve Karın üstünde konuşan ses artık yüksek ve net. Ninnilerin kısık düzeyine bağlı değil; oyun sürerken alttaki ses çubuğuyla ayarlanır, ayrı hatırlanır. Yankı’nın doğal sesi inmişse oyunda o konuşur.']],
   ['2.9.58', ['Oyun sesleri artık çok daha yüksek ve telefon hoparlöründe net. Oyunun üstündeki hoparlör simgesine dokundukça yüksek, kısık ve kapalı olur.']],
   ['2.9.57', ['Yankı’nın adını değiştirdiysen açılırken, kapanırken ve öğrenmeye geçerken de yeni adını söylüyor. Seçtiğin sesle söyler; doğal sesi inmemişse adını hiç söylemez.']],
@@ -14786,12 +14788,12 @@ function yankiKur() {
   async function basla(){
    if(G)return true;if(bebekAgliyor()){de('Şimdi sırası değil','Ağlama sesi geliyor, ona sen lazımsın');return false}if(cagriEngel())return false;sesiAc();if(!olcer){cik=ctx.createGain();cik.gain.value=.75;yum=ctx.createBiquadFilter();yum.type='highshelf';yum.frequency.value=3200;yum.gain.value=-7;yum.connect(cik);olcer=ctx.createAnalyser();olcer.fftSize=512;cik.connect(olcer)}
    if(kam){if(!mik)ogr=ogrMu();if(ogr){tapo.kim.delete('cal');kamZorla=false;kamIs=null}}if(kam&&!ogr){kamZorla=true;tapo.kim.add('cal')}else if(!kam&&!mik)ogr=false;kisSes();let y;
-   G=y=gorev({tur:'sohbet',id:'sohbet',baslik:''},async(g)=>{let n=0,t=Date.now();isikKal=5*60e3;for(;;){await g.bekle(300);const s=Date.now();if(!perde()&&!ogr)isikKal-=s-t;if(kam&&mik&&mobil&&tapo.hal==='canli')mobEkle(s-t);t=s;if(!mik&&!mesgul&&!halG&&!kBag&&s-son>20e3)return;if(bebekAgliyor()&&!ogr)return durdur();if(kam&&mik&&mobil&&mobKal()<=0){mobBit=true;ynkNedenKoy('kota');const m=T('Bugünkü mobil veri sınırı doldu');if(!ekrandaMi())bildirimYolla({no:5,kanal:'uyari',sessiz:true,baslik:m,metin:T('Yankı Wi-Fi\'de yine dinler'),git:'sohbet'});return de('Bugünkü mobil veri sınırı doldu','Yankı Wi-Fi\'de yine dinler')}if(!mesgul&&++n%2===0)saklan();if(isikKal<=0&&!mesgul&&mik){isikKal=5*60e3;if(!perde())karart(true,false)}if(bitis&&s>=bitis&&mik&&!mesgul){sureBitti=true;ynkNedenKoy('sure');return de('Süresi doldu','Yankı dinleniyor')}if((perde()||ogr)&&pil_&&!pil_.charging&&pil_.level<.15&&!mesgul){pilAz=true;ynkNedenKoy('pil');karaDe(T('Yankı dinleniyor'),T('Pil azaldı, şarja takınca yine açarsın'));return de('Yankı dinleniyor','Pil azaldı, şarja takınca yine açarsın')}}});
+   G=y=gorev({tur:'sohbet',id:'sohbet',baslik:''},async(g)=>{let n=0,t=Date.now(),kT=t;isikKal=5*60e3;for(;;){await g.bekle(300);const s=Date.now();if(s-kT>3e3){kT=s;kisSes()}if(!perde()&&!ogr)isikKal-=s-t;if(kam&&mik&&mobil&&tapo.hal==='canli')mobEkle(s-t);t=s;if(!mik&&!mesgul&&!halG&&!kBag&&s-son>20e3)return;if(bebekAgliyor()&&!ogr)return durdur();if(kam&&mik&&mobil&&mobKal()<=0){mobBit=true;ynkNedenKoy('kota');const m=T('Bugünkü mobil veri sınırı doldu');if(!ekrandaMi())bildirimYolla({no:5,kanal:'uyari',sessiz:true,baslik:m,metin:T('Yankı Wi-Fi\'de yine dinler'),git:'sohbet'});return de('Bugünkü mobil veri sınırı doldu','Yankı Wi-Fi\'de yine dinler')}if(!mesgul&&++n%2===0)saklan();if(isikKal<=0&&!mesgul&&mik){isikKal=5*60e3;if(!perde())karart(true,false)}if(bitis&&s>=bitis&&mik&&!mesgul){sureBitti=true;ynkNedenKoy('sure');return de('Süresi doldu','Yankı dinleniyor')}if((perde()||ogr)&&pil_&&!pil_.charging&&pil_.level<.15&&!mesgul){pilAz=true;ynkNedenKoy('pil');karaDe(T('Yankı dinleniyor'),T('Pil azaldı, şarja takınca yine açarsın'));return de('Yankı dinleniyor','Pil azaldı, şarja takınca yine açarsın')}}});
    if(kam&&!ogr){kamIs=y;y.kam=true;sesYolu();y.yan(async()=>{await y.bekle(200);sesYolu()})}
    bagla(y);son=Date.now();sayi=ogrN=duyN=0;pilAz=mobBit=sureBitti=false;if(ogr||arkaplan)pilAl();oturum.length=0;y.temizle(()=>{const uz_=ogr&&!!mik,vardi=!!mik,bitti_=mik&&!halG&&(pilAz||sureBitti);mikKapat();if(bitti_){anonsta=true;zamanla(()=>{if(!kapali&&!mik)anons('kapali');else anonsta=false},700)}if(pilAz||mobBit||sureBitti)istekYaz('');if(vardi&&!halG&&!kapali&&!pilAz&&!mobBit&&!sureBitti)donus(bebekAgliyor()?60e3:4e3);if(uz_){if(ogrN)gunlukYaz(kam?'Yankı uzaktan dinledi, {n} ses öğrendi':'Yankı sessizce dinledi, {n} ses öğrendi',{n:ogrN});return}if(bebekAgliyor()||Date.now()-agS<1500)de('Yankı sustu','Ağlama sesi duydu, yerini sana bıraktı');if(sayi)gunlukYaz('Yankı\'yla oyun bitti, {n} kez karşılık verdi',{n:sayi})});return true}
-  const bagla=(y)=>{olcer.connect(y.cikis);y.temizle(()=>{if(G===y)G=null;try{olcer.disconnect(y.cikis)}catch{}mes(0);sahneNo++;if(esya)esyaKoy('');gokKoy();H('bekle');Y.in.h=0;Y.boy.h=1;$('.y-hale').classList.remove('y-nur')})};
+  const bagla=(y)=>{olcer.connect(y.cikis);olcer.connect(ynkEl());y.temizle(()=>{if(G===y)G=null;try{olcer.disconnect(y.cikis)}catch{}if(!G)try{olcer.disconnect(ynkEl())}catch{}mes(0);sahneNo++;if(esya)esyaKoy('');gokKoy();H('bekle');Y.in.h=0;Y.boy.h=1;$('.y-hale').classList.remove('y-nur')})};
   // Bir iş biterken yeni iş başlamaz; oturum kesilirse sessizce bırakır
-  let agizN=0;const kisSes=()=>{if(cik)cik.gain.setTargetAtTime(ogr&&mik||agizN?0:.75,ctx.currentTime,.02)},agizAl=()=>{agizN++;kisSes();if(mesgul&&konusuyor)konusmaSus();return()=>{agizN--;kisSes()}}; // Yankı söz söylerken oyun sesleri susar; // öğrenirken Yankı'nın ağzı bağlıdır
+  let agizN=0;const kisSes=()=>{if(cik)cik.gain.setTargetAtTime(ogr&&mik||agizN?0:zm==='gece'||uykuda()?.2:.75,ctx.currentTime,.02)},agizAl=()=>{agizN++;kisSes();if(mesgul&&konusuyor)konusmaSus();return()=>{agizN--;kisSes()}}; // Yankı söz söylerken oyun sesleri susar; // öğrenirken Yankı'nın ağzı bağlıdır
   async function is(f,ozel,oto){if(mesgul)return;if(ozel!=='anons'&&sozVar_('yanki','foto','hal','okuma')){if(oto||!(await sozBekle(6e3,'yanki','foto','hal','okuma'))||mesgul)return}if(!ozel&&ogr&&mik)return de('Şimdi yalnızca dinliyor','Konuşması için Aktif\'e dokun');if(!(await basla())||mesgul)return;cee();mes(1);try{if(kam&&!ogr&&!anonsta)await ynkAgizAc();await f()}catch(e){if(!(e instanceof Iptal))console.error('yankı',e)}finally{bitti()}}
   const bitti=()=>{ynkAgizKapat();if(kapali)return;sahneNo++;if(esya)esyaKoy('');gokKoy();H('bekle');mes(0);son=Date.now();$('.y-hale').classList.remove('y-nur')};
   /* ---- Çizim: tek iskelet, üç hayvan; göz kapağı, kaş, yanak ve ağız ruh hâliyle değişir ---- */
@@ -14947,7 +14949,7 @@ function yankiKur() {
     if(x==='uykulu'&&G&&!mesgul&&zm!=='gece')zamanla(()=>{if(!kapali&&G&&!mesgul)is(()=>{zamanKoy('gece');return uyut()})},1500)};
    if(!r||az)return bit();yl.animate([{transform:'scale(.4)'},{transform:`translate(${dx*.5-50}px,${dy*.62}px) scale(1.5) rotate(120deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.7) rotate(300deg)`}],{duration:850,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=bit}
   const defGeldi=()=>{const r=soru&&ruhD.al(soru.id);if(!r||r.s!=='def')return;soruSil();hapKoy(r.k,1,RUH[r.k].kesin);yazi_(T('Cevabı defterden aldı'),T(RUH[r.k].kesin))};
-  const dilCal=async(x)=>{sesiAc();const y=normal(await ynkCoz(x),.6);son=Date.now()+y.duration*1000;if(G&&olcer)return cal(y);const k=ctx.createBufferSource();k.buffer=y;k.connect(ana);k.start()},dilAc=()=>{if(!dil)dil=ruhDil(el,{simdi,cal:(x)=>dilCal(x).catch(()=>bildir('Ses açılamadı.')),degis:()=>{if(ayar.ruhTahmin===false)soruSil()},kapandi:()=>{dil=null}})};
+  const dilCal=async(x)=>{sesiAc();const y=normal(await ynkCoz(x),.6);son=Date.now()+y.duration*1000;if(G&&olcer)return cal(y);const k=ctx.createBufferSource();k.buffer=y;k.connect(ynkEl());k.start()},dilAc=()=>{if(!dil)dil=ruhDil(el,{simdi,cal:(x)=>dilCal(x).catch(()=>bildir('Ses açılamadı.')),degis:()=>{if(ayar.ruhTahmin===false)soruSil()},kapandi:()=>{dil=null}})};
   // Uzaktan dinlerken: durmaz, nedenini sorar, telefona haber verir. On dakikada bir
   let agRson=null; // son ağlamanın sesi: "neden ağlıyor?" sorusuna
   function uzAgla(r){
@@ -15001,12 +15003,12 @@ function yankiKur() {
   async function sozSoyle(k,not='',v=1){
    const x=sozler().find((y)=>y.k===k);if(!x)return;const kut=!!(x.s&&x.s[2]);if(!soyler(x)){de(x.ad,'Bu sözü kameradan söylemesi için kendi sesinle öğret');return bek(1800)}
    H(kut?'dua':zm==='gece'?'uyku':'soyle');$('.y-hale').classList.toggle('y-nur',kut);const en=ayar.dil==='en'&&x.s&&x.s[3]&&!x.r&&!kam&&konusmaVar();$('.y-not b').textContent=en?x.s[3]:x.s?x.s[1]:x.ad;$('.y-not span').textContent=T(yas<4?'Yumurtanın içinden söyledi':not);if(kut)for(let i=0;i<7;i++)zamanla(()=>!kapali&&kabar('#ffe39a'),i*150);
-   ynkDedi(x.ad,x.s&&x.s[3]||x.ad,en?'en':'tr');if(en||(x.r&&!x.r.d)){await G.soyle(en?x.s[3]:x.ad,{hiz:.85,perde:1.12,guc:v,dil:en?'en':x.r.dl});return bek(250)}
+   ynkDedi(x.ad,x.s&&x.s[3]||x.ad,en?'en':'tr');if(en||(x.r&&!x.r.d)){await G.soyle(en?x.s[3]:x.ad,{hiz:.85,perde:1.12,duz:90*v,dil:en?'en':x.r.dl});return bek(250)}
    await bek(cal(x.r?await kaydi(x.r):await ynkHazir(k),{ses:yas<4?v*.7:v})*1000+350)}
   const EN_={acik2:'Are you hungry, little lamb? Yum! Yum! Yum!',afiyet:'Good for you!',bak:'Look, look! What is this?',buldum:'Are you bored? Look what I found!',cee:'Peekaboo! I found you!',dinlen:'Are you tired? Let us rest a little.',gaz:'Do you have a tummy bubble? Pat! Pat! Pat!',gecti:'There, there.',goz:'Your eyes are closing.',gul:'What a lovely laugh!',kapi:'It was only the door.',oh:'Oh, do you feel better?',oyna:'Let us play!',bezi:'Shall we check your nappy?',kucak:'Come here, little lamb.',gunaydin:'Good morning, little lamb!',uyku:'It is time to sleep.',ruya:'Sweet dreams, little lamb.',soguk:'It is very cold outside. Let us wrap up warm.',serin:'It is a bit chilly. Let us put on a cardigan.',sicak:'It is hot outside. Do not forget your hat!',ilik:'What lovely weather! Shall we go for a walk?',yagmur:'It is raining. Drip, drip, drop!',kar:'It is snowing! So soft and white.'};
   async function hazirSoyle(k,v=1){H(zm==='gece'?'uyku':'soyle');return deyis(k,v,350)}
   // Duruşu bozmadan söyler. Elhamdülillah her dilde aynı kayıttır
-  async function deyis(k,v=1,art=260){if(k!=='elham'&&ayar.dil==='en'&&!kam&&konusmaVar()){ynkDediK(k,'en');await G.soyle(EN_[k],{hiz:.88,perde:1.12,guc:v,dil:'en'});return bek(Math.min(art,400))}{const b_=await ynkHazir(k);ynbKonus((YNKMET[k]||[''])[0],'',b_.duration*1000);ynkDediK(k);await bek(cal(b_,{ses:v})*1000+art)}}
+  async function deyis(k,v=1,art=260){if(k!=='elham'&&ayar.dil==='en'&&!kam&&konusmaVar()){ynkDediK(k,'en');await G.soyle(EN_[k],{hiz:.88,perde:1.12,duz:90*v,dil:'en'});return bek(Math.min(art,400))}{const b_=await ynkHazir(k);ynbKonus((YNKMET[k]||[''])[0],'',b_.duration*1000);ynkDediK(k);await bek(cal(b_,{ses:v})*1000+art)}}
   /* ---- Saat ---- */
   const pisla=async(v=.5,sessiz)=>{if(!sessiz){H('uyku');de('Pışş, pışş, pışşş','Sesini kısar, gözleri süzülür')}pis(.05,.42,v);pis(.62,.42,v);pis(1.2,1.05,v*.85);await bek(2450)};
   const otoZm=()=>(ynkGeceMi()?'gece':new Date().getHours()<10?'sabah':'gunduz');
@@ -15021,7 +15023,7 @@ function yankiKur() {
   /* ---- Öğrenme: üç denemede yaklaşır ---- */
   async function dene(x){
    const r=x.r,n=Math.min(3,r.n+1),o=[0,.36,.68,1][n],hc=ynkHece(r.m),p=hc.slice(0,Math.max(1,Math.round(hc.length*o))).join('');H('dusun');egim=n%2?14:-14;de('Hmm…','Yeni sözünü deniyor');await bek(900);egim=0;H('soyle');$('.y-not b').textContent=n<3?p+'…':r.m+'!';$('.y-not span').textContent=T(['','İlk denemesi','Yaklaştı','Artık biliyor'][n]);
-   if(r.d){const b=await kaydi(r);await bek(cal(b,{hiz:[0,1.1,1.05,1][n],sure:b.duration*o})*1000+450)}else{await G.soyle(n<3?p:r.m,{hiz:.85,perde:[0,1.2,1.16,1.12][n],dil:r.dl});await bek(250)}
+   if(r.d){const b=await kaydi(r);await bek(cal(b,{hiz:[0,1.1,1.05,1][n],sure:b.duration*o})*1000+450)}else{await G.soyle(n<3?p:r.m,{hiz:.85,perde:[0,1.2,1.16,1.12][n],dil:r.dl,duz:90});await bek(250)}
    yankiSoz.yaz({...yankiSoz.al(r.id)||r,n,hal:n===3?2:1});if(n===3){can([523,659,784,1047]);kutla(14);bekSoz=r.id;await bek(500)}sekCiz()}
   const sozTik=(x)=>is(async()=>{if(x.r&&x.r.hal===1&&!x.s&&soyler(x))return dene(x);await sozSoyle(x.k,x.s&&x.s[2]?'Sakin sakin, tane tane':'Şimdi sıra onda');bekSoz=x.k});
   function ogret(){
@@ -15124,7 +15126,7 @@ const kopuk=['koptu','baglaniyor','kapali'].includes(tapo.hal)&&!tapo.akis;if(ko
    if(Date.now()<ynkSessizT){anonsta=false;return}const no=++anNo,uy=uykuda(),gec=()=>no!==anNo||kapali,bk=(ms)=>new Promise((f)=>zamanla(f,ms));let g=null,yer=kam&&kamSesVar();if(yer&&!hopIzin()){anonsta=false;return yazAnons(k)}
    if(ayar.yankiAnons===false||uy&&ayar.yankiUykuAnons==='yazi'||cagrida||bebekAgliyor()||hoparlor.kaynak.has('mik')||benimMik.mod===1||benimMik.mod===2||sozVar_('okuma')||odadaBasili()){anonsta=false;return yazAnons(k)}
    sozSustur('yanki','foto','hal');const agiz=agizAl(),sr_=sozAl('hal',14e3,()=>{if(g)g.gain.value=0});try{anonsta=true;sesiAc();const en_=ayar.dil==='en',[b,fk]=await ynkHalSes(ANS[k][1],en_,uy&&fisVar());if(gec())return;g=ctx.createGain();g.gain.value=uy&&fisVar()?fk?.2:.25:.7;
-    if(yer){if(k==='kapali')de(ANS[k][0],'Kameraya bağlanıyor');if(await Promise.race([hoparlorVer('yanons',g).then(()=>0),bk(9000).then(()=>1)]))throw new KopruHata('sure');await bk(tapo.yol==='bulut'||uzakta()?900:350)}else g.connect(ana);if(gec())return;
+    if(yer){if(k==='kapali')de(ANS[k][0],'Kameraya bağlanıyor');if(await Promise.race([hoparlorVer('yanons',g).then(()=>0),bk(9000).then(()=>1)]))throw new KopruHata('sure');await bk(tapo.yol==='bulut'||uzakta()?900:350)}else{if(uy&&fisVar())g.gain.value*=.5;g.connect(ynkEl())}if(gec())return;
     de(ANS[k][0],yer?uy&&fisVar()?'Kameradan fısıldıyor':'Kameradan söylüyor':uy&&fisVar()?'Fısıldıyor':'');if(k!=='kapali')H(uy?'uyku':'soyle');karaDe(T(ANS[k][0]));ynbKonus(...ikiDil(T(ANS[k][0])),b.duration*1000+350);cal(b,{hedef:g});await bk(b.duration*1000+350);if(yer&&k!=='kapali'&&!gec())await bk(uzakMi()?2500:300)}
    catch(e){if(!gec()){console.warn('anons',e&&e.kod||e);yazAnons(k)}}
    finally{agiz();sr_.birak();if(g){if(yer&&hoparlor.kaynak.get('yanons')===g)hoparlorAl('yanons');try{g.disconnect()}catch{}}if(no===anNo){anonsta=false;if(k==='kapali'&&!kapali&&!G)de(sureBitti?'Süresi doldu':'Yankı kapalı','Aktif\'e dokununca uyanır')}}}
@@ -15188,7 +15190,7 @@ const kopuk=['koptu','baglaniyor','kapali'].includes(tapo.hal)&&!tapo.akis;if(ko
   // Fotoğraf komutu: aktifken geri sayar; uyuyorsa ya da yalnız öğreniyorsa ses çıkarmaz
   async function fotoDe(dl){
    if(ayar.yankiFotoSes===false||halNe()!=='aktif'||uykuda()||cagrida||bebekAgliyor()||hoparlor.kaynak.has('mik')||anonsta||sozVar_('okuma')||odadaBasili())return;const uz=kam&&kamSesVar()&&!hopIzin(),yer=kam&&kamSesVar()&&!uz;if(uz&&!ynkDuyanVar())return void de('Gülümseyin!','Fotoğraf çekiyor');sozSustur('yanki');const bk=(ms)=>new Promise((f)=>zamanla(f,ms));let g=null,kes=false;const agiz=agizAl(),sr_=sozAl('foto',9e3,()=>{kes=true;if(g)g.gain.value=0});
-   try{sesiAc();const soz=dl==='en'?fotoN++%3===1?'f_smile':'f_cheese':'f_gulum',b=await ynkHazir(soz);g=ctx.createGain();g.gain.value=.7;if(uz)ynkMonAc('yanons',g,true);else if(yer){if(await Promise.race([hoparlorVer('yanons',g).then(()=>0),bk(6000).then(()=>1)]))return;await bk(tapo.yol==='bulut'||uzakta()?900:350)}else g.connect(ana);if(kapali||kes)return;son=Date.now()+b.duration*1000;de('Gülümseyin!','Fotoğraf çekiyor');ynkDediK(soz);const c=ctx.createBufferSource();c.buffer=b;c.connect(g);c.start();await bk(b.duration*1000+(uzakMi()?700:150))}
+   try{sesiAc();const soz=dl==='en'?fotoN++%3===1?'f_smile':'f_cheese':'f_gulum',b=await ynkHazir(soz);g=ctx.createGain();g.gain.value=.7;if(uz)ynkMonAc('yanons',g,true);else if(yer){if(await Promise.race([hoparlorVer('yanons',g).then(()=>0),bk(6000).then(()=>1)]))return;await bk(tapo.yol==='bulut'||uzakta()?900:350)}else g.connect(ynkEl());if(kapali||kes)return;son=Date.now()+b.duration*1000;de('Gülümseyin!','Fotoğraf çekiyor');ynkDediK(soz);const c=ctx.createBufferSource();c.buffer=b;c.connect(g);c.start();await bk(b.duration*1000+(uzakMi()?700:150))}
    catch(e){console.warn('foto ses',e&&e.kod||e)}finally{agiz();sr_.birak();if(g){if(uz)ynkMonKapa('yanons',g);if(yer&&hoparlor.kaynak.get('yanons')===g)hoparlorAl('yanons');try{g.disconnect()}catch{}}}}
   // Çekilince fotoğraftakileri adıyla söyler. Konuşamayacaksa false: söz yalnız balonda yazar
   let fotoN=0;async function cekildiDe(k,tr,en,dl){
@@ -15204,7 +15206,7 @@ const kopuk=['koptu','baglaniyor','kapali'].includes(tapo.hal)&&!tapo.akis;if(ko
   let soyDur=null;async function parcaDe(kur,duz,tr,en,dl,o={}){
    const olur=()=>halNe()==='aktif'&&!cagrida&&!hoparlor.kaynak.has('mik')&&!kapali&&!odadaBasili();if(!olur()||!(await sozBekle(8e3,'okuma','foto','hal'))||!(await hatSussun(4e3))||!olur()||anonsta)return false;const uz=kam&&kamSesVar()&&!(o.oda||hopIzin()),yer=kam&&kamSesVar()&&!uz;if(uz&&!ynkDuyanVar())return false;const bk=(ms)=>new Promise((f)=>zamanla(f,ms));let g=null,kes=false,bit_=null;if(soyDur)soyDur();const C=[],dur=soyDur=()=>{kes=true;for(const c of C)try{c.stop()}catch{}if(bit_)bit_()},agiz=agizAl(),sr_=sozAl('yanki',12e3,dur);
    try{sesiAc();const K=await kur(),akar=!Array.isArray(K),ilk=akar?K.next():null;if(ilk)ilk.catch(()=>{});
-    g=ctx.createGain();g.gain.value=duz;if(uz)ynkMonAc('yanons',g,true);else if(yer){if(await Promise.race([hoparlorVer('yanons',g).then(()=>0),bk(6000).then(()=>1)]))return false;await bk(hopUzak()?900:350)}else g.connect(ana);if(kapali||kes)return false;const ek=uzakMi()?700:150;let t=0,n=0;
+    g=ctx.createGain();g.gain.value=duz;if(uz)ynkMonAc('yanons',g,true);else if(yer){if(await Promise.race([hoparlorVer('yanons',g).then(()=>0),bk(6000).then(()=>1)]))return false;await bk(hopUzak()?900:350)}else{if(duz<.3)g.gain.value=duz*.5;g.connect(ynkEl())}if(kapali||kes)return false;const ek=uzakMi()?700:150;let t=0,n=0;
     let sira=-1;const koy=(b,ara,k)=>{t=Math.max(t,ctx.currentTime+.05);const c=ctx.createBufferSource();c.buffer=b;c.connect(g);c.start(t);C.push(c);if(o.her&&k!==sira){sira=k;zamanla(()=>{if(!kes)o.her(k)},(t-ctx.currentTime)*1000)}t+=b.duration+ara;const sr=(t-ctx.currentTime)*1000;son=Date.now()+sr;sr_.uzat(sr+ek+4e3);ynbKonus(tr,en,sr+ek,o.uzun);if(!n++){H('soyle');if(o.basla)o.basla();if(!o.her)ynkDedi(tr,en,dl)}};
     if(akar)for(let r=await ilk;!r.done&&!kes&&!kapali;r=await K.next())koy(...r.value);else for(let i=0;i<K.length;i+=2)koy(K[i],K[i+1]);
     if(!n)return false;if(!kes)await Promise.race([bk((t-ctx.currentTime)*1000+ek),new Promise((f)=>{bit_=f})]);if(!mesgul)H('bekle');return true}
@@ -16037,6 +16039,13 @@ async function oybOku(g, s) {
     if (x.s) { efekt(x.s, oybCikis(g), .42); await g.bekle(1100); continue; }
     g.satir = i; satirCiz(); await oybSoyle(g, x, { hiz: .8, perde: 1.3 }, s.slice(i + 1).find((y) => typeof y === 'string')); await g.bekle(300);
   }
+}
+/* ---------- Yankı'nın mırıldanması ve konuşması ----------
+   Eskiden ninninin düzeyinden (ayar.ses) geçiyordu, fısıltı gibi kalıyordu. Şimdi kendi yolundan, sınırlayıcıyla çıkar; yüksekliği telefonun ses tuşlarıyla ayarlanır.
+   cikisDugum'e bağlıdır: ses kameradan verilirken oraya gider, telefonda susar */
+let ynkElD = null;
+function ynkEl() {
+  sesiAc(); if (!ynkElD) { const s = ctx.createDynamicsCompressor(), t = ctx.createGain(); s.threshold.value = -14; s.knee.value = 8; s.ratio.value = 12; s.attack.value = .003; s.release.value = .15; t.gain.value = .8; ynkElD = ctx.createGain(); ynkElD.gain.value = 1.8; ynkElD.connect(s).connect(t).connect(cikisDugum); } return ynkElD;
 }
 
 /* ===== YANKI'NIN AKLI =====
