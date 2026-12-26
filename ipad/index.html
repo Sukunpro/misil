@@ -2886,6 +2886,7 @@ const SOZLUK = {
   'Yankı’nın adını değiştirdiysen açılırken, kapanırken ve öğrenmeye geçerken de yeni adını söylüyor. Seçtiğin sesle söyler; doğal sesi inmemişse adını hiç söylemez.': 'If you renamed Yankı, it now says its new name when it turns on, turns off or starts learning. It uses the voice you picked; if its natural voice is not downloaded, it leaves the name out.',
   'Oyun sesleri artık çok daha yüksek ve telefon hoparlöründe net. Oyunun üstündeki hoparlör simgesine dokundukça yüksek, kısık ve kapalı olur.': 'Game sounds are now much louder and clear on the phone speaker. Tap the speaker icon at the top of the game for loud, quiet or off.',
   'Oyun sesi yüksek': 'Game sound: loud', 'Oyun sesi kısık': 'Game sound: quiet', 'Oyun sesi kapalı': 'Game sound off',
+  'Bebekle oyunlarda ve Karın üstünde konuşan ses artık yüksek ve net. Ninnilerin kısık düzeyine bağlı değil; oyun sürerken alttaki ses çubuğuyla ayarlanır, ayrı hatırlanır. Yankı’nın doğal sesi inmişse oyunda o konuşur.': 'The voice in games with your baby and in tummy time is now loud and clear. It no longer follows the quiet lullaby level; set it with the bottom volume bar while a game is running, and it is remembered separately. If Yankı’s natural voice is downloaded, it does the talking.',
   'Birlikte': 'Together',
   '{kim} seni ortak sohbete çağırıyor': '{kim} invites you to the shared chat',
   'Yankı da orada': 'Yankı is there too',
@@ -5631,7 +5632,7 @@ function pilDugme(sinif) {
 
 /* ===== TELEFON KÖPRÜSÜ =====
    Aynı sayfa üç yerde çalışır: tarayıcı, iPad sürümü ve Android uygulaması. Android uygulaması MisilAndroid nesnesini sunar. */
-const SURUM_NO = '2.9.58'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
+const SURUM_NO = '2.9.59'; // site her yenilendiğinde artar, yoksa telefon yeniliği fark etmez (guncelle.js); APK çıkınca build.gradle ile aynı sayıya gelir
 const SURUM = 'ipad'; // derleme sırasında 'ipad' olur
 const YERLI = window.MisilAndroid || null;
 const KOPRU = !!(YERLI && YERLI.kopru);
@@ -5849,6 +5850,7 @@ function sesiAc() {
 let eldeDugum = null;
 function eldeCikis() { sesiAc(); if (!eldeDugum) { eldeDugum = ctx.createGain(); eldeDugum.gain.value = .9; eldeDugum.connect(ctx.destination); } return eldeDugum; }
 function sesAyarla(v) {
+  if (oybAcik()) return oybAyarla(v);
   ayar.ses = Math.max(0, Math.min(100, Math.round(v))); ayarKaydet();
   if (ctx) ana.gain.setTargetAtTime(sesKazanci(), ctx.currentTime, .05);
 }
@@ -5942,13 +5944,13 @@ const dilSesleri = (d = ayar.dil) => { const l = tumSesler.filter((v) => v.lang.
 const sesAyari = (d = ayar.dil) => (d === 'en' ? 'konusmaSesiEn' : 'konusmaSesi');
 if (YERLI) sesleriTara(); else if (window.speechSynthesis) { sesleriTara(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', sesleriTara); }
 const adla = (m, d = ayar.dil) => { const a = ayar.ad || T('bebeğim'); const r = m.replace(/\{ad\}/g, () => a); return r.charAt(0).toLocaleUpperCase(d) + r.slice(1); };
-function soyle(metin, { hiz = .82, perde = 1.2, guc = 1, dil = ayar.dil } = {}) {
+function soyle(metin, { hiz = .82, perde = 1.2, guc = 1, dil = ayar.dil, duz } = {}) {
   return new Promise((bitti) => {
     metin = adla(metin, dil);
     if (!konusmaVar() || !metin) return zamanla(bitti, 600);
     const u = YERLI ? {} : new SpeechSynthesisUtterance(metin);
     const sesler = dilSesleri(dil), v = sesler.find((x) => x.voiceURI === ayar[sesAyari(dil)]) || sesler[0]; u.lang = v ? v.lang.replace('_', '-') : dil === 'en' ? 'en-US' : 'tr-TR'; if (v) u.voice = v;
-    u.rate = hiz; u.pitch = perde; u.volume = Math.min(1, Math.pow(ayar.ses / 100, .8) * guc);
+    u.rate = hiz; u.pitch = perde; u.volume = duz === undefined ? Math.min(1, Math.pow(ayar.ses / 100, .8) * guc) : Math.min(1, Math.pow(duz / 90, .8));
     let tamam = false; const son = () => { if (tamam) return; tamam = true; zamanSil(z); konusuyor = Math.max(0, konusuyor - 1); sonKonusma = Date.now(); bitti(); };
     const z = zamanla(son, 3000 + metin.length * 160 / hiz); // bazı cihazlarda onend gelmez
     u.onend = son; u.onerror = (e) => { if (!/interrupted|canceled/.test(e.error) && !soyle.uyardi) { soyle.uyardi = true; bildir('Telefon konuşamadı. Ayarlar bölümünde konuşma sesini kontrol et.'); } zamanla(son, 1500); }; soyle.son = u; konusuyor++;
@@ -6043,7 +6045,7 @@ function cal(tur, id) {
     const h = tumHikayeler().find((x) => x.id === id); if (!h) return;
     return gorev({ tur, id, baslik: h.ad }, async (g) => { g.metin = h.s; await g.bekle(500); await satirlariOku(g, h.s, { hiz: .78, perde: 1.15 }, 1000); });
   }
-  if (tur === 'oyun') { const o = OYUNLAR.find((x) => x.id === id); if (!o) return; return gorev({ tur, id, baslik: o.ad }, async (g) => { g.metin = o.s; await satirlariOku(g, o.s, { hiz: .8, perde: 1.3 }, 300); }); }
+  if (tur === 'oyun') { const o = OYUNLAR.find((x) => x.id === id); if (!o) return; return gorev({ tur, id, baslik: o.ad, oyb: 1 }, async (g) => { g.metin = o.s; await oybOku(g, o.s); }); }
   if (tur === 'klip') {
     const k = klipler.find((x) => x.id === id); if (!k) return;
     const g = gorev({ tur, id, baslik: k.ad }, async (g) => { for (;;) { await klipCal(g, k, g.cikis); await g.bekle(1500); } }); g.sureKoy(Math.min(10, dongulu() || 10)); return g;
@@ -6454,7 +6456,7 @@ function durumYolla(hemen) {
   if (!evde() || !izleyenSayisi) return; const az = hemen === true || ++durumNo % 4 === 0, yay = (v) => esler.forEach((e) => { if (!(e.araci || e.bek) || az) esYolla(e, 'durum', v); });
   if (!hat) return yay({ seviye: 0, hal: 'sakin', klipler: [], tapo: {}, sade: 1, surum: 4 });
   yay({ seviye: +algi.seviye.toFixed(2), hal: algi.hal === 'mizmiz' ? 'ses' : algi.hal, mz: algi.hal === 'mizmiz' ? 1 : 0, kns: Date.now() - algi.konusT < 20e3 ? 1 : 0, uyari: algi.agliyor && algi.uyarildi, hareket: +hareket.toFixed(2), dil: ayar.dil, calan: aktif ? (([baslik, alt]) => ({ tur: aktif.tur, id: aktif.id, adim: aktif.adim, baslik: ['klip', 'soz', 'hikaye', 'dosya'].includes(aktif.tur) ? aktif.baslik : baslik, alt }))(calanAdi(aktif)) : null,
-    pil: pil ? Math.round(pil.level * 100) : null, sarj: pil ? pil.charging : null, ses: ayar.ses, oto: ayar.oto, lamba: karanlikAcik && lamba, gizli: document.visibilityState !== 'visible', mikDurdu, isi: isiD.s ? +isiGor(isiD.s).toFixed(1) : null, tapo: akis && akis.tapo ? { canli: tapo.hal === 'canli' || sesTazelik(), yen: sesTazelik() ? 1 : 0, hata: tapo.hal === 'koptu' && tapo.hata ? tapo.hata.kod : '', yon: tapo.ptz, yerler: (tapo.yerler || []).slice(0, 8), bulut: !!(tapoBilgi() || {}).bulut || uzakta(), gizli: !!tapo.durum.gizli, alarm: !!tapo.durum.alarm, gece: tapo.durum.gece || '', kalite: tapo.kalite, uzak: uzakta(), sesA: tapo.sesA && { mik: tapo.sesA.mik, hop: tapo.sesA.hop } } : null, surum: 4, ks: kamSesOzet(), onde: ekrandaMi(), klipler: klipler.map((k) => ({ id: k.id, ad: k.ad })) });
+    pil: pil ? Math.round(pil.level * 100) : null, sarj: pil ? pil.charging : null, ses: sesDuz(), oto: ayar.oto, lamba: karanlikAcik && lamba, gizli: document.visibilityState !== 'visible', mikDurdu, isi: isiD.s ? +isiGor(isiD.s).toFixed(1) : null, tapo: akis && akis.tapo ? { canli: tapo.hal === 'canli' || sesTazelik(), yen: sesTazelik() ? 1 : 0, hata: tapo.hal === 'koptu' && tapo.hata ? tapo.hata.kod : '', yon: tapo.ptz, yerler: (tapo.yerler || []).slice(0, 8), bulut: !!(tapoBilgi() || {}).bulut || uzakta(), gizli: !!tapo.durum.gizli, alarm: !!tapo.durum.alarm, gece: tapo.durum.gece || '', kalite: tapo.kalite, uzak: uzakta(), sesA: tapo.sesA && { mik: tapo.sesA.mik, hop: tapo.sesA.hop } } : null, surum: 4, ks: kamSesOzet(), onde: ekrandaMi(), klipler: klipler.map((k) => ({ id: k.id, ad: k.ad })) });
 }
 async function kameraCevir() {
   if (akis && akis.tapo) return;
@@ -7064,7 +7066,7 @@ setInterval(() => { // 1 yaş altında ekran önerilmediği için telefon kendil
 /* ---------- Çalan çubuğu ---------- */
 function degisti() {
   const c = $('#calan'); c.hidden = !aktif || aktif.tur === 'sohbet' || gorunum === 'karin' || gorunum === 'sohbet' || gorunum === 'izle' || (gorunum === 'metin' && sahneId === aktif.id); document.body.classList.toggle('calar', !c.hidden); servisAyarla();
-  if (aktif) { const [ad, alt] = calanAdi(aktif); $('#calan b').textContent = ad; $('#calan small').textContent = [alt, aktif.bitis && T('{n} dk sonra kapanır', { n: Math.max(1, Math.ceil((aktif.bitis - Date.now()) / 60e3)) })].filter(Boolean).join(', '); $('#calan input').value = ayar.ses; }
+  if (aktif) { const [ad, alt] = calanAdi(aktif); $('#calan b').textContent = ad; $('#calan small').textContent = [alt, aktif.bitis && T('{n} dk sonra kapanır', { n: Math.max(1, Math.ceil((aktif.bitis - Date.now()) / 60e3)) })].filter(Boolean).join(', '); $('#calan input').value = sesDuz(); }
   if (gorunum && sayfalar[gorunum] && sayfalar[gorunum].yenile) sayfalar[gorunum].yenile();
   satirCiz(); durumYolla(); if (KOPRU) sesYolu();
 }
@@ -7181,6 +7183,7 @@ sayfalar.oyun = () => {
 sayfalar.oyna = (id) => {
   const o = OYUNLAR.find((x) => x.id === id); if (!o) { setTimeout(geri); return h('div'); }
   const b = h('button', { class: 'dugme tam', onclick: () => (aktif && aktif.id === id ? durdur() : cal('oyun', id)) }); sayfalar.oyna.yenile = () => { const a = aktif && aktif.id === id; b.textContent = T(a ? 'Bitir' : 'Oyunu başlat'); b.classList.toggle('dur', !!a); }; sayfalar.oyna.yenile();
+  oybHaz(o.s.find((x) => typeof x === 'string')); // ilk söz, sen okurken hazırlanır
   const u = ust(o.ad); u.firstChild.replaceWith(h('button', { class: 'ikon', 'aria-label': 'Geri', svg: IKON.geri, onclick: () => git('oyun') }));
   return h('div', { class: 'yigin' }, u, h('p', { class: 'not' }, h('b', {}, 'Sen ne yapacaksın? '), o.yap), b, h('div', { class: 'satirmetin', 'data-id': id }, o.s.map((m, i) => typeof m === 'string' && h('p', { 'data-i': i }, ham(adla(m))))), h('p', { class: 'soluk kucuk' }, 'Başını çevirir, gözünü kaçırır ya da huysuzlanırsa yorulmuştur. Ara ver.'));
 };
@@ -7205,9 +7208,9 @@ sayfalar.karin = () => {
     const sayi = h('strong', { role: 'timer' }), ip = h('p', { class: 'not' }), uy = h('div'), ara = h('button', { class: 'dugme ikinci', onclick: () => { dur = !dur; ara.textContent = T(dur ? 'Devam et' : 'Ara ver'); if (!dur) uy.replaceChildren(); if (dur) durdur(); else ses(); } }, 'Ara ver');
     const halka = h('div', { class: 'kasnak', svg: `<svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="${R}" fill="#fff" stroke="var(--cizgi)" stroke-width="18"/><circle id="dilim" cx="140" cy="140" r="${R}" fill="none" stroke="var(--vurgu)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 140 140)"/>${KAPLUMBAGA}</svg>` }, sayi), soz = h('p', { class: 'sesli-soz', 'aria-live': 'off' });
     const yazS = () => { sayi.textContent = `${kalan / 60 | 0}:${String(kalan % 60).padStart(2, '0')}`; const d = halka.querySelector('#dilim'); d.setAttribute('stroke-dashoffset', C * kalan / toplam); };
-    const ses = () => gorev({ tur: 'karin', baslik: '' }, async (g) => { let yon = 1; for (;;) { const m = KARIN_SOZ[n++ % KARIN_SOZ.length]; soz.textContent = adla(m); await g.soyle(m, { hiz: .85, perde: 1.35 }); await g.bekle(3500); efekt(n % 2 ? 'zil' : 'kus', g.cikis, .3, yon * .9); yon = -yon; await g.bekle(8000); } });
+    const ses = () => gorev({ tur: 'karin', baslik: '', oyb: 1 }, async (g) => { let yon = 1; for (;;) { const m = KARIN_SOZ[n++ % KARIN_SOZ.length]; soz.textContent = adla(m); await oybSoyle(g, m, { hiz: .85, perde: 1.35 }, KARIN_SOZ[n % KARIN_SOZ.length]); await g.bekle(3500); efekt(n % 2 ? 'zil' : 'kus', oybCikis(g), .42, yon * .9); yon = -yon; await g.bekle(8000); } });
     const kaydet = () => { const yap = toplam - kalan; if (yap > 5) { yaz('misil.karin', { gun: gunAnahtar(), sn: karinToplam() + yap }); yap < 60 ? gunlukYaz('Karın üstü: {n} sn', { n: yap }) : gunlukYaz('Karın üstü: {n} dk', { n: Math.round(yap / 60) }); } };
-    const bitir = (m) => { clearInterval(z); karinDurumu = null; ayril = null; durdur(); kaydet(); mikBirak(); if (m) soyle(T('Aferin {ad}! Çok güzel çalıştın.'), { hiz: .85, perde: 1.35 }); kap.replaceChildren(h('h2', {}, m ? 'Bitti, eline sağlık' : 'Kaydedildi'), h('p', {}, 'Şimdi bebeğini sırtüstü çevir ve biraz kucağına al.'), h('button', { class: 'dugme tam', onclick: giris }, 'Tamam')); };
+    const bitir = (m) => { clearInterval(z); karinDurumu = null; ayril = null; durdur(); kaydet(); mikBirak(); if (m) soyle(T('Aferin {ad}! Çok güzel çalıştın.'), { hiz: .85, perde: 1.35, duz: oybDuz() }); kap.replaceChildren(h('h2', {}, m ? 'Bitti, eline sağlık' : 'Kaydedildi'), h('p', {}, 'Şimdi bebeğini sırtüstü çevir ve biraz kucağına al.'), h('button', { class: 'dugme tam', onclick: giris }, 'Tamam')); };
     const z = setInterval(() => { if (dur) return; kalan--; if ((toplam - kalan) % 20 === 0) ip.textContent = KARIN_IPUCU[((toplam - kalan) / 20) % KARIN_IPUCU.length]; yazS(); if (kalan <= 0) bitir(true); }, 1000);
     karinDurumu = { get calisiyor() { return !dur; }, agladi: () => { dur = true; durdur(); ara.textContent = T('Devam et'); uy.replaceChildren(h('div', { class: 'uyari' }, 'Ağlama sesi duyuldu, sayaç durdu. Bebeğini kaldır, biraz kucağında sakinleşsin.')); gunlukYaz('Karın üstü ağlama yüzünden durdu'); } };
     ayril = () => { clearInterval(z); karinDurumu = null; durdur(); kaydet(); mikBirak(); };
@@ -9628,6 +9631,7 @@ const cikDugme = () => CIKABILIR && h('button', { type: 'button', class: 'dugme 
 
 /* ---------- Sürüm notları ---------- */
 const YENILIK = [
+  ['2.9.59', ['Bebekle oyunlarda ve Karın üstünde konuşan ses artık yüksek ve net. Ninnilerin kısık düzeyine bağlı değil; oyun sürerken alttaki ses çubuğuyla ayarlanır, ayrı hatırlanır. Yankı’nın doğal sesi inmişse oyunda o konuşur.']],
   ['2.9.58', ['Oyun sesleri artık çok daha yüksek ve telefon hoparlöründe net. Oyunun üstündeki hoparlör simgesine dokundukça yüksek, kısık ve kapalı olur.']],
   ['2.9.57', ['Yankı’nın adını değiştirdiysen açılırken, kapanırken ve öğrenmeye geçerken de yeni adını söylüyor. Seçtiğin sesle söyler; doğal sesi inmemişse adını hiç söylemez.']],
   ['2.9.56', ['Yankı doğa ve ambiyans sesleri çalıyor: kuş, orman, dere, deniz, yağmur, rüzgâr, yaz gecesi, şömine, tekne, tren, anne karnı. “Kuş sesi aç”, “yağmur ve kuş sesi çal”, “başka bir ses aç” diyebilirsin', 'Yağmur ve dalga sesi artık gerçek kayıt. Sesler Sakinleştir sayfasında ve Kameradan çal listesinde de var']],
@@ -16009,6 +16013,32 @@ let ynkHalZ = null;
 function ynkHalKur(ms = 4e3) { zamanSil(ynkHalZ); ynkHalZ = zamanla(async () => { await dosyaHazir; if (!(ynkAdli() || ayar.yankiSes) || !knsOlur() || pilNo() === 2) return; const en = ayar.dil === 'en'; for (const k in YNKHALS) if (!dosyaVar.has(ynkHalId(k, en))) await ynkHalYap(k, en); }, ms); }
 knsSesDinle.add(() => ynkHalKur()); kns.dinle.add(() => { if (!kns.kes) ynkHalKur(); }); ynkHalKur(25e3);
 
+/* ===== BEBEKLE OYUNLARDA KONUŞAN SES =====
+   Oyunun sesi ninninin kısık düzeyinden ayrıdır (ayar.oybSes, 0-100; ayar.ses ninni ve ses içindir). Oyun sürerken alttaki ses çubuğu bunu değiştirir.
+   Doğal ses inmişse cümleyi o söyler, sınırlayıcıyla yükseltilir; inmemişse ya da gecikirse telefonun sesi tam düzeyde söyler */
+const oybAcik = () => !!(aktif && aktif.oyb), oybDuz = () => (Number.isFinite(ayar.oybSes) ? ayar.oybSes : 90), sesDuz = () => (oybAcik() ? oybDuz() : ayar.ses);
+const oybKaz = () => Math.pow(oybDuz() / 90, 1.5) * 1.9;
+function oybAyarla(v) { ayar.oybSes = arasi(Math.round(v), 0, 100); ayarKaydet(); if (aktif && aktif.oybG) aktif.oybG.gain.setTargetAtTime(oybKaz(), ctx.currentTime, .05); }
+// Sesin çıkışı: ninninin yolundan ve kameranın hoparlöründen geçmez, hep eldeki telefondan duyulur
+function oybCikis(g) {
+  if (g.oybG) return g.oybG; const k = ctx.createGain(), s = ctx.createDynamicsCompressor(), t = ctx.createGain(); s.threshold.value = -14; s.knee.value = 8; s.ratio.value = 12; s.attack.value = .003; s.release.value = .15; t.gain.value = .85; k.gain.value = oybKaz(); k.connect(s).connect(t).connect(ctx.destination);
+  g.temizle(() => { t.gain.setTargetAtTime(0, ctx.currentTime, .05); zamanla(() => t.disconnect(), 400); }); return g.oybG = k;
+}
+const oybHaz = (m) => (m ? bsHaz(adla(m), ayar.dil) : null);
+async function oybSoyle(g, m, secim, sonra) {
+  const p = oybHaz(m), l = p && await Promise.race([p, g.bekle(5e3)]); if (!g.canli) throw new Iptal();
+  if (!l || !l.length) return g.soyle(m, { ...secim, duz: oybDuz() }); oybHaz(sonra);
+  const c = oybCikis(g); let t = ctx.currentTime + .03; for (const [b, ara] of l) { const s = ctx.createBufferSource(); s.buffer = b; s.connect(c); s.start(t); g.temizle(() => { try { s.stop(); } catch { /* bitmiş */ } }); t += b.duration + ara; }
+  konusuyor++; try { await g.bekle((t - ctx.currentTime) * 1000); } finally { konusuyor = Math.max(0, konusuyor - 1); sonKonusma = Date.now(); }
+}
+async function oybOku(g, s) {
+  for (let i = 0; i < s.length; i++) {
+    const x = s[i]; if (typeof x === 'number') { await g.bekle(x); continue; }
+    if (x.s) { efekt(x.s, oybCikis(g), .42); await g.bekle(1100); continue; }
+    g.satir = i; satirCiz(); await oybSoyle(g, x, { hiz: .8, perde: 1.3 }, s.slice(i + 1).find((y) => typeof y === 'string')); await g.bekle(300);
+  }
+}
+
 /* ===== YANKI'NIN AKLI =====
    Sözü anlar (aynı isteğin birçok söylenişi, iki dilde), emin olamayınca susmak yerine sorar, komuttan sonra birkaç saniye adını beklemez, yaptığını geri alır.
    Eski sözler (saat, fotoğraf, ninni, beşik, hâller) kendi dosyalarında işlenir; burası önce bakar, tam tanıdığı eski sözü onlara bırakır.
@@ -20252,7 +20282,7 @@ yrdKoy('sak', {
     d: ["Masal anlatan bir dedeye “bu gece kediyi anlat” demek gibi. İnternetteki ücretsiz servise yalnızca konu ve bebeğin kaç aylık olduğu gider, adı gitmez. Servis cevap vermezse hikâyeyi telefon kendisi hazırlar.", "Like asking grandpa to “tell the one about the cat tonight”. Only the topic and the baby's age in months go to the free online service, never the name. If it does not answer, the phone makes the story itself."],
     r: "kalem:Konu yaz|Type a topic > bekle:Biraz bekle|Wait a little > k.kitap:Yeni hikâye|New story", y: "hikaye .dugme.tam", il: "hikaye" },
   oyunbeb: { ad: ["Bebekle oyunlar", "Games with your baby"], k: ["Bebeğin ayına göre oyunlar. Telefon konuşur, sen oynarsın.", "Games for your baby's age. The phone talks, you play."],
-    n: [["Listeden bir oyun seç: örneğin Yüzüme bak ya da Ce-ee. Ötekiler “Diğer aylar için” altında durur.", "Pick a game, for example Look at my face or Peekaboo. The rest wait under “For other ages”."], ["Önce “Sen ne yapacaksın?” yazısını oku, sonra oyunu başlat.", "Read “What you do” first, then start the game."], ["Bebek başını çevirirse ya da huysuzlanırsa ara ver.", "Take a break if the baby turns away or fusses."]],
+    n: [["Listeden bir oyun seç: örneğin Yüzüme bak ya da Ce-ee. Ötekiler “Diğer aylar için” altında durur.", "Pick a game, for example Look at my face or Peekaboo. The rest wait under “For other ages”."], ["Önce “Sen ne yapacaksın?” yazısını oku, sonra oyunu başlat.", "Read “What you do” first, then start the game."], ["Ses az ya da çok gelirse oyun sürerken alttaki ses çubuğunu kaydır. Oyunun sesi ninnilerden ayrı hatırlanır.", "If the voice is too quiet or too loud, move the volume bar at the bottom while the game is running. It is remembered separately from lullabies."], ["Bebek başını çevirirse ya da huysuzlanırsa ara ver.", "Take a break if the baby turns away or fusses."]],
     d: ["Spor hocası gibi: o söyler, siz yaparsınız. Bebek ekrana değil sana bakar, oyunların amacı da budur.", "Like a gym teacher: it says, you do. The baby looks at you, not the screen, and that is the whole point."],
     r: "k.top:Oyunu seç|Pick a game > ses:Telefon söyler|Phone guides > beb:Sen oynarsın|You play", y: "oyun h1", il: "karin" },
   karin: { ad: ["Karın üstü", "Tummy time"], k: ["Yüzüstü oyun süresini tutar, günlük hedefe ne kadar kaldığını yazar.", "Times tummy play and shows how much is left of the daily goal."],
